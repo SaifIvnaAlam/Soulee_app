@@ -9,6 +9,7 @@ import '../Profile/notification_page.dart';
 import '../models/media_model.dart';
 import '../widgets/carousel_slider.dart';
 import 'create_post_page.dart';
+import 'reels_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -30,7 +31,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 6, vsync: this);
+    _tabController = TabController(length: 7, vsync: this);
   }
 
   @override
@@ -72,6 +73,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               labelPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
               tabs: [
                 _tabIcon('assets/images/home.png'),
+                _tabIcon('assets/images/reel.png'),
                 _tabIcon('assets/images/runfast.png'),
                 _tabIcon('assets/images/group.png'),
                 _tabIcon('assets/images/chat.png'),
@@ -89,6 +91,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
             physics: const NeverScrollableScrollPhysics(),
             children: const [
               MainFeed(),
+              ReelsPage(),
               ActivityPage(),
               GroupPage(),
               ChatPage(),
@@ -341,8 +344,8 @@ class _PostCardState extends State<PostCard> {
                   children: [
                     _reactionIconWithCount(),
                     _iconWithText(iconAssetPath: 'assets/images/chat3.png', text: '58', isCommentButton: true),
-                    _iconWithText(iconAssetPath: 'assets/images/sponsor1.png', text: '9'),
-                    _iconWithText(icon: Icons.share, text: '23', onTap: () {
+                    _iconWithText(iconAssetPath: 'assets/images/hand3.png', text: '9'),
+                    _iconWithText(iconAssetPath: 'assets/images/person3.png', text: '23', onTap: () {
                       Share.share(
                         '''
 Check out this beautiful post on Soulee! 🌸
@@ -405,9 +408,9 @@ Check out this beautiful post on Soulee! 🌸
           mainAxisSize: MainAxisSize.min,
           children: [
             if (iconAssetPath != null)
-              Image.asset(iconAssetPath, width: 24, height: 24, fit: BoxFit.contain)
+              Image.asset(iconAssetPath, width: 60, height: 60, fit: BoxFit.contain)
             else if (icon != null)
-              Icon(icon, color: Colors.grey.shade700, size: 24),
+              Icon(icon, color: Colors.grey.shade700, size: 40),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
