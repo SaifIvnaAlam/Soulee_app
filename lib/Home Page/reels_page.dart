@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import '../models/media_model.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ReelsPage extends StatefulWidget {
   const ReelsPage({super.key});
@@ -13,6 +14,8 @@ class _ReelsPageState extends State<ReelsPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
   List<VideoPlayerController> _controllers = [];
+  final List<String> _flowerEmojis = ['🌸', '🌺', '🌹', '🌼', '🌷', '💐'];
+  int _currentEmojiIndex = 0;
   final List<MediaModel> _mediaItems = [
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
@@ -20,7 +23,30 @@ class _ReelsPageState extends State<ReelsPage> {
       aspectRatio: '9:16',
       thumbnailUrl: 'https://picsum.photos/1200/800',
     ),
-    // You can add more MediaModel items here if needed
+    const MediaModel(
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      mediaType: MediaType.video,
+      aspectRatio: '9:16',
+      thumbnailUrl: 'https://picsum.photos/1200/801',
+    ),
+    const MediaModel(
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      mediaType: MediaType.video,
+      aspectRatio: '9:16',
+      thumbnailUrl: 'https://picsum.photos/1200/802',
+    ),
+    const MediaModel(
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+      mediaType: MediaType.video,
+      aspectRatio: '9:16',
+      thumbnailUrl: 'https://picsum.photos/1200/803',
+    ),
+    const MediaModel(
+      url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+      mediaType: MediaType.video,
+      aspectRatio: '9:16',
+      thumbnailUrl: 'https://picsum.photos/1200/804',
+    ),
   ];
 
   @override
@@ -64,24 +90,20 @@ class _ReelsPageState extends State<ReelsPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_controllers.isEmpty || !_controllers[0].value.isInitialized) {
-      return const Scaffold(
-        backgroundColor: Colors.black,
-        body: Center(child: CircularProgressIndicator(color: Colors.white)),
-      );
-    }
-
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: PageView.builder(
-        scrollDirection: Axis.vertical,
-        controller: _pageController,
-        onPageChanged: _onPageChanged,
-        itemCount: _controllers.length,
-        itemBuilder: (context, index) {
-          return Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
+    return Container(
+      color: Colors.black,
+      child: _controllers.isEmpty || !_controllers[0].value.isInitialized
+        ? const Center(child: CircularProgressIndicator(color: Colors.white))
+        : PageView.builder(
+            scrollDirection: Axis.vertical,
+            controller: _pageController,
+            onPageChanged: _onPageChanged,
+            itemCount: _controllers.length,
+            itemBuilder: (context, index) {
+              return Stack(
+                fit: StackFit.expand,
+                alignment: Alignment.bottomCenter,
+                children: [
               GestureDetector(
                 onTap: () {
                   setState(() {
@@ -92,9 +114,11 @@ class _ReelsPageState extends State<ReelsPage> {
                     }
                   });
                 },
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: _controllers[index].value.aspectRatio,
+                child: FittedBox(
+                  fit: BoxFit.cover,
+                  child: SizedBox(
+                    width: _controllers[index].value.size.width,
+                    height: _controllers[index].value.size.height,
                     child: VideoPlayer(_controllers[index]),
                   ),
                 ),
@@ -106,9 +130,9 @@ class _ReelsPageState extends State<ReelsPage> {
                   children: [
                     _buildCircleButton(Icons.favorite, '23.5k'),
                     const SizedBox(height: 16),
-                    _buildCircleButton(Icons.comment, '1.2k'),
+                    _buildCircleButton(Icons.comment, '58', iconAssetPath: 'assets/images/chat3.png', isCommentButton: true),
                     const SizedBox(height: 16),
-                    _buildCircleButton(Icons.share, '4.1k'),
+                    _buildCircleButton(Icons.share, '4.1k', iconAssetPath: 'assets/images/person3.png'),
                   ],
                 ),
               ),
@@ -158,16 +182,40 @@ class _ReelsPageState extends State<ReelsPage> {
     );
   }
 
-  Widget _buildCircleButton(IconData icon, String count) {
+  Widget _buildCircleButton(IconData icon, String count, {String? iconAssetPath, bool isCommentButton = false}) {
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.black45,
+        GestureDetector(
+          onTap: () {
+            if (icon == Icons.favorite) {
+              setState(() {
+                _currentEmojiIndex = (_currentEmojiIndex + 1) % _flowerEmojis.length;
+              });
+            } else if (icon == Icons.share) {
+              Share.share(
+                '''
+Check out this beautiful post on Soulee! 🌸
+
+"The riverine country of Bangladesh is one of the most densely populated countries in the world."
+
+#Nature #Beautiful #Forest
+''',
+                subject: 'Soulee Post',
+              );
+            }
+          },
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.black45,
+            ),
+            child: icon == Icons.favorite
+              ? Text(_flowerEmojis[_currentEmojiIndex], style: const TextStyle(fontSize: 28))
+              : isCommentButton && iconAssetPath != null
+                ? Image.asset(iconAssetPath, width: 28, height: 28, color: Colors.white)
+                : Icon(icon, color: Colors.white, size: 28),
           ),
-          child: Icon(icon, color: Colors.white, size: 28),
         ),
         const SizedBox(height: 4),
         Text(

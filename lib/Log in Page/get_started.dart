@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/Log%20in%20Page/log_in.dart';
 
 class GetStarted extends StatelessWidget {
   const GetStarted({super.key});
@@ -72,7 +73,15 @@ class GetStarted extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: () => Navigator.pushNamed(context, '/login'),
+                        onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => LogIn()),
+                            );
+
+                            // Navigate to next screen
+
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primaryColor,
                           shape: RoundedRectangleBorder(

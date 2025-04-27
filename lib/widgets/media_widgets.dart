@@ -27,12 +27,12 @@ class ImageDisplayWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: media.aspectRatioValue,
+      aspectRatio: 1,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         child: Image.network(
           media.url,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) return child;
             return Center(
@@ -107,14 +107,22 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
       );
     }
 
-    return AspectRatio(
-      aspectRatio: widget.media.aspectRatioValue,
-      child: ClipRRect(
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black,
         borderRadius: BorderRadius.circular(12),
+      ),
+      child: AspectRatio(
+        aspectRatio: widget.media.aspectRatioValue,
         child: Stack(
           alignment: Alignment.center,
           children: [
-            VideoPlayer(_controller),
+            Center(
+              child: AspectRatio(
+                aspectRatio: _controller.value.aspectRatio,
+                child: VideoPlayer(_controller),
+              ),
+            ),
             if (!_controller.value.isPlaying)
               IconButton(
                 icon: const Icon(

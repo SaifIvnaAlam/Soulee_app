@@ -26,7 +26,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   Future<void> _pickMedia() async {
     final ImagePicker picker = ImagePicker();
-
     final XFile? pickedFile = await picker.pickImage(
       source: ImageSource.gallery,
     );
@@ -52,11 +51,13 @@ class _CreatePostPageState extends State<CreatePostPage> {
   void _submitPost() {
     final content = _textController.text.trim();
     if (content.isNotEmpty || _mediaFile != null) {
-      // Handle post logic here (e.g., send content and media file to backend)
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Post created successfully!')),
-      );
+      final newPost = {
+        'text': content,
+        'mediaFile': _mediaFile,
+        'mediaType': _mediaType,
+      };
+
+      Navigator.pop(context, newPost); // Pass the post data back to HomePage
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter text or attach media.')),
@@ -98,7 +99,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
           children: [
             TextField(
               controller: _textController,
-              maxLines: 10,
+              maxLines: 5,
               decoration: const InputDecoration(
                 hintText: "What's on your mind?",
                 border: OutlineInputBorder(),

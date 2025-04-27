@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:soulee/Home%20Page/home_page.dart';
 import 'package:soulee/Home%20Page/home_page2.dart';
 import 'package:soulee/Home%20Page/main_wrapper_page.dart';
+import 'package:soulee/Log%20in%20Page/get_started.dart';
 
 class SplashScreen3 extends StatelessWidget {
   const SplashScreen3({super.key});

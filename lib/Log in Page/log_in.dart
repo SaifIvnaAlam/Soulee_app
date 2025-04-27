@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/Home%20Page/home_page.dart';
+import 'package:soulee/Log%20in%20Page/sign_up.dart';
 
 class LogIn extends StatefulWidget {
   const LogIn({super.key});
@@ -127,7 +129,12 @@ class _LogInState extends State<LogIn> {
           ),
           Expanded(
             child: GestureDetector(
-              onTap: () => Navigator.pushNamed(context, '/signup'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomePage()),
+                );
+              },
               child: Center(
                 child: Text(
                   'Sign Up',
@@ -224,7 +231,7 @@ class _LogInState extends State<LogIn> {
       width: double.infinity,
       height: 48,
       child: ElevatedButton(
-        onPressed: () => Navigator.pushReplacementNamed(context, '/home'),
+        onPressed: () =>{},
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFFF675C),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -264,7 +271,12 @@ class _LogInState extends State<LogIn> {
 
   Widget _buildSocialButton(String? imagePath, String text, {Icon? icon}) {
     return OutlinedButton(
-      onPressed: () {},
+      onPressed: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => HomePage()),
+        );
+      },
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(double.infinity, 48),
         side: const BorderSide(color: Color(0xFFEFF0F6)),

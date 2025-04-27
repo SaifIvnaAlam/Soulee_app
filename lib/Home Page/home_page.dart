@@ -1,6 +1,7 @@
 // Your imports stay the same
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:soulee/Home%20Page/voiceover_page.dart';
 import '../Trending Page/activity_page.dart';
 import '../Chat Page/chat_page.dart';
 import '../Knot Page/group_page.dart';
@@ -110,7 +111,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const CreatePostPage()));
                   }),
                   const SizedBox(height: 10),
-                  _fabOption("Voice", Icons.mic, () {}),
+                  _fabOption("Voice", Icons.mic, () {
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const VoiceOverPage()));
+                  }),
                   const SizedBox(height: 10),
                   _fabOption("Live Stream", Icons.podcasts, () {}),
                   const SizedBox(height: 10),
@@ -189,38 +192,157 @@ Widget _pageTemplate(String title) {
   );
 }
 
-class MainFeed extends StatelessWidget {
+class MainFeed extends StatefulWidget {
   const MainFeed({super.key});
 
-  static final List<List<MediaModel>> sampleMedia = [
-    [
-      const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1'),
-      const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
-    ],
-    [
-      const MediaModel(
-        url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-        mediaType: MediaType.video,
-        aspectRatio: '9:16',
-        thumbnailUrl: 'https://picsum.photos/1200/800',
-      ),
-      const MediaModel(url: 'https://picsum.photos/900/900', mediaType: MediaType.image, aspectRatio: '1:1'),
-    ],
-  ];
+  @override
+  State<MainFeed> createState() => _MainFeedState();
+}
+
+class _MainFeedState extends State<MainFeed> {
+  final List<Map<String, dynamic>> _posts = [];
+
+  @override
+  void initState() {
+    super.initState();
+    // Add sample posts
+    _posts.addAll([
+      {
+        'text': 'Enjoying a beautiful day!',
+        'media': [
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1'),
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1'),
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
+        ],
+        'tags': ['Nature', 'Beautiful', 'Forest'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
+        'user': {'name': 'John Doe', 'username': '@johndoe'},
+      },
+      {
+        'text': 'Enjoying a beautiful day!',
+        'media': [
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
+        ],
+        'tags': ['Nature', 'Beautiful', 'Forest'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
+        'user': {'name': 'Haylee Pena', 'username': '@hayleepena'},
+      },
+      {
+        'text': 'Enjoying a beautiful day!',
+        'media': [
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1')
+        ],
+        'tags': ['Nature', 'Beautiful', 'Forest'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
+        'user': {'name': 'Gracie Fields', 'username': '@graciefields'},
+      },
+      {
+        'text': 'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).',
+        'tags': ['Writing', 'Text', 'Aesthetic'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
+        'user': {'name': 'Josie Herrera', 'username': '@josieherrera'},
+      },
+      {
+        'text': 'Check out this amazing video!',
+        'media': [
+          const MediaModel(
+            url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            mediaType: MediaType.video,
+            aspectRatio: '9:16',
+            thumbnailUrl: 'https://picsum.photos/1200/800',
+          ),
+          const MediaModel(
+            url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            mediaType: MediaType.video,
+            aspectRatio: '9:16',
+            thumbnailUrl: 'https://picsum.photos/1200/800',
+          ),
+          const MediaModel(
+            url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            mediaType: MediaType.video,
+            aspectRatio: '9:16',
+            thumbnailUrl: 'https://picsum.photos/1200/800',
+          ),
+        ],
+        'tags': ['Content', 'Video', 'Creative'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 4)),
+        'user': {'name': 'Jane Smith', 'username': '@janesmith'},
+      },
+      {
+        'text': 'Check out this amazing video!',
+        'media': [
+          const MediaModel(
+            url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            mediaType: MediaType.video,
+            aspectRatio: '9:16',
+            thumbnailUrl: 'https://picsum.photos/1200/800',
+          ),
+        ],
+        'tags': ['Content', 'Video', 'Creative'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 4)),
+        'user': {'name': 'Jane Smith', 'username': '@janesmith'},
+      },
+      {
+        'text': 'There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which dont look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isnt anything embarrassing hidden in the middle of text. All the Lorem Ipsum generators on the Internet tend to repeat predefined chunks as necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with a handful of model sentence structures, to generate Lorem Ipsum which looks reasonable. The generated Lorem Ipsum is therefore always free from repetition, injected humour, or non-characteristic words etc.',
+        'tags': ['Friend', 'Area', 'essay'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 4)),
+        'user': {'name': 'Liliana Dodson', 'username': '@lilianadodsaon'},
+      },
+      {
+        'text': 'Check out this amazing video!',
+        'media': [
+          const MediaModel(
+            url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            mediaType: MediaType.video,
+            aspectRatio: '9:16',
+            thumbnailUrl: 'https://picsum.photos/1200/800',
+          ),
+        ],
+        'tags': ['Content', 'Video', 'Creative'],
+        'timestamp': DateTime.now().subtract(const Duration(hours: 4)),
+        'user': {'name': 'Yamileth Booker', 'username': '@yamilethbooker'},
+      },
+    ]);
+  }
+
+  void _addNewPost(Map<String, dynamic> post) {
+    setState(() {
+      _posts.insert(0, post);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: const EdgeInsets.all(12),
-      itemCount: sampleMedia.length,
-      itemBuilder: (context, index) => PostCard(mediaItems: sampleMedia[index]),
+      itemCount: _posts.length,
+      itemBuilder: (context, index) => PostCard(
+        text: _posts[index]['text'],
+        mediaItems: _posts[index]['media'],
+        tags: List<String>.from(_posts[index]['tags']),
+        timestamp: _posts[index]['timestamp'],
+        user: _posts[index]['user'],
+      ),
     );
   }
 }
 
 class PostCard extends StatefulWidget {
   final List<MediaModel>? mediaItems;
-  const PostCard({super.key, this.mediaItems});
+  final String? text;
+  final List<String>? tags;
+  final DateTime? timestamp;
+  final Map<String, dynamic>? user;
+
+  const PostCard({
+    super.key,
+    this.mediaItems,
+    this.text,
+    this.tags,
+    this.timestamp,
+    this.user,
+  });
 
   @override
   State<PostCard> createState() => _PostCardState();
@@ -232,6 +354,15 @@ class _PostCardState extends State<PostCard> {
   bool showCommentInput = false;
   bool showReactionBar = false;
   final TextEditingController _commentController = TextEditingController();
+
+  String get timeAgo {
+    if (widget.timestamp == null) return '';
+    final difference = DateTime.now().difference(widget.timestamp!);
+    if (difference.inDays > 0) return '${difference.inDays}d';
+    if (difference.inHours > 0) return '${difference.inHours}h';
+    if (difference.inMinutes > 0) return '${difference.inMinutes}m';
+    return 'now';
+  }
 
   final Map<String, String> reactions = {
     '🌸': 'Cherry Blossom',
@@ -314,30 +445,42 @@ class _PostCardState extends State<PostCard> {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const CircleAvatar(backgroundImage: AssetImage('assets/images/user.jpg')),
-                  title: const Text('Beauty of Bangladesh', style: TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: const Text('34m ago'),
+                  title: Row(
+                    children: [
+                      Text(
+                        widget.user?['name'] ?? '',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        widget.user?['username'] ?? '',
+                        style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  subtitle: Text(timeAgo, style: TextStyle(color: Colors.grey[500], fontSize: 12)),
                   trailing: const Icon(Icons.more_vert),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "The riverine country of Bangladesh is one of the most densely populated countries in the world.",
-                  style: TextStyle(fontSize: 14),
-                ),
+                if (widget.text != null)
+                  Text(
+                    widget.text!,
+                    style: const TextStyle(fontSize: 14),
+                  ),
                 const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  children: ['Nature', 'Beautiful', 'Forest']
-                      .map((tag) => Chip(label: Text(tag, style: const TextStyle(color: Colors.white)), backgroundColor: Colors.red))
-                      .toList(),
-                ),
+                if (widget.tags != null && widget.tags!.isNotEmpty)
+                  Wrap(
+                    spacing: 6,
+                    children: widget.tags!
+                        .map((tag) => Chip(
+                      label: Text(tag, style: const TextStyle(color: Colors.white)),
+                      backgroundColor: Colors.red,
+                    ))
+                        .toList(),
+                  ),
                 const SizedBox(height: 10),
                 if (widget.mediaItems != null && widget.mediaItems!.isNotEmpty)
-                  CarouselSlider(mediaItems: widget.mediaItems!)
-                else
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset('assets/images/beach.jpg'),
-                  ),
+                  CarouselSlider(mediaItems: widget.mediaItems!),
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
