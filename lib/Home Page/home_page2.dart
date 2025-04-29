@@ -52,39 +52,14 @@ class _HomePageState extends State<HomePage2> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Image.asset(
-          'assets/images/soulee.png',
-          height: 34.85,
-          width: 76,
-        ),
         centerTitle: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search, color: Colors.black),
-            onPressed: () {},
-          ),
-        ],
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
-          Container(
-            color: const Color(0xFFFFF5F4),
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _navIcon('assets/images/home.png'),
-                _navIcon('assets/images/runfast.png'),
-                _navIcon('assets/images/group.png'),
-                _navIcon('assets/images/chat.png'),
-                _navIcon('assets/images/notification.png'),
-                _navIcon('assets/images/menu.png'),
-              ],
-            ),
-          ),
           const SizedBox(height: 16),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),

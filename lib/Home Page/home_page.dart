@@ -11,6 +11,7 @@ import '../models/media_model.dart';
 import '../widgets/carousel_slider.dart';
 import 'create_post_page.dart';
 import 'reels_page.dart';
+import 'home_page2.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -21,7 +22,10 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  late PageController _pageController;
   bool _fabExpanded = false;
+  final bool _hasNotification = true;
+  final bool _hasMessage = true;
 
   void toggleFab() {
     setState(() {
@@ -33,6 +37,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   void initState() {
     super.initState();
     _tabController = TabController(length: 7, vsync: this);
+    _pageController = PageController();
   }
 
   @override
@@ -77,8 +82,8 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
                 _tabIcon('assets/images/reel.png'),
                 _tabIcon('assets/images/runfast.png'),
                 _tabIcon('assets/images/group.png'),
-                _tabIcon('assets/images/chat.png'),
-                _tabIcon('assets/images/notification.png'),
+                _tabIcon('assets/images/chat.png', showNotification: _hasMessage),
+                _tabIcon('assets/images/notification.png', showNotification: _hasNotification),
                 _tabIcon('assets/images/menu.png'),
               ],
             ),
@@ -87,17 +92,23 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
       ),
       body: Stack(
         children: [
-          TabBarView(
-            controller: _tabController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: const [
-              MainFeed(),
-              ReelsPage(),
-              ActivityPage(),
-              GroupPage(),
-              ChatPage(),
-              NotificationPage(),
-              MenuPage(),
+          PageView(
+            controller: _pageController,
+            children: [
+              TabBarView(
+                controller: _tabController,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  const MainFeed(),
+                  const ReelsPage(),
+                  const ActivityPage(),
+                  const GroupPage(),
+                  const ChatPage(),
+                  const NotificationPage(),
+                  const MenuPage(),
+                ],
+              ),
+              const HomePage2(),
             ],
           ),
           Positioned(
@@ -133,17 +144,34 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
     );
   }
 
-  Widget _tabIcon(String assetPath) {
+  Widget _tabIcon(String assetPath, {bool showNotification = false}) {
     return Tab(
-      icon: Center(
-        child: Padding(
-          padding: const EdgeInsets.only(top: 2.0),
-          child: SizedBox(
-            height: 28,
-            width: 28,
-            child: Image.asset(assetPath, fit: BoxFit.contain),
+      icon: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 2.0),
+              child: SizedBox(
+                height: 28,
+                width: 28,
+                child: Image.asset(assetPath, fit: BoxFit.contain),
+              ),
+            ),
           ),
-        ),
+          if (showNotification)
+            Positioned(
+              right: 0,
+              top: 0,
+              child: Container(
+                width: 8,
+                height: 8,
+                decoration: const BoxDecoration(
+                  color: Colors.red,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

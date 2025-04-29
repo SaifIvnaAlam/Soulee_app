@@ -19,7 +19,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
           children: [
             // Static Map Image
             Image.asset(
-              'assets/images/map.jpg',
+              'assets/images/map.png',
               width: double.infinity,
               height: double.infinity,
               fit: BoxFit.cover,

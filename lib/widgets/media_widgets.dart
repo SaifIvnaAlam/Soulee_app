@@ -24,22 +24,36 @@ class ImageDisplayWidget extends StatelessWidget {
 
   const ImageDisplayWidget({super.key, required this.media});
 
+  double _parseAspectRatio(String aspectRatio) {
+    // Default to 1.0 (square) if parsing fails
+    try {
+      final parts = aspectRatio.split(':');
+      final width = double.parse(parts[0]);
+      final height = double.parse(parts[1]);
+      return width / height;
+    } catch (e) {
+      return 1.0;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+    double aspectRatio = _parseAspectRatio(media.aspectRatio);
+
+    return Container(
+      color: Colors.black,
+      child: AspectRatio(
+        aspectRatio: aspectRatio,
         child: Image.network(
           media.url,
-          fit: BoxFit.contain,
+          fit: BoxFit.cover,
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) return child;
             return Center(
               child: CircularProgressIndicator(
                 value: loadingProgress.expectedTotalBytes != null
                     ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                    loadingProgress.expectedTotalBytes!
                     : null,
               ),
             );
@@ -50,7 +64,7 @@ class ImageDisplayWidget extends StatelessWidget {
               child: const Icon(Icons.error_outline),
             );
           },
-        ),
+        )
       ),
     );
   }
@@ -95,49 +109,40 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
     if (!_isInitialized) {
-      return AspectRatio(
-        aspectRatio: widget.media.aspectRatioValue,
-        child: Container(
-          color: Colors.black,
-          child: const Center(
-            child: CircularProgressIndicator(),
-          ),
-        ),
+      return SizedBox(
+        width: screenWidth,
+        height: screenWidth,
+        child: const Center(child: CircularProgressIndicator()),
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: AspectRatio(
-        aspectRatio: widget.media.aspectRatioValue,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Center(
-              child: AspectRatio(
-                aspectRatio: _controller.value.aspectRatio,
-                child: VideoPlayer(_controller),
+    return SizedBox(
+      width: screenWidth,
+      height: screenWidth / _controller.value.aspectRatio,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          AspectRatio(
+            aspectRatio: _controller.value.aspectRatio,
+            child: VideoPlayer(_controller),
+          ),
+          if (!_controller.value.isPlaying)
+            IconButton(
+              icon: const Icon(
+                Icons.play_circle_outline,
+                size: 50,
+                color: Colors.white,
               ),
+              onPressed: () {
+                setState(() {
+                  _controller.play();
+                });
+              },
             ),
-            if (!_controller.value.isPlaying)
-              IconButton(
-                icon: const Icon(
-                  Icons.play_circle_outline,
-                  size: 50,
-                  color: Colors.white,
-                ),
-                onPressed: () {
-                  setState(() {
-                    _controller.play();
-                  });
-                },
-              ),
-          ],
-        ),
+        ],
       ),
     );
   }

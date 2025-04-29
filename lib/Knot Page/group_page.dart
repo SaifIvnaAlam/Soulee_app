@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
+import 'age_picker_page.dart';
+import 'location_picker_page.dart';
 
-class GroupPage extends StatelessWidget {
+class GroupPage extends StatefulWidget {
   const GroupPage({super.key});
+
+  @override
+  State<GroupPage> createState() => _GroupPageState();
+}
+
+class _GroupPageState extends State<GroupPage> {
+  bool isKnotTabActive = true;
 
   @override
   Widget build(BuildContext context) => _pageTemplate(context, "Knot");
@@ -27,9 +36,19 @@ class GroupPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _tabButton("Knots", isActive: true),
+                  _tabButton(
+                    "Knots",
+                    isActive: isKnotTabActive,
+                    icon: Icons.group,
+                    onTap: () => setState(() => isKnotTabActive = true),
+                  ),
                   const SizedBox(width: 16),
-                  _tabButton("Connection", isActive: false),
+                  _tabButton(
+                    "Connection",
+                    isActive: !isKnotTabActive,
+                    icon: Icons.link,
+                    onTap: () => setState(() => isKnotTabActive = false),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -92,7 +111,7 @@ class GroupPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _bottomButton(Icons.arrow_drop_down, "Select", () {}),
+                  _bottomButton(context, Icons.arrow_drop_down, "Select", () {}),
                   Container(
                     height: 56,
                     width: 56,
@@ -102,7 +121,7 @@ class GroupPage extends StatelessWidget {
                     ),
                     child: const Icon(Icons.link, color: Colors.white),
                   ),
-                  _bottomButton(Icons.filter_list, "Filter", () {}),
+                  _bottomButton(context, Icons.filter_list, "Filter", () {}),
                 ],
               ),
               const SizedBox(height: 16),
@@ -113,22 +132,35 @@ class GroupPage extends StatelessWidget {
     );
   }
 
-  Widget _tabButton(String label, {required bool isActive}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-      decoration: BoxDecoration(
-        color: isActive ? const Color(0xFFFF675C) : Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFFF675C)),
-        boxShadow: isActive
-            ? [const BoxShadow(color: Colors.black12, blurRadius: 4)]
-            : [],
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isActive ? Colors.white : const Color(0xFFFF675C),
-          fontWeight: FontWeight.bold,
+  Widget _tabButton(String label, {required bool isActive, required IconData icon, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        decoration: BoxDecoration(
+          color: isActive ? const Color(0xFFFF675C) : Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0xFFFF675C)),
+          boxShadow: isActive
+              ? [const BoxShadow(color: Colors.black12, blurRadius: 4)]
+              : [],
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              color: isActive ? Colors.white : const Color(0xFFFF675C),
+              size: 20,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                color: isActive ? Colors.white : const Color(0xFFFF675C),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -167,9 +199,81 @@ class GroupPage extends StatelessWidget {
     );
   }
 
-  Widget _bottomButton(IconData icon, String label, VoidCallback onPressed) {
+  Widget _bottomButton(BuildContext context, IconData icon, String label, VoidCallback onPressed) {
     return ElevatedButton.icon(
-      onPressed: onPressed,
+      onPressed: () {
+        if (label == "Select") {
+          showModalBottomSheet(
+            context: context,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            builder: (context) => Container(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _optionButton(
+                    "Not Like Me",
+                    Icons.thumb_down,
+                    () => Navigator.pop(context),
+                    isLike: false,
+                  ),
+                  _optionButton(
+                    "As Like Me",
+                    Icons.thumb_up,
+                    () => Navigator.pop(context),
+                    isLike: true,
+                  ),
+                ],
+              ),
+            ),
+          );
+        } else if (label == "Filter") {
+          showModalBottomSheet(
+            context: context,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            builder: (context) => Container(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _optionButton(
+                    "Control Age",
+                    Icons.calendar_today,
+                    () {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AgePickerPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  _optionButton(
+                    "Select Area",
+                    Icons.location_on,
+                    () {
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LocationPickerPage(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          );
+        } else {
+          onPressed();
+        }
+      },
       style: ElevatedButton.styleFrom(
         backgroundColor: const Color(0xFFFF675C),
         foregroundColor: Colors.white,
@@ -178,6 +282,47 @@ class GroupPage extends StatelessWidget {
       ),
       icon: Icon(icon),
       label: Text(label),
+    );
+  }
+
+  Widget _optionButton(String label, IconData icon, VoidCallback onPressed, {bool isLike = false}) {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                Icon(
+                  icon,
+                  color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C),
+                  size: 24,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
