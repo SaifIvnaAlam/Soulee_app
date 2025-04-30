@@ -238,10 +238,10 @@ class _MainFeedState extends State<MainFeed> {
       {
         'text': 'Enjoying a beautiful day!',
         'media': [
-          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1'),
-          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
-          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1'),
-          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatioValue: 1.0),
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatioValue: 1.5),
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatioValue: 1.0),
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatioValue: 1.5),
         ],
         'tags': ['Nature', 'Beautiful', 'Forest'],
         'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
@@ -250,7 +250,7 @@ class _MainFeedState extends State<MainFeed> {
       {
         'text': 'Enjoying a beautiful day!',
         'media': [
-          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatio: '3:2'),
+          const MediaModel(url: 'https://picsum.photos/1200/800', mediaType: MediaType.image, aspectRatioValue: 1.5),
         ],
         'tags': ['Nature', 'Beautiful', 'Forest'],
         'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
@@ -259,7 +259,7 @@ class _MainFeedState extends State<MainFeed> {
       {
         'text': 'Enjoying a beautiful day!',
         'media': [
-          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatio: '1:1')
+          const MediaModel(url: 'https://picsum.photos/800/800', mediaType: MediaType.image, aspectRatioValue: 1.0)
         ],
         'tags': ['Nature', 'Beautiful', 'Forest'],
         'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
@@ -277,19 +277,19 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatio: '9:16',
+            aspectRatioValue: 0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatio: '9:16',
+            aspectRatioValue: 0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatio: '9:16',
+            aspectRatioValue: 0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],
@@ -303,7 +303,7 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatio: '9:16',
+            aspectRatioValue: 0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],
@@ -323,7 +323,7 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatio: '9:16',
+            aspectRatioValue: 0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],

@@ -20,32 +20,32 @@ class _ReelsPageState extends State<ReelsPage> {
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
       mediaType: MediaType.video,
-      aspectRatio: '9:16',
+      aspectRatioValue: 0.5625, // 9:16 aspect ratio
       thumbnailUrl: 'https://picsum.photos/1200/800',
     ),
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
       mediaType: MediaType.video,
-      aspectRatio: '9:16',
+      aspectRatioValue: 0.5625, // 9:16 aspect ratio
       thumbnailUrl: 'https://picsum.photos/1200/801',
     ),
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
       mediaType: MediaType.video,
-      aspectRatio: '9:16',
+      aspectRatioValue: 0.5625, // 9:16 aspect ratio
       thumbnailUrl: 'https://picsum.photos/1200/802',
     ),
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
       mediaType: MediaType.video,
-      aspectRatio: '9:16',
-      thumbnailUrl: 'https://picsum.photos/1200/803',
+      aspectRatioValue: 0.5625, // 9:16 aspect ratio
+      thumbnailUrl: 'https://picsum.photos/1200/803'
     ),
     const MediaModel(
       url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
       mediaType: MediaType.video,
-      aspectRatio: '9:16',
-      thumbnailUrl: 'https://picsum.photos/1200/804',
+      aspectRatioValue: 0.5625, // 9:16 aspect ratio
+      thumbnailUrl: 'https://picsum.photos/1200/804'
     ),
   ];
 
