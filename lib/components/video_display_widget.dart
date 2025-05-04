@@ -56,14 +56,11 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
       onTap: _togglePlayPause,
       child: SizedBox(
         width: screenWidth,
-        height: videoHeight,
+        height: screenWidth,
         child: Stack(
           alignment: Alignment.center,
           children: [
-            AspectRatio(
-              aspectRatio: _controller.value.aspectRatio,
-              child: VideoPlayer(_controller),
-            ),
+            VideoPlayer(_controller),
             if (!_controller.value.isPlaying)
               const Icon(Icons.play_circle_outline,
                   size: 60, color: Colors.white),

@@ -83,19 +83,19 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatioValue: 0.5625,
+            aspectRatioValue: 1,//0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatioValue: 0.5625,
+            aspectRatioValue: 1,//0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatioValue: 0.5625,
+            aspectRatioValue: 1,//0.5625,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],
@@ -109,7 +109,7 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatioValue: 0.5625,
+            aspectRatioValue: 1,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],
@@ -129,7 +129,7 @@ class _MainFeedState extends State<MainFeed> {
           const MediaModel(
             url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
             mediaType: MediaType.video,
-            aspectRatioValue: 0.5625,
+            aspectRatioValue: 1,
             thumbnailUrl: 'https://picsum.photos/1200/800',
           ),
         ],
