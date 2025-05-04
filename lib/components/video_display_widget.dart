@@ -47,7 +47,7 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
     if (!_isInitialized) {
       return SizedBox(
         width: screenWidth,
-        height: videoHeight,
+        height: screenWidth,//videoHeight,
         child: const Center(child: CircularProgressIndicator()),
       );
     }

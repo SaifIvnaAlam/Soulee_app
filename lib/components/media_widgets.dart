@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/components/audio_player_widget.dart';
 import 'package:soulee/components/video_display_widget.dart';
 import '../models/media_model.dart';
 import 'image_display_widget.dart';
@@ -16,6 +17,8 @@ class MediaDisplayWidget extends StatelessWidget {
       case MediaType.video:
       case MediaType.reel:
         return VideoDisplayWidget(media: media);
+      case MediaType.audio:
+        return AudioPlayerWidget(media: media);
     }
   }
 }

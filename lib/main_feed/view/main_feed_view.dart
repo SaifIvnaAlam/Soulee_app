@@ -34,6 +34,25 @@ class _MainFeedState extends State<MainFeed> {
         'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
         'user': {'name': 'John Doe', 'username': '@johndoe'},
       },
+
+
+
+        {
+          'text': 'Enjoying a nice day!',
+          'media': [
+            const MediaModel(url: 'https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3', mediaType: MediaType.audio, aspectRatioValue: 1.5),
+          ],
+          'tags': ['Nature', 'Beautiful', 'Forest'],
+          'timestamp': DateTime.now().subtract(const Duration(hours: 2)),
+          'user': {'name': 'Haylee Pena', 'username': '@hayleepena'},
+        },
+
+
+
+
+
+
+
       {
         'text': 'Enjoying a beautiful day!',
         'media': [

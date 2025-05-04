@@ -2,7 +2,8 @@
 enum MediaType {
   image,
   video,
-  reel
+  reel,
+  audio
 }
 
 class MediaModel {

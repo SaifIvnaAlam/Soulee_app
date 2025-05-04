@@ -51,7 +51,7 @@ class _ImageDisplayWidgetState extends State<ImageDisplayWidget>
 
     return SizedBox(
       width: screenWidth,
-      height: imageHeight,
+      height: screenWidth,//imageHeight,
       child: GestureDetector(
         onDoubleTap: _handleDoubleTap,
         child: Stack(
