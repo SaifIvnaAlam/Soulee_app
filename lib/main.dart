@@ -15,6 +15,7 @@ import 'package:soulee/Log%20in%20Page/log_in.dart';
 import 'package:soulee/Log%20in%20Page/sign_up.dart';
 import 'package:soulee/Profile/profile_page.dart';
 import 'package:soulee/Splalsh%20Page/splash_screen.dart';
+import 'package:soulee/nav_page/view/nav_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,7 +33,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: GetStarted()
+      home: NavPageView()
     );
   }
 }
