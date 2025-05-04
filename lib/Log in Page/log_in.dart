@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/Home%20Page/home_page.dart';
-import 'package:soulee/Log%20in%20Page/sign_up.dart';
 
 class LogIn extends StatefulWidget {
   const LogIn({super.key});
