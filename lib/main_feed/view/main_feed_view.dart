@@ -130,7 +130,7 @@ class _MainFeedState extends State<MainFeed> {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: const EdgeInsets.all(12),
+      // padding: const EdgeInsets.all(12),
       shrinkWrap: true,
       physics: ScrollPhysics(),
       itemCount: _posts.length,

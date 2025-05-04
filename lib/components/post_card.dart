@@ -118,12 +118,12 @@ class _PostCardState extends State<PostCard> {
           margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           elevation: 0.5,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ListTile(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 25,right: 17, top: 24,bottom: 24),
+                child: ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Container(
                     decoration: BoxDecoration(
@@ -161,15 +161,21 @@ class _PostCardState extends State<PostCard> {
                   subtitle: Text(timeAgo, style: TextStyle(color: Colors.grey[500], fontSize: 12)),
                   trailing: const Icon(Icons.more_vert),
                 ),
-                const SizedBox(height: 8),
-                if (widget.text != null)
-                  Text(
+              ),
+              const SizedBox(height: 8),
+              if (widget.text != null)
+                Padding(
+                  padding: const EdgeInsets.only(left: 25,right: 17,),
+                  child: Text(
                     widget.text!,
                     style: const TextStyle(fontSize: 14),
                   ),
-                const SizedBox(height: 8),
-                if (widget.tags != null && widget.tags!.isNotEmpty)
-                  Wrap(
+                ),
+              const SizedBox(height: 8),
+              if (widget.tags != null && widget.tags!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(left: 25,right: 17, ),
+                  child: Wrap(
                     spacing: 6,
                     children: widget.tags!
                         .map((tag) => Container(
@@ -188,11 +194,14 @@ class _PostCardState extends State<PostCard> {
                         ))
                         .toList(),
                   ),
-                const SizedBox(height: 10),
-                if (widget.mediaItems != null && widget.mediaItems!.isNotEmpty)
-                  CarouselSlider(mediaItems: widget.mediaItems!),
-                const SizedBox(height: 10),
-                Row(
+                ),
+              const SizedBox(height: 10),
+              if (widget.mediaItems != null && widget.mediaItems!.isNotEmpty)
+                CarouselSlider(mediaItems: widget.mediaItems!),
+              const SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.only(left: 25,right: 17,),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     _reactionIconWithCount(),
@@ -201,49 +210,49 @@ class _PostCardState extends State<PostCard> {
                     _iconWithText(iconAssetPath: 'assets/images/person3.png', text: '23', onTap: () {
                       Share.share(
                         '''
-Check out this beautiful post on Soulee! 🌸
-
-"The riverine country of Bangladesh is one of the most densely populated countries in the world."
-
-#Nature #Beautiful #Forest
-''',
+                          Check out this beautiful post on Soulee! 🌸
+                          
+                          "The riverine country of Bangladesh is one of the most densely populated countries in the world."
+                          
+                          #Nature #Beautiful #Forest
+                          ''',
                         subject: 'Soulee Post',
                       );
                     }),
                   ],
                 ),
-                if (showCommentInput)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _commentController,
-                            decoration: InputDecoration(
-                              hintText: 'Write a comment...',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
-                                borderSide: BorderSide(color: Colors.grey.shade300),
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              ),
+              if (showCommentInput)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _commentController,
+                          decoration: InputDecoration(
+                            hintText: 'Write a comment...',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide(color: Colors.grey.shade300),
                             ),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           ),
                         ),
-                        IconButton(
-                          icon: const Icon(Icons.send),
-                          onPressed: () {
-                            if (_commentController.text.isNotEmpty) {
-                              _commentController.clear();
-                              setState(() => showCommentInput = false);
-                            }
-                          },
-                        ),
-                      ],
-                    ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.send),
+                        onPressed: () {
+                          if (_commentController.text.isNotEmpty) {
+                            _commentController.clear();
+                            setState(() => showCommentInput = false);
+                          }
+                        },
+                      ),
+                    ],
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
         if (showReactionBar) _buildReactionsBar(),
