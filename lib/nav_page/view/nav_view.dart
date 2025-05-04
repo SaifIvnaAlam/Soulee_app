@@ -69,74 +69,78 @@ class NavPageView extends GetView<NavPageController> {
       body: Column(
         children: [
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
+          Container(
+            color: Color(0xffFFF5F4),
+            height: 52,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
 
 
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 0;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 0?
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 0;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 0?
 
-                Image.asset(selectedItem[0],height: 32,width: 32,):Image.asset(unselectedItem[0],height: 32,width: 32,),)
-
-
-              ),
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 1;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 1?
-
-                Image.asset(selectedItem[1],height: 32,width: 32,):Image.asset(unselectedItem[1],height: 32,width: 32,),)
+                  Image.asset(selectedItem[0],height: 32,width: 32,):Image.asset(unselectedItem[0],height: 32,width: 32,),)
 
 
-              ),
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 2;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 2?
+                ),
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 1;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 1?
 
-                Image.asset(selectedItem[2],height: 32,width: 32,):Image.asset(unselectedItem[2],height: 32,width: 32,),)
-
-
-              ),
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 3;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 3?
-
-                Image.asset(selectedItem[3],height: 32,width: 32,):Image.asset(unselectedItem[3],height: 32,width: 32,),)
+                  Image.asset(selectedItem[1],height: 32,width: 32,):Image.asset(unselectedItem[1],height: 32,width: 32,),)
 
 
-              ),
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 4;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 4?
+                ),
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 2;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 2?
 
-                Image.asset(selectedItem[4],height: 32,width: 32,):Image.asset(unselectedItem[4],height: 32,width: 32,),)
-
-
-              ),
-              GestureDetector(
-                onTap: (){
-                  navPageController.pageIndex.value = 5;
-                },
-                child: Obx(()=>    navPageController.pageIndex.value == 5?
-
-                Image.asset(selectedItem[5],height: 32,width: 32,):Image.asset(unselectedItem[5],height: 32,width: 32,),)
+                  Image.asset(selectedItem[2],height: 32,width: 32,):Image.asset(unselectedItem[2],height: 32,width: 32,),)
 
 
-              ),
+                ),
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 3;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 3?
+
+                  Image.asset(selectedItem[3],height: 32,width: 32,):Image.asset(unselectedItem[3],height: 32,width: 32,),)
 
 
-            ],
+                ),
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 4;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 4?
+
+                  Image.asset(selectedItem[4],height: 32,width: 32,):Image.asset(unselectedItem[4],height: 32,width: 32,),)
+
+
+                ),
+                GestureDetector(
+                  onTap: (){
+                    navPageController.pageIndex.value = 5;
+                  },
+                  child: Obx(()=>    navPageController.pageIndex.value == 5?
+
+                  Image.asset(selectedItem[5],height: 32,width: 32,):Image.asset(unselectedItem[5],height: 32,width: 32,),)
+
+
+                ),
+
+
+              ],
+            ),
           ),
 
 

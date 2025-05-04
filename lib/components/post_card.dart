@@ -115,7 +115,7 @@ class _PostCardState extends State<PostCard> {
     return Stack(
       children: [
         Card(
-          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+          margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 0),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           elevation: 0.5,
           child: Column(

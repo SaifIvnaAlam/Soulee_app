@@ -129,17 +129,20 @@ class _MainFeedState extends State<MainFeed> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      // padding: const EdgeInsets.all(12),
-      shrinkWrap: true,
-      physics: ScrollPhysics(),
-      itemCount: _posts.length,
-      itemBuilder: (context, index) => PostCard(
-        text: _posts[index]['text'],
-        mediaItems: _posts[index]['media'],
-        tags: List<String>.from(_posts[index]['tags']),
-        timestamp: _posts[index]['timestamp'],
-        user: _posts[index]['user'],
+    return Container(
+      color: Colors.grey[400],
+      child: ListView.builder(
+        // padding: const EdgeInsets.all(12),
+        shrinkWrap: true,
+        physics: ScrollPhysics(),
+        itemCount: _posts.length,
+        itemBuilder: (context, index) => PostCard(
+          text: _posts[index]['text'],
+          mediaItems: _posts[index]['media'],
+          tags: List<String>.from(_posts[index]['tags']),
+          timestamp: _posts[index]['timestamp'],
+          user: _posts[index]['user'],
+        ),
       ),
     );
   }
