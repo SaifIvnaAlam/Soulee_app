@@ -1,6 +1,5 @@
 // Your imports stay the same
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:soulee/Home%20Page/voiceover_page.dart';
 import '../Trending Page/activity_page.dart';
 import '../Chat Page/chat_page.dart';
@@ -9,7 +8,6 @@ import '../Profile/menu_page.dart';
 import '../Profile/notification_page.dart';
 import '../components/post_card.dart';
 import '../models/media_model.dart';
-import '../components/carousel_slider.dart';
 import 'create_post_page.dart';
 import 'reels_page.dart';
 import 'home_page2.dart';

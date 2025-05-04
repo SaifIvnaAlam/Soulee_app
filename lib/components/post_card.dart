@@ -115,23 +115,43 @@ class _PostCardState extends State<PostCard> {
     return Stack(
       children: [
         Card(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+          elevation: 0.5,
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const CircleAvatar(backgroundImage: AssetImage('assets/images/user.jpg')),
+                  leading: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.purple.shade300,
+                          Colors.pink.shade300,
+                          Colors.orange.shade300,
+                        ],
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(2.0),
+                      child: const CircleAvatar(
+                        backgroundImage: AssetImage('assets/images/user.jpg'),
+                      ),
+                    ),
+                  ),
                   title: Row(
                     children: [
                       Text(
                         widget.user?['name'] ?? '',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 2),
                       Text(
                         widget.user?['username'] ?? '',
                         style: TextStyle(color: Colors.grey[600], fontSize: 14),
@@ -152,10 +172,20 @@ class _PostCardState extends State<PostCard> {
                   Wrap(
                     spacing: 6,
                     children: widget.tags!
-                        .map((tag) => Chip(
-                      label: Text(tag, style: const TextStyle(color: Colors.white)),
-                      backgroundColor: Colors.red,
-                    ))
+                        .map((tag) => Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF6B6B),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            tag,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ))
                         .toList(),
                   ),
                 const SizedBox(height: 10),
@@ -231,10 +261,10 @@ Check out this beautiful post on Soulee! 🌸
           mainAxisSize: MainAxisSize.min,
           children: [
             if (iconAssetPath != null)
-              Image.asset(iconAssetPath, width: 60, height: 60, fit: BoxFit.contain)
+              Image.asset(iconAssetPath, width: 24, height: 24, fit: BoxFit.contain)
             else if (icon != null)
-              Icon(icon, color: Colors.grey.shade700, size: 40),
-            const SizedBox(width: 4),
+              Icon(icon, color: Colors.grey.shade700, size: 24),
+            const SizedBox(width: 2),
             Flexible(
               child: Text(
                 text ?? '',
