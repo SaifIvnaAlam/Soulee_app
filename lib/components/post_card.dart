@@ -1,148 +1,250 @@
-import 'package:flutter/material.dart';
-import '../models/media_model.dart';
-import 'media_widgets.dart';
 
-class PostCard extends StatelessWidget {
-  final String profileImage;
-  final String userName;
-  final String timeAgo;
-  final String content;
-  final MediaModel media;
-  final int likes;
-  final int comments;
-  final int shares;
+
+
+
+import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../models/media_model.dart';
+import 'carousel_slider.dart';
+
+class PostCard extends StatefulWidget {
+  final List<MediaModel>? mediaItems;
+  final String? text;
+  final List<String>? tags;
+  final DateTime? timestamp;
+  final Map<String, dynamic>? user;
 
   const PostCard({
     super.key,
-    required this.profileImage,
-    required this.userName,
-    required this.timeAgo,
-    required this.content,
-    required this.media,
-    required this.likes,
-    required this.comments,
-    required this.shares,
+    this.mediaItems,
+    this.text,
+    this.tags,
+    this.timestamp,
+    this.user,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Header
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+  State<PostCard> createState() => _PostCardState();
+}
+
+class _PostCardState extends State<PostCard> {
+  String? selectedReaction;
+  int reactionCount = 1385;
+  bool showCommentInput = false;
+  bool showReactionBar = false;
+  final TextEditingController _commentController = TextEditingController();
+
+  String get timeAgo {
+    if (widget.timestamp == null) return '';
+    final difference = DateTime.now().difference(widget.timestamp!);
+    if (difference.inDays > 0) return '${difference.inDays}d';
+    if (difference.inHours > 0) return '${difference.inHours}h';
+    if (difference.inMinutes > 0) return '${difference.inMinutes}m';
+    return 'now';
+  }
+
+  final Map<String, String> reactions = {
+    '🌸': 'Cherry Blossom',
+    '🌺': 'Hibiscus',
+    '🌹': 'Rose',
+    '🌼': 'Blossom',
+    '🌷': 'Tulip',
+    '💐': 'Bouquet',
+  };
+
+  Widget _buildReactionsBar() {
+    return Positioned(
+      bottom: 45,
+      left: 30,
+      child: Material(
+        elevation: 4,
+        borderRadius: BorderRadius.circular(30),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
           child: Row(
-            children: [
-              CircleAvatar(
-                backgroundImage: AssetImage(profileImage),
-                radius: 50,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: reactions.entries.map((entry) {
+              return GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedReaction = entry.key;
+                    reactionCount++;
+                    showReactionBar = false;
+                  });
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(entry.key, style: const TextStyle(fontSize: 24)),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _reactionIconWithCount() {
+    return GestureDetector(
+      onLongPress: () => setState(() => showReactionBar = true),
+      onTap: () {
+        setState(() {
+          if (selectedReaction != null) {
+            selectedReaction = null;
+            reactionCount--;
+          } else {
+            selectedReaction = '🌸';
+            reactionCount++;
+          }
+        });
+      },
+      child: Row(
+        children: [
+          Text(selectedReaction ?? '🌸', style: const TextStyle(fontSize: 20)),
+          const SizedBox(width: 4),
+          Text('$reactionCount', style: TextStyle(color: Colors.grey.shade700)),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Card(
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const CircleAvatar(backgroundImage: AssetImage('assets/images/user.jpg')),
+                  title: Row(
+                    children: [
+                      Text(
+                        widget.user?['name'] ?? '',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        widget.user?['username'] ?? '',
+                        style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  subtitle: Text(timeAgo, style: TextStyle(color: Colors.grey[500], fontSize: 12)),
+                  trailing: const Icon(Icons.more_vert),
+                ),
+                const SizedBox(height: 8),
+                if (widget.text != null)
+                  Text(
+                    widget.text!,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                const SizedBox(height: 8),
+                if (widget.tags != null && widget.tags!.isNotEmpty)
+                  Wrap(
+                    spacing: 6,
+                    children: widget.tags!
+                        .map((tag) => Chip(
+                      label: Text(tag, style: const TextStyle(color: Colors.white)),
+                      backgroundColor: Colors.red,
+                    ))
+                        .toList(),
+                  ),
+                const SizedBox(height: 10),
+                if (widget.mediaItems != null && widget.mediaItems!.isNotEmpty)
+                  CarouselSlider(mediaItems: widget.mediaItems!),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      userName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
-                    ),
-                    Text(
-                      timeAgo,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                    ),
+                    _reactionIconWithCount(),
+                    _iconWithText(iconAssetPath: 'assets/images/chat3.png', text: '58', isCommentButton: true),
+                    _iconWithText(iconAssetPath: 'assets/images/hand3.png', text: '9'),
+                    _iconWithText(iconAssetPath: 'assets/images/person3.png', text: '23', onTap: () {
+                      Share.share(
+                        '''
+Check out this beautiful post on Soulee! 🌸
+
+"The riverine country of Bangladesh is one of the most densely populated countries in the world."
+
+#Nature #Beautiful #Forest
+''',
+                        subject: 'Soulee Post',
+                      );
+                    }),
                   ],
                 ),
-              ),
-              const Icon(Icons.more_vert),
-            ],
-          ),
-        ),
-
-        // Media content
-        MediaDisplayWidget(media: media),
-
-        // Action icons row
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            children: [
-              Icon(Icons.favorite_border, size: 26),
-              const SizedBox(width: 16),
-              Icon(Icons.mode_comment_outlined, size: 24),
-              const SizedBox(width: 16),
-              Icon(Icons.send, size: 22),
-              const Spacer(),
-              Icon(Icons.bookmark_border, size: 24),
-            ],
-          ),
-        ),
-
-        // Likes text
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            'Liked by user123 and ${likes - 1} others',
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
-          ),
-        ),
-
-        const SizedBox(height: 6),
-
-        // Caption with RichText
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: userName,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                    fontSize: 14,
+                if (showCommentInput)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _commentController,
+                            decoration: InputDecoration(
+                              hintText: 'Write a comment...',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.send),
+                          onPressed: () {
+                            if (_commentController.text.isNotEmpty) {
+                              _commentController.clear();
+                              setState(() => showCommentInput = false);
+                            }
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const TextSpan(text: '  '),
-                TextSpan(
-                  text: content,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.normal,
-                    color: Colors.black,
-                    fontSize: 14,
-                  ),
-                ),
               ],
             ),
           ),
         ),
+        if (showReactionBar) _buildReactionsBar(),
+      ],
+    );
+  }
 
-        const SizedBox(height: 6),
-
-        // View comments line
-        if (comments > 0)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Text(
-              'View all $comments comments',
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 13,
+  Widget _iconWithText({IconData? icon, String? iconAssetPath, String? text, bool isCommentButton = false, VoidCallback? onTap}) {
+    return Flexible(
+      child: GestureDetector(
+        onTap: isCommentButton
+            ? () => setState(() => showCommentInput = !showCommentInput)
+            : onTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (iconAssetPath != null)
+              Image.asset(iconAssetPath, width: 60, height: 60, fit: BoxFit.contain)
+            else if (icon != null)
+              Icon(icon, color: Colors.grey.shade700, size: 40),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                text ?? '',
+                style: TextStyle(color: Colors.grey.shade700),
+                overflow: TextOverflow.ellipsis,
               ),
             ),
-          ),
-
-        const SizedBox(height: 10),
-      ],
+          ],
+        ),
+      ),
     );
   }
 }
