@@ -122,7 +122,7 @@ class _PostCardState extends State<PostCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 25,right: 17, top: 24,bottom: 24),
+                padding: const EdgeInsets.only(left: 25,right: 17, top: 24,bottom: 0),
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Container(
@@ -162,7 +162,7 @@ class _PostCardState extends State<PostCard> {
                   trailing: const Icon(Icons.more_vert),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 0),
               if (widget.text != null)
                 Padding(
                   padding: const EdgeInsets.only(left: 25,right: 17,),
@@ -172,6 +172,12 @@ class _PostCardState extends State<PostCard> {
                   ),
                 ),
               const SizedBox(height: 8),
+
+
+
+
+
+
               if (widget.tags != null && widget.tags!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(left: 25,right: 17, ),
