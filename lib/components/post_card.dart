@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/media_model.dart';
-import '../widgets/media_widgets.dart';
+import 'media_widgets.dart';
 
 class PostCard extends StatelessWidget {
   final String profileImage;
@@ -36,7 +36,7 @@ class PostCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 backgroundImage: AssetImage(profileImage),
-                radius: 20,
+                radius: 50,
               ),
               const SizedBox(width: 10),
               Expanded(

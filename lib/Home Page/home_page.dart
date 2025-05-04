@@ -8,7 +8,7 @@ import '../Knot Page/group_page.dart';
 import '../Profile/menu_page.dart';
 import '../Profile/notification_page.dart';
 import '../models/media_model.dart';
-import '../widgets/carousel_slider.dart';
+import '../components/carousel_slider.dart';
 import 'create_post_page.dart';
 import 'reels_page.dart';
 import 'home_page2.dart';

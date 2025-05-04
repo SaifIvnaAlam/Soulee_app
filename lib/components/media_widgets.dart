@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:soulee/widgets/video_display_widget.dart';
+import 'package:soulee/components/video_display_widget.dart';
 import '../models/media_model.dart';
 import 'image_display_widget.dart';
 
