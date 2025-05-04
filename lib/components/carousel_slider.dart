@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../models/media_model.dart';
 import 'media_widgets.dart';
 
@@ -37,7 +38,7 @@ class _CarouselSliderState extends State<CarouselSlider> {
     return Stack(
       children: [
         SizedBox(
-          height: widget.height,
+          height: Get.width,
           child: PageView.builder(
             controller: _pageController,
             onPageChanged: (index) {
@@ -49,6 +50,10 @@ class _CarouselSliderState extends State<CarouselSlider> {
             },
           ),
         ),
+
+
+
+
         if (widget.mediaItems.length > 1)
           Positioned(
             bottom: 16,
