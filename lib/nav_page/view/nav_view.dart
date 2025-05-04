@@ -7,6 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../Chat Page/chat_page.dart';
+import '../../Home Page/home_page.dart';
+import '../../Knot Page/group_page.dart';
+import '../../Profile/menu_page.dart';
+import '../../Profile/notification_page.dart';
+import '../../Trending Page/activity_page.dart';
 import '../controller/nav_page_controller.dart';
 
 
@@ -40,12 +46,12 @@ class NavPageView extends GetView<NavPageController> {
 
   final List<Widget> pageList=[
 
-    Container(child: Center(child: Text('home')),),
-    Container(child: Center(child: Text('Run fast')),),
-    Container(child: Center(child: Text('Group')),),
-    Container(child: Center(child: Text('Chat')),),
-    Container(child: Center(child: Text('Notification')),),
-    Container(child: Center(child: Text('Menu')),),
+    MainFeed(),
+    ActivityPage(),
+    GroupPage(),
+    ChatPage(),
+    NotificationPage(),
+    MenuPage()
 
 
   ];
@@ -133,8 +139,10 @@ class NavPageView extends GetView<NavPageController> {
           ),
 
 
-          Obx(
-                () => pageList[navPageController.pageIndex.value],
+          Expanded(
+            child: Obx(
+                  () => pageList[navPageController.pageIndex.value],
+            ),
           ),
 
 

@@ -20,7 +20,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+  // late TabController _tabController;
   late PageController _pageController;
   bool _fabExpanded = false;
   final bool _hasNotification = true;
@@ -35,81 +35,81 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 7, vsync: this);
+    // _tabController = TabController(length: 7, vsync: this);
     _pageController = PageController();
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    // _tabController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: Image.asset('assets/images/soulee.png', height: 34.85, width: 76),
-        centerTitle: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search, color: Colors.black),
-            onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchPage()));
-            },
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(72),
-          child: Container(
-            width: double.infinity,
-            color: const Color(0xFFFFF5F4),
-            child: TabBar(
-              controller: _tabController,
-              isScrollable: false,
-              indicatorSize: TabBarIndicatorSize.tab,
-              indicatorColor: Colors.red,
-              labelColor: Colors.red,
-              unselectedLabelColor: Colors.grey,
-              labelPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-              tabs: [
-                _tabIcon('assets/images/home.png'),
-                _tabIcon('assets/images/reel.png'),
-                _tabIcon('assets/images/runfast.png'),
-                _tabIcon('assets/images/group.png'),
-                _tabIcon('assets/images/chat.png', showNotification: _hasMessage),
-                _tabIcon('assets/images/notification.png', showNotification: _hasNotification),
-                _tabIcon('assets/images/menu.png'),
-              ],
-            ),
-          ),
-        ),
-      ),
+      // extendBody: true,
+      // appBar: AppBar(
+      //   automaticallyImplyLeading: false,
+      //   backgroundColor: Colors.white,
+      //   elevation: 0,
+      //   title: Image.asset('assets/images/soulee.png', height: 34.85, width: 76),
+      //   centerTitle: false,
+      //   actions: [
+      //     IconButton(
+      //       icon: const Icon(Icons.search, color: Colors.black),
+      //       onPressed: () {
+      //         Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchPage()));
+      //       },
+      //     ),
+      //   ],
+      //   bottom: PreferredSize(
+      //     preferredSize: const Size.fromHeight(72),
+      //     child: Container(
+      //       width: double.infinity,
+      //       color: const Color(0xFFFFF5F4),
+      //       child: TabBar(
+      //         controller: _tabController,
+      //         isScrollable: false,
+      //         indicatorSize: TabBarIndicatorSize.tab,
+      //         indicatorColor: Colors.red,
+      //         labelColor: Colors.red,
+      //         unselectedLabelColor: Colors.grey,
+      //         labelPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      //         tabs: [
+      //           _tabIcon('assets/images/home.png'),
+      //           _tabIcon('assets/images/reel.png'),
+      //           _tabIcon('assets/images/runfast.png'),
+      //           _tabIcon('assets/images/group.png'),
+      //           _tabIcon('assets/images/chat.png', showNotification: _hasMessage),
+      //           _tabIcon('assets/images/notification.png', showNotification: _hasNotification),
+      //           _tabIcon('assets/images/menu.png'),
+      //         ],
+      //       ),
+      //     ),
+      //   ),
+      // ),
       body: Stack(
         children: [
-          PageView(
-            controller: _pageController,
-            children: [
-              TabBarView(
-                controller: _tabController,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  const MainFeed(),
-                  const ReelsPage(),
-                  const ActivityPage(),
-                  const GroupPage(),
-                  const ChatPage(),
-                  const NotificationPage(),
-                  const MenuPage(),
-                ],
-              ),
-              const HomePage2(),
-            ],
-          ),
+          // PageView(
+          //   controller: _pageController,
+          //   children: [
+          //     TabBarView(
+          //       controller: _tabController,
+          //       physics: const NeverScrollableScrollPhysics(),
+          //       children: [
+          //         const MainFeed(),
+          //         const ReelsPage(),
+          //         const ActivityPage(),
+          //         const GroupPage(),
+          //         const ChatPage(),
+          //         const NotificationPage(),
+          //         const MenuPage(),
+          //       ],
+          //     ),
+          //     const HomePage2(),
+          //   ],
+          // ),
           Positioned(
             bottom: 30,
             right: 20,
@@ -343,6 +343,8 @@ class _MainFeedState extends State<MainFeed> {
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: const EdgeInsets.all(12),
+      shrinkWrap: true,
+      physics: ScrollPhysics(),
       itemCount: _posts.length,
       itemBuilder: (context, index) => PostCard(
         text: _posts[index]['text'],
