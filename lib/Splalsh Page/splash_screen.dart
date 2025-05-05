@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/Home%20Page/main_wrapper_page.dart';
+import 'package:soulee/Log%20in%20Page/log_in.dart';
 import 'package:soulee/Splalsh%20Page/splash_screen1.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -75,7 +76,7 @@ class SplashScreen extends StatelessWidget {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => MainWrapperPage()),
+                            MaterialPageRoute(builder: (context) => LogIn()),
                           );
 
                           // Skip logic
