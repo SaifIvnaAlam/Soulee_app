@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:soulee/components/trianguler_clipper.dart';
+import 'package:widget_mask/widget_mask.dart';
 
 import '../models/media_model.dart';
 import 'carousel_slider.dart';
@@ -49,6 +50,26 @@ class _PostCardState extends State<PostCard> {
     '🌷': 'Tulip',
     '💐': 'Bouquet',
   };
+
+
+
+  Widget buildMaskedProfileImage(Widget widget) {
+    return WidgetMask(
+      childSaveLayer: true,
+      blendMode: BlendMode.srcATop,
+      mask: widget,
+
+      // Image.asset(
+      //   imagePath,
+      //   fit: BoxFit.contain,
+      // ),
+      child: Image.asset(
+        'assets/images/deform_circle.png',
+        fit: BoxFit.cover,
+          height: 50,width: 50
+      ),
+    );
+  }
 
   Widget _buildReactionsBar() {
     return Positioned(
@@ -114,6 +135,9 @@ class _PostCardState extends State<PostCard> {
     );
   }
 
+
+
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -134,8 +158,9 @@ class _PostCardState extends State<PostCard> {
                 ),
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: ClipOval(
-                    child: Container(
+                  leading: buildMaskedProfileImage(
+
+                    Container(
                       decoration: BoxDecoration(
                         // shape: BoxShape.circle,
                         gradient: LinearGradient(
@@ -148,34 +173,19 @@ class _PostCardState extends State<PostCard> {
                           ],
                         ),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(2.0),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/images/farhan.png',
-                            // replace with your image path
-                            width: 60,
-                            height: 60,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
+                      child: Image.asset('assets/images/cat.png',fit: BoxFit.contain,)
 
-                        // ClipPath(
-                        //   clipper: TriangleClipper(),
-                        //   child: Image.asset(
-                        //     'assets/images/farhan.png', // Or use Image.file or Image.network
-                        //     width: 60,
-                        //     height: 60,
-                        //     fit: BoxFit.cover,
-                        //   ),
-                        // )
 
-                        // const CircleAvatar(
-                        //   backgroundImage: AssetImage('assets/images/user.jpg'),
-                        // ),
-                      ),
+                      // const CircleAvatar(
+                      //   backgroundImage: AssetImage('assets/images/user.jpg'),
+                      // ),
                     ),
+
+
                   ),
+
+
+
 
                   title: Row(
                     children: [
@@ -358,5 +368,28 @@ class _PostCardState extends State<PostCard> {
         ),
       ),
     );
+  }
+}
+
+
+class MyCustomShapeClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    // Define your custom path here (replace this example with your shape)
+    Path path = Path();
+
+    // Example custom path (replace with your actual custom shape)
+    path.moveTo(size.width * 0.5, 0); // Top center
+    path.lineTo(size.width, size.height * 0.5); // Middle right
+    path.lineTo(size.width * 0.5, size.height); // Bottom center
+    path.lineTo(0, size.height * 0.5); // Middle left
+    path.close(); // Close the path (connect last point to first)
+
+    return path;  // Return the path that defines your custom shape
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) {
+    return false;  // No need to reclip unless your shape changes dynamically
   }
 }

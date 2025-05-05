@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  widget_mask: ^1.0.0+0
   google_fonts: ^6.2.1
   just_audio: ^0.10.2
   get: ^4.7.2
