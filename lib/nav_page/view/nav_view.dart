@@ -14,6 +14,7 @@ import '../../Profile/menu_page.dart';
 import '../../Profile/notification_page.dart';
 import '../../Trending Page/activity_page.dart';
 import '../../main_feed/view/main_feed_view.dart';
+import '../../page_view_page/view/page_view_view.dart';
 import '../controller/nav_page_controller.dart';
 
 
@@ -47,7 +48,8 @@ class NavPageView extends GetView<NavPageController> {
 
   final List<Widget> pageList=[
 
-    MainFeed(),
+    // MainFeed(),
+    PageViewView(),
     ActivityPage(),
     GroupPage(),
     ChatPage(),
