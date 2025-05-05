@@ -1,9 +1,6 @@
-
-
-
-
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:soulee/components/trianguler_clipper.dart';
 
 import '../models/media_model.dart';
 import 'carousel_slider.dart';
@@ -62,24 +59,31 @@ class _PostCardState extends State<PostCard> {
         borderRadius: BorderRadius.circular(30),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(30),
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: reactions.entries.map((entry) {
-              return GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedReaction = entry.key;
-                    reactionCount++;
-                    showReactionBar = false;
-                  });
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(entry.key, style: const TextStyle(fontSize: 24)),
-                ),
-              );
-            }).toList(),
+            children:
+                reactions.entries.map((entry) {
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedReaction = entry.key;
+                        reactionCount++;
+                        showReactionBar = false;
+                      });
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        entry.key,
+                        style: const TextStyle(fontSize: 24),
+                      ),
+                    ),
+                  );
+                }).toList(),
           ),
         ),
       ),
@@ -122,29 +126,57 @@ class _PostCardState extends State<PostCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 25,right: 17, top: 24,bottom: 0),
+                padding: const EdgeInsets.only(
+                  left: 25,
+                  right: 17,
+                  top: 24,
+                  bottom: 0,
+                ),
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Colors.purple.shade300,
-                          Colors.pink.shade300,
-                          Colors.orange.shade300,
-                        ],
+                  leading: ClipOval(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        // shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.purple.shade300,
+                            Colors.pink.shade300,
+                            Colors.orange.shade300,
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(2.0),
-                      child: const CircleAvatar(
-                        backgroundImage: AssetImage('assets/images/user.jpg'),
+                      child: Padding(
+                        padding: const EdgeInsets.all(2.0),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/farhan.png',
+                            // replace with your image path
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+
+                        // ClipPath(
+                        //   clipper: TriangleClipper(),
+                        //   child: Image.asset(
+                        //     'assets/images/farhan.png', // Or use Image.file or Image.network
+                        //     width: 60,
+                        //     height: 60,
+                        //     fit: BoxFit.cover,
+                        //   ),
+                        // )
+
+                        // const CircleAvatar(
+                        //   backgroundImage: AssetImage('assets/images/user.jpg'),
+                        // ),
                       ),
                     ),
                   ),
+
                   title: Row(
                     children: [
                       Text(
@@ -158,14 +190,17 @@ class _PostCardState extends State<PostCard> {
                       ),
                     ],
                   ),
-                  subtitle: Text(timeAgo, style: TextStyle(color: Colors.grey[500], fontSize: 12)),
+                  subtitle: Text(
+                    timeAgo,
+                    style: TextStyle(color: Colors.grey[500], fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.more_vert),
                 ),
               ),
               const SizedBox(height: 0),
               if (widget.text != null)
                 Padding(
-                  padding: const EdgeInsets.only(left: 25,right: 17,),
+                  padding: const EdgeInsets.only(left: 25, right: 17),
                   child: Text(
                     widget.text!,
                     style: const TextStyle(fontSize: 14),
@@ -173,32 +208,33 @@ class _PostCardState extends State<PostCard> {
                 ),
               const SizedBox(height: 8),
 
-
-
-
-
-
               if (widget.tags != null && widget.tags!.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(left: 25,right: 17, ),
+                  padding: const EdgeInsets.only(left: 25, right: 17),
                   child: Wrap(
                     spacing: 6,
-                    children: widget.tags!
-                        .map((tag) => Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF6B6B),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            tag,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ))
-                        .toList(),
+                    children:
+                        widget.tags!
+                            .map(
+                              (tag) => Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFF6B6B),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  tag,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
+                            )
+                            .toList(),
                   ),
                 ),
               const SizedBox(height: 10),
@@ -206,25 +242,39 @@ class _PostCardState extends State<PostCard> {
                 CarouselSlider(mediaItems: widget.mediaItems!),
               const SizedBox(height: 10),
               Padding(
-                padding: const EdgeInsets.only(left: 25,right: 17,),
+                padding: const EdgeInsets.only(
+                  left: 25,
+                  right: 17,
+                  top: 10,
+                  bottom: 10,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     _reactionIconWithCount(),
-                    _iconWithText(iconAssetPath: 'assets/images/chat3.png', text: '58', isCommentButton: true),
-                    _iconWithText(iconAssetPath: 'assets/images/hand3.png', text: '9'),
-                    _iconWithText(iconAssetPath: 'assets/images/person3.png', text: '23', onTap: () {
-                      Share.share(
-                        '''
+                    _iconWithText(
+                      iconAssetPath: 'assets/icons/bottom_comment.png',
+                      text: '58',
+                      isCommentButton: true,
+                    ),
+                    _iconWithText(
+                      iconAssetPath: 'assets/icons/empty_like.png',
+                      text: '9',
+                    ),
+
+                    _iconWithText(
+                      iconAssetPath: 'assets/icons/bottom_share.png',
+                      text: '23',
+                      onTap: () {
+                        Share.share('''
                           Check out this beautiful post on Soulee! 🌸
                           
                           "The riverine country of Bangladesh is one of the most densely populated countries in the world."
                           
                           #Nature #Beautiful #Forest
-                          ''',
-                        subject: 'Soulee Post',
-                      );
-                    }),
+                          ''', subject: 'Soulee Post');
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -240,9 +290,14 @@ class _PostCardState extends State<PostCard> {
                             hintText: 'Write a comment...',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide(color: Colors.grey.shade300),
+                              borderSide: BorderSide(
+                                color: Colors.grey.shade300,
+                              ),
                             ),
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
                           ),
                         ),
                       ),
@@ -266,17 +321,29 @@ class _PostCardState extends State<PostCard> {
     );
   }
 
-  Widget _iconWithText({IconData? icon, String? iconAssetPath, String? text, bool isCommentButton = false, VoidCallback? onTap}) {
+  Widget _iconWithText({
+    IconData? icon,
+    String? iconAssetPath,
+    String? text,
+    bool isCommentButton = false,
+    VoidCallback? onTap,
+  }) {
     return Flexible(
       child: GestureDetector(
-        onTap: isCommentButton
-            ? () => setState(() => showCommentInput = !showCommentInput)
-            : onTap,
+        onTap:
+            isCommentButton
+                ? () => setState(() => showCommentInput = !showCommentInput)
+                : onTap,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (iconAssetPath != null)
-              Image.asset(iconAssetPath, width: 24, height: 24, fit: BoxFit.contain)
+              Image.asset(
+                iconAssetPath,
+                width: 24,
+                height: 24,
+                fit: BoxFit.contain,
+              )
             else if (icon != null)
               Icon(icon, color: Colors.grey.shade700, size: 24),
             const SizedBox(width: 2),
