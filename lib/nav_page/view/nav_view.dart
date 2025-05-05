@@ -67,6 +67,21 @@ class NavPageView extends GetView<NavPageController> {
     return Scaffold(
 
       appBar: AppBar(
+        title: Container(
+          margin: EdgeInsets.only(left: 16),
+          height: 40,
+          width: 100,
+          decoration: BoxDecoration(
+            image: DecorationImage(image: AssetImage('assets/images/soulee.png',),fit: BoxFit.cover)
+          ),
+        ),
+
+            actions: [
+              IconButton(onPressed: (){}, icon: Icon(Icons.search,size: 30,))
+        ],
+
+
+        // Image.asset('assets/images/soulee.png',),
         // automaticallyImplyLeading: false,
       ),
 

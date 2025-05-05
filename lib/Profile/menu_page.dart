@@ -10,66 +10,68 @@ class MenuPage extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
 
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
 
-              // User Avatar and Name
-              Row(
-                children: [
-                  const CircleAvatar(
-                    radius: 30,
-                    backgroundImage: AssetImage('assets/images/profilepic.png'),
-                  ),
-                  const SizedBox(width: 12),
-                  const Text(
-                    'Jane Cooper',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w400,
-                      height: 1.20,
-                      color: Color(0xFFFF675C),
+                // User Avatar and Name
+                Row(
+                  children: [
+                    const CircleAvatar(
+                      radius: 30,
+                      backgroundImage: AssetImage('assets/images/profilepic.png'),
                     ),
-                  ),
-                ],
-              ),
+                    const SizedBox(width: 12),
+                    const Text(
+                      'Jane Cooper',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Poppins',
+                        fontWeight: FontWeight.w400,
+                        height: 1.20,
+                        color: Color(0xFFFF675C),
+                      ),
+                    ),
+                  ],
+                ),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-              const Text(
-                "Shortcut",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14,color: Colors.black,fontFamily: 'Poppins', fontWeight: FontWeight.w400,height: 1.20),
-              ),
-              const SizedBox(height: 10),
+                const Text(
+                  "Shortcut",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14,color: Colors.black,fontFamily: 'Poppins', fontWeight: FontWeight.w400,height: 1.20),
+                ),
+                const SizedBox(height: 10),
 
-              // Shortcut Chips
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _statusChip('Away 😴', Color(0xFFFF675C),),
-                  _statusChip('At Work 🖥️', Color(0xFFFF675C),),
-                  _statusChip('Game 🎮', Color(0xFFFF675C),),
-                  _statusChip('Busy ❌', Color(0xFFFF675C),),
-                ],
-              ),
+                // Shortcut Chips
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _statusChip('Away 😴', Color(0xFFFF675C),),
+                    _statusChip('At Work 🖥️', Color(0xFFFF675C),),
+                    _statusChip('Game 🎮', Color(0xFFFF675C),),
+                    _statusChip('Busy ❌', Color(0xFFFF675C),),
+                  ],
+                ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Menu Options
-              _menuTile(Icons.person, 'Profile'),
-              _menuTile(Icons.settings, 'Settings'),
-              _menuTile(Icons.lock, 'Privacy'),
-              _menuTile(Icons.support_agent, 'Support'),
-              _menuTile(Icons.logout, 'Log Out', isLogout: true),
-            ],
+                // Menu Options
+                _menuTile(Icons.person, 'Profile'),
+                _menuTile(Icons.settings, 'Settings'),
+                _menuTile(Icons.lock, 'Privacy'),
+                _menuTile(Icons.support_agent, 'Support'),
+                _menuTile(Icons.logout, 'Log Out', isLogout: true),
+              ],
+            ),
           ),
         ),
       ),

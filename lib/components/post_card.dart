@@ -187,18 +187,21 @@ class _PostCardState extends State<PostCard> {
 
 
 
-                  title: Row(
-                    children: [
-                      Text(
-                        widget.user?['name'] ?? '',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(width: 2),
-                      Text(
-                        widget.user?['username'] ?? '',
-                        style: TextStyle(color: Colors.grey[600], fontSize: 14),
-                      ),
-                    ],
+                  title: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        Text(
+                          widget.user?['name'] ?? '',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(width: 2),
+                        Text(
+                          widget.user?['username'] ?? '',
+                          style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                        ),
+                      ],
+                    ),
                   ),
                   subtitle: Text(
                     timeAgo,
