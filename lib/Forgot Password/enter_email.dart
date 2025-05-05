@@ -24,7 +24,7 @@ class _EnterEmailState extends State<EnterEmail> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const EnterCode()),
+      MaterialPageRoute(builder: (_) => EnterCode()),
     );
   }
 

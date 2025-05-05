@@ -2,29 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:soulee/Forgot%20Password/submit_code.dart';
 
-class EnterCode extends StatefulWidget {
-  const EnterCode({super.key});
+class EnterCode extends StatelessWidget {
+  EnterCode({super.key});
 
-  @override
-  State<EnterCode> createState() => _EnterCodeState();
-}
-
-class _EnterCodeState extends State<EnterCode> {
   final List<TextEditingController> controllers =
-  List.generate(6, (_) => TextEditingController());
+      List.generate(6, (_) => TextEditingController());
   final List<FocusNode> focusNodes =
-  List.generate(6, (_) => FocusNode());
-
-  @override
-  void dispose() {
-    for (var controller in controllers) {
-      controller.dispose();
-    }
-    for (var node in focusNodes) {
-      node.dispose();
-    }
-    super.dispose();
-  }
+      List.generate(6, (_) => FocusNode());
 
   void nextField(String value, int index) {
     if (value.length == 1 && index < 5) {
@@ -148,7 +132,7 @@ class _EnterCodeState extends State<EnterCode> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(
         6,
-            (index) => _buildCodeBox(index),
+        (index) => _buildCodeBox(index),
       ),
     );
   }
@@ -239,7 +223,7 @@ class _EnterCodeState extends State<EnterCode> {
           text: const TextSpan(
             children: [
               TextSpan(
-                text: 'Haven’t got the email yet? ',
+                text: 'Haven`t got the email yet? ',
                 style: TextStyle(
                   color: Color(0xFF131313),
                   fontSize: 14,

@@ -1,25 +1,16 @@
 import 'package:flutter/material.dart';
 import 'log_in.dart';
 
-class SignUp extends StatefulWidget {
-  const SignUp({super.key});
+class SignUp extends StatelessWidget {
+  SignUp({super.key});
 
-  @override
-  State<SignUp> createState() => _SignUpState();
-}
-
-class _SignUpState extends State<SignUp> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
-  DateTime? _selectedDate;
-  bool _obscurePassword = true;
-  bool _obscureConfirmPassword = true;
-
-  Future<void> _selectDate() async {
+  void _selectDate(BuildContext context, void Function(void Function()) setState, DateTime? selectedDate) async {
     final picked = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
@@ -27,22 +18,16 @@ class _SignUpState extends State<SignUp> {
       lastDate: DateTime.now(),
     );
     if (picked != null) {
-      setState(() => _selectedDate = picked);
+      setState(() => selectedDate = picked);
     }
-  }
-
-  void _togglePasswordVisibility(bool isConfirm) {
-    setState(() {
-      if (isConfirm) {
-        _obscureConfirmPassword = !_obscureConfirmPassword;
-      } else {
-        _obscurePassword = !_obscurePassword;
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
+    DateTime? selectedDate;
+    bool obscurePassword = true;
+    bool obscureConfirmPassword = true;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -53,7 +38,7 @@ class _SignUpState extends State<SignUp> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBackButton(),
+                _buildBackButton(context),
                 const SizedBox(height: 32),
                 _buildTitle(),
                 const SizedBox(height: 32),
@@ -70,27 +55,27 @@ class _SignUpState extends State<SignUp> {
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
-                _buildDatePicker(),
+                _buildDatePicker(context, selectedDate),
                 const SizedBox(height: 16),
                 _buildTextField(
                   controller: _passwordController,
                   label: 'Set Password',
                   hintText: 'Enter your password',
-                  obscureText: _obscurePassword,
-                  suffixIcon: _buildVisibilityToggle(_obscurePassword, false),
+                  obscureText: obscurePassword,
+                  suffixIcon: _buildVisibilityToggle(obscurePassword, false),
                 ),
                 const SizedBox(height: 16),
                 _buildTextField(
                   controller: _confirmPasswordController,
                   label: 'Re-Password',
                   hintText: 'Re-enter your password',
-                  obscureText: _obscureConfirmPassword,
-                  suffixIcon: _buildVisibilityToggle(_obscureConfirmPassword, true),
+                  obscureText: obscureConfirmPassword,
+                  suffixIcon: _buildVisibilityToggle(obscureConfirmPassword, true),
                 ),
                 const SizedBox(height: 32),
-                _buildSignUpButton(),
+                _buildSignUpButton(context),
                 const SizedBox(height: 16),
-                _buildLoginRedirect(),
+                _buildLoginRedirect(context),
               ],
             ),
           ),
@@ -99,7 +84,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-  Widget _buildBackButton() {
+  Widget _buildBackButton(BuildContext context) {
     return Container(
       width: 32,
       height: 32,
@@ -145,7 +130,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-  Widget _buildDatePicker() {
+  Widget _buildDatePicker(BuildContext context, DateTime? selectedDate) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -160,7 +145,7 @@ class _SignUpState extends State<SignUp> {
         ),
         const SizedBox(height: 2),
         InkWell(
-          onTap: _selectDate,
+          onTap: () => _selectDate(context, (fn) => fn(), selectedDate),
           child: Container(
             height: 46,
             padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -179,11 +164,11 @@ class _SignUpState extends State<SignUp> {
             child: Row(
               children: [
                 Text(
-                  _selectedDate != null
-                      ? '${_selectedDate!.day}/${_selectedDate!.month}/${_selectedDate!.year}'
+                  selectedDate != null
+                      ? '${selectedDate.day}/${selectedDate.month}/${selectedDate.year}'
                       : 'Select your birth date',
                   style: TextStyle(
-                    color: _selectedDate != null
+                    color: selectedDate != null
                         ? const Color(0xFF1A1C1E)
                         : const Color(0xFF6C7278),
                     fontSize: 14,
@@ -209,7 +194,7 @@ class _SignUpState extends State<SignUp> {
         color: const Color(0xFF6C7278),
         size: 16,
       ),
-      onPressed: () => _togglePasswordVisibility(isConfirm),
+      onPressed: () {},
     );
   }
 
@@ -282,7 +267,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-  Widget _buildSignUpButton() {
+  Widget _buildSignUpButton(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: 46,
@@ -311,7 +296,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-  Widget _buildLoginRedirect() {
+  Widget _buildLoginRedirect(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -328,7 +313,7 @@ class _SignUpState extends State<SignUp> {
           onTap: () {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(builder: (context) => const LogIn()),
+              MaterialPageRoute(builder: (context) => LogIn()),
             );
           },
           child: const Text(

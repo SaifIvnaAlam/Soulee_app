@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/Home%20Page/home_page.dart';
 
-class LogIn extends StatefulWidget {
-  const LogIn({super.key});
+// class LogIn extends StatefulWidget {
+//   const LogIn({super.key});
+//
+//   @override
+//   State<LogIn> createState() => _LogInState();
+// }
 
-  @override
-  State<LogIn> createState() => _LogInState();
-}
-
-class _LogInState extends State<LogIn> {
+class LogIn extends StatelessWidget {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
@@ -195,11 +195,11 @@ class _LogInState extends State<LogIn> {
       children: [
         Row(
           children: [
-            Checkbox(
-              value: rememberMe,
-              onChanged: (value) => setState(() => rememberMe = value!),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-            ),
+            // Checkbox(
+            //   value: rememberMe,
+            //   onChanged: (value) => setState(() => rememberMe = value!),
+            //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+            // ),
             const Text(
               'Remember me',
               style: TextStyle(
@@ -271,10 +271,10 @@ class _LogInState extends State<LogIn> {
   Widget _buildSocialButton(String? imagePath, String text, {Icon? icon}) {
     return OutlinedButton(
       onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => HomePage()),
-        );
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(builder: (context) => HomePage()),
+        // );
       },
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(double.infinity, 48),
