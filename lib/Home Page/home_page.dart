@@ -205,12 +205,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   }
 }
 
-class SearchPage extends StatelessWidget {
-  const SearchPage({super.key});
 
-  @override
-  Widget build(BuildContext context) => _pageTemplate("Search Page");
-}
 
 Widget _pageTemplate(String title) {
   return Scaffold(

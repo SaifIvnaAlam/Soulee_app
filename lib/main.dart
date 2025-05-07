@@ -10,6 +10,7 @@ import 'package:soulee/Home%20Page/business_page.dart';
 import 'package:soulee/Home%20Page/home_page.dart';
 import 'package:soulee/Home%20Page/home_page2.dart';
 import 'package:soulee/Home%20Page/main_wrapper_page.dart';
+import 'package:soulee/Home%20Page/search_page.dart';
 import 'package:soulee/Log%20in%20Page/get_started.dart';
 import 'package:soulee/Log%20in%20Page/log_in.dart';
 import 'package:soulee/Log%20in%20Page/sign_up.dart';
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: ResetPassword()
+      home: SearchPage()
     );
   }
 }
