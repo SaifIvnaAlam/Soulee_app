@@ -1,28 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:soulee/HomePage/search_page.dart';
-
-import 'SplashPage/splash_screen.dart';
+import 'package:soulee/src/core/presentation/app.dart';
+import 'package:soulee/src/core/presentation/bootstrap.dart';
 
 
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  await bootStrap();
+  runApp(const App());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: SearchPage()
-    );
-  }
-}
