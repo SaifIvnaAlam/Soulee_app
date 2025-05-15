@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:soulee/ChatPage/chat_room/view/chat_room_view.dart';
 
-import '../Chat Page/chat_room/view/chat_room_view.dart';
 
 class ChatCard extends StatelessWidget {
   const ChatCard({super.key});

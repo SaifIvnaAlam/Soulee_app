@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:soulee/Profile/privacy_setting_page.dart';
+import 'package:soulee/Profile/profile_page.dart';
+import 'package:soulee/Profile/setting_page.dart';
+import 'package:soulee/Profile/support_page.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -103,7 +108,21 @@ class MenuPage extends StatelessWidget {
           ),
         ),
         onTap: () {
-          // Handle tap
+          if (label == 'Profile') {
+            Get.to(() => const ProfilePage());
+          }
+
+          if (label == 'Settings') {
+            Get.to(() => const SettingsPage());
+          }
+
+          if (label == 'Privacy') {
+            Get.to(() => const PrivacySettingsPage());
+          }
+
+          if (label == 'Support') {
+            Get.to(() => const SupportPage());
+          }
         },
       ),
     );
