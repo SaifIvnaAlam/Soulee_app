@@ -59,7 +59,7 @@ class NavPageView extends GetView<NavPageController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+floatingActionButton: FloatingActionButton(onPressed: () {}, shape: CircleBorder(), child: Icon(Icons.add)),
       appBar: AppBar(
         title: Container(
           margin: EdgeInsets.only(left: 16),
@@ -70,7 +70,7 @@ class NavPageView extends GetView<NavPageController> {
           ),
         ),
 
-            actions: [
+        actions: [
               IconButton(onPressed: (){Get.to(SearchPage());}, icon: Icon(Icons.search,size: 30,)),
               IconButton(onPressed: (){Get.to(ChatroomView());}, icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30))
         ],

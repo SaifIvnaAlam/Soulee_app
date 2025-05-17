@@ -52,8 +52,6 @@ class _CarouselSliderState extends State<CarouselSlider> {
         ),
 
 
-
-
         if (widget.mediaItems.length > 1)
           Positioned(
             bottom: 16,
