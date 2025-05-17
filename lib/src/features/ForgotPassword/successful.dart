@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/LogInPage/log_in.dart';
+import 'package:soulee/src/features/auth/presentation/log_in.dart';
 
 
 

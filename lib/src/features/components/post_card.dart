@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:soulee/src/features/components/trianguler_clipper.dart';
 import 'package:widget_mask/widget_mask.dart';
 
 import '../models/media_model.dart';

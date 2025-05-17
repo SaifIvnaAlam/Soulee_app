@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/features/SplashPage/splash_screen1.dart';
 
-import 'package:soulee/src/features/LogInPage/log_in.dart';
+import 'package:soulee/src/features/auth/presentation/log_in.dart';
 
 
 class SplashScreen extends StatelessWidget {
@@ -52,6 +52,7 @@ class SplashScreen extends StatelessWidget {
                 // Tagline
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  
                   child: Text(
                     "Find your desired knots.",
                     style: TextStyle(

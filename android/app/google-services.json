@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "163755683044",
+    "project_id": "soulee-d16d5",
+    "storage_bucket": "soulee-d16d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163755683044:android:70fe1533d2cf06304a90f1",
+        "android_client_info": {
+          "package_name": "com.sajal.social_media"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSVyl0zwnl8eaxop6C22igWNSw-yO3ofg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163755683044:android:2b04f7338fbe5f1c4a90f1",
+        "android_client_info": {
+          "package_name": "com.soulee.app.soulee"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSVyl0zwnl8eaxop6C22igWNSw-yO3ofg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

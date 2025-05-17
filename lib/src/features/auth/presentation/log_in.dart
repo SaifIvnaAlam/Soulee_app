@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:soulee/src/features/HomePage/home_page.dart';
+import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 import 'package:soulee/src/features/NavPage/view/nav_view.dart';
 
 
@@ -16,6 +17,8 @@ class LogIn extends StatelessWidget {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
+
+  LogIn({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +138,7 @@ class LogIn extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
+                  MaterialPageRoute(builder: (context) => SignUpPage()),
                 );
               },
               child: Center(
