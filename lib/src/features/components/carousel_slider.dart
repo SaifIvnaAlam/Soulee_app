@@ -50,11 +50,9 @@ class _CarouselSliderState extends State<CarouselSlider> {
             },
           ),
         ),
-
-
         if (widget.mediaItems.length > 1)
           Positioned(
-            bottom: 16,
+            bottom: 20,
             left: 0,
             right: 0,
             child: Row(
@@ -62,6 +60,7 @@ class _CarouselSliderState extends State<CarouselSlider> {
               children: List.generate(
                 widget.mediaItems.length,
                 (index) => AnimatedContainer(
+                  
                   duration: const Duration(milliseconds: 300),
                   margin: const EdgeInsets.symmetric(horizontal: 4),
                   height: 8,
@@ -70,7 +69,7 @@ class _CarouselSliderState extends State<CarouselSlider> {
                     color: _currentPage == index
                         ? const Color(0xFFFF675C)
                         : Colors.grey.withOpacity(0.5),
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),

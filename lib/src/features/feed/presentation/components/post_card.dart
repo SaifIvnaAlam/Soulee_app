@@ -108,30 +108,6 @@
 //     );
 //   }
 
-//   Widget _reactionIconWithCount() {
-//     return GestureDetector(
-//       onLongPress: () => setState(() => showReactionBar = true),
-//       onTap: () {
-//         setState(() {
-//           if (selectedReaction != null) {
-//             selectedReaction = null;
-//             reactionCount--;
-//           } else {
-//             selectedReaction = '🌸';
-//             reactionCount++;
-//           }
-//         });
-//       },
-//       child: Row(
-//         children: [
-//           Text(selectedReaction ?? '🌸', style: const TextStyle(fontSize: 20)),
-//           const SizedBox(width: 4),
-//           Text('$reactionCount', style: TextStyle(color: Colors.grey.shade700)),
-//         ],
-//       ),
-//     );
-//   }
-
 //   @override
 //   Widget build(BuildContext context) {
 //     return Stack(
@@ -323,44 +299,6 @@
 //     );
 //   }
 
-//   Widget _iconWithText({
-//     IconData? icon,
-//     String? iconAssetPath,
-//     String? text,
-//     bool isCommentButton = false,
-//     VoidCallback? onTap,
-//   }) {
-//     return Flexible(
-//       child: GestureDetector(
-//         onTap:
-//             isCommentButton
-//                 ? () => setState(() => showCommentInput = !showCommentInput)
-//                 : onTap,
-//         child: Row(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             if (iconAssetPath != null)
-//               Image.asset(
-//                 iconAssetPath,
-//                 width: 24,
-//                 height: 24,
-//                 fit: BoxFit.contain,
-//               )
-//             else if (icon != null)
-//               Icon(icon, color: Colors.grey.shade700, size: 24),
-//             const SizedBox(width: 2),
-//             Flexible(
-//               child: Text(
-//                 text ?? '',
-//                 style: TextStyle(color: Colors.grey.shade700),
-//                 overflow: TextOverflow.ellipsis,
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
 // }
 
 // class MyCustomShapeClipper extends CustomClipper<Path> {
@@ -385,193 +323,84 @@
 //   }
 // }
 
-// import 'package:flutter/material.dart';
-// import 'package:soulee/src/features/components/carousel_slider.dart';
-
-
-
-// class PostCard extends StatelessWidget {
-//   const PostCard({super.key});
-
-//   // final Post post;
-//   final bool isLiked = true;
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: const EdgeInsets.all(10),
-//       child: Column(
-//         crossAxisAlignment: CrossAxisAlignment.start,
-//         children: [
-//           Row(
-//             children: [
-//               CircleAvatar(backgroundImage: CachedNetworkImageProvider("asdas"), radius: 28),
-//               const SizedBox(width: 10),
-//               Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   Text("", style: TextStyle(fontWeight: FontWeight.bold)),
-//                   Row(
-//                     children: [
-//                       Icon(Icons.group),
-//                       SizedBox(width: 12),
-//                       Text(
-//                         "time", style: const TextStyle(color: Colors.grey, fontSize: 12)),
-//                     ],
-//                   ),
-//                 ],
-//               ),
-//               const Spacer(),
-//               const Icon(Icons.more_vert),
-//             ],
-//           ),
-//           const SizedBox(height: 12),
-//           // Caption
-//           // post.description != null && post.description!.trim().isNotEmpty
-//           //     ? Padding(
-//           //       padding: const EdgeInsets.all(8.0),
-//           //       child: Text("asdasdasd"!, style: const TextStyle(fontSize: 14)),
-//           //     )
-//           //     : const SizedBox.shrink(),
-//           // Tags
-//           // Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
-//           const SizedBox(height: 12),
-//           SizedBox(
-//             height: 200,
-//             child: PageView.builder(
-//               // itemCount: post.imageUrls?.length ?? 0,
-//               itemBuilder: (context, index) {
-//                 CarouselSlider(mediaItems: []);
-//                 // final image = post.imageUrls![index];
-//                 // return ClipRRect(
-//                 //   borderRadius: BorderRadius.circular(12),
-//                 //   child: CachedNetworkImage(
-//                 //     "",
-//                 //     imageUrl: "",
-//                 //     width: double.infinity,
-//                 //     fit: BoxFit.cover,
-//                 //     placeholder: (context, url) => Center(child: CircularProgressIndicator()),
-//                 //     errorWidget: (context, url, error) => Icon(Icons.broken_image),
-//                 //   ),
-//                 // );
-
-//                 return null;
-//               },
-//             ),
-//           ),
-//           const SizedBox(height: 12),
-//           Row(
-//             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//             children: [
-//               Row(
-//                 children: [
-//                   GestureDetector(
-//                     onTap: () {},
-//                     child: _PostAction(icon: Icons.favorite, count: "1", iconColor: Colors.pinkAccent,
-//                     ),
-//                   ),
-                 
-//                   SizedBox(width: 10),
-//                   _PostAction(icon: Icons.comment, count: 12.toString()),
-//                 ],
-//               ),
-//               Row(
-//                 children: [
-//                   _PostAction(icon: Icons.bookmark, count: ''),
-//                   SizedBox(width: 10),
-//                   _PostAction(icon: Icons.share, count: '21'),
-//                 ],
-//               ),
-//             ],
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-
-//   static Widget _buildTag(String text) {
-//     return Container(
-//       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-//       decoration: BoxDecoration(color: Colors.redAccent.shade100, borderRadius: BorderRadius.circular(20)),
-//       child: Text(text, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500)),
-//     );
-//   }
-// }
-
-// class _PostAction extends StatelessWidget {
-//   final IconData icon;
-//   final String count;
-//   final Color iconColor;
-
-//   const _PostAction({required this.icon, required this.count, this.iconColor = Colors.grey});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey)),
-//       child: Padding(
-//         padding: EdgeInsets.symmetric(horizontal: count.isNotEmpty ? 20 : 10, vertical: 5),
-//         child: Row(
-//           children: [
-//             Icon(icon, size: 20, color: iconColor),
-//             const SizedBox(width: 6),
-//             if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-
 import 'package:flutter/material.dart';
+import 'package:soulee/src/features/components/carousel_slider.dart';
+import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/models/media_model.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key});
+  const PostCard({super.key, this.mediaItems, required this.post});
+  final List<MediaModel>? mediaItems;
+
+  final Post post;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-      child: Container(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    Widget reactionIconWithCount() {
+      return GestureDetector(
+        onLongPress: () {},
+        onTap: () {},
+        child: Container(
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey)),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    CircleAvatar(),
-                    Column(
-                      children: [
-                        Text("User name"),
-                        Row(children: [Icon(Icons.group), Text("time")]),
-                      ],
-                    ),
-                 
-                  ],
-                ),
-                Icon(Icons.more_vert),
+                Text('🌸', style: const TextStyle(fontSize: 15)),
+                const SizedBox(width: 4),
+                Text('12', style: TextStyle(color: Colors.grey.shade700)),
               ],
             ),
-            Text("Description"),
-            _buildTag("asasa"),
-            SizedBox(height: 20),
-            Container(height: 200, width: double.infinity, color: Colors.amber),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _PostAction(icon: Icons.abc, count: "1"),
-                _PostAction(icon: Icons.comment, count: "1"),
-                
-                Row(
-                  children: [_PostAction(icon: Icons.favorite, count: "1"), _PostAction(icon: Icons.share, count: "1")],
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(backgroundImage: NetworkImage(post.postedBy.imageUrl), minRadius: 30),
+                  SizedBox(width: 15),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(post.postedBy.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                      SizedBox(height: 5),
+                      Row(children: [Icon(Icons.group), SizedBox(width: 5), Text(post.postedAt)]),
+                    ],
+                  ),
+                ],
+              ),
+              Icon(Icons.more_vert),
+            ],
+          ),
+          SizedBox(height: 20),
+          post.caption!.isNotEmpty
+              ? Text(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
+              : SizedBox.shrink(),
+          mediaItems != null && mediaItems!.isNotEmpty
+              ? CarouselSlider(mediaItems: mediaItems!)
+              : const SizedBox.shrink(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // _PostAction(icon: Icons.abc, count: "1"),
+              reactionIconWithCount(),
+              _PostAction(icon: Icons.comment, count: "1"),
+
+              Row(
+                children: [_PostAction(icon: Icons.save_alt, count: "1"), _PostAction(icon: Icons.share, count: "1")],
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

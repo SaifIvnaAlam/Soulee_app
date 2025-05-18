@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:soulee/src/features/HomePage/home_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
-import 'package:soulee/src/features/NavPage/view/nav_view.dart';
+import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
 
 // class LogIn extends StatefulWidget {
@@ -239,7 +239,7 @@ class LogIn extends StatelessWidget {
       child: ElevatedButton(
         onPressed: () =>{
 
-          Get.offAll(NavPageView())
+          Get.offAll(NavWrapperPage())
 
         },
         style: ElevatedButton.styleFrom(

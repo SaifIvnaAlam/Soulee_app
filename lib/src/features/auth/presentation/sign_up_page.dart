@@ -2,8 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:soulee/src/features/MainFeed/view/main_feed_view.dart';
-import 'package:soulee/src/features/NavPage/view/nav_view.dart';
+import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'log_in.dart';
@@ -60,7 +59,7 @@ class _SignUpPageState extends State<SignUpPage> {
               context,
             ).showSnackBar(const SnackBar(content: Text("Signup successful!"), backgroundColor: Colors.green));
             Future.delayed(const Duration(seconds: 1), () {
-              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => NavPageView()));
+              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => NavWrapperPage()));
             });
           },
           error: (_) {

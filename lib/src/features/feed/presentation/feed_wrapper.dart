@@ -153,25 +153,22 @@
 //   }
 // }
 
-
-
-
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:soulee/src/features/HomePage/home_page2.dart';
-import 'package:soulee/src/features/MainFeed/view/main_feed_view.dart';
+import 'package:soulee/src/features/feed/application/cubit/fetch_post_cubit.dart';
+import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 
-
-class PageViewView extends StatefulWidget {
-  const PageViewView({super.key});
+class FeedWrapper extends StatefulWidget {
+  const FeedWrapper({super.key});
 
   @override
-  State<PageViewView> createState() => _PageViewExampleState();
+  State<FeedWrapper> createState() => _PageViewExampleState();
 }
 
-class _PageViewExampleState extends State<PageViewView> with TickerProviderStateMixin {
+class _PageViewExampleState extends State<FeedWrapper> with TickerProviderStateMixin {
   late PageController _pageViewController;
   late TabController _tabController;
   late List<Widget> _pages;
@@ -180,10 +177,7 @@ class _PageViewExampleState extends State<PageViewView> with TickerProviderState
   @override
   void initState() {
     super.initState();
-    _pages = [
-      MainFeed(),
-      HomePage2(),
-    ];
+    _pages = [MainFeed(), HomePage2()];
     _pageViewController = PageController();
     _tabController = TabController(length: _pages.length, vsync: this);
 
@@ -241,11 +235,7 @@ class _PageViewExampleState extends State<PageViewView> with TickerProviderState
 
   void _updateCurrentPageIndex(int index) {
     _tabController.index = index;
-    _pageViewController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeInOut,
-    );
+    _pageViewController.animateToPage(index, duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
     setState(() {
       _currentPageIndex = index;
     });
@@ -253,10 +243,10 @@ class _PageViewExampleState extends State<PageViewView> with TickerProviderState
 
   bool get _isOnDesktopAndWeb =>
       kIsWeb ||
-          switch (defaultTargetPlatform) {
-            TargetPlatform.macOS || TargetPlatform.linux || TargetPlatform.windows => true,
-            TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia => false,
-          };
+      switch (defaultTargetPlatform) {
+        TargetPlatform.macOS || TargetPlatform.linux || TargetPlatform.windows => true,
+        TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia => false,
+      };
 }
 
 class PageIndicator extends StatelessWidget {
@@ -285,15 +275,7 @@ class PageIndicator extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-
-          TabPageSelector(
-            controller: tabController,
-            color: Colors.grey,
-            selectedColor: Colors.red,
-          ),
-
-        ],
+        children: [TabPageSelector(controller: tabController, color: Colors.grey, selectedColor: Colors.red)],
       ),
     );
   }
