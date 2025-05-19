@@ -324,9 +324,16 @@
 // }
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:soulee/src/features/components/carousel_slider.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+// ignore: library_prefixes
+import 'package:soulee/src/features/feed/presentation/components/post_card.dart' as AssetConstants show commentIconSvg;
 import 'package:soulee/src/features/models/media_model.dart';
+
+const commentIconSvg = "assets/svg/comment.svg";
+const sponsorIconSvg = "assets/svg/sponsor.svg";
+const shareIconSvg = "assets/svg/share.svg";
 
 class PostCard extends StatelessWidget {
   const PostCard({super.key, this.mediaItems, required this.post});
@@ -393,10 +400,10 @@ class PostCard extends StatelessWidget {
             children: [
               // _PostAction(icon: Icons.abc, count: "1"),
               reactionIconWithCount(),
-              _PostAction(icon: Icons.comment, count: "1"),
+              _PostAction(svgIcon: AssetConstants.commentIconSvg, count: "1"),
 
               Row(
-                children: [_PostAction(icon: Icons.save_alt, count: "1"), _PostAction(icon: Icons.share, count: "1")],
+                children: [_PostAction(svgIcon: sponsorIconSvg, count: "1"), _PostAction(svgIcon: shareIconSvg, count: "1")],
               ),
             ],
           ),
@@ -415,11 +422,21 @@ Widget _buildTag(String text) {
 }
 
 class _PostAction extends StatelessWidget {
-  final IconData icon;
+  final String svgIcon;
   final String count;
   final Color iconColor;
+  final double iconSize;
 
-  const _PostAction({required this.icon, required this.count, this.iconColor = Colors.grey});
+  const _PostAction({
+    required this.svgIcon,
+    required this.count,
+    this.iconColor = Colors.grey,
+    this.iconSize = 20,
+  });
+
+ 
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -429,7 +446,14 @@ class _PostAction extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: count.isNotEmpty ? 20 : 10, vertical: 5),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: iconColor),
+          SvgPicture.asset(
+          svgIcon ,
+          width: iconSize,
+          height: iconSize,
+          colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+          fit: BoxFit.contain,
+          placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
+        ),
             const SizedBox(width: 6),
             if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
           ],
