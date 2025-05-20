@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
-import 'package:soulee/src/features/HomePage/home_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
@@ -13,12 +13,13 @@ import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 //   State<LogIn> createState() => _LogInState();
 // }
 
-class LogIn extends StatelessWidget {
+class LogInPage extends StatelessWidget {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
 
-  LogIn({super.key});
+  LogInPage({super.key});
+  static String route = "log_in_page";
 
   @override
   Widget build(BuildContext context) {
@@ -237,10 +238,10 @@ class LogIn extends StatelessWidget {
       width: double.infinity,
       height: 48,
       child: ElevatedButton(
-        onPressed: () =>{
-
-          Get.offAll(NavWrapperPage())
-
+        onPressed: () {
+          if (passwordController.text == '123456' && emailController.text == "example@gmail.com") {
+            context.goNamed(NavWrapperPage.route);
+          }
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFFF675C),

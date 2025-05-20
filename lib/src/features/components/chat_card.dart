@@ -1,12 +1,6 @@
 
-
-
-
-
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
 
 
 class ChatCard extends StatelessWidget {
@@ -15,8 +9,7 @@ class ChatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
-        Get.to(ChatroomView());
+      onTap: () {
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 5),
@@ -39,7 +32,6 @@ class ChatCard extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildHeaderRow() {
     return Column(
       children: [
@@ -51,7 +43,6 @@ class ChatCard extends StatelessWidget {
               backgroundImage: AssetImage('assets/demo/person.png'), // Profile picture
             ),
             const SizedBox(width: 8),
-
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -76,14 +67,13 @@ class ChatCard extends StatelessWidget {
                         Icon(Icons.favorite, color: Colors.white, size: 12),
                       ],
                     ),
-                    SizedBox(width: Get.width-330,),
+                    // SizedBox(width: Get.width-330,),
                     Text(
                       '4:30 PM',
                       style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 10,fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
-
                 Row(
                   children: [
                     Text(
@@ -102,14 +92,11 @@ class ChatCard extends StatelessWidget {
                     )
                   ],
                 )
-
-
               ],
             ),
 
           ],
         ),
-
       ],
     );
   }

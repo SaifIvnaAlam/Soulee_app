@@ -324,9 +324,10 @@
 // }
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/features/components/carousel_slider.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 // ignore: library_prefixes
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart' as AssetConstants show commentIconSvg;
 import 'package:soulee/src/features/models/media_model.dart';
@@ -336,8 +337,8 @@ const sponsorIconSvg = "assets/svg/sponsor.svg";
 const shareIconSvg = "assets/svg/share.svg";
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, this.mediaItems, required this.post});
-  final List<MediaModel>? mediaItems;
+  const PostCard({super.key, required this.mediaItems, required this.post});
+  final List<MediaModel> mediaItems;
 
   final Post post;
 
@@ -348,7 +349,10 @@ class PostCard extends StatelessWidget {
         onLongPress: () {},
         onTap: () {},
         child: Container(
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey)),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.grey, width: 2),
+          ),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
             child: Row(
@@ -392,18 +396,38 @@ class PostCard extends StatelessWidget {
           post.caption!.isNotEmpty
               ? Text(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
               : SizedBox.shrink(),
-          mediaItems != null && mediaItems!.isNotEmpty
-              ? CarouselSlider(mediaItems: mediaItems!)
-              : const SizedBox.shrink(),
+          SizedBox(height: 10),
+          Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
+          SizedBox(height: 10),
+          Center(
+            child: Container(
+              height: 300,
+              width: 300,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+              child: Image.network(post.attachment![0], fit: BoxFit.cover),
+            ),
+          ),
+          // mediaItems.isNotEmpty ? CarouselSlider(mediaItems: []) : const SizedBox.shrink(),
+          SizedBox(height: 10),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               // _PostAction(icon: Icons.abc, count: "1"),
-              reactionIconWithCount(),
-              _PostAction(svgIcon: AssetConstants.commentIconSvg, count: "1"),
+              Row(
+                children: [
+                  reactionIconWithCount(),
+                  SizedBox(width: 10),
+                  PostAction(svgIcon: AssetConstants.commentIconSvg, count: "1"),
+                ],
+              ),
 
               Row(
-                children: [_PostAction(svgIcon: sponsorIconSvg, count: "1"), _PostAction(svgIcon: shareIconSvg, count: "1")],
+                children: [
+                  PostAction(svgIcon: sponsorIconSvg, count: "1"),
+                  SizedBox(width: 10),
+                  PostAction(svgIcon: shareIconSvg, count: "1"),
+                ],
               ),
             ],
           ),
@@ -421,44 +445,3 @@ Widget _buildTag(String text) {
   );
 }
 
-class _PostAction extends StatelessWidget {
-  final String svgIcon;
-  final String count;
-  final Color iconColor;
-  final double iconSize;
-
-  const _PostAction({
-    required this.svgIcon,
-    required this.count,
-    this.iconColor = Colors.grey,
-    this.iconSize = 20,
-  });
-
- 
-
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey)),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: count.isNotEmpty ? 20 : 10, vertical: 5),
-        child: Row(
-          children: [
-          SvgPicture.asset(
-          svgIcon ,
-          width: iconSize,
-          height: iconSize,
-          colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-          fit: BoxFit.contain,
-          placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
-        ),
-            const SizedBox(width: 6),
-            if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
-          ],
-        ),
-      ),
-    );
-  }
-}

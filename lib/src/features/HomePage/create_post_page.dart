@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatePostPage extends StatefulWidget {
   const CreatePostPage({super.key});
-
+static String route = "create_post_page";
   @override
   State<CreatePostPage> createState() => _CreatePostPageState();
 }
@@ -83,12 +85,26 @@ class _CreatePostPageState extends State<CreatePostPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Create Post"),
-        backgroundColor: Colors.red,
+        title: const Text("CREATE", style: TextStyle(letterSpacing: 2)),
+        centerTitle: true,
+        leading: Center(
+          child: GestureDetector(
+            onTap: () {
+              context.pop();
+            },
+            child: Text("Discard", style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w700)),
+          ),
+        ),
         actions: [
-          TextButton(
-            onPressed: _submitPost,
-            child: const Text("Post", style: TextStyle(color: Colors.white)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Container(
+              decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(20)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
+              ),
+            ),
           ),
         ],
       ),
@@ -96,14 +112,19 @@ class _CreatePostPageState extends State<CreatePostPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            TextField(
-              controller: _textController,
-              maxLines: 5,
-              decoration: const InputDecoration(
-                hintText: "What's on your mind?",
-                border: OutlineInputBorder(),
-              ),
+            Stack(
+              children: [
+                
+                TextField(
+                  keyboardType: TextInputType.multiline,
+                  maxLines: null,
+                  expands: false,
+                  style: const TextStyle(fontSize: 18),
+                  decoration: const InputDecoration(border: InputBorder.none, hintText: 'What\'s on your mind?'),
+                ),
+              ],
             ),
+           
             const SizedBox(height: 12),
             _buildMediaPreview(),
             const SizedBox(height: 12),

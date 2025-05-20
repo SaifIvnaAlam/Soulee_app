@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../components/chat_card.dart';
 
-class ChatPage extends StatelessWidget {
-  const ChatPage({super.key});
+class ChatListPage extends StatelessWidget {
+  const ChatListPage({super.key});
+  static String route = 'chat_list_page';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,11 +20,6 @@ class ChatPage extends StatelessWidget {
             },),
         )
     );
-
-
-
-
-
     //   ListView.builder(
     //   padding: const EdgeInsets.all(10),
     //   itemCount: 6,

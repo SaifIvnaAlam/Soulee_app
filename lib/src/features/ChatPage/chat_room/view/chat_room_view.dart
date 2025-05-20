@@ -10,20 +10,19 @@ import 'package:intl/intl.dart';
 
 import '../../../components/custom_app_bar.dart';
 import '../../../components/custom_button_bar.dart';
-import '../controller/chatroom_controller.dart';
 
 
 
 
 class ChatroomView extends StatelessWidget {
 
-  ChatroomController controller=Get.put(ChatroomController());
-   ChatroomView({super.key});
+  const ChatroomView({super.key});
+
+  static String route = 'chat_room_view_page';
 
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.white, // Background color of status bar
         statusBarIconBrightness: Brightness.dark, // Icon/text color
@@ -31,33 +30,21 @@ class ChatroomView extends StatelessWidget {
       child: SafeArea(
         child: Scaffold(
           backgroundColor: Colors.white,
-          // appBar: AppBar(
-          //   automaticallyImplyLeading: false,
-          //   backgroundColor: Colors.white,
-          // ),
+          appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: Colors.white),
 
           body: Container(
-
             decoration: BoxDecoration(
                 image: DecorationImage(image: AssetImage('assets/demo/chat_background.png'),fit: BoxFit.cover)
             ),
-
             child: Column(
               children: [
-                SafeArea(
-                  child: CustomAppBar(),
-                ),
-
-
+                // SafeArea(
+                //   child: CustomAppBar(),
+                // ),
                 Expanded(
-                  child: ChatList(chatroomController: controller,),
+                  child: ChatList(),
                 ),
-
-
                 // CustomBottomBar(),
-
-
-
               ],
             ),
           ),
@@ -70,7 +57,6 @@ class ChatroomView extends StatelessWidget {
 class ChatList extends StatelessWidget {
 
 
-  final ChatroomController chatroomController;
 
   RxList<MessageModel> messages = [
     MessageModel(
@@ -125,53 +111,49 @@ class ChatList extends StatelessWidget {
     // Add more messages
   ].obs;
 
-  ChatList({super.key, required this.chatroomController});
+  ChatList({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          Container(
-              height: Get.height-350,
-              child: Obx(()=>ListView.builder(
+          SizedBox(
+            child: ListView.builder(
                 padding: EdgeInsets.all(12),
-                itemCount: messages.value.length,
+              itemCount: messages.length,
                 shrinkWrap: true,
                 itemBuilder: (context, index) {
-                  final message = messages.value[index];
+                final message = messages[index];
                   return
-
-
 
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment: message.isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                      mainAxisAlignment: message.isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
                           children: [
                             // Profile Image (Left for received messages)
-                            if (!message.isMe)
-                              Container(
-                                height: 36,
-                                width: 36,
-                                margin: EdgeInsets.symmetric(horizontal: 5),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  image: DecorationImage(image: AssetImage(message.img)),
-                                ),
-                              ),
+                        if (message.isMe)
+                          Container(
+                            height: 36,
+                            width: 36,
+                            margin: EdgeInsets.symmetric(horizontal: 5),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(image: AssetImage(message.img)),
+                            ),
+                          ),
 
                             // Message Container (Wraps content instead of fixed width)
 
 
                             Flexible(
                               child: Container(
-                                margin: EdgeInsets.symmetric(vertical: 8),
-
-
+                            margin: EdgeInsets.symmetric(vertical: 8),
                                 child: Column(
-                                  crossAxisAlignment:message.isMe? CrossAxisAlignment.start:CrossAxisAlignment.end, // Align to end
+                              crossAxisAlignment:
+                                  message.isMe ? CrossAxisAlignment.start : CrossAxisAlignment.end, // Align to end
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Container(
@@ -240,25 +222,18 @@ class ChatList extends StatelessWidget {
                             //
                             //     ],
                             //   ),
-                            // ),
-
-
-
-
-
-
-
+                        // )
                             // Profile Image (Right for sent messages)
-                            if (message.isMe)
-                              Container(
-                                height: 36,
-                                width: 36,
-                                margin: EdgeInsets.symmetric(horizontal: 5),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  image: DecorationImage(image: AssetImage(message.img)),
-                                ),
-                              ),
+                        // if (message.isMe)
+                        //   Container(
+                        //     height: 36,
+                        //     width: 36,
+                        //     margin: EdgeInsets.symmetric(horizontal: 5),
+                        //     decoration: BoxDecoration(
+                        //       shape: BoxShape.circle,
+                        //       image: DecorationImage(image: AssetImage(message.img)),
+                        //     ),
+                        //   ),
                           ],
                         ),
 
@@ -266,11 +241,6 @@ class ChatList extends StatelessWidget {
 
                       ],
                     );
-
-
-
-
-
 
 
                   //   Column(
@@ -340,23 +310,9 @@ class ChatList extends StatelessWidget {
                   //       ),
                   //     )
                   //   ],
-                  // );
-
-
-
-
-
-
+                // );
                 },
-              ),)
-
-
-
-
-
-
-
-
+            ),
           ),
           Container(
             padding: EdgeInsets.all(12),
@@ -391,7 +347,6 @@ class ChatList extends StatelessWidget {
                           child: Icon(Icons.close,color: Colors.white,),
                         ), onPressed: () {}),
 
-
                     IconButton(
                         icon: Container(
                           height: 26,
@@ -414,17 +369,14 @@ class ChatList extends StatelessWidget {
                           width: 26,
                           decoration: BoxDecoration(shape: BoxShape.circle,color: Colors.redAccent ),
                           child: Icon(Icons.camera_alt,color: Colors.white,size: 15,),
-                        ), onPressed: () {}),
-
-
+                      ),
+                      onPressed: () {},
+                    ),
                     Expanded(
                       child: SizedBox(
                         height: 40,
                         child:
-
-
                         TextField(
-                          controller: chatroomController.textEditingController,
                           decoration: InputDecoration(
                             isDense: true,
                             filled: true,
@@ -442,31 +394,18 @@ class ChatList extends StatelessWidget {
                                   child: Icon(Icons.send, color: Colors.white, size: 15),
                                 ),
                               ),
-
-
                               onPressed: () {
-
                                 debugPrint('+++++++++++++++++Meaagae sent+++++++++++++++++');
                                 messages.value.add(
                                   MessageModel(
-                                    text: "${chatroomController.textEditingController.text}",
+                                    text: "",
                                     isMe: true,
                                     img: 'assets/demo/person3.png',
-                                    time: '${DateFormat('hh:mm a').format(DateTime.now())}',
+                                    time: DateFormat('hh:mm a').format(DateTime.now()),
                                   ),
                                 );
-
                                 messages.refresh();
-                                chatroomController.textEditingController.clear();
-
-
-
-
-
                               },
-
-
-
                             ),
                             hintText: "Say Hi",
                             contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
@@ -484,9 +423,6 @@ class ChatList extends StatelessWidget {
                             ),
                           ),
                         ),
-
-
-
                         // TextField(
                         //   decoration: InputDecoration(
                         //     isDense: true,
@@ -518,10 +454,6 @@ class ChatList extends StatelessWidget {
                         //
                         //   ),
                         // ),
-
-
-
-
                       ),
                     ),
 

@@ -155,10 +155,8 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:soulee/src/features/HomePage/home_page2.dart';
-import 'package:soulee/src/features/feed/application/cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 
 class FeedWrapper extends StatefulWidget {
@@ -177,7 +175,7 @@ class _PageViewExampleState extends State<FeedWrapper> with TickerProviderStateM
   @override
   void initState() {
     super.initState();
-    _pages = [MainFeed(), HomePage2()];
+    _pages = [FeedPage(), HomePage2()];
     _pageViewController = PageController();
     _tabController = TabController(length: _pages.length, vsync: this);
 

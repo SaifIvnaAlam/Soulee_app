@@ -18,6 +18,21 @@ class FeedRepository implements IFeedRepository {
     } catch (e) {
       log('Error fetching posts: $e');
       return [];
+      
+    }
+  }
+
+  Future<void> uploadDummyPosts(List<Post> posts) async {
+    final FirebaseFirestore firestore = FirebaseFirestore.instance;
+    final CollectionReference postsRef = firestore.collection('dummy_posts');
+
+    for (final post in posts) {
+      try {
+        await postsRef.doc(post.id).set(post.toJson());
+        print('Uploaded post with id: ${post.id}');
+      } catch (e) {
+        print('Error uploading post ${post.id}: $e');
+      }
     }
   }
 }

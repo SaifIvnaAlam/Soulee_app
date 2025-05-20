@@ -78,7 +78,7 @@ class SplashScreen extends StatelessWidget {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => LogIn()),
+                            MaterialPageRoute(builder: (context) => LogInPage()),
                           );
 
                           // Skip logic

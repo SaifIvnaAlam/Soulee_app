@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/ChatPage/chat_page.dart';
 
 import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
 import 'package:soulee/src/features/HomePage/reel_video_page.dart';
@@ -13,6 +15,7 @@ import '../controller/nav_page_controller.dart';
 
 class NavWrapperPage extends GetView<NavPageController> {
   NavWrapperPage({super.key});
+  static String route = 'nev_wrapper_page';
 
   NavPageController navPageController = Get.put(NavPageController());
 
@@ -66,7 +69,7 @@ class NavWrapperPage extends GetView<NavPageController> {
           ),
           IconButton(
             onPressed: () {
-              Get.to(ChatroomView());
+              context.pushNamed(ChatListPage.route);
             },
             icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30),
           ),
@@ -75,7 +78,6 @@ class NavWrapperPage extends GetView<NavPageController> {
         // Image.asset('assets/images/soulee.png',),
         // automaticallyImplyLeading: false,
       ),
-
       body: Column(
         children: [
           Container(

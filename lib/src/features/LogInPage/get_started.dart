@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
 import 'package:soulee/src/features/auth/presentation/log_in.dart';
+import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 
 
 class GetStarted extends StatelessWidget {
@@ -12,6 +15,7 @@ class GetStarted extends StatelessWidget {
   static const double topContentOffset = 0.35;
   static const EdgeInsets horizontalPadding = EdgeInsets.symmetric(horizontal: 32);
 
+static String route = 'get_started_page';
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -83,10 +87,7 @@ class GetStarted extends StatelessWidget {
                           width: double.infinity,
                           child: ElevatedButton(
                             onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(builder: (context) => LogIn()),
-                              );
+                              context.goNamed(LogInPage.route);
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: primaryColor,

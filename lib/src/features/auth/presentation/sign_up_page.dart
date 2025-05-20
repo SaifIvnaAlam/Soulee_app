@@ -320,7 +320,7 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
         GestureDetector(
           onTap: () {
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LogIn()));
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LogInPage()));
           },
           child: const Text(
             'Login',

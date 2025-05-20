@@ -1,24 +1,22 @@
-import 'dart:convert';
-
 class Post {
   final String id;
   final PostedBy postedBy;
   final String postedAt;
   final String? caption;
-  final List<String>? images;
-  final String? audio;
-  final List<String>? flowers;
+  final List<String>? attachment; 
+   final List<String>? flowers;
   final List<Comment>? comments;
+  final List<String> tags;
 
   Post({
+    required this.id,
     required this.postedBy,
     required this.postedAt,
-    required this.id,
     this.caption,
-    this.images,
-    this.flowers,
+    this.attachment,
+     this.flowers,
     this.comments,
-    this.audio,
+    required this.tags,
   });
 
   factory Post.fromJson(Map<String, dynamic> json) {
@@ -27,10 +25,10 @@ class Post {
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
       caption: json['caption'],
-      images: List<String>.from(json['images'] ?? []),
-      flowers: List<String>.from(json['flowers'] ?? []),
-      audio: json['audio'],
-      comments: (json['comments'] as List<dynamic>?)?.map((c) => Comment.fromMap(c)).toList(),
+      attachment: (json['attachment'] as List?)?.map((e) => e as String).toList(),
+      flowers: (json['flowers'] as List?)?.map((e) => e as String).toList(),
+      comments: (json['comments'] as List?)?.map((e) => Comment.fromMap(e)).toList(),
+      tags: List<String>.from(json['tags'] ?? []),
     );
   }
 
@@ -40,9 +38,10 @@ class Post {
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,
       'caption': caption,
-      'images': images,
+      'attachment': attachment,
       'flowers': flowers,
-      'comments': comments?.map((c) => c.toMap()).toList(),
+      'comments': comments?.map((e) => e.toMap()).toList(),
+      'tags': tags,
     };
   }
 }

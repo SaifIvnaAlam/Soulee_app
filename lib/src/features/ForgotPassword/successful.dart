@@ -91,7 +91,7 @@ class Successful extends StatelessWidget {
 
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) =>  LogIn()),
+                    MaterialPageRoute(builder: (context) =>  LogInPage()),
                   );
                 },
                 child: Container(
