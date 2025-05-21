@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/ForgotPassword/successful.dart';
+import 'package:soulee/src/features/auth/presentation/rest_password_emai_success_page.dart';
 
 
 class UpdatePassword extends StatefulWidget {
@@ -102,10 +102,10 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                     child: ElevatedButton(
                       onPressed: () {
                         // TODO: Validate passwords & call backend API before navigating
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const Successful()),
-                        );
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(builder: (context) => const Successful()),
+                        // );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,

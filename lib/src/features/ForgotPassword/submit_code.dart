@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/ForgotPassword/reset_password.dart';
+import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
 
 
 class SubmitCode extends StatelessWidget {
@@ -89,7 +89,7 @@ class SubmitCode extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => const ResetPassword(),
+                            builder: (context) => const ResetPasswordPage(),
                           ),
                         );
                       },

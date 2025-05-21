@@ -1,25 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
+import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
+import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 
 import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
-
-// class LogIn extends StatefulWidget {
-//   const LogIn({super.key});
-//
-//   @override
-//   State<LogIn> createState() => _LogInState();
-// }
-
-class LogInPage extends StatelessWidget {
+class SigninPage extends StatelessWidget {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   bool rememberMe = false;
 
-  LogInPage({super.key});
-  static String route = "log_in_page";
+  SigninPage({super.key});
+  static String route = "sign_in_page";
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +25,7 @@ class LogInPage extends StatelessWidget {
         padding: const EdgeInsets.only(top: 60),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(context),
-            const SizedBox(height: 40),
-            _buildFormSection(context),
-          ],
+          children: [_buildHeader(context), const SizedBox(height: 40), _buildFormSection(context)],
         ),
       ),
     );
@@ -49,20 +41,11 @@ class LogInPage extends StatelessWidget {
           SizedBox(height: 20),
           Text(
             'Welcome Back 👋',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 24, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
           ),
           Text(
             'Hello again, you\'ve been missed!',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontFamily: 'Poppins',
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 14, fontFamily: 'Poppins'),
           ),
         ],
       ),
@@ -83,14 +66,94 @@ class LogInPage extends StatelessWidget {
           _buildToggleBar(context),
           const SizedBox(height: 24),
           _buildLabel('Email'),
-          _buildInputField(emailController, 'Enter your email'),
+          Container(
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFFEDF1F3)),
+              boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
+            ),
+            child: TextField(
+              controller: emailController,
+              decoration: InputDecoration(
+                hintText: 'Enter your password',
+
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                border: InputBorder.none,
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           _buildLabel('Password'),
-          _buildInputField(passwordController, 'Enter your password', isPassword: true),
+          Container(
+            height: 46,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFFEDF1F3)),
+              boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
+            ),
+            child: TextField(
+              controller: passwordController,
+              obscureText: true,
+              decoration: InputDecoration(
+                hintText: 'Enter your password',
+
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                border: InputBorder.none,
+                suffixIcon: const Icon(Icons.visibility_off, color: Colors.grey),
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           _buildOptionsRow(context),
           const SizedBox(height: 24),
-          _buildSignInButton(context),
+          BlocListener<SignInCubit, SignInState>(
+            listener: (context, state) {
+              state.map(
+                initial: (_) {},
+                loading: (_) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Signing in...')));
+                },
+                success: (_) {
+                  context.goNamed(NavWrapperPage.route);
+                },
+                error: (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message ?? 'Signin failed')));
+                },
+              );
+            },
+            child: RoundedMaterialButton(
+              onTap: () {
+                final email = emailController.text.trim();
+                final password = passwordController.text;
+
+                final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+
+                if (email.isNotEmpty && password.isNotEmpty) {
+                  if (emailRegex.hasMatch(email)) {
+                    context.read<SignInCubit>().signIn(email: email, password: password);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Please enter a valid email address'),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please fill in both email and password'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+              },
+              text: 'Sign in',
+            ),
+          ),
           const SizedBox(height: 24),
           _buildDivider(),
           const SizedBox(height: 24),
@@ -105,10 +168,7 @@ class LogInPage extends StatelessWidget {
   Widget _buildToggleBar(BuildContext context) {
     return Container(
       height: 36,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF5F6F9),
-        borderRadius: BorderRadius.circular(7),
-      ),
+      decoration: BoxDecoration(color: const Color(0xFFF5F6F9), borderRadius: BorderRadius.circular(7)),
       child: Row(
         children: [
           Expanded(
@@ -117,9 +177,7 @@ class LogInPage extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: const Color(0x7FEFF0F6)),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
-                ],
+                boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
               ),
               child: const Center(
                 child: Text(
@@ -137,10 +195,7 @@ class LogInPage extends StatelessWidget {
           Expanded(
             child: GestureDetector(
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => SignUpPage()),
-                );
+                Navigator.push(context, MaterialPageRoute(builder: (context) => AccountTypePage()));
               },
               child: Center(
                 child: Text(
@@ -172,91 +227,25 @@ class LogInPage extends StatelessWidget {
     );
   }
 
-  Widget _buildInputField(TextEditingController controller, String hint,
-      {bool isPassword = false}) {
-    return Container(
-      height: 46,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFEDF1F3)),
-        boxShadow: const [
-          BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword,
-        decoration: InputDecoration(
-          hintText: hint,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14),
-          border: InputBorder.none,
-          suffixIcon: isPassword ? const Icon(Icons.visibility_off, color: Colors.grey) : null,
-        ),
-      ),
-    );
-  }
-
   Widget _buildOptionsRow(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            // Checkbox(
-            //   value: rememberMe,
-            //   onChanged: (value) => setState(() => rememberMe = value!),
-            //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-            // ),
-            const Text(
-              'Remember me',
-              style: TextStyle(
-                color: Color(0xFF6C7278),
-                fontSize: 12,
-                fontFamily: 'Poppins',
-              ),
-            ),
+            const Text('Remember me', style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins')),
           ],
         ),
         TextButton(
-          onPressed: () => Navigator.pushNamed(context, '/forgot-password'),
+          onPressed: () {
+            context.pushNamed(ResetPasswordPage.route);
+          },
           child: const Text(
             'ForgotPassword?',
-            style: TextStyle(
-              color: Color(0xFF6C7278),
-              fontSize: 12,
-              fontFamily: 'Poppins',
-            ),
+            style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildSignInButton(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 48,
-      child: ElevatedButton(
-        onPressed: () {
-          if (passwordController.text == '123456' && emailController.text == "example@gmail.com") {
-            context.goNamed(NavWrapperPage.route);
-          }
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFFF675C),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
-        child: const Text(
-          'Sign in',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
     );
   }
 
@@ -266,14 +255,7 @@ class LogInPage extends StatelessWidget {
         Expanded(child: Divider()),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
-            'Or',
-            style: TextStyle(
-              color: Color(0xFF6C7278),
-              fontSize: 12,
-              fontFamily: 'Poppins',
-            ),
-          ),
+          child: Text('Or', style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins')),
         ),
         Expanded(child: Divider()),
       ],
@@ -296,10 +278,7 @@ class LogInPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (imagePath != null)
-            Image.asset(imagePath, height: 24, width: 24)
-          else if (icon != null)
-            icon,
+          if (imagePath != null) Image.asset(imagePath, height: 24, width: 24) else if (icon != null) icon,
           const SizedBox(width: 8),
           Text(
             text,

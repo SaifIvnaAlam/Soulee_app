@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
+import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/cubit/fetch_post_cubit.dart';
@@ -16,13 +18,21 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => SignUpCubit(AuthRepository())),
+        BlocProvider(create: (context) => SignInCubit(AuthRepository())),
+        BlocProvider(create: (context) => RestPasswordCubit(AuthRepository())),
         BlocProvider(create: (context) => FetchPostCubit(FeedRepository())),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         title: 'Soulee',
         theme: ThemeData(
-          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          scaffoldBackgroundColor: Colors.white,
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            iconTheme: IconThemeData(color: Colors.black),
+            titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
+          ),
           textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme), 
         ),
         routerConfig: router,

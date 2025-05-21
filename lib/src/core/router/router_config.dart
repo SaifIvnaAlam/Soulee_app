@@ -1,20 +1,81 @@
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/ChatPage/chat_page.dart';
 import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
+import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
+import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
+import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
 import 'package:soulee/src/features/HomePage/create_post_page.dart';
 import 'package:soulee/src/features/LogInPage/get_started.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
-import 'package:soulee/src/features/auth/presentation/log_in.dart';
+import 'package:soulee/src/features/auth/presentation/rest_password_emai_success_page.dart';
+import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
+import 'package:soulee/src/features/auth/presentation/select_account_type_page.dart';
+import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
+import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
+  // redirect: (context, state) {
+  //   final isFirstTime = HiveHelper.isFirstTimeUser;
+  //   final isGoingToOnboarding = state.matchedLocation == '/${OnBoardingPage.route}';
+
+  //   if (isFirstTime == true && !isGoingToOnboarding) {
+  //     return '/${OnBoardingPage.route}';
+  //   } else if (isFirstTime == false && isGoingToOnboarding) {
+  //     return '/';
+  //   }
+  //   return null;
+  // },
   routes: [
+    //onbording
+    GoRoute(
+      name: OnBoardingPage.route,
+      path: '/${OnBoardingPage.route}',
+      builder: (context, state) => OnBoardingPage(),
+    ),
     GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
+    //auth
+    GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
+    GoRoute(
+      name: SignUpPage.route,
+      path: '/${SignUpPage.route}',
+      builder: (context, state) {
+        return SignUpPage();
+      },
+    ),
+    GoRoute(
+      name: ResetPasswordPage.route,
+      path: '/${ResetPasswordPage.route}',
+      builder: (context, state) {
+        return ResetPasswordPage();
+      },
+    ),
+    GoRoute(
+      name: RestPasswordEmailSuccessPage.route,
+      path: '/${RestPasswordEmailSuccessPage.route}',
+      builder: (context, state) {
+        return RestPasswordEmailSuccessPage();
+      },
+    ),
+    GoRoute(
+      name: EmailVerificationPage.route,
+      path: '/${EmailVerificationPage.route}',
+      builder: (context, state) {
+        return EmailVerificationPage();
+      },
+    ),
+    GoRoute(
+      name: AccountTypePage.route,
+      path: '/${AccountTypePage.route}',
+      builder: (context, state) {
+        return AccountTypePage();
+      },
+    ), 
     GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
-    GoRoute(name: LogInPage.route, path: '/${LogInPage.route}', builder: (context, state) => LogInPage()),
+    //wrappers
     GoRoute(
       name: NavWrapperPage.route,
       path: '/${NavWrapperPage.route}',
@@ -35,5 +96,13 @@ final router = GoRouter(
         return PostDetailsPage(post: post);
       },
     ),
+    GoRoute(
+      name: SelectAccountTypePage.route,
+      path: '/${SelectAccountTypePage.route}',
+      builder: (context, state) {
+        return SelectAccountTypePage();
+      },
+    ),
+
   ],
 );

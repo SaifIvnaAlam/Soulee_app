@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/auth/presentation/log_in.dart';
+import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
 
-
-
-class Successful extends StatelessWidget {
-  const Successful({super.key});
+class RestPasswordEmailSuccessPage extends StatelessWidget {
+  const RestPasswordEmailSuccessPage({super.key});
+  static const String route = 'rest_password_email_success_page';
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +44,8 @@ class Successful extends StatelessWidget {
                   child: Container(
                     width: 32,
                     height: 32,
-                    decoration: const BoxDecoration(
-                      color: primaryColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.navigate_before,
-                      color: Colors.white,
-                      size: 20,
-                    ),
+                    decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),
+                    child: const Icon(Icons.navigate_before, color: Colors.white, size: 20),
                   ),
                 ),
               ),
@@ -70,11 +64,11 @@ class Successful extends StatelessWidget {
                   ),
                   SizedBox(height: 25),
 
-                  Text('Successful', style: titleStyle),
+                  Text('We’ve Sent You a Password Reset Email', style: titleStyle),
                   SizedBox(height: 5),
 
                   Text(
-                    'Congratulations! Your password has\nbeen changed. Click continue to login.',
+                    'A password reset link has been sent to your email.\nPlease check your inbox to proceed.',
                     textAlign: TextAlign.center,
                     style: subtitleStyle,
                   ),
@@ -85,33 +79,11 @@ class Successful extends StatelessWidget {
             // Continue button
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
-              child: GestureDetector(
+              child: RoundedMaterialButton(
                 onTap: () {
-                  // TODO: Add logic before navigating (e.g., clear fields, analytics)
-
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) =>  LogInPage()),
-                  );
+                  context.pushReplacement(SigninPage.route);
                 },
-                child: Container(
-                  height: 54,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: primaryColor,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x0C000000),
-                        blurRadius: 15,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: Text('Continue', style: buttonTextStyle),
-                  ),
-                ),
+                text: 'Sign in',
               ),
             ),
           ],

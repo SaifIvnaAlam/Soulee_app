@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
-import 'package:soulee/src/features/auth/presentation/log_in.dart';
+import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
+import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 
 
@@ -87,7 +88,7 @@ static String route = 'get_started_page';
                           width: double.infinity,
                           child: ElevatedButton(
                             onPressed: () {
-                              context.goNamed(LogInPage.route);
+                              context.goNamed(SigninPage.route);
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: primaryColor,
@@ -111,7 +112,9 @@ static String route = 'get_started_page';
                         ),
                         const SizedBox(height: 15),
                         GestureDetector(
-                          onTap: () => Navigator.pushNamed(context, '/signup'),
+                          onTap: () {
+                            context.pushNamed(SignUpPage.route);
+                          },
                           child: const Text(
                             'Create an account',
                             style: TextStyle(

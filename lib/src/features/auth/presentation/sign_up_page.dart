@@ -2,14 +2,16 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
+import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
-import 'log_in.dart';
+import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
+import 'sign_in_page.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
-
+static const String route = 'sign_up_page';
   @override
   State<SignUpPage> createState() => _SignUpPageState();
 }
@@ -50,17 +52,17 @@ class _SignUpPageState extends State<SignUpPage> {
         state.map(
           intial: (_) {},
           loading: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text("Signing up..."), duration: Duration(seconds: 1)));
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (_) => const Center(child: CircularProgressIndicator()),
+            );
           },
           sucess: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text("Signup successful!"), backgroundColor: Colors.green));
-            Future.delayed(const Duration(seconds: 1), () {
-              Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => NavWrapperPage()));
-            });
+       
+          
+context.pushReplacementNamed(EmailVerificationPage.route);
+            
           },
           error: (_) {
             ScaffoldMessenger.of(
@@ -114,7 +116,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       ),
                       const SizedBox(height: 16),
                       const Text(
-                        'Birth of date',
+                        'Date of birth',
                         style: TextStyle(
                           color: Color(0xFF6C7278),
                           fontSize: 12,
@@ -172,16 +174,47 @@ class _SignUpPageState extends State<SignUpPage> {
                         suffixIcon: _buildVisibilityToggle(obscureConfirmPassword, true),
                       ),
                       const SizedBox(height: 32),
-                      SignUpButton(
+                      RoundedMaterialButton(
+                        text: "Sign up",   
                         onTap: () {
-                          log(selectedDate.toString());
+                          final email = _emailController.text.trim();
+                          final password = _passwordController.text;
+                          final confirmPassword = _confirmPasswordController.text;
+                          final name = _nameController.text;
+                          final dob = selectedDate;
 
-                          context.read<SignUpCubit>().signUp(
-                            email: _emailController.text,
-                            password: _passwordController.text,
-                            dob: selectedDate!,
-                            name: _nameController.text,
-                          );
+                          final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+
+                          if (email.isEmpty ||
+                              password.isEmpty ||
+                              confirmPassword.isEmpty ||
+                              name.isEmpty ||
+                              dob == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please fill in all required fields.'),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          } else if (!emailRegex.hasMatch(email)) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Please enter a valid email address.'),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          } else if (password != confirmPassword) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Passwords do not match.'),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          } else {
+                            context.read<SignUpCubit>().signUp(
+                                                        email: email, password: password, dob: dob, name: name);
+                          }
+
                         },
                       ),
                       const SizedBox(height: 16),
@@ -205,7 +238,7 @@ class _SignUpPageState extends State<SignUpPage> {
       child: IconButton(
         padding: EdgeInsets.zero,
         icon: const Icon(Icons.navigate_before, color: Colors.white, size: 18),
-        onPressed: () => Navigator.pop(context),
+        onPressed: () => context.pop(),
       ),
     );
   }
@@ -320,7 +353,7 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
         GestureDetector(
           onTap: () {
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LogInPage()));
+            context.pushReplacementNamed(SigninPage.route);
           },
           child: const Text(
             'Login',
