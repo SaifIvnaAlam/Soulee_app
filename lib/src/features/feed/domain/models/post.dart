@@ -1,3 +1,5 @@
+import 'package:soulee/src/features/feed/domain/models/comment.dart';
+
 class Post {
   final String id;
   final PostedBy postedBy;
@@ -81,68 +83,3 @@ class PostedBy {
   int get hashCode => id.hashCode ^ name.hashCode ^ imageUrl.hashCode;
 }
 
-class Comment {
-  final String commentedBy;
-  final String comment;
-  final String commentedAt;
-  final String replies;
-  final String flowers;
-
-  Comment({
-    required this.commentedBy,
-    required this.comment,
-    required this.commentedAt,
-    required this.replies,
-    required this.flowers,
-  });
-
-  Comment copyWith({String? commentedBy, String? comment, String? commentedAt, String? replies, String? flowers}) {
-    return Comment(
-      commentedBy: commentedBy ?? this.commentedBy,
-      comment: comment ?? this.comment,
-      commentedAt: commentedAt ?? this.commentedAt,
-      replies: replies ?? this.replies,
-      flowers: flowers ?? this.flowers,
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'commentedBy': commentedBy,
-      'comment': comment,
-      'commentedAt': commentedAt,
-      'replies': replies,
-      'flowers': flowers,
-    };
-  }
-
-  factory Comment.fromMap(Map<String, dynamic> map) {
-    return Comment(
-      commentedBy: map['commentedBy'],
-      comment: map['comment'],
-      commentedAt: map['commentedAt'],
-      replies: map['replies'],
-      flowers: map['flowers'],
-    );
-  }
-
-  @override
-  String toString() {
-    return 'Comment(commentedBy: $commentedBy, comment: $comment, commentedAt: $commentedAt, replies: $replies, flowers: $flowers)';
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is Comment &&
-          runtimeType == other.runtimeType &&
-          commentedBy == other.commentedBy &&
-          comment == other.comment &&
-          commentedAt == other.commentedAt &&
-          replies == other.replies &&
-          flowers == other.flowers;
-
-  @override
-  int get hashCode =>
-      commentedBy.hashCode ^ comment.hashCode ^ commentedAt.hashCode ^ replies.hashCode ^ flowers.hashCode;
-}

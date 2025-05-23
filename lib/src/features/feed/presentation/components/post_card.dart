@@ -323,6 +323,8 @@
 //   }
 // }
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/features/components/carousel_slider.dart';
@@ -359,7 +361,7 @@ class PostCard extends StatelessWidget {
               children: [
                 Text('🌸', style: const TextStyle(fontSize: 15)),
                 const SizedBox(width: 4),
-                Text('12', style: TextStyle(color: Colors.grey.shade700)),
+                Text("${post.flowers!.length}", style: TextStyle(color: Colors.grey.shade700)),
               ],
             ),
           ),
@@ -399,14 +401,17 @@ class PostCard extends StatelessWidget {
           SizedBox(height: 10),
           Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
           SizedBox(height: 10),
-          Center(
-            child: Container(
-              height: 300,
-              width: 300,
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-              child: Image.network(post.attachment![0], fit: BoxFit.cover),
-            ),
-          ),
+          (post.attachment != null && post.attachment!.isNotEmpty)
+              ? Center(
+                child: Container(
+                  height: 300,
+                  width: 300,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+                  child: Image.network(post.attachment![0], fit: BoxFit.cover),
+                ),
+              )
+              : const Center(child: Text("No media attached."),
+    ),
           // mediaItems.isNotEmpty ? CarouselSlider(mediaItems: []) : const SizedBox.shrink(),
           SizedBox(height: 10),
 
@@ -416,7 +421,12 @@ class PostCard extends StatelessWidget {
               // _PostAction(icon: Icons.abc, count: "1"),
               Row(
                 children: [
-                  reactionIconWithCount(),
+                  GestureDetector(
+                    onTap: () {
+                      log("Pressed");
+                    },
+                    child: reactionIconWithCount(),
+                  ),
                   SizedBox(width: 10),
                   PostAction(svgIcon: AssetConstants.commentIconSvg, count: "1"),
                 ],

@@ -9,6 +9,7 @@ class Userx {
   final String deviceId;
   final bool isVerifed;
   final bool isProfileCompleted;
+  final String imageUrl;
 
   Userx({
     required this.uuid,
@@ -19,6 +20,7 @@ class Userx {
     required this.deviceId,
     required this.isVerifed,
     required this.isProfileCompleted,
+    required this.imageUrl,
   });
 
   Map<String, dynamic> toMap() {
@@ -31,11 +33,13 @@ class Userx {
       'deviceId': deviceId,
       'isVerifed': isVerifed,
       'isProfileCompleted': isProfileCompleted,
+      'imageUrl': imageUrl
     };
   }
 
   factory Userx.fromMap(Map<String, dynamic> map) {
     return Userx(
+      imageUrl: map["imageUrl"],
       isVerifed: map['isVerifed'],
       isProfileCompleted: map['isProfileCompleted'],
       deviceId: map['deviceId'],

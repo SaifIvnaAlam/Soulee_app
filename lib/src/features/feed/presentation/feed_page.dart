@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/features/HomePage/create_post_page.dart';
-import 'package:soulee/src/features/feed/application/cubit/fetch_post_cubit.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
+import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/post_dummy_data.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/audio_player.dart';
@@ -107,70 +107,70 @@ class _FeedPageState extends State<FeedPage> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text("Sounds & Podcast", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20)),
-                        Text("See More"),
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: const [
+                    //     Text("Sounds & Podcast", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20)),
+                    //     Text("See More"),
+                    //   ],
+                    // ),
                     const SizedBox(height: 20),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFe5f4fc),
-                        borderRadius: BorderRadius.circular(50),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                      child: Row(
-                        children: [
-                          const CircleAvatar(minRadius: 34, backgroundImage: AssetImage('assets/images/jane.png')),
-                          const SizedBox(width: 15),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  const Text(
-                                    "Feeling lonely",
-                                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                                  ),
-                                  Container(
-                                    height: 30,
-                                    width: 60,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                  ),
-                                  Container(
-                                    height: 30,
-                                    width: 60,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: Colors.grey),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const Text("Nearby friends", style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400)),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  const Text(
-                                    "Jane Cooper",
-                                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
-                                  ),
-                                ],
-                              ),
-                              AudioPlayerWidget(
-                                audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Container(
+                    //   decoration: BoxDecoration(
+                    //     color: const Color(0xFFe5f4fc),
+                    //     borderRadius: BorderRadius.circular(50),
+                    //   ),
+                    //   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                    //   child: Row(
+                    //     children: [
+                    //       const CircleAvatar(minRadius: 34, backgroundImage: AssetImage('assets/images/jane.png')),
+                    //       const SizedBox(width: 15),
+                    //       Column(
+                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                    //         mainAxisAlignment: MainAxisAlignment.center,
+                    //         children: [
+                    //           Row(
+                    //             children: [
+                    //               const Text(
+                    //                 "Feeling lonely",
+                    //                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                    //               ),
+                    //               Container(
+                    //                 height: 30,
+                    //                 width: 60,
+                    //                 decoration: BoxDecoration(
+                    //                   border: Border.all(color: Colors.grey),
+                    //                   borderRadius: BorderRadius.circular(10),
+                    //                 ),
+                    //               ),
+                    //               Container(
+                    //                 height: 30,
+                    //                 width: 60,
+                    //                 decoration: BoxDecoration(
+                    //                   border: Border.all(color: Colors.grey),
+                    //                   borderRadius: BorderRadius.circular(10),
+                    //                 ),
+                    //               ),
+                    //             ],
+                    //           ),
+                    //           const Text("Nearby friends", style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400)),
+                    //           const SizedBox(height: 8),
+                    //           Row(
+                    //             children: [
+                    //               const Text(
+                    //                 "Jane Cooper",
+                    //                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                    //               ),
+                    //             ],
+                    //           ),
+                    //           AudioPlayerWidget(
+                    //             audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+                    //           ),
+                    // ],
+                    // ),
+                    // ],
+                    // ),
+                    // ),
                     const SizedBox(height: 40),
                     ListView.builder(
                       shrinkWrap: true,

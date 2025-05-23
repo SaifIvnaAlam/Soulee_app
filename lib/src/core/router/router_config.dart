@@ -4,7 +4,7 @@ import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart'
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
-import 'package:soulee/src/features/HomePage/create_post_page.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 import 'package:soulee/src/features/LogInPage/get_started.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/auth/presentation/rest_password_emai_success_page.dart';

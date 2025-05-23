@@ -1,115 +1,203 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
+
 
 class PostDetailsPage extends StatelessWidget {
   PostDetailsPage({super.key, required this.post});
   static const String route = 'post_details_page';
   Post post;
+  TextEditingController commentController = TextEditingController();
   @override
-  Widget build(BuildContext context) {
+  @override
+Widget build(BuildContext context) {
+    context.read<FetchPostCommentsCubit>().fetchComments(post.id);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("POST", style: TextStyle(letterSpacing: 2, fontWeight: FontWeight.w800, fontSize: 18)),
-        centerTitle: true,
-        leading: Center(
-          child: GestureDetector(
-            onTap: () {
-              context.pop();
-            },
-            child: Container(
-              height: 40,
-              width: 40,
-              decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(50)),
-              child: Center(child: Text("<", style: TextStyle(color: Colors.white, fontSize: 30))),
-            ),
-          ),
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: Colors.black),
+          onPressed: () => context.pop(),
         ),
+        title: const Text('POST', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        centerTitle: true,
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
+            padding: const EdgeInsets.only(bottom: 70),
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               children: [
-                CircleAvatar(),
-                Column(children: [Text(post.postedBy.name), Text(post.postedAt)]),
-              ],
-            ),
-          ),
-          SizedBox(height: 20),
-          Padding(padding: const EdgeInsets.all(8.0), child: Text(post.caption!)),
-          SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // _PostAction(icon: Icons.abc, count: "1"),
-              Row(children: [SizedBox(width: 10), PostAction(svgIcon: Assets.commentIconSvg, count: "1")]),
-              Row(
-                children: [
-                  PostAction(svgIcon: sponsorIconSvg, count: "1"),
-                  SizedBox(width: 10),
-                  PostAction(svgIcon: shareIconSvg, count: "1"),
-                ],
-              ),
-            ],
-          ),
-          SizedBox(height: 20),
-          Divider(thickness: 2),
-          SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text("COMMENTS", style: TextStyle(fontWeight: FontWeight.w800)), Text("Recent")],
-          ),
-          Spacer(),
-          Container(
-            color: AppColors.primaryColor,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Input Row
+                /// Post Author
                 Row(
                   children: [
-                    // Text input
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                decoration: const InputDecoration(
-                                  hintText: 'Type your comment here...',
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                            const Icon(Icons.add, color: Colors.grey),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Send Button
-                    Container(
-                      height: 40,
-                      width: 40,
-                      decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red),
-                      child: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
+                    CircleAvatar(backgroundImage: NetworkImage(post.postedBy.imageUrl), radius: 25),
+                    const SizedBox(width: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(post.postedBy.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                        Text(post.postedAt, style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                      ],
                     ),
                   ],
                 ),
+                const SizedBox(height: 10),
+
+                /// Post Content
+                Text(post.caption ?? '', style: const TextStyle(fontSize: 16, height: 1.5)),
+                const SizedBox(height: 16),
+
+                /// Post Media
+                if (post.attachment?.isNotEmpty == true)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.network(
+                      post.attachment!.first,
+                      height: 200,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                const SizedBox(height: 12),
+
+                /// Reactions Row
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    PostAction(svgIcon: Assets.commentIconSvg, count: '58'),
+                    PostAction(svgIcon: Assets.shareIconSvg, count: '21'),
+                  ],
+                ),
+                const SizedBox(height: 20),
+
+                /// Comment Section Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: const [
+                    Text("COMMENTS (45)", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    Row(children: [Text("Recent", style: TextStyle(color: Colors.grey)), Icon(Icons.arrow_drop_down)]),
+                  ],
+                ),
+                const SizedBox(height: 10),
+
+                /// Comment List
+                BlocBuilder<FetchPostCommentsCubit, FetchPostCommentsState>(
+                  builder: (context, state) {
+                    return state.map(
+                      initial: (_) => const SizedBox.shrink(),
+                      loading: (_) => const Center(child: CircularProgressIndicator()),
+                      loaded: (data) {
+                        if (data.comments.isEmpty) {
+                          return const Padding(
+                            padding: EdgeInsets.all(16.0),
+                            child: Text("No comments yet. Be the first to comment!"),
+                          );
+                        }
+                        return ListView.separated(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: data.comments.length,
+                          separatorBuilder: (_, __) => const Divider(height: 25),
+                          itemBuilder: (context, index) {
+                            final comment = data.comments[index];
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CircleAvatar(backgroundImage: NetworkImage(comment.userProfileUrl ?? ""), radius: 18),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(comment.userName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                      Text(comment.text),
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          Text("2m", style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                                          const SizedBox(width: 10),
+                                          const Icon(Icons.favorite, size: 14, color: Colors.red),
+                                          const SizedBox(width: 4),
+                                          Text("24", style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                                          const SizedBox(width: 10),
+                                          const Icon(Icons.reply, size: 14, color: Colors.blue),
+                                          const SizedBox(width: 4),
+                                          Text("2", style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Icon(Icons.more_vert, size: 18, color: Colors.grey[600]),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                      error: (_) => const Center(child: Text("Failed to load comments")),
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
               ],
+            ),
+          ),
+
+          /// Fixed Comment Input
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              color: Colors.white,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
+                      child: TextField(
+                        controller: commentController,
+                        decoration: const InputDecoration(
+                          hintText: 'Type your comment here...',
+                          border: InputBorder.none,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  GestureDetector(
+                    onTap: () {
+                      final comment = commentController.text.trim();
+                      if (comment.isEmpty) return;
+
+                      FeedRepository().addCommentToPost(postId: post.id, commentText: comment).then((success) {
+                        if (success) {
+                          commentController.clear();
+                          context.read<FetchPostCommentsCubit>().fetchComments(post.id);
+                        }
+                      });
+                    },
+                    child: Container(
+                      height: 45,
+                      width: 45,
+                      decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle,
+                    ),
+                      child: const Icon(Icons.send, color: Colors.white, size: 22),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

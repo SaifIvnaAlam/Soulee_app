@@ -1,7 +1,7 @@
 // Your imports stay the same
 import 'package:flutter/material.dart';
 import 'package:soulee/src/features/HomePage/voiceover_page.dart';
-import 'create_post_page.dart';
+import '../feed/presentation/create_post_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

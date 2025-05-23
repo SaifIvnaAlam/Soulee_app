@@ -26,6 +26,7 @@ class AuthRepository implements IAuthRepository {
       final uid = firebaseUser.uid;
 
       final user = Userx(
+        imageUrl: firebaseUser.photoURL ?? "",
         uuid: uid,
         name: name,
         email: email,
@@ -80,6 +81,37 @@ Future<User> signin({required String email, required String password}) async {
     } catch (e) {
       log('Forgot password failed: $e');
       return false;
+    }
+  }
+
+
+  Future<Userx?> getCurrentUserData() async {
+    try {
+      final firebaseUser = _auth.currentUser;
+
+      if (firebaseUser == null) {
+        log('No user is currently signed in.');
+        return null;
+      }
+
+      final userDoc = await FirebaseHelper.users.doc(firebaseUser.uid).get();
+
+      if (!userDoc.exists) {
+        log('User document does not exist in Firestore.');
+        return null;
+      }
+
+      final data = userDoc.data();
+      if (data == null || data is! Map<String, dynamic>) {
+        log('Invalid user data format.');
+        return null;
+      }
+
+      final userx = Userx.fromMap(data);
+      return userx;
+    } catch (e) {
+      log('Failed to fetch current user data: $e');
+      return null;
     }
   }
 }

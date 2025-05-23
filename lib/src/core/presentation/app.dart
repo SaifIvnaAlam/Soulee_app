@@ -6,8 +6,10 @@ import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
-import 'package:soulee/src/features/feed/application/cubit/fetch_post_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 
 class App extends StatelessWidget {
@@ -21,6 +23,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => SignInCubit(AuthRepository())),
         BlocProvider(create: (context) => RestPasswordCubit(AuthRepository())),
         BlocProvider(create: (context) => FetchPostCubit(FeedRepository())),
+        BlocProvider(create: (context) => FetchPostCommentsCubit()),
+        BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
