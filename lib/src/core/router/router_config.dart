@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/ChatPage/chat_page.dart';
 import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
-import 'package:soulee/src/features/auth/presentation/splash_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 import 'package:soulee/src/features/LogInPage/get_started.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
@@ -111,6 +111,14 @@ final router = GoRouter(
         return SelectAccountTypePage();
       },
     ),
+    GoRoute(
+      name: ProfilePage.route,
+      path: '/${ProfilePage.route}',
+      builder: (context, state) {
+        return ProfilePage();
+      },
+    ),
+    
 
   ],
 );
