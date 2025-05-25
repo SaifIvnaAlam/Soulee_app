@@ -22,36 +22,52 @@ final router = GoRouter(
   initialLocation: '/',
 
   routes: [
-    //onbording  
+    //onbording
     GoRoute(
       name: OnBoardingPage.route,
       path: '/${OnBoardingPage.route}',
       builder: (context, state) => OnBoardingPage(),
     ),
     // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
-    GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
+    GoRoute(
+      name: GetStarted.route,
+      path: '/',
+      builder: (context, state) => GetStarted(),
+    ),
     //auth
-    GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
+    GoRoute(
+      name: SigninPage.route,
+      path: '/${SigninPage.route}',
+      builder: (context, state) => SigninPage(),
+    ),
     GoRoute(
       name: SignUpPage.route,
       path: '/${SignUpPage.route}',
       builder: (context, state) {
-        return SignUpPage();
+        return SignUpPage(accountType: state.extra.toString());
       },
     ),
     GoRoute(
       name: CreateProfilePage.route,
       path: '/${CreateProfilePage.route}',
       builder: (context, state) {
-        final record = state.extra as ({String name, String email, String phoneNumber, String dob});
+        final record =
+            state.extra
+                as ({
+                  String name,
+                  String email,
+                  String phoneNumber,
+                  String dob,
+                  String gender,
+                });
 
         return CreateProfilePage(
           name: record.name,
           email: record.email,
           phoneNumber: record.phoneNumber,
           dob: record.dob,
+          gender: record.gender,
         );
-  
       },
     ),
     GoRoute(
@@ -81,16 +97,28 @@ final router = GoRouter(
       builder: (context, state) {
         return AccountTypePage();
       },
-    ), 
-    GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
+    ),
+    GoRoute(
+      name: FeedPage.route,
+      path: '/${FeedPage.route}',
+      builder: (context, state) => FeedPage(),
+    ),
     //wrappers
     GoRoute(
       name: NavWrapperPage.route,
       path: '/${NavWrapperPage.route}',
       builder: (context, state) => NavWrapperPage(),
     ),
-    GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
-    GoRoute(name: ChatListPage.route, path: '/${ChatListPage.route}', builder: (context, state) => ChatListPage()),
+    GoRoute(
+      name: ChatroomView.route,
+      path: '/${ChatroomView.route}',
+      builder: (context, state) => ChatroomView(),
+    ),
+    GoRoute(
+      name: ChatListPage.route,
+      path: '/${ChatListPage.route}',
+      builder: (context, state) => ChatListPage(),
+    ),
     GoRoute(
       name: CreatePostPage.route,
       path: '/${CreatePostPage.route}',

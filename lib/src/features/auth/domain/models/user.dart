@@ -1,10 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
+
 class Userx {
   final String uuid;
   final String name;
   final String email;
   final String dob;
+  final String gender;
   final UserType userType;
   final String deviceId;
   final bool isVerifed;
@@ -13,11 +15,12 @@ class Userx {
   final String? phoneNumber;
 
   Userx({
-    this.phoneNumber, 
+    this.phoneNumber,
     required this.uuid,
     required this.name,
     required this.email,
     required this.dob,
+    this.gender = '',
     required this.userType,
     required this.deviceId,
     required this.isVerifed,
@@ -32,11 +35,12 @@ class Userx {
       'name': name,
       'email': email,
       'dob': dob,
+      'gender': gender,
       'userType': userType.name,
       'deviceId': deviceId,
       'isVerifed': isVerifed,
       'isProfileCompleted': isProfileCompleted,
-      'imageUrl': imageUrl
+      'imageUrl': imageUrl,
     };
   }
 
@@ -51,6 +55,7 @@ class Userx {
       name: map['name'],
       email: map['email'],
       dob: map['dob'],
+      gender: map['gender'],
       userType: UserType.values.firstWhere(
         (e) => e.name == map['userType'],
         orElse: () => UserType.individual, // default fallback

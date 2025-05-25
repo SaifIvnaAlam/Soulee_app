@@ -3,10 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
-
+import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
-import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
-import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 
 
 class GetStarted extends StatelessWidget {
@@ -125,7 +123,7 @@ static String route = 'get_started_page';
                             const SizedBox(height: 15),
                             GestureDetector(
                               onTap: () {
-                                context.pushNamed(SignUpPage.route);
+                                context.pushNamed(AccountTypePage.route);
                               },
                               child: const Text(
                                 'Create an account',

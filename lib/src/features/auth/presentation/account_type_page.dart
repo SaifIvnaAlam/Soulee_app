@@ -6,7 +6,7 @@ class AccountTypePage extends StatelessWidget {
   AccountTypePage({super.key});
 
   static const route = 'account_type_page';
-  List<String> types = ['Individual', 'Business'];
+  List<String> types = ['Individual', 'Business', 'Content Creator', 'Professional'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,7 +27,7 @@ class AccountTypePage extends StatelessWidget {
                       padding: const EdgeInsets.all(8.0),
                       child: GestureDetector(
                         onTap: () {
-                          context.pushNamed(SignUpPage.route);
+                          context.pushNamed(SignUpPage.route,extra: types[index]);
                         },
                         child: Container(
                           decoration: BoxDecoration(
