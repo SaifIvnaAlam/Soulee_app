@@ -105,6 +105,17 @@ class _SignUpPageState extends State<SignUpPage> {
                       //   hintText: 'Select Gender',
                       //   keyboardType: TextInputType.emailAddress,
                       // ),
+                      Text(
+                        'Gender',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontFamily: 'Poppins',
+                          fontWeight: FontWeight.w500,
+                          height: 1.60,
+                          letterSpacing: -0.24,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
                       DropdownButtonFormField(
                         value: _selectedGender,
                         hint: Text('Select Gender'),

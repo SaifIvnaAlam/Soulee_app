@@ -21,6 +21,7 @@ class SignUpCubit extends Cubit<SignUpState> {
     required String name,
     String? phoneNumber,
     File? imageFile,
+    required String deviceId,
   }) async {
     emit(SignUpState.loading());
 
@@ -33,6 +34,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       userType: UserType.individual,
       phoneNumber: phoneNumber,
       imageFile: imageFile,
+      deviceId: deviceId,
     );
     if (result == true) {
       emit(SignUpState.sucess());

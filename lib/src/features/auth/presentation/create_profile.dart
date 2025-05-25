@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -57,6 +58,17 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
         _imageFile = File(pickedFile.path);
       });
     }
+  }
+
+  Future<String?> _getFirebaseDeviceToken() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    // Request permission for iOS
+    await messaging.requestPermission();
+
+    // Get the token
+    String? token = await messaging.getToken();
+    return token;
   }
 
   @override
@@ -186,7 +198,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
             ),
             // Spacer(),
             RoundedMaterialButton(
-              onTap: () {
+              onTap: () async {
                 final password = _setPasswordController.text.trim();
                 final confirmPassword = _rePasswordController.text.trim();
 
@@ -216,6 +228,9 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   );
                   return;
                 }
+
+                String deviceId = await _getFirebaseDeviceToken() ?? '';
+
                 context.read<SignUpCubit>().signUp(
                   email: widget.email,
                   password: password,
@@ -224,6 +239,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   name: widget.name,
                   phoneNumber: widget.phoneNumber,
                   imageFile: _imageFile,
+                  deviceId: deviceId,
                 );
               },
               text: "Sign up",

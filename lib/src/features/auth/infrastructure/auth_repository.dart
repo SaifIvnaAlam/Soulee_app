@@ -21,6 +21,7 @@ class AuthRepository implements IAuthRepository {
     required UserType userType,
     String? phoneNumber,
     File? imageFile,
+    required String deviceId,
   }) async {
     try {
       // Create user
@@ -49,7 +50,7 @@ class AuthRepository implements IAuthRepository {
         dob: dob,
         gender: gender,
         userType: userType,
-        deviceId: '',
+        deviceId: deviceId,
         isProfileCompleted: false,
         isVerifed: false,
         phoneNumber: phoneNumber,

@@ -13,6 +13,7 @@ abstract class IAuthRepository {
     required UserType userType,
     String? phoneNumber,
     File? imageFile,
+    required String deviceId,
   });
   Future<User> signin({required String email, required String password});
   Future<bool> forgotPassword(String email);
