@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
@@ -88,11 +89,35 @@ class AuthRepository implements IAuthRepository {
         );
       }
 
+      checkAndUpdateDeviceId(user.uid);
+
       return user;
     } on FirebaseAuthException catch (e) {
       throw Exception(e.message);
     } catch (e) {
       throw Exception('Signin failed: $e');
+    }
+  }
+
+  Future<void> checkAndUpdateDeviceId(String userId) async {
+    final doc = await FirebaseHelper.users.doc(userId).get();
+
+    final storedDeviceId =
+        (doc.data() as Map<String, dynamic>?)?['deviceId'] as String? ?? '';
+
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    await messaging.requestPermission();
+
+    String? currentDeviceId = await messaging.getToken();
+
+    if (currentDeviceId == null) {
+      return;
+    }
+
+    if (currentDeviceId != storedDeviceId) {
+      await FirebaseHelper.users.doc(userId).update({
+        'deviceId': currentDeviceId,
+      });
     }
   }
 
