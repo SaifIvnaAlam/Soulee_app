@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/Profile/privacy_setting_page.dart';
 import 'package:soulee/src/features/Profile/profile_page.dart';
 import 'package:soulee/src/features/Profile/setting_page.dart';
 import 'package:soulee/src/features/Profile/support_page.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -74,7 +77,21 @@ class MenuPage extends StatelessWidget {
                 _menuTile(Icons.settings, 'Settings'),
                 _menuTile(Icons.lock, 'Privacy'),
                 _menuTile(Icons.support_agent, 'Support'),
-                _menuTile(Icons.logout, 'Log Out', isLogout: true),
+                // _menuTile(Icons.logout, 'Log Out', isLogout: true),
+
+                
+                SizedBox(
+                  width: double.infinity,
+                  height:56,
+                  child: ElevatedButton(
+                    onPressed: (){
+                      AuthRepository().signOut();
+                      context.go('/');
+                    
+                    }, 
+                    child: Text('Logout'),
+                  ),
+                ),
               ],
             ),
           ),
