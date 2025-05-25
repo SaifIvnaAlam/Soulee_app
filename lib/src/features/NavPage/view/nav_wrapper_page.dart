@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/features/ChatPage/chat_page.dart';
+import 'package:soulee/src/features/Chat/chat_page.dart';
 
-import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
+import 'package:soulee/src/features/Chat/chat_room/view/chat_room_view.dart';
 import 'package:soulee/src/features/HomePage/reel_video_page.dart';
 import 'package:soulee/src/features/HomePage/search_page.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
@@ -63,13 +63,13 @@ class NavWrapperPage extends GetView<NavPageController> {
         actions: [
           IconButton(
             onPressed: () {
-              Get.to(SearchPage());
+              context.pushNamed(SearchPage.route);
             },
             icon: Icon(Icons.search, size: 30),
           ),
           IconButton(
             onPressed: () {
-              context.pushNamed(ChatListPage.route);
+              // context.pushNamed(ChatPage.route);
             },
             icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30),
           ),
@@ -160,88 +160,6 @@ class NavWrapperPage extends GetView<NavPageController> {
           Expanded(child: Obx(() => pageList[navPageController.pageIndex.value])),
         ],
       ),
-
-      // body: Center(child: Text('Main Bottom Nav Screen'),),
-      // bottomNavigationBar: Obx(
-      //       () => BottomNavigationBar(
-      //     type: BottomNavigationBarType.fixed,
-      //
-      //     backgroundColor: Colors.white,
-      //
-      //     // sele
-      //     // selectedLabelStyle: GoogleFonts.roboto(fontSize: 12,fontWeight: FontWeight.w700,color: Colors.white),
-      //     currentIndex: navPageController.pageIndex.value,
-      //     onTap: (index) {
-      //       navPageController.pageIndex.value = index;
-      //       // _selectedIndex = index;
-      //       // if (mounted) {
-      //       //   setState(() {});
-      //       // }
-      //     },
-      //     selectedItemColor: Color(0xff82B641),
-      //     unselectedItemColor: Color(0xff718096),
-      //     showSelectedLabels: true,
-      //     showUnselectedLabels: true,
-      //     items: [
-      //       // BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Add Task'),
-      //       BottomNavigationBarItem(
-      //         activeIcon: Image.asset(
-      //           selectedItem[0],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         icon: Image.asset(
-      //           unselectedItem[0],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         label: 'Home',
-      //       ),
-      //
-      //       BottomNavigationBarItem(
-      //         activeIcon: Image.asset(
-      //           selectedItem[1],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         icon: Image.asset(
-      //           unselectedItem[1],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         label: 'Gallery',
-      //       ),
-      //
-      //       BottomNavigationBarItem(
-      //         activeIcon: Image.asset(
-      //           selectedItem[2],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         icon: Image.asset(
-      //           unselectedItem[2],
-      //           height: 24,
-      //           width: 24,
-      //         ), //favorite_unselected
-      //         label: 'Notifications',
-      //       ),
-      //
-      //       BottomNavigationBarItem(
-      //         activeIcon: Image.asset(
-      //           selectedItem[3],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         icon: Image.asset(
-      //           unselectedItem[3],
-      //           height: 24,
-      //           width: 24,
-      //         ),
-      //         label: 'Settings',
-      //       ),
-      //     ],
-      //   ),
-      // ),
     );
   }
 }

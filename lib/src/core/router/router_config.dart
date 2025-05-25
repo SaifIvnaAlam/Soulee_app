@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/features/ChatPage/chat_page.dart';
-import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
+import 'package:soulee/src/features/Chat/chat_page.dart';
+import 'package:soulee/src/features/Chat/chat_room/view/chat_room_view.dart';
+import 'package:soulee/src/features/HomePage/search_page.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_page.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
@@ -29,17 +30,9 @@ final router = GoRouter(
       builder: (context, state) => OnBoardingPage(),
     ),
     // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
-    GoRoute(
-      name: GetStarted.route,
-      path: '/',
-      builder: (context, state) => GetStarted(),
-    ),
+    GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
     //auth
-    GoRoute(
-      name: SigninPage.route,
-      path: '/${SigninPage.route}',
-      builder: (context, state) => SigninPage(),
-    ),
+    GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
     GoRoute(
       name: SignUpPage.route,
       path: '/${SignUpPage.route}',
@@ -51,15 +44,7 @@ final router = GoRouter(
       name: CreateProfilePage.route,
       path: '/${CreateProfilePage.route}',
       builder: (context, state) {
-        final record =
-            state.extra
-                as ({
-                  String name,
-                  String email,
-                  String phoneNumber,
-                  String dob,
-                  String gender,
-                });
+        final record = state.extra as ({String name, String email, String phoneNumber, String dob, String gender});
 
         return CreateProfilePage(
           name: record.name,
@@ -98,26 +83,27 @@ final router = GoRouter(
         return AccountTypePage();
       },
     ),
-    GoRoute(
-      name: FeedPage.route,
-      path: '/${FeedPage.route}',
-      builder: (context, state) => FeedPage(),
-    ),
+    GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
     //wrappers
     GoRoute(
       name: NavWrapperPage.route,
       path: '/${NavWrapperPage.route}',
       builder: (context, state) => NavWrapperPage(),
     ),
+    // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
+    // GoRoute(
+    //   name: ChatListPage.route,
+    //   path: '/${ChatListPage.route}',
+    //   builder: (context, state) => ChatListPage(),),
+    // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
     GoRoute(
-      name: ChatroomView.route,
-      path: '/${ChatroomView.route}',
-      builder: (context, state) => ChatroomView(),
-    ),
-    GoRoute(
-      name: ChatListPage.route,
-      path: '/${ChatListPage.route}',
-      builder: (context, state) => ChatListPage(),
+      name: ChatPage.route,
+      path: '/${ChatPage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({String name, String id, String imageUrl});
+
+        return ChatPage(id: record.id, imageUrl: record.imageUrl, name: record.name);
+      },
     ),
     GoRoute(
       name: CreatePostPage.route,
@@ -146,7 +132,12 @@ final router = GoRouter(
         return ProfilePage();
       },
     ),
-    
-
+    GoRoute(
+      name: SearchPage.route,
+      path: '/${SearchPage.route}',
+      builder: (context, state) {
+        return SearchPage();
+      },
+    ),
   ],
 );

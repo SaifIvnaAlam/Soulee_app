@@ -1,5 +1,4 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
 
 class Userx {
   final String uuid;
@@ -55,10 +54,10 @@ class Userx {
       name: map['name'],
       email: map['email'],
       dob: map['dob'],
-      gender: map['gender'],
+      gender: map['gender'] ?? 'Male',
       userType: UserType.values.firstWhere(
         (e) => e.name == map['userType'],
-        orElse: () => UserType.individual, // default fallback
+        orElse: () => UserType.individual, 
       ),
     );
   }
