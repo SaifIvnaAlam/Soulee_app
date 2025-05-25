@@ -146,4 +146,22 @@ class AuthRepository implements IAuthRepository {
       return false;
     }
   }
+  
+  @override
+  Future<bool> isSignedin()async {
+    try{
+    final user = _auth.currentUser;
+      if (user != null) {
+        log('User signed in: ${user.email}');
+        return true;
+      } else {
+        log('User NOT signed in');
+        return false;
+      }
+
+    } catch (e) {
+      log(e.toString());
+      return false;
+    }
+  }
 }
