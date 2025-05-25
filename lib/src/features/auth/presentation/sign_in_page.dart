@@ -77,8 +77,7 @@ class SigninPage extends StatelessWidget {
             child: TextField(
               controller: emailController,
               decoration: InputDecoration(
-                hintText: 'Enter your password',
-
+                hintText: 'Enter your E-Mail',
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 border: InputBorder.none,
               ),

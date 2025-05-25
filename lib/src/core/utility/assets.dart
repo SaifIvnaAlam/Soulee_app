@@ -5,4 +5,5 @@ class Assets {
   static const String shareIconSvg = "assets/svg/share.svg";
   static const String flowerIconSvg = "assets/svg/flower.svg";
   static const String emailVerificationSvg = "assets/svg/email_verification.svg";
+  static const String arrowBackLeftSvg = "assets/svg/arrow_left.svg";
 }

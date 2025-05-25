@@ -6,7 +6,7 @@ class AccountTypePage extends StatelessWidget {
   AccountTypePage({super.key});
 
   static const route = 'account_type_page';
-  List<String> types = ['Individual'];
+  List<String> types = ['Individual', 'Business'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(

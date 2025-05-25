@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
@@ -14,10 +16,12 @@ class SignUpCubit extends Cubit<SignUpState> {
   Future<void> signUp({
     required String email,
     required String password,
-    required DateTime dob,
+    required String dob,
     required String name,
+    String? phoneNumber,
+    File? imageFile,
   }) async {
-    emit(SignUpState.sucess());
+    emit(SignUpState.loading());
 
     bool result = await _authRepository.signUp(
       dob: dob,
@@ -25,6 +29,9 @@ class SignUpCubit extends Cubit<SignUpState> {
       password: password,
       name: name,
       userType: UserType.individual,
+      phoneNumber: phoneNumber,
+      imageFile: imageFile,
+
     );
     if (result == true) {
       emit(SignUpState.sucess());

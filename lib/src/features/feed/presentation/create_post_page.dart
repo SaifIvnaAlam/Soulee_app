@@ -5,9 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
-import 'package:soulee/src/features/feed/presentation/feed_page.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatePostPage extends StatefulWidget {
@@ -106,7 +106,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               );
             },
             success: (_) {
-              context.pushReplacementNamed(FeedPage.route);
+              context.pushReplacementNamed(NavWrapperPage.route);
               context.read<FetchPostCubit>().fetchPost();
             },
             error: (_) {},

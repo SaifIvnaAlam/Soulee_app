@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 
 
 class PostDetailsPage extends StatelessWidget {
@@ -45,7 +46,10 @@ Widget build(BuildContext context) {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(post.postedBy.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(post.postedAt, style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+                        Text(
+                          Helpers.getTimeAgo(post.postedAt),
+                          style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                        ),
                       ],
                     ),
                   ],

@@ -1,44 +1,57 @@
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/auth/presentation/components/flower_button.dart';
+import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 
-class PostAction extends StatelessWidget {
-  final String svgIcon;
-  final String count;
-  final Color iconColor;
-  final double iconSize;
+class PostActions extends StatefulWidget {
+  PostActions({super.key, required this.post});
 
-  const PostAction({
-    super.key,
-    required this.svgIcon,
-    required this.count,
-    this.iconColor = Colors.grey,
-    this.iconSize = 20,
-  });
+  Post post;
+
+  @override
+  State<PostActions> createState() => _PostActionsState();
+}
+
+class _PostActionsState extends State<PostActions> {
+  String? myReaction;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey, width: 2),
-      ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: count.isNotEmpty ? 20 : 10, vertical: 5),
-        child: Row(
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
           children: [
-            SvgPicture.asset(
-              svgIcon,
-              width: iconSize,
-              height: iconSize,
-              colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-              fit: BoxFit.contain,
-              placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
+            ReactButton(
+              currentReaction: myReaction,
+              onReact: (reaction) {
+                setState(() {
+                  setState(() => myReaction = reaction);
+                });
+                // Save to backend (e.g., add to post.flowers)
+              },
             ),
-            const SizedBox(width: 6),
-            if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
+
+            SizedBox(width: 10),
+            PostAction(svgIcon: Assets.commentIconSvg, count: "1"),
           ],
         ),
-      ),
+        Row(
+          children: [
+            PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
+            SizedBox(width: 10),
+            GestureDetector(
+              onTap: () {
+                Helpers.sharePost(widget.post);
+              },
+              child: PostAction(svgIcon: Assets.shareIconSvg, count: "1"),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

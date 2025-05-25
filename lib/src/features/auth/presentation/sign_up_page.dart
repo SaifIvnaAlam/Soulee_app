@@ -1,11 +1,15 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
+import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'sign_in_page.dart';
 
@@ -22,10 +26,9 @@ class _SignUpPageState extends State<SignUpPage> {
   final _nameController = TextEditingController();
 
   final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
 
-  final _passwordController = TextEditingController();
 
-  final _confirmPasswordController = TextEditingController();
 
   DateTime? selectedDate;
 
@@ -45,189 +48,135 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    bool obscurePassword = true;
-    bool obscureConfirmPassword = true;
-    return BlocListener<SignUpCubit, SignUpState>(
-      listener: (context, state) {
-        state.map(
-          intial: (_) {},
-          loading: (_) {
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder: (_) => const Center(child: CircularProgressIndicator()),
-            );
-          },
-          sucess: (_) {
-       
-          
-context.pushReplacementNamed(EmailVerificationPage.route);
-            
-          },
-          error: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text("Something went wrong"), backgroundColor: Colors.red));
-          },
-        );
-      },
-      child: Scaffold(
-        backgroundColor: Colors.white,
+  
+    return PrimaryScaffold(
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Stack(
-              children: [
-                // BlocBuilder<SignUpCubit, SignUpState>(
-                //   builder: (context, state) {
-                //     return state.map(
-                //       intial: (_) => const SizedBox.shrink(), // Nothing on initial
-                //       loading: (_) => const Center(child: CircularProgressIndicator()),
-                //       sucess: (_) {
-                //         WidgetsBinding.instance.addPostFrameCallback((_) {
-                //           Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HomePage()));
-                //         });
-                //         return const Center(child: Text("Signup successful!"));
-                //       },
-                //       error: (_) => const Center(child: Text("Something went wrong")),
-                //     );
-                //   },
-                // ),
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildBackButton(context),
-                      const SizedBox(height: 32),
-                      _buildTitle(),
-                      const SizedBox(height: 32),
-                      _buildTextField(
-                        controller: _nameController,
-                        label: 'Full Name',
-                        hintText: 'Enter your full name',
-                      ),
-                      const SizedBox(height: 16),
-                      _buildTextField(
-                        controller: _emailController,
-                        label: 'Email',
-                        hintText: 'Enter your email',
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'Date of birth',
-                        style: TextStyle(
-                          color: Color(0xFF6C7278),
-                          fontSize: 12,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      InkWell(
-                        onTap: () => _selectDate(context),
-                        child: Container(
-                          height: 46,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFEDF1F3)),
-                            boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
-                          ),
-                          child: Row(
-                            children: [
-                              Text(
-                                selectedDate != null
-                                    ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
-                                    : 'Select your birth date',
-
-                                style: TextStyle(
-                                  color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
-                                  fontSize: 14,
-                                  fontFamily: 'Poppins',
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                              const Spacer(),
-                              const Icon(Icons.calendar_today_outlined, color: Color(0xFF6C7278), size: 16),
-                            ],
-                          ),
-                        ),
-                      ),
-                      // _buildDatePicker(context, selectedDate),
-                      const SizedBox(height: 16),
-                      _buildTextField(
-                        controller: _passwordController,
-                        label: 'Set Password',
-                        hintText: 'Enter your password',
-                        obscureText: obscurePassword,
-                        suffixIcon: _buildVisibilityToggle(obscurePassword, false),
-                      ),
-                      const SizedBox(height: 16),
-                      _buildTextField(
-                        controller: _confirmPasswordController,
-                        label: 'Re-Password',
-                        hintText: 'Re-enter your password',
-                        obscureText: obscureConfirmPassword,
-                        suffixIcon: _buildVisibilityToggle(obscureConfirmPassword, true),
-                      ),
-                      const SizedBox(height: 32),
-                      RoundedMaterialButton(
-                        text: "Sign up",   
-                        onTap: () {
-                          final email = _emailController.text.trim();
-                          final password = _passwordController.text;
-                          final confirmPassword = _confirmPasswordController.text;
-                          final name = _nameController.text;
-                          final dob = selectedDate;
-
-                          final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
-
-                          if (email.isEmpty ||
-                              password.isEmpty ||
-                              confirmPassword.isEmpty ||
-                              name.isEmpty ||
-                              dob == null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Please fill in all required fields.'),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          } else if (!emailRegex.hasMatch(email)) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Please enter a valid email address.'),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          } else if (password != confirmPassword) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Passwords do not match.'),
-                                behavior: SnackBarBehavior.floating,
-                              ),
-                            );
-                          } else {
-                            context.read<SignUpCubit>().signUp(
-                                                        email: email, password: password, dob: dob, name: name);
-                          }
-
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                      _buildLoginRedirect(context),
-                    ],
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      context.pop();
+                    },
+                    child: SvgPicture.asset(Assets.arrowBackLeftSvg, height: 25),
                   ),
-                ),
-              ],
+                  SizedBox(width: 15),
+                  Text("Create Profile", style: AppTextStyles.appBarTitle),
+                ],
+              ),
             ),
-          ),
+            SizedBox(height: 100),
+            Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 32),
+                  TopLabelTextField(controller: _nameController, label: 'Name', hintText: 'Enter your full name'),
+                  const SizedBox(height: 16),
+                  TopLabelTextField(
+                    controller: _emailController,
+                    label: 'Email',
+                    hintText: 'Enter your email',
+                    keyboardType: TextInputType.emailAddress,
+                  ),
+                  const SizedBox(height: 16),
+                  // TopLabelTextField(
+                  //   controller: _phoneController,
+                  //   label: 'Phone Number',
+                  //   hintText: '01711122233',
+                  //   keyboardType: TextInputType.emailAddress,
+                  // ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Date of birth',
+                    style: TextStyle(
+                      color: Color(0xFF6C7278),
+                      fontSize: 12,
+                      fontFamily: 'Poppins',
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                   
+                  const SizedBox(height: 16),
+                  InkWell(
+                    onTap: () => _selectDate(context),
+                    child: Container(
+                      height: 46,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFEDF1F3)),
+                        boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            selectedDate != null
+                                ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+                                : 'Select your birth date',
+
+                            style: TextStyle(
+                              color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
+                              fontSize: 14,
+                              fontFamily: 'Poppins',
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          const Spacer(),
+                          const Icon(Icons.calendar_today_outlined, color: Color(0xFF6C7278), size: 16),
+                        ],
+                      ),
+                    ),
+                  ),   
+                   
+                ],
+              ),
+            ),
+            Spacer(),
+            RoundedMaterialButton(
+              text: "Next",
+              onTap: () {
+                final email = _emailController.text.trim();
+                final phoneNo = _phoneController.text;
+                final name = _nameController.text;
+                final dob = selectedDate;
+
+                final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+
+                if (email.isEmpty || name.isEmpty || dob == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please fill in all required fields.'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                } else if (!emailRegex.hasMatch(email)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please enter a valid email address.'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );              
+                } else {
+                  context.pushNamed(
+                    CreateProfilePage.route,
+                    extra: (name: name, email: email, phoneNumber: phoneNo, dob: dob.toString()),
+                  );
+                }
+              },
+            ),
+            const SizedBox(height: 16),
+            _buildLoginRedirect(context),
+          ],
         ),
       ),
     );
+    
   }
 
   Widget _buildBackButton(BuildContext context) {
@@ -278,68 +227,6 @@ context.pushReplacementNamed(EmailVerificationPage.route);
     return IconButton(
       icon: Icon(obscure ? Icons.visibility_off : Icons.visibility, color: const Color(0xFF6C7278), size: 16),
       onPressed: () {},
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String label,
-    required String hintText,
-    bool obscureText = false,
-    TextInputType? keyboardType,
-    Widget? suffixIcon,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: Color(0xFF6C7278),
-            fontSize: 12,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w500,
-            height: 1.60,
-            letterSpacing: -0.24,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Container(
-          height: 46,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFEDF1F3)),
-            boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
-          ),
-          child: TextFormField(
-            controller: controller,
-            obscureText: obscureText,
-            keyboardType: keyboardType,
-            style: const TextStyle(
-              color: Color(0xFF1A1C1E),
-              fontSize: 14,
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
-              height: 1.40,
-              letterSpacing: -0.14,
-            ),
-            decoration: InputDecoration(
-              hintText: hintText,
-              hintStyle: const TextStyle(
-                color: Color(0xFF6C7278),
-                fontSize: 14,
-                fontFamily: 'Poppins',
-                fontWeight: FontWeight.w400,
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14),
-              border: InputBorder.none,
-              suffixIcon: suffixIcon,
-            ),
-            validator: (value) => value == null || value.isEmpty ? 'This field is required' : null,
-          ),
-        ),
-      ],
     );
   }
 

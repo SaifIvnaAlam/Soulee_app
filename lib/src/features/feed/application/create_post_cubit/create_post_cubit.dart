@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:bloc/bloc.dart';
@@ -23,7 +22,6 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         postedBy: postedby,
         attachments: attachments,
         caption: caption,
-        tags: ['Picture'],
       );
       if (create) {
         emit(CreatePostState.success());

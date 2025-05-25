@@ -2,8 +2,10 @@ import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/ChatPage/chat_page.dart';
 import 'package:soulee/src/features/ChatPage/chat_room/view/chat_room_view.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
+import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
+import 'package:soulee/src/features/auth/presentation/splash_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 import 'package:soulee/src/features/LogInPage/get_started.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
@@ -18,24 +20,15 @@ import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
-  // redirect: (context, state) {
-  //   final isFirstTime = HiveHelper.isFirstTimeUser;
-  //   final isGoingToOnboarding = state.matchedLocation == '/${OnBoardingPage.route}';
 
-  //   if (isFirstTime == true && !isGoingToOnboarding) {
-  //     return '/${OnBoardingPage.route}';
-  //   } else if (isFirstTime == false && isGoingToOnboarding) {
-  //     return '/';
-  //   }
-  //   return null;
-  // },
   routes: [
-    //onbording
+    //onbording  
     GoRoute(
       name: OnBoardingPage.route,
       path: '/${OnBoardingPage.route}',
       builder: (context, state) => OnBoardingPage(),
     ),
+    // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
     GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
     //auth
     GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
@@ -44,6 +37,21 @@ final router = GoRouter(
       path: '/${SignUpPage.route}',
       builder: (context, state) {
         return SignUpPage();
+      },
+    ),
+    GoRoute(
+      name: CreateProfilePage.route,
+      path: '/${CreateProfilePage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({String name, String email, String phoneNumber, String dob});
+
+        return CreateProfilePage(
+          name: record.name,
+          email: record.email,
+          phoneNumber: record.phoneNumber,
+          dob: record.dob,
+        );
+  
       },
     ),
     GoRoute(

@@ -16,4 +16,12 @@ class AppTextStyles {
     letterSpacing: 0.0,
     color: const Color(0xFF898989),
   );
+
+static final TextStyle appBarTitle = GoogleFonts.poppins(
+    fontWeight: FontWeight.w500,
+    fontSize: 20,
+    height: 26 / 18,
+    letterSpacing: 0.0,
+    color: Colors.black,
+  );
 }

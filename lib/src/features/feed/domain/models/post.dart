@@ -1,6 +1,7 @@
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 
 class Post {
+  final String? privacy;
   final String id;
   final PostedBy postedBy;
   final String postedAt;
@@ -11,6 +12,7 @@ class Post {
   final List<String> tags;
 
   Post({
+    this.privacy,
     required this.id,
     required this.postedBy,
     required this.postedAt,
@@ -23,6 +25,7 @@ class Post {
 
   factory Post.fromJson(Map<String, dynamic> json) {
     return Post(
+      privacy: json['privacy'],
       id: json['id'],
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
@@ -36,6 +39,7 @@ class Post {
 
   Map<String, dynamic> toJson() {
     return {
+      'privacy': privacy,
       'id': id,
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,
@@ -83,3 +87,7 @@ class PostedBy {
   int get hashCode => id.hashCode ^ name.hashCode ^ imageUrl.hashCode;
 }
 
+
+class Flowers{
+  
+}

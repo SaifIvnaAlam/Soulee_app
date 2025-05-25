@@ -112,4 +112,36 @@ class FeedRepository implements IFeedRepository {
       throw Exception('Failed to fetch comments: $e');
     }
   }
+
+  Future<bool> likePost(String postId) async {
+    try {
+      final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) return false;
+
+      final postRef = FirebaseHelper.posts.doc(postId);
+      final postSnapshot = await postRef.get();
+
+      if (!postSnapshot.exists) return false;
+
+      final data = postSnapshot.data() as Map<String, dynamic>;
+      final List<dynamic> currentLikes = data['flowers'] ?? [];
+
+      if (currentLikes.contains(currentUser.uuid)) {
+        // Unlike
+        await postRef.update({
+          'flowers': FieldValue.arrayRemove([currentUser.uuid]),
+        });
+      } else {
+        // Like
+        await postRef.update({
+          'flowers': FieldValue.arrayUnion([currentUser.uuid]),
+        });
+      }
+      return true;
+    } catch (e, stack) {
+      log('Error liking post: $e', stackTrace: stack);
+      return false;
+    }
+  }
+ 
 }

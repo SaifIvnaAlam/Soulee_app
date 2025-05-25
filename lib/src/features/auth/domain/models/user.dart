@@ -10,8 +10,10 @@ class Userx {
   final bool isVerifed;
   final bool isProfileCompleted;
   final String imageUrl;
+  final String? phoneNumber;
 
   Userx({
+    this.phoneNumber, 
     required this.uuid,
     required this.name,
     required this.email,
@@ -25,6 +27,7 @@ class Userx {
 
   Map<String, dynamic> toMap() {
     return {
+      'phoneNumber': phoneNumber,
       'uuid': uuid,
       'name': name,
       'email': email,
@@ -39,6 +42,7 @@ class Userx {
 
   factory Userx.fromMap(Map<String, dynamic> map) {
     return Userx(
+      phoneNumber: map['phoneNumber'],
       imageUrl: map["imageUrl"],
       isVerifed: map['isVerifed'],
       isProfileCompleted: map['isProfileCompleted'],

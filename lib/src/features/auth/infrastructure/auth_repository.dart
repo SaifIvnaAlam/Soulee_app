@@ -1,6 +1,8 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -13,11 +15,14 @@ class AuthRepository implements IAuthRepository {
   Future<bool> signUp({
     required String email,
     required String password,
-    required DateTime dob,
+    required String dob,
     required String name,
-    required UserType userType
+    required UserType userType,
+    String? phoneNumber,
+    File? imageFile,
   }) async {
     try {
+      // Create user
       UserCredential userCredential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
 
       final firebaseUser = userCredential.user;
@@ -25,19 +30,26 @@ class AuthRepository implements IAuthRepository {
 
       final uid = firebaseUser.uid;
 
+      String imageUrl = "";
+      if (imageFile != null) {
+        final storageRef = FirebaseStorage.instance.ref().child('profile_images/$uid.jpg');
+        await storageRef.putFile(imageFile);
+        imageUrl = await storageRef.getDownloadURL();
+      }
+
       final user = Userx(
-        imageUrl: firebaseUser.photoURL ?? "",
+        imageUrl: imageUrl,
         uuid: uid,
         name: name,
         email: email,
-        dob: dob.toIso8601String(),
+        dob: dob,
         userType: userType,
         deviceId: '',
         isProfileCompleted: false,
         isVerifed: false,
+        phoneNumber: phoneNumber,
       );
-      await FirebaseHelper.users.doc(uid).set({...user.toMap()});
-
+      await FirebaseHelper.users.doc(uid).set(user.toMap());
       return true;
     } catch (e) {
       log('Signup failed: $e');
@@ -45,14 +57,23 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-@override
-Future<User> signin({required String email, required String password}) async {
+
+  @override
+  Future<User> signin({required String email, required String password}) async {
     try {
       final credential = await _auth.signInWithEmailAndPassword(email: email, password: password);
       final user = credential.user;
 
       if (user == null) {
         throw FirebaseAuthException(code: 'USER_NULL', message: 'No user found in credential.');
+      }
+
+      if (!user.emailVerified) {
+        await _auth.signOut();
+        throw FirebaseAuthException(
+          code: 'EMAIL_NOT_VERIFIED',
+          message: 'Email is not verified. Please verify your email before signing in.',
+        );
       }
 
       return user;
@@ -112,6 +133,17 @@ Future<User> signin({required String email, required String password}) async {
     } catch (e) {
       log('Failed to fetch current user data: $e');
       return null;
+    }
+  }
+  @override
+  Future<bool> signOut() async {
+    try {
+      await _auth.signOut();
+      log('User signed out successfully.');
+      return true;
+    } catch (e) {
+      log('Sign out failed: $e');
+      return false;
     }
   }
 }
