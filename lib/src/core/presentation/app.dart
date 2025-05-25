@@ -23,7 +23,7 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         //auth
-        BlocProvider(create: (context) => AuthStatusCubit()),
+        BlocProvider(create: (context) => AuthStatusCubit(AuthRepository())),
         BlocProvider(create: (context) => SignUpCubit(AuthRepository())),
         BlocProvider(create: (context) => SignInCubit(AuthRepository())),
         BlocProvider(create: (context) => RestPasswordCubit(AuthRepository())),

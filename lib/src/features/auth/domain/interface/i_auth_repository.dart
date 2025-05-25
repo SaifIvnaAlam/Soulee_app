@@ -16,4 +16,5 @@ Future<bool> signUp({
   Future<User> signin({required String email, required String password});
   Future<bool> forgotPassword(String email);
   Future<bool> signOut();
+  Future<bool> isSignedin();
 }

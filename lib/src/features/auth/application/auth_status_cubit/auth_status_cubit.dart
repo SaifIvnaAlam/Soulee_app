@@ -1,29 +1,30 @@
 import 'package:bloc/bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
 
 part 'auth_status_state.dart';
 part 'auth_status_cubit.freezed.dart';
 
 class AuthStatusCubit extends Cubit<AuthStatusState> {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  AuthStatusCubit() : super(AuthStatusState.authenticated()) {
+  AuthStatusCubit(this._authRepository) : super(AuthStatusState.authenticated()) {
     checkAuthStatus();
   }
 
+  final IAuthRepository _authRepository;
+
  Future<void>  checkAuthStatus()async {
-    final user = _auth.currentUser;
+      final success = await _authRepository.isSignedin();
 
-    if (user != null) {
-      emit(AuthStatusState.authenticated());
-      
-    } else {
-      emit(AuthStatusState.unauthenticated());
-    }
+      if (success) {
+        emit(AuthStatusState.authenticated());
+      } else {
+        emit(AuthStatusState.unauthenticated());
+      }
   }
 
-  void logout() async {
-    await _auth.signOut();
-    emit(AuthStatusState.unauthenticated());
-  }
+  // void logout() async {
+  //   await _auth.signOut();
+  //   emit(AuthStatusState.unauthenticated());
+  // }
 }
