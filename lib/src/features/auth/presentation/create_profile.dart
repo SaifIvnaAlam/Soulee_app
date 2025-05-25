@@ -19,17 +19,27 @@ class CreateProfilePage extends StatefulWidget {
   String email;
   String phoneNumber;
   String dob;
+  String gender;
 
-  CreateProfilePage({super.key, required this.dob, required this.email, required this.name, required this.phoneNumber});
+  CreateProfilePage({
+    super.key,
+    required this.dob,
+    required this.email,
+    required this.name,
+    required this.phoneNumber,
+    required this.gender,
+  });
 
   @override
   State<CreateProfilePage> createState() => _CreateProfilePageState();
 }
 
 class _CreateProfilePageState extends State<CreateProfilePage> {
+  final _formKey = GlobalKey<FormState>();
   final TextEditingController _homeController = TextEditingController();
 
-  final TextEditingController _currentAddressController = TextEditingController();
+  final TextEditingController _currentAddressController =
+      TextEditingController();
 
   final TextEditingController _setPasswordController = TextEditingController();
 
@@ -66,9 +76,12 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
             context.pushReplacementNamed(EmailVerificationPage.route);
           },
           error: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text("Something went wrong"), backgroundColor: Colors.red));
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text("Something went wrong"),
+                backgroundColor: Colors.red,
+              ),
+            );
           },
         );
       },
@@ -83,7 +96,10 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     onTap: () {
                       context.pop();
                     },
-                    child: SvgPicture.asset(Assets.arrowBackLeftSvg, height: 25),
+                    child: SvgPicture.asset(
+                      Assets.arrowBackLeftSvg,
+                      height: 25,
+                    ),
                   ),
                   SizedBox(width: 15),
                   Text("Create Profile", style: AppTextStyles.appBarTitle),
@@ -96,8 +112,16 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 CircleAvatar(
                   radius: 150 / 2,
                   backgroundColor: Colors.grey.shade100,
-                  backgroundImage: _imageFile != null ? FileImage(_imageFile!) : null,
-                  child: _imageFile == null ? Icon(Icons.person, size: 150 * 0.5, color: Colors.grey.shade400) : null,
+                  backgroundImage:
+                      _imageFile != null ? FileImage(_imageFile!) : null,
+                  child:
+                      _imageFile == null
+                          ? Icon(
+                            Icons.person,
+                            size: 150 * 0.5,
+                            color: Colors.grey.shade400,
+                          )
+                          : null,
                 ),
                 Positioned(
                   bottom: 4,
@@ -112,7 +136,11 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
-                      child: const Icon(Icons.add, size: 16, color: Colors.white),
+                      child: const Icon(
+                        Icons.add,
+                        size: 16,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -120,55 +148,79 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
             ),
             // Center(child: ProfileAvatarWithAddButton()),
             SizedBox(height: 20),
-            TopLabelTextField(controller: _homeController, hintText: 'Enter your home town', label: 'Home town'),
-            SizedBox(height: 16),
-            TopLabelTextField(
-              controller: _currentAddressController,
-              hintText: 'Enter your Current Address...',
-              label: 'Current Address',
+            Expanded(
+              child: SingleChildScrollView(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      TopLabelTextField(
+                        controller: _homeController,
+                        hintText: 'Enter your home town',
+                        label: 'Home town',
+                      ),
+                      SizedBox(height: 16),
+                      TopLabelTextField(
+                        controller: _currentAddressController,
+                        hintText: 'Enter your Current Address...',
+                        label: 'Current Address',
+                      ),
+                      SizedBox(height: 16),
+                      TopLabelTextField(
+                        controller: _setPasswordController,
+                        hintText: '******',
+                        label: 'Set Password',
+                        obscureText: true,
+                      ),
+                      SizedBox(height: 16),
+                      TopLabelTextField(
+                        controller: _rePasswordController,
+                        hintText: '******',
+                        label: 'Re Password',
+                        obscureText: true,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            SizedBox(height: 16),
-            TopLabelTextField(
-              controller: _setPasswordController,
-              hintText: '******',
-              label: 'Set Password',
-              obscureText: true,
-            ),
-            SizedBox(height: 16),
-            TopLabelTextField(
-              controller: _rePasswordController,
-              hintText: '******',
-              label: 'Re Password',
-              obscureText: true,
-            ),
-            Spacer(),
+            // Spacer(),
             RoundedMaterialButton(
               onTap: () {
                 final password = _setPasswordController.text.trim();
                 final confirmPassword = _rePasswordController.text.trim();
 
                 if (password.isEmpty || confirmPassword.isEmpty) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('Password fields cannot be empty')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Password fields cannot be empty'),
+                    ),
+                  );
                   return;
                 }
 
                 if (password.length < 6) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('Password must be at least 6 characters long')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Password must be at least 6 characters long',
+                      ),
+                    ),
+                  );
                   return;
                 }
 
                 if (password != confirmPassword) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Passwords do not match')),
+                  );
                   return;
                 }
                 context.read<SignUpCubit>().signUp(
                   email: widget.email,
                   password: password,
                   dob: widget.dob,
+                  gender: widget.gender,
                   name: widget.name,
                   phoneNumber: widget.phoneNumber,
                   imageFile: _imageFile,

@@ -16,6 +16,7 @@ class AuthRepository implements IAuthRepository {
     required String email,
     required String password,
     required String dob,
+    required String gender,
     required String name,
     required UserType userType,
     String? phoneNumber,
@@ -23,7 +24,8 @@ class AuthRepository implements IAuthRepository {
   }) async {
     try {
       // Create user
-      UserCredential userCredential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+      UserCredential userCredential = await _auth
+          .createUserWithEmailAndPassword(email: email, password: password);
 
       final firebaseUser = userCredential.user;
       await firebaseUser!.sendEmailVerification();
@@ -32,7 +34,9 @@ class AuthRepository implements IAuthRepository {
 
       String imageUrl = "";
       if (imageFile != null) {
-        final storageRef = FirebaseStorage.instance.ref().child('profile_images/$uid.jpg');
+        final storageRef = FirebaseStorage.instance.ref().child(
+          'profile_images/$uid.jpg',
+        );
         await storageRef.putFile(imageFile);
         imageUrl = await storageRef.getDownloadURL();
       }
@@ -43,6 +47,7 @@ class AuthRepository implements IAuthRepository {
         name: name,
         email: email,
         dob: dob,
+        gender: gender,
         userType: userType,
         deviceId: '',
         isProfileCompleted: false,
@@ -57,22 +62,28 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-
   @override
   Future<User> signin({required String email, required String password}) async {
     try {
-      final credential = await _auth.signInWithEmailAndPassword(email: email, password: password);
+      final credential = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
       final user = credential.user;
 
       if (user == null) {
-        throw FirebaseAuthException(code: 'USER_NULL', message: 'No user found in credential.');
+        throw FirebaseAuthException(
+          code: 'USER_NULL',
+          message: 'No user found in credential.',
+        );
       }
 
       if (!user.emailVerified) {
         await _auth.signOut();
         throw FirebaseAuthException(
           code: 'EMAIL_NOT_VERIFIED',
-          message: 'Email is not verified. Please verify your email before signing in.',
+          message:
+              'Email is not verified. Please verify your email before signing in.',
         );
       }
 
@@ -105,7 +116,6 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-
   Future<Userx?> getCurrentUserData() async {
     try {
       final firebaseUser = _auth.currentUser;
@@ -135,6 +145,7 @@ class AuthRepository implements IAuthRepository {
       return null;
     }
   }
+
   @override
   Future<bool> signOut() async {
     try {
@@ -146,11 +157,11 @@ class AuthRepository implements IAuthRepository {
       return false;
     }
   }
-  
+
   @override
-  Future<bool> isSignedin()async {
-    try{
-    final user = _auth.currentUser;
+  Future<bool> isSignedin() async {
+    try {
+      final user = _auth.currentUser;
       if (user != null) {
         log('User signed in: ${user.email}');
         return true;
@@ -158,7 +169,6 @@ class AuthRepository implements IAuthRepository {
         log('User NOT signed in');
         return false;
       }
-
     } catch (e) {
       log(e.toString());
       return false;

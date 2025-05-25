@@ -17,6 +17,7 @@ class SignUpCubit extends Cubit<SignUpState> {
     required String email,
     required String password,
     required String dob,
+    required String gender,
     required String name,
     String? phoneNumber,
     File? imageFile,
@@ -25,13 +26,13 @@ class SignUpCubit extends Cubit<SignUpState> {
 
     bool result = await _authRepository.signUp(
       dob: dob,
+      gender: gender,
       email: email,
       password: password,
       name: name,
       userType: UserType.individual,
       phoneNumber: phoneNumber,
       imageFile: imageFile,
-
     );
     if (result == true) {
       emit(SignUpState.sucess());
