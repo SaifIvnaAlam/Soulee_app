@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:soulee/src/features/Profile/app_info_page.dart';
 import 'package:soulee/src/features/Profile/language_selection_page.dart';
-import 'package:soulee/src/features/Profile/profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page.dart';
 
 class AppearancePage extends StatelessWidget {
   const AppearancePage({super.key});

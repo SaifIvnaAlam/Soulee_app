@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 
 class AppTextStyles {
   static final TextStyle buttonText = GoogleFonts.poppins(
@@ -23,5 +24,13 @@ static final TextStyle appBarTitle = GoogleFonts.poppins(
     height: 26 / 18,
     letterSpacing: 0.0,
     color: Colors.black,
+  );
+  static TextStyle primaryColorTitleStyle = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
+    fontSize: 24,
+    height: 1.2,
+    letterSpacing: 0,
+    color: AppColors.primaryColor,
   );
 }

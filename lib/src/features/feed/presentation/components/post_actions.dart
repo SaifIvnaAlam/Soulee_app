@@ -41,13 +41,13 @@ class _PostActionsState extends State<PostActions> {
         ),
         Row(
           children: [
-            PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
+            // PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
                 Helpers.sharePost(widget.post);
               },
-              child: PostAction(svgIcon: Assets.shareIconSvg, count: "1"),
+              child: PostAction(svgIcon: Assets.shareIconSvg, count: ""),
             ),
           ],
         ),

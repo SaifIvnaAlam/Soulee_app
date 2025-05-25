@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/feed/domain/post_dummy_data.dart';
-import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
+
 
 class SandboxPage extends StatelessWidget {
   const SandboxPage({super.key});
