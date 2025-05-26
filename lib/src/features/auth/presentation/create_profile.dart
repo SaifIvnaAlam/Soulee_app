@@ -383,6 +383,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   currentAddress: currentAddress,
                   ownerName: widget.ownerName,
                   regiNumber: regiNumber,
+                  foundingDate: foundingDate,
                   category: category,
                   teamCount: teamCount,
                   creatorGender: _selectedCreatorGender,

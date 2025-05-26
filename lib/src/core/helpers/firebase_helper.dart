@@ -4,13 +4,13 @@ class FirebaseHelper {
   static CollectionReference get users =>
       FirebaseFirestore.instance.collection('users');
   static CollectionReference get individualProfile =>
-      FirebaseFirestore.instance.collection('individual_profile');
+      FirebaseFirestore.instance.collection('individuals');
   static CollectionReference get businessProfile =>
-      FirebaseFirestore.instance.collection('business_profile');
+      FirebaseFirestore.instance.collection('businesses');
   static CollectionReference get contentCreatorProfile =>
-      FirebaseFirestore.instance.collection('content_creator_profile');
+      FirebaseFirestore.instance.collection('contentCreators');
   static CollectionReference get professionalProfile =>
-      FirebaseFirestore.instance.collection('professional_profile');
+      FirebaseFirestore.instance.collection('professionals');
   static CollectionReference get posts =>
       FirebaseFirestore.instance.collection('posts');
 }
