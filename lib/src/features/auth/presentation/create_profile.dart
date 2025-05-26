@@ -11,6 +11,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
+import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 
@@ -21,6 +22,10 @@ class CreateProfilePage extends StatefulWidget {
   String phoneNumber;
   String dob;
   String gender;
+  String ownerName;
+  String professional;
+  String designation;
+  UserType userType;
 
   CreateProfilePage({
     super.key,
@@ -29,6 +34,10 @@ class CreateProfilePage extends StatefulWidget {
     required this.name,
     required this.phoneNumber,
     required this.gender,
+    required this.ownerName,
+    required this.professional,
+    required this.designation,
+    required this.userType,
   });
 
   @override
@@ -37,19 +46,27 @@ class CreateProfilePage extends StatefulWidget {
 
 class _CreateProfilePageState extends State<CreateProfilePage> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _homeController = TextEditingController();
 
-  final TextEditingController _currentAddressController =
-      TextEditingController();
+  final _homeController = TextEditingController();
+  final _currentAddressController = TextEditingController();
+  final _setPasswordController = TextEditingController();
+  final _rePasswordController = TextEditingController();
 
-  final TextEditingController _setPasswordController = TextEditingController();
+  //business
+  final _regiNumberController = TextEditingController();
 
-  final TextEditingController _rePasswordController = TextEditingController();
+  //content creator
+  final _foundingDateController = TextEditingController();
+  final _categoryController = TextEditingController();
+  final _teamCountController = TextEditingController();
+  String? _selectedCreatorGender;
+
+  //professional
+  final _companyController = TextEditingController();
+  final _industryController = TextEditingController();
 
   File? _imageFile;
-
   final ImagePicker _picker = ImagePicker();
-
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
 
@@ -165,26 +182,111 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 child: Form(
                   key: _formKey,
                   child: Column(
+                    spacing: 16,
                     children: [
-                      TopLabelTextField(
-                        controller: _homeController,
-                        hintText: 'Enter your home town',
-                        label: 'Home town',
-                      ),
-                      SizedBox(height: 16),
-                      TopLabelTextField(
-                        controller: _currentAddressController,
-                        hintText: 'Enter your Current Address...',
-                        label: 'Current Address',
-                      ),
-                      SizedBox(height: 16),
+                      if (widget.userType == UserType.individual)
+                        TopLabelTextField(
+                          controller: _homeController,
+                          hintText: 'Enter your home town',
+                          label: 'Home town',
+                        ),
+                      if (widget.userType == UserType.business)
+                        TopLabelTextField(
+                          controller: _regiNumberController,
+                          hintText: 'Enter your registration number',
+                          label: 'Registration Numer',
+                        ),
+                      if (widget.userType == UserType.contentCreator)
+                        TopLabelTextField(
+                          controller: _foundingDateController,
+                          hintText: 'Enter your founding date',
+                          label: 'Founding Date',
+                        ),
+                      if (widget.userType != UserType.professional)
+                        TopLabelTextField(
+                          controller: _currentAddressController,
+                          hintText: 'Enter your Current Address...',
+                          label: 'Current Address',
+                        ),
+                      if (widget.userType == UserType.contentCreator) ...[
+                        TopLabelTextField(
+                          controller: _categoryController,
+                          hintText: 'Enter category',
+                          label: 'Category',
+                        ),
+                        TopLabelTextField(
+                          controller: _teamCountController,
+                          hintText: 'Enter teams size',
+                          label: 'Team Count',
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Gender',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                height: 1.60,
+                                letterSpacing: -0.24,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            DropdownButtonFormField(
+                              value: _selectedCreatorGender,
+                              hint: Text('Select Gender'),
+                              items:
+                                  ['Male', 'Female'].map((String items) {
+                                    return DropdownMenuItem(
+                                      value: items,
+                                      child: Text(items),
+                                    );
+                                  }).toList(),
+                              onChanged: (val) {
+                                setState(() {
+                                  _selectedCreatorGender = val;
+                                });
+                              },
+                              decoration: InputDecoration(
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: Color(0xFFEDF1F3),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: Color(0xFFEDF1F3),
+                                  ),
+                                ),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                      if (widget.userType == UserType.professional) ...[
+                        TopLabelTextField(
+                          controller: _companyController,
+                          hintText: 'Enter your company',
+                          label: 'Company',
+                        ),
+                        TopLabelTextField(
+                          controller: _industryController,
+                          hintText: 'Enter your industry',
+                          label: 'Industry',
+                        ),
+                      ],
                       TopLabelTextField(
                         controller: _setPasswordController,
                         hintText: '******',
                         label: 'Set Password',
                         obscureText: true,
                       ),
-                      SizedBox(height: 16),
                       TopLabelTextField(
                         controller: _rePasswordController,
                         hintText: '******',
@@ -240,6 +342,20 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   phoneNumber: widget.phoneNumber,
                   imageFile: _imageFile,
                   deviceId: deviceId,
+                  userType: widget.userType,
+                  homeAddress: _homeController.text.trim(),
+                  currentAddress: _currentAddressController.text.trim(),
+                  ownerName: widget.ownerName,
+                  regiNumber: _regiNumberController.text.trim(),
+                  category: _categoryController.text.trim(),
+                  teamCount:
+                      int.tryParse(_teamCountController.text.trim()) ?? 0,
+                  creatorGender: _selectedCreatorGender,
+                  availability: '',
+                  designation: widget.designation,
+                  professional: widget.professional,
+                  company: _companyController.text.trim(),
+                  industry: _industryController.text.trim(),
                 );
               },
               text: "Sign up",

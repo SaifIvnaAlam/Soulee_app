@@ -16,12 +16,30 @@ class SignUpCubit extends Cubit<SignUpState> {
   Future<void> signUp({
     required String email,
     required String password,
-    required String dob,
-    required String gender,
+    String? dob,
     required String name,
+    required UserType userType,
     String? phoneNumber,
     File? imageFile,
     required String deviceId,
+    String? currentAddress,
+    //individual
+    String? gender,
+    String? homeAddress,
+    //business
+    String? ownerName,
+    String? regiNumber,
+    //content creator
+    String? foundingDate,
+    String? category,
+    int? teamCount,
+    String? creatorGender,
+    //professional
+    String? availability,
+    String? designation,
+    String? professional,
+    String? company,
+    String? industry,
   }) async {
     emit(SignUpState.loading());
 
@@ -31,10 +49,23 @@ class SignUpCubit extends Cubit<SignUpState> {
       email: email,
       password: password,
       name: name,
-      userType: UserType.individual,
+      userType: userType,
       phoneNumber: phoneNumber,
       imageFile: imageFile,
       deviceId: deviceId,
+      homeAddress: homeAddress,
+      currentAddress: currentAddress,
+      ownerName: ownerName,
+      regiNumber: regiNumber,
+      foundingDate: foundingDate,
+      category: category,
+      teamCount: teamCount,
+      creatorGender: creatorGender,
+      availability: availability,
+      designation: designation,
+      professional: professional,
+      company: company,
+      industry: industry,
     );
     if (result == true) {
       emit(SignUpState.sucess());

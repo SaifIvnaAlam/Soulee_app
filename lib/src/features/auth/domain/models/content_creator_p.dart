@@ -1,0 +1,44 @@
+class ContentCreatorProfile {
+  final String id;
+  final String ownerName;
+  final String foundingDate;
+  final String currentAddress;
+  final String category;
+  final int teamCount;
+  final String gender;
+
+  ContentCreatorProfile({
+    required this.id,
+    required this.ownerName,
+    required this.foundingDate,
+    required this.currentAddress,
+    required this.category,
+    required this.teamCount,
+    required this.gender,
+  });
+
+  // Convert ContentCreatorProfile object to a Map for Firestore
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'ownerName': ownerName,
+      'foundingDate': foundingDate,
+      'currentAddress': currentAddress,
+      'category': category,
+      'teamCount': teamCount,
+      'gender': gender,
+    };
+  }
+
+  factory ContentCreatorProfile.fromMap(Map<String, dynamic> map, String id) {
+    return ContentCreatorProfile(
+      id: map['ottName'],
+      ownerName: map['ownerName'],
+      foundingDate: map['foundingDate'],
+      currentAddress: map['currentAddress'],
+      category: map['category'],
+      teamCount: map['teamCount'],
+      gender: map['gender'],
+    );
+  }
+}

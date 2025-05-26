@@ -4,8 +4,8 @@ class Userx {
   final String uuid;
   final String name;
   final String email;
-  final String dob;
-  final String gender;
+  // final String dob;
+  // final String gender;
   final UserType userType;
   final String deviceId;
   final bool isVerifed;
@@ -18,8 +18,8 @@ class Userx {
     required this.uuid,
     required this.name,
     required this.email,
-    required this.dob,
-    this.gender = '',
+    // required this.dob,
+    // this.gender = '',
     required this.userType,
     required this.deviceId,
     required this.isVerifed,
@@ -33,8 +33,8 @@ class Userx {
       'uuid': uuid,
       'name': name,
       'email': email,
-      'dob': dob,
-      'gender': gender,
+      // 'dob': dob,
+      // 'gender': gender,
       'userType': userType.name,
       'deviceId': deviceId,
       'isVerifed': isVerifed,
@@ -53,14 +53,29 @@ class Userx {
       uuid: map['uuid'],
       name: map['name'],
       email: map['email'],
-      dob: map['dob'],
-      gender: map['gender'] ?? 'Male',
+      // dob: map['dob'],
+      // gender: map['gender'] ?? 'Male',
       userType: UserType.values.firstWhere(
         (e) => e.name == map['userType'],
-        orElse: () => UserType.individual, 
+        orElse: () => UserType.individual,
       ),
     );
   }
 }
 
 enum UserType { individual, business, contentCreator, professional }
+
+extension UserTypeExtension on UserType {
+  String get displayName {
+    switch (this) {
+      case UserType.individual:
+        return 'Individual';
+      case UserType.business:
+        return 'Business';
+      case UserType.contentCreator:
+        return 'Content Creator';
+      case UserType.professional:
+        return 'Professional';
+    }
+  }
+}

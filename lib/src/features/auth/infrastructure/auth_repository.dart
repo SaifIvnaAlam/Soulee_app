@@ -6,6 +6,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
+import 'package:soulee/src/features/auth/domain/models/business_p.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_p.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_p.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_p.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 
 class AuthRepository implements IAuthRepository {
@@ -16,13 +20,30 @@ class AuthRepository implements IAuthRepository {
   Future<bool> signUp({
     required String email,
     required String password,
-    required String dob,
-    required String gender,
+    String? dob,
     required String name,
     required UserType userType,
     String? phoneNumber,
     File? imageFile,
     required String deviceId,
+    String? currentAddress,
+    //individual
+    String? gender,
+    String? homeAddress,
+    //business
+    String? ownerName,
+    String? regiNumber,
+    //content creator
+    String? foundingDate,
+    String? category,
+    int? teamCount,
+    String? creatorGender,
+    //professional
+    String? availability,
+    String? designation,
+    String? professional,
+    String? company,
+    String? industry,
   }) async {
     try {
       // Create user
@@ -48,8 +69,6 @@ class AuthRepository implements IAuthRepository {
         uuid: uid,
         name: name,
         email: email,
-        dob: dob,
-        gender: gender,
         userType: userType,
         deviceId: deviceId,
         isProfileCompleted: false,
@@ -57,6 +76,56 @@ class AuthRepository implements IAuthRepository {
         phoneNumber: phoneNumber,
       );
       await FirebaseHelper.users.doc(uid).set(user.toMap());
+
+      if (userType == UserType.individual) {
+        final businessUser = IndividualProfile(
+          id: uid,
+          currentAddress: currentAddress ?? '',
+          dob: dob ?? '',
+          gender: gender ?? '',
+        );
+
+        await FirebaseHelper.individualProfile
+            .doc(uid)
+            .set(businessUser.toMap());
+      } else if (userType == UserType.business) {
+        final businessUser = BusinessProfile(
+          id: uid,
+          ownerName: ownerName ?? '',
+          regiNumber: regiNumber ?? '',
+          currentAddress: currentAddress ?? '',
+        );
+
+        await FirebaseHelper.businessProfile.doc(uid).set(businessUser.toMap());
+      } else if (userType == UserType.contentCreator) {
+        final businessUser = ContentCreatorProfile(
+          id: uid,
+          ownerName: ownerName ?? '',
+          currentAddress: currentAddress ?? '',
+          category: category ?? '',
+          foundingDate: foundingDate ?? '',
+          gender: creatorGender ?? '',
+          teamCount: teamCount ?? 0,
+        );
+
+        await FirebaseHelper.contentCreatorProfile
+            .doc(uid)
+            .set(businessUser.toMap());
+      } else if (userType == UserType.professional) {
+        final businessUser = ProfessionalProfile(
+          id: uid,
+          availability: availability ?? '',
+          company: company ?? '',
+          designation: designation ?? '',
+          industry: industry ?? '',
+          professional: professional ?? '',
+        );
+
+        await FirebaseHelper.professionalProfile
+            .doc(uid)
+            .set(businessUser.toMap());
+      }
+
       return true;
     } catch (e) {
       log('Signup failed: $e');
