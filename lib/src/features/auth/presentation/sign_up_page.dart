@@ -265,10 +265,25 @@ class _SignUpPageState extends State<SignUpPage> {
 
                 final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
 
-                if (email.isEmpty ||
-                    name.isEmpty ||
-                    dob == null ||
-                    gender == null) {
+                bool isInvalidForm() {
+                  switch (widget.userType) {
+                    case UserType.individual:
+                      return email.isEmpty ||
+                          name.isEmpty ||
+                          dob == null ||
+                          gender == null;
+                    case UserType.business:
+                    case UserType.contentCreator:
+                      return email.isEmpty || name.isEmpty || ownerName.isEmpty;
+                    case UserType.professional:
+                      return email.isEmpty ||
+                          name.isEmpty ||
+                          professional.isEmpty ||
+                          designation.isEmpty;
+                  }
+                }
+
+                if (isInvalidForm()) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Please fill in all required fields.'),

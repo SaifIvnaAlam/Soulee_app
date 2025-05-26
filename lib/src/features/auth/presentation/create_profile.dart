@@ -301,6 +301,42 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
             // Spacer(),
             RoundedMaterialButton(
               onTap: () async {
+                final hometownAddress = _homeController.text.trim();
+                final currentAddress = _currentAddressController.text.trim();
+                final regiNumber = _regiNumberController.text.trim();
+                final category = _categoryController.text.trim();
+                final foundingDate = _foundingDateController.text.trim();
+                final teamCount = int.tryParse(
+                  _teamCountController.text.trim(),
+                );
+                final company = _companyController.text.trim();
+                final industry = _industryController.text.trim();
+
+                bool isInvalidForm() {
+                  switch (widget.userType) {
+                    case UserType.individual:
+                      return hometownAddress.isEmpty || currentAddress.isEmpty;
+                    case UserType.business:
+                      return regiNumber.isEmpty || currentAddress.isEmpty;
+                    case UserType.contentCreator:
+                      return foundingDate.isEmpty ||
+                          currentAddress.isEmpty ||
+                          category.isEmpty ||
+                          teamCount == null;
+                    case UserType.professional:
+                      return company.isEmpty || industry.isEmpty;
+                  }
+                }
+
+                if (isInvalidForm()) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Please fill in all required fields.'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                }
+
                 final password = _setPasswordController.text.trim();
                 final confirmPassword = _rePasswordController.text.trim();
 
@@ -343,19 +379,18 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   imageFile: _imageFile,
                   deviceId: deviceId,
                   userType: widget.userType,
-                  homeAddress: _homeController.text.trim(),
-                  currentAddress: _currentAddressController.text.trim(),
+                  homeAddress: hometownAddress,
+                  currentAddress: currentAddress,
                   ownerName: widget.ownerName,
-                  regiNumber: _regiNumberController.text.trim(),
-                  category: _categoryController.text.trim(),
-                  teamCount:
-                      int.tryParse(_teamCountController.text.trim()) ?? 0,
+                  regiNumber: regiNumber,
+                  category: category,
+                  teamCount: teamCount,
                   creatorGender: _selectedCreatorGender,
                   availability: '',
                   designation: widget.designation,
                   professional: widget.professional,
-                  company: _companyController.text.trim(),
-                  industry: _industryController.text.trim(),
+                  company: company,
+                  industry: industry,
                 );
               },
               text: "Sign up",
