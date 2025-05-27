@@ -11,6 +11,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
+import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
@@ -56,10 +57,23 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
   final _regiNumberController = TextEditingController();
 
   //content creator
-  final _foundingDateController = TextEditingController();
   final _categoryController = TextEditingController();
   final _teamCountController = TextEditingController();
   String? _selectedCreatorGender;
+  DateTime? selectedDate;
+  void _selectDate(BuildContext context) async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: selectedDate ?? DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+    if (picked != null) {
+      setState(() {
+        selectedDate = picked;
+      });
+    }
+  }
 
   //professional
   final _companyController = TextEditingController();
@@ -197,10 +211,69 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                           label: 'Registration Numer',
                         ),
                       if (widget.userType == UserType.contentCreator)
-                        TopLabelTextField(
-                          controller: _foundingDateController,
-                          hintText: 'Enter your founding date',
-                          label: 'Founding Date',
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Date of Birth',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                height: 1.60,
+                                letterSpacing: -0.24,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            InkWell(
+                              onTap: () => _selectDate(context),
+                              child: Container(
+                                height: 46,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: const Color(0xFFEDF1F3),
+                                  ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x3DE4E5E7),
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      selectedDate != null
+                                          ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+                                          : 'Select your birth date',
+
+                                      style: TextStyle(
+                                        color:
+                                            selectedDate != null
+                                                ? const Color(0xFF1A1C1E)
+                                                : const Color(0xFF6C7278),
+                                        fontSize: 14,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    const Icon(
+                                      Icons.calendar_today_outlined,
+                                      color: Color(0xFF6C7278),
+                                      size: 16,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       if (widget.userType != UserType.professional)
                         TopLabelTextField(
@@ -305,7 +378,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 final currentAddress = _currentAddressController.text.trim();
                 final regiNumber = _regiNumberController.text.trim();
                 final category = _categoryController.text.trim();
-                final foundingDate = _foundingDateController.text.trim();
+                final foundingDate = selectedDate.toString();
                 final teamCount = int.tryParse(
                   _teamCountController.text.trim(),
                 );
@@ -319,7 +392,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     case UserType.business:
                       return regiNumber.isEmpty || currentAddress.isEmpty;
                     case UserType.contentCreator:
-                      return foundingDate.isEmpty ||
+                      return selectedDate == null ||
                           currentAddress.isEmpty ||
                           category.isEmpty ||
                           teamCount == null;
@@ -370,28 +443,34 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 String deviceId = await _getFirebaseDeviceToken() ?? '';
 
                 context.read<SignUpCubit>().signUp(
-                  email: widget.email,
-                  password: password,
-                  dob: widget.dob,
-                  gender: widget.gender,
-                  name: widget.name,
-                  phoneNumber: widget.phoneNumber,
-                  imageFile: _imageFile,
-                  deviceId: deviceId,
-                  userType: widget.userType,
-                  homeAddress: hometownAddress,
-                  currentAddress: currentAddress,
-                  ownerName: widget.ownerName,
-                  regiNumber: regiNumber,
-                  foundingDate: foundingDate,
-                  category: category,
-                  teamCount: teamCount,
-                  creatorGender: _selectedCreatorGender,
-                  availability: '',
-                  designation: widget.designation,
-                  professional: widget.professional,
-                  company: company,
-                  industry: industry,
+                  dto: SignupDto(
+                    uuid: '',
+                    refid: '',
+                    isProfileCompleted: false,
+                    isVerifed: false,
+                    email: widget.email,
+                    password: password,
+                    dob: widget.dob,
+                    gender: widget.gender,
+                    name: widget.name,
+                    phoneNumber: widget.phoneNumber,
+                    imageUrl: _imageFile?.path,
+                    deviceId: deviceId,
+                    userType: widget.userType,
+                    homeAddress: hometownAddress,
+                    currentAddress: currentAddress,
+                    ownerName: widget.ownerName,
+                    regiNumber: regiNumber,
+                    foundingDate: foundingDate,
+                    category: category,
+                    teamCount: teamCount,
+                    creatorGender: _selectedCreatorGender,
+                    availability: '',
+                    designation: widget.designation,
+                    professional: widget.professional,
+                    company: company,
+                    industry: industry,
+                  ),
                 );
               },
               text: "Sign up",

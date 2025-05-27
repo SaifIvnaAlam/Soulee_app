@@ -1,11 +1,11 @@
 class BusinessProfile {
-  final String id;
+  final String refid;
   final String ownerName;
   final String regiNumber;
   final String currentAddress;
 
   BusinessProfile({
-    required this.id,
+    required this.refid,
     required this.ownerName,
     required this.regiNumber,
     required this.currentAddress,
@@ -13,7 +13,7 @@ class BusinessProfile {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      'refid': refid,
       'ownerName': ownerName,
       'regiNumber': regiNumber,
       'currentAddress': currentAddress,
@@ -22,7 +22,7 @@ class BusinessProfile {
 
   factory BusinessProfile.fromMap(Map<String, dynamic> map) {
     return BusinessProfile(
-      id: map['id'],
+      refid: map['refid'],
       ownerName: map['ownerName'],
       regiNumber: map['regiNumber'],
       currentAddress: map['currentAddress'],

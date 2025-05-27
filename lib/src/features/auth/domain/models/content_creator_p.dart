@@ -1,5 +1,5 @@
 class ContentCreatorProfile {
-  final String id;
+  final String refid;
   final String ownerName;
   final String foundingDate;
   final String currentAddress;
@@ -8,7 +8,7 @@ class ContentCreatorProfile {
   final String gender;
 
   ContentCreatorProfile({
-    required this.id,
+    required this.refid,
     required this.ownerName,
     required this.foundingDate,
     required this.currentAddress,
@@ -20,7 +20,7 @@ class ContentCreatorProfile {
   // Convert ContentCreatorProfile object to a Map for Firestore
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      'refid': refid,
       'ownerName': ownerName,
       'foundingDate': foundingDate,
       'currentAddress': currentAddress,
@@ -32,7 +32,7 @@ class ContentCreatorProfile {
 
   factory ContentCreatorProfile.fromMap(Map<String, dynamic> map, String id) {
     return ContentCreatorProfile(
-      id: map['ottName'],
+      refid: map['refid'],
       ownerName: map['ownerName'],
       foundingDate: map['foundingDate'],
       currentAddress: map['currentAddress'],

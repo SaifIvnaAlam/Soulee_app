@@ -1,5 +1,5 @@
 class ProfessionalProfile {
-  final String id;
+  final String refid;
   final String professional;
   final String designation;
   final String company;
@@ -7,7 +7,7 @@ class ProfessionalProfile {
   final String availability;
 
   ProfessionalProfile({
-    required this.id,
+    required this.refid,
     required this.professional,
     required this.designation,
     required this.company,
@@ -17,7 +17,7 @@ class ProfessionalProfile {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      'refid': refid,
       'professional': professional,
       'designation': designation,
       'company': company,
@@ -28,7 +28,7 @@ class ProfessionalProfile {
 
   factory ProfessionalProfile.fromMap(Map<String, dynamic> map, String id) {
     return ProfessionalProfile(
-      id: map['id'],
+      refid: map['refid'],
       professional: map['professional'],
       designation: map['designation'],
       company: map['company'],
