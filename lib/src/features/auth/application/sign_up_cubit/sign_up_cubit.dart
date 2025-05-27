@@ -14,7 +14,7 @@ class SignUpCubit extends Cubit<SignUpState> {
   Future<void> signUp({required SignupDto dto}) async {
     emit(SignUpState.loading());
 
-    bool result = await _authRepository.signUp(dto: dto);
+    bool result = await _authRepository.signUp(signupDto: dto);
     if (result == true) {
       emit(SignUpState.sucess());
     } else {

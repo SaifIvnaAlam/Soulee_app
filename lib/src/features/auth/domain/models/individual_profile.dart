@@ -1,11 +1,11 @@
 class IndividualProfile {
-  final String refid;
+  final String refId;
   final String dob;
   final String gender;
   final String currentAddress;
 
   IndividualProfile({
-    required this.refid,
+    required this.refId,
     required this.dob,
     required this.gender,
     required this.currentAddress,
@@ -13,7 +13,7 @@ class IndividualProfile {
 
   Map<String, dynamic> toMap() {
     return {
-      'refid': refid,
+      'refId': refId,
       'dob': dob,
       'gender': gender,
       'currentAddress': currentAddress,
@@ -22,7 +22,7 @@ class IndividualProfile {
 
   factory IndividualProfile.fromMap(Map<String, dynamic> map) {
     return IndividualProfile(
-      refid: map['refid'],
+      refId: map['refId'],
       dob: map['dob'],
       gender: map['gender'],
       currentAddress: map['currentAddress'],

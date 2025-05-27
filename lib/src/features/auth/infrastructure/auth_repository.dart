@@ -6,10 +6,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
-import 'package:soulee/src/features/auth/domain/models/business_p.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_p.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_p.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_p.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:uuid/uuid.dart';
@@ -19,15 +19,15 @@ class AuthRepository implements IAuthRepository {
   //Todo: Handle account already exists
 
   @override
-  Future<bool> signUp({required SignupDto dto}) async {
+  Future<bool> signUp({required SignupDto signupDto}) async {
     try {
       final refId = Uuid().v4();
 
       // Create user
       UserCredential userCredential = await _auth
           .createUserWithEmailAndPassword(
-            email: dto.email,
-            password: dto.password,
+            email: signupDto.email,
+            password: signupDto.password,
           );
 
       final firebaseUser = userCredential.user;
@@ -35,11 +35,11 @@ class AuthRepository implements IAuthRepository {
 
       final uid = firebaseUser.uid;
 
-      String imageUrl = await _setImage(dto, uid);
+      String imageUrl = await _uploadImage(signupDto.imageUrl, uid);
 
-      bool isUserCreated = await _createUser(imageUrl, uid, refId, dto);
+      bool isUserCreated = await _createUser(imageUrl, uid, refId, signupDto);
 
-      if (isUserCreated) await _createProfile(dto, refId, uid);
+      if (isUserCreated) await _createProfile(signupDto, refId, uid);
 
       return true;
     } catch (e) {
@@ -48,47 +48,51 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-  Future<void> _createProfile(SignupDto dto, String refId, String uid) async {
-    if (dto.userType == UserType.individual) {
+  Future<void> _createProfile(
+    SignupDto signupDto,
+    String refId,
+    String uid,
+  ) async {
+    if (signupDto.userType == UserType.individual) {
       final businessUser = IndividualProfile(
-        refid: refId,
-        currentAddress: dto.currentAddress ?? '',
-        dob: dto.dob,
-        gender: dto.gender,
+        refId: refId,
+        currentAddress: signupDto.currentAddress ?? '',
+        dob: signupDto.dob,
+        gender: signupDto.gender,
       );
 
       await FirebaseHelper.individualProfile.doc(uid).set(businessUser.toMap());
-    } else if (dto.userType == UserType.business) {
+    } else if (signupDto.userType == UserType.business) {
       final businessUser = BusinessProfile(
-        refid: refId,
-        ownerName: dto.ownerName ?? '',
-        regiNumber: dto.regiNumber ?? '',
-        currentAddress: dto.currentAddress ?? '',
+        refId: refId,
+        ownerName: signupDto.ownerName ?? '',
+        regiNumber: signupDto.regiNumber ?? '',
+        currentAddress: signupDto.currentAddress ?? '',
       );
 
       await FirebaseHelper.businessProfile.doc(uid).set(businessUser.toMap());
-    } else if (dto.userType == UserType.contentCreator) {
+    } else if (signupDto.userType == UserType.contentCreator) {
       final businessUser = ContentCreatorProfile(
-        refid: refId,
-        ownerName: dto.ownerName ?? '',
-        currentAddress: dto.currentAddress ?? '',
-        category: dto.category ?? '',
-        foundingDate: dto.foundingDate ?? '',
-        gender: dto.creatorGender ?? '',
-        teamCount: dto.teamCount ?? 0,
+        refId: refId,
+        ownerName: signupDto.ownerName ?? '',
+        currentAddress: signupDto.currentAddress ?? '',
+        category: signupDto.category ?? '',
+        foundingDate: signupDto.foundingDate ?? '',
+        gender: signupDto.creatorGender ?? '',
+        teamCount: signupDto.teamCount ?? 0,
       );
 
       await FirebaseHelper.contentCreatorProfile
           .doc(uid)
           .set(businessUser.toMap());
-    } else if (dto.userType == UserType.professional) {
+    } else if (signupDto.userType == UserType.professional) {
       final businessUser = ProfessionalProfile(
-        refid: refId,
-        availability: dto.availability ?? '',
-        company: dto.company ?? '',
-        designation: dto.designation ?? '',
-        industry: dto.industry ?? '',
-        professional: dto.professional ?? '',
+        refId: refId,
+        availability: signupDto.availability ?? '',
+        company: signupDto.company ?? '',
+        designation: signupDto.designation ?? '',
+        industry: signupDto.industry ?? '',
+        professional: signupDto.professional ?? '',
       );
 
       await FirebaseHelper.professionalProfile
@@ -97,13 +101,13 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-  Future<String> _setImage(SignupDto dto, String uid) async {
+  Future<String> _uploadImage(String? imagePath, String uid) async {
     String imageUrl = "";
-    if (dto.imageUrl != null) {
+    if (imagePath != null) {
       final storageRef = FirebaseStorage.instance.ref().child(
         'profile_images/$uid.jpg',
       );
-      await storageRef.putFile(File(dto.imageUrl!));
+      await storageRef.putFile(File(imagePath));
       imageUrl = await storageRef.getDownloadURL();
     }
     return imageUrl;
