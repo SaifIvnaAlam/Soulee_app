@@ -7,14 +7,15 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
+import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'sign_in_page.dart';
 
 class SignUpPage extends StatefulWidget {
-  final String accountType;
-  const SignUpPage({super.key, required this.accountType});
+  final UserType userType;
+  const SignUpPage({super.key, required this.userType});
   static const String route = 'sign_up_page';
   @override
   State<SignUpPage> createState() => _SignUpPageState();
@@ -24,13 +25,13 @@ class _SignUpPageState extends State<SignUpPage> {
   final _formKey = GlobalKey<FormState>();
 
   final _nameController = TextEditingController();
-
+  final _ownerNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
-
   String? _selectedGender;
-
   DateTime? selectedDate;
+  final _professionalController = TextEditingController();
+  final _designationController = TextEditingController();
 
   void _selectDate(BuildContext context) async {
     final picked = await showDatePicker(
@@ -66,7 +67,10 @@ class _SignUpPageState extends State<SignUpPage> {
                     ),
                   ),
                   SizedBox(width: 15),
-                  Text(widget.accountType, style: AppTextStyles.appBarTitle),
+                  Text(
+                    widget.userType.displayName,
+                    style: AppTextStyles.appBarTitle,
+                  ),
                 ],
               ),
             ),
@@ -77,128 +81,170 @@ class _SignUpPageState extends State<SignUpPage> {
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 16,
                     children: [
                       const SizedBox(height: 32),
                       TopLabelTextField(
                         controller: _nameController,
-                        label: 'Name',
+                        label:
+                            widget.userType == UserType.business
+                                ? 'Business Name'
+                                : widget.userType == UserType.contentCreator
+                                ? 'OTT Name'
+                                : 'Name',
                         hintText: 'Enter your full name',
                       ),
-                      const SizedBox(height: 16),
+                      if (widget.userType == UserType.business ||
+                          widget.userType == UserType.contentCreator)
+                        TopLabelTextField(
+                          controller: _ownerNameController,
+                          label:
+                              widget.userType == UserType.business
+                                  ? 'Owner Name'
+                                  : 'Founder Name',
+                          hintText: 'Owner Name',
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                      if (widget.userType == UserType.professional) ...[
+                        TopLabelTextField(
+                          controller: _professionalController,
+                          label: 'Professional',
+                          hintText: 'Enter your profession',
+                        ),
+                        TopLabelTextField(
+                          controller: _designationController,
+                          label: 'Designation',
+                          hintText: 'Enter your designation',
+                        ),
+                      ],
                       TopLabelTextField(
                         controller: _emailController,
                         label: 'Email',
                         hintText: 'Enter your email',
                         keyboardType: TextInputType.emailAddress,
                       ),
-                      const SizedBox(height: 16),
                       TopLabelTextField(
                         controller: _phoneController,
                         label: 'Phone Number',
                         hintText: '01711122233',
                         keyboardType: TextInputType.emailAddress,
                       ),
-                      const SizedBox(height: 16),
-                      // TopLabelTextField(
-                      //   controller: _phoneController,
-                      //   label: 'Gender',
-                      //   hintText: 'Select Gender',
-                      //   keyboardType: TextInputType.emailAddress,
-                      // ),
-                      Text(
-                        'Gender',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w500,
-                          height: 1.60,
-                          letterSpacing: -0.24,
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      DropdownButtonFormField(
-                        value: _selectedGender,
-                        hint: Text('Select Gender'),
-                        items:
-                            ['Male', 'Female'].map((String items) {
-                              return DropdownMenuItem(
-                                value: items,
-                                child: Text(items),
-                              );
-                            }).toList(),
-                        onChanged: (val) {
-                          setState(() {
-                            _selectedGender = val;
-                          });
-                        },
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xFFEDF1F3)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: Color(0xFFEDF1F3)),
-                          ),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'Date of birth',
-                        style: TextStyle(
-                          color: Color(0xFF6C7278),
-                          fontSize: 12,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
 
-                      const SizedBox(height: 16),
-                      InkWell(
-                        onTap: () => _selectDate(context),
-                        child: Container(
-                          height: 46,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFEDF1F3)),
-                            boxShadow: const [
-                              BoxShadow(
-                                color: Color(0x3DE4E5E7),
-                                blurRadius: 2,
-                                offset: Offset(0, 1),
+                      if (widget.userType == UserType.individual) ...[
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Gender',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                height: 1.60,
+                                letterSpacing: -0.24,
                               ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              Text(
-                                selectedDate != null
-                                    ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
-                                    : 'Select your birth date',
-
-                                style: TextStyle(
-                                  color:
-                                      selectedDate != null
-                                          ? const Color(0xFF1A1C1E)
-                                          : const Color(0xFF6C7278),
-                                  fontSize: 14,
-                                  fontFamily: 'Poppins',
-                                  fontWeight: FontWeight.w400,
+                            ),
+                            const SizedBox(height: 5),
+                            DropdownButtonFormField(
+                              value: _selectedGender,
+                              hint: Text('Select Gender'),
+                              items:
+                                  ['Male', 'Female'].map((String items) {
+                                    return DropdownMenuItem(
+                                      value: items,
+                                      child: Text(items),
+                                    );
+                                  }).toList(),
+                              onChanged: (val) {
+                                setState(() {
+                                  _selectedGender = val;
+                                });
+                              },
+                              decoration: InputDecoration(
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: Color(0xFFEDF1F3),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide(
+                                    color: Color(0xFFEDF1F3),
+                                  ),
+                                ),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 10,
                                 ),
                               ),
-                              const Spacer(),
-                              const Icon(
-                                Icons.calendar_today_outlined,
-                                color: Color(0xFF6C7278),
-                                size: 16,
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Date of Birth',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                height: 1.60,
+                                letterSpacing: -0.24,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            InkWell(
+                              onTap: () => _selectDate(context),
+                              child: Container(
+                                height: 46,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: const Color(0xFFEDF1F3),
+                                  ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x3DE4E5E7),
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      selectedDate != null
+                                          ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+                                          : 'Select your birth date',
+
+                                      style: TextStyle(
+                                        color:
+                                            selectedDate != null
+                                                ? const Color(0xFF1A1C1E)
+                                                : const Color(0xFF6C7278),
+                                        fontSize: 14,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    const Icon(
+                                      Icons.calendar_today_outlined,
+                                      color: Color(0xFF6C7278),
+                                      size: 16,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -209,17 +255,35 @@ class _SignUpPageState extends State<SignUpPage> {
               text: "Next",
               onTap: () {
                 final email = _emailController.text.trim();
-                final phoneNo = _phoneController.text;
-                final name = _nameController.text;
+                final phoneNo = _phoneController.text.trim();
+                final name = _nameController.text.trim();
                 final dob = selectedDate;
                 final gender = _selectedGender;
+                final ownerName = _ownerNameController.text.trim();
+                final professional = _professionalController.text.trim();
+                final designation = _designationController.text.trim();
 
                 final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
 
-                if (email.isEmpty ||
-                    name.isEmpty ||
-                    dob == null ||
-                    gender == null) {
+                bool isInvalidForm() {
+                  switch (widget.userType) {
+                    case UserType.individual:
+                      return email.isEmpty ||
+                          name.isEmpty ||
+                          dob == null ||
+                          gender == null;
+                    case UserType.business:
+                    case UserType.contentCreator:
+                      return email.isEmpty || name.isEmpty || ownerName.isEmpty;
+                    case UserType.professional:
+                      return email.isEmpty ||
+                          name.isEmpty ||
+                          professional.isEmpty ||
+                          designation.isEmpty;
+                  }
+                }
+
+                if (isInvalidForm()) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Please fill in all required fields.'),
@@ -241,7 +305,11 @@ class _SignUpPageState extends State<SignUpPage> {
                       email: email,
                       phoneNumber: phoneNo,
                       dob: dob.toString(),
-                      gender: gender,
+                      gender: gender.toString(),
+                      ownerName: ownerName,
+                      professional: professional,
+                      designation: designation,
+                      userType: widget.userType,
                     ),
                   );
                 }

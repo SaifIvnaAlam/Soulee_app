@@ -35,7 +35,10 @@ class ProfilePage extends StatelessWidget {
                     height: 180,
                     width: double.infinity,
                     decoration: const BoxDecoration(
-                      image: DecorationImage(image: AssetImage('assets/images/banner.png'), fit: BoxFit.cover),
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/banner.png'),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -47,10 +50,18 @@ class ProfilePage extends StatelessWidget {
                         color: Colors.white,
                         shape: BoxShape.circle,
                         boxShadow: [
-                          BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 2)),
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
                         ],
                       ),
-                      child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
+                      child: Icon(
+                        Icons.camera_alt,
+                        color: AppColors.primaryColor,
+                        size: 20,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -64,14 +75,18 @@ class ProfilePage extends StatelessWidget {
                             BlocBuilder<ProfileCubit, ProfileState>(
                               builder: (context, state) {
                                 return state.map(
-                                  loading: (value) => CircularProgressIndicator.adaptive(),
+                                  loading:
+                                      (value) =>
+                                          CircularProgressIndicator.adaptive(),
                                   loaded: (value) {
                                     return CircleAvatar(
                                       radius: 60,
                                       backgroundColor: Colors.white,
                                       child: CircleAvatar(
                                         radius: 57,
-                                        backgroundImage: NetworkImage(value.user.imageUrl),
+                                        backgroundImage: NetworkImage(
+                                          value.user.imageUrl,
+                                        ),
                                       ),
                                     );
                                   },
@@ -86,8 +101,15 @@ class ProfilePage extends StatelessWidget {
                               right: 0,
                               child: Container(
                                 padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
-                                child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.camera_alt,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
                               ),
                             ),
                           ],
@@ -110,13 +132,22 @@ class ProfilePage extends StatelessWidget {
                       loaded: (value) {
                         return Column(
                           children: [
-                            Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
+                            Text(
+                              value.user.name,
+                              style: AppTextStyles.primaryColorTitleStyle,
+                            ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+                                  Text(
+                                    "Profile",
+                                    style: AppTextStyles.primaryColorTitleStyle
+                                        .copyWith(fontSize: 18),
+                                  ),
                                   SizedBox(height: 10),
                                   Container(
                                     decoration: BoxDecoration(
@@ -125,18 +156,24 @@ class ProfilePage extends StatelessWidget {
                                     ),
                                     padding: EdgeInsets.all(20),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
-                                            InfoIconText(
-                                              icon: Icons.cake,
-                                              label: DateFormat('MMM d').format(DateTime.parse(value.user.dob)),
-                                            ),
+                                            //TODO
+                                            // InfoIconText(
+                                            //   icon: Icons.cake,
+                                            //   label: DateFormat('MMM d').format(DateTime.parse(value.user.dob)),
+                                            // ),
                                           ],
                                         ),
-                                        InfoIconText(icon: Icons.picture_in_picture, label: "Add a moment"),
+                                        InfoIconText(
+                                          icon: Icons.picture_in_picture,
+                                          label: "Add a moment",
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -161,12 +198,21 @@ class ProfilePage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+                    Text(
+                      "Insight",
+                      style: AppTextStyles.primaryColorTitleStyle.copyWith(
+                        fontSize: 18,
+                      ),
+                    ),
                     Center(
                       child: Text(
                         '"Everyone is Everyone"',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic, color: AppColors.primaryColor),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontStyle: FontStyle.italic,
+                          color: AppColors.primaryColor,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -194,7 +240,11 @@ class InfoIconText extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: const Color(0xFFE93D56)),
         const SizedBox(width: 4),
-        Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(color: const Color(0xFFE93D56))),
+        Text(
+          label,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(color: const Color(0xFFE93D56)),
+        ),
       ],
     );
   }
@@ -204,17 +254,29 @@ class AffiliationItem extends StatelessWidget {
   final String title;
   final String imagePath;
 
-  const AffiliationItem({super.key, required this.title, required this.imagePath});
+  const AffiliationItem({
+    super.key,
+    required this.title,
+    required this.imagePath,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         ClipRRect(
           borderRadius: BorderRadius.circular(50),
-          child: Image.asset(imagePath, width: 80, height: 80, fit: BoxFit.cover),
+          child: Image.asset(
+            imagePath,
+            width: 80,
+            height: 80,
+            fit: BoxFit.cover,
+          ),
         ),
         const SizedBox(height: 4),
         const Text("WOLF", style: TextStyle(fontSize: 12)),
