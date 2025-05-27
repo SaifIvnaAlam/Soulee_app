@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
+import 'package:soulee/src/features/Chat/domain/models/chat_room_model.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
@@ -57,7 +59,6 @@ var deviceIds = await _getUserTokens(
         .map((snapshot) => snapshot.docs.map((doc) => MessageModel.fromMap(doc.id, doc.data())).toList());
   }
 
-  /// Mark message as seen by a user
   Future<void> markMessageSeen(String chatId, String messageId, String userId) async {
     final messageRef = _firestore.collection('chats').doc(chatId).collection('messages').doc(messageId);
 
@@ -66,26 +67,12 @@ var deviceIds = await _getUserTokens(
     });
   }
 
-  /// Add a reaction to a message
   Future<void> addReaction(String chatId, String messageId, String userId, String reaction) async {
     final messageRef = _firestore.collection('chats').doc(chatId).collection('messages').doc(messageId);
 
     await messageRef.update({'reactions.$userId': reaction});
   }
 
-  /// Send a Firebase Cloud Messaging (FCM) notification
-  // Future<void> _sendFCMToChat(String chatId, MessageModel message) async {
-  //   // Implement your FCM token logic here
-  //   // This is a placeholder
-  //   List<String> userTokens = await _getUserTokens(chatId, excludeUserId: message.senderId);
-
-  //   for (String token in userTokens) {
-  //     await FirebaseMessaging.instance.sendMessage(
-  //       to: token,
-  //       data: {'chatId': chatId, 'senderId': message.senderId, 'message': message.content ?? message.mediaUrl ?? ''},
-  //     );
-  //   }
-  // }
 
   Future<void> sendFCMToChat({
     required String chatId,
@@ -129,4 +116,55 @@ var deviceIds = await _getUserTokens(
     }
     return tokens;
   }
+
+Future<List<ChatRoomModel>> getUserChatRooms() async {
+    try {
+      final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) {
+        throw Exception('User not authenticated.');
+      }
+
+      final currentUserId = currentUser.uuid;
+
+      final querySnapshot =
+          await _firestore
+              .collection('chats')
+              .where('participants', arrayContains: currentUserId)
+              .orderBy('lastUpdated', descending: true)
+              .get();
+
+      final List<ChatRoomModel> chatRooms = [];
+
+      for (final doc in querySnapshot.docs) {
+        final data = doc.data();
+        final chatRoom = ChatRoomModel.fromMap(doc.id, data);
+
+        final otherUserId = chatRoom.participants.firstWhere((id) => id != currentUserId, orElse: () => '');
+
+        if (otherUserId.isNotEmpty) {
+          final userDoc = await _firestore.collection('users').doc(otherUserId).get();
+          final userData = userDoc.data();
+          chatRoom.userId = userData?['uuid'];
+          chatRoom.otherUserName = userData?['name'] ?? 'Unknown';
+          chatRoom.otherUserImage = userData?['imageUrl'] ?? '';
+        }
+
+        chatRooms.add(chatRoom);
+      }
+
+      return chatRooms;
+    } on FirebaseException catch (e) {
+      if (e.code == 'failed-precondition' && e.message?.contains('index') == true) {
+        log('⚠️ Firestore index required: ${e.message}');
+      } else {
+        log('🔥 Firebase error: ${e.code} — ${e.message}');
+      }
+      return [];
+    } catch (e, stackTrace) {
+      log('❌ Unexpected error: $e');
+      log('$stackTrace');
+      return [];
+    }
+  }
+
 }

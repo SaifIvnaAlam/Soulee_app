@@ -57,12 +57,7 @@ class _FeedPageState extends State<FeedPage> {
 
   @override
   Widget build(BuildContext context) {
-    // List<String> singleImages = [
-    //   "https://i.pinimg.com/originals/71/28/3b/71283bb49db55cfee5bb6acd1389c465.jpg",
-    //   "https://d27yqp28rsqhzg.cloudfront.net/follower/fc6af6c0-7674-4bbc-9360-41702b11fea6.jpg",
-    //   "https://i.pinimg.com/736x/3e/d5/98/3ed5987e5f18033214a71d13a2147873.jpg",
-    //   "https://images.unsplash.com/photo-1623364134078-d8bfb38fd84c?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHJhbmRvbXxlbnwwfHwwfHx8MA%3D%3D",
-    // ];
+
     return SafeArea(
       child: Scaffold(
         floatingActionButton: FloatingActionButton(

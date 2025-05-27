@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
@@ -35,6 +36,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository())),
+        //chat
+        BlocProvider(create: (context) => FetchChatRoomListCubit()),
  
       ],
       child: MaterialApp.router(

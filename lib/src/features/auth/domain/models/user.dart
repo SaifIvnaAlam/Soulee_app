@@ -48,7 +48,7 @@ class Userx {
       isProfileCompleted: map['isProfileCompleted'],
       deviceId: map['deviceId'],
       uuid: map['uuid'],
-      refid: map['refid'],
+      refid: map['refid'] ?? '',
       name: map['name'],
       email: map['email'],
       userType: UserType.values.firstWhere(
