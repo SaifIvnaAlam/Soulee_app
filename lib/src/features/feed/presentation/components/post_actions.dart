@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/auth/presentation/components/flower_button.dart';
+import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 
@@ -16,7 +16,7 @@ class PostActions extends StatefulWidget {
 }
 
 class _PostActionsState extends State<PostActions> {
-  String? myReaction;
+  Reaction? myReaction;
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +26,14 @@ class _PostActionsState extends State<PostActions> {
         Row(
           children: [
             ReactButton(
+              postId: widget.post.id,
               currentReaction: myReaction,
               onReact: (reaction) {
                 setState(() {
                   setState(() => myReaction = reaction);
                 });
-              }
+              },
             ),
-
             SizedBox(width: 10),
             PostAction(svgIcon: Assets.commentIconSvg, count: "1"),
           ],

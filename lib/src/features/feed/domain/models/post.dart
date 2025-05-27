@@ -1,14 +1,12 @@
-import 'package:soulee/src/features/feed/domain/models/comment.dart';
-
 class Post {
   final String? privacy;
   final String id;
   final PostedBy postedBy;
   final String postedAt;
   final String? caption;
-  final List<String>? attachment; 
-   final List<String>? flowers;
-  final List<Comment>? comments;
+  final List<String>? attachment;
+  final int? reactionCount;
+  final int? commentCount;
   final List<String> tags;
 
   Post({
@@ -18,8 +16,8 @@ class Post {
     required this.postedAt,
     this.caption,
     this.attachment,
-     this.flowers,
-    this.comments,
+    this.reactionCount = 0,
+    this.commentCount = 0,
     required this.tags,
   });
 
@@ -30,9 +28,10 @@ class Post {
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
       caption: json['caption'],
-      attachment: (json['attachment'] as List?)?.map((e) => e as String).toList(),
-      flowers: (json['flowers'] as List?)?.map((e) => e as String).toList(),
-      comments: (json['comments'] as List?)?.map((e) => Comment.fromMap(e)).toList(),
+      attachment:
+          (json['attachment'] as List?)?.map((e) => e as String).toList(),
+      reactionCount: json['reactionCount'],
+      commentCount: json['commentCount'],
       tags: List<String>.from(json['tags'] ?? []),
     );
   }
@@ -45,8 +44,8 @@ class Post {
       'postedAt': postedAt,
       'caption': caption,
       'attachment': attachment,
-      'flowers': flowers,
-      'comments': comments?.map((e) => e.toMap()).toList(),
+      'reactionCount': reactionCount,
+      'commentCount': commentCount,
       'tags': tags,
     };
   }
@@ -60,7 +59,11 @@ class PostedBy {
   PostedBy({required this.id, required this.name, required this.imageUrl});
 
   PostedBy copyWith({String? id, String? name, String? imageUrl}) {
-    return PostedBy(id: id ?? this.id, name: name ?? this.name, imageUrl: imageUrl ?? this.imageUrl);
+    return PostedBy(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      imageUrl: imageUrl ?? this.imageUrl,
+    );
   }
 
   Map<String, dynamic> toMap() {
@@ -68,7 +71,11 @@ class PostedBy {
   }
 
   factory PostedBy.fromMap(Map<String, dynamic> map) {
-    return PostedBy(id: map['id'], name: map['name'], imageUrl: map['imageUrl']);
+    return PostedBy(
+      id: map['id'],
+      name: map['name'],
+      imageUrl: map['imageUrl'],
+    );
   }
 
   @override
@@ -87,7 +94,4 @@ class PostedBy {
   int get hashCode => id.hashCode ^ name.hashCode ^ imageUrl.hashCode;
 }
 
-
-class Flowers{
-  
-}
+class Flowers {}
