@@ -8,8 +8,8 @@ part 'like_cubit.freezed.dart';
 class LikeCubit extends Cubit<LikeState> {
   LikeCubit() : super(LikeState.initial());
 
-  Future<void> like(String postId) async {
-    var result = await FeedRepository().likePost(postId);
+  Future<void> reactPost(String postId, String reactName) async {
+    var result = await FeedRepository().reactPost(postId, reactName);
     if (result) {
       emit(LikeState.like());
     } else {

@@ -17,7 +17,6 @@ import 'package:soulee/src/features/models/media_model.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
 
-
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -35,7 +34,6 @@ class _FeedPageState extends State<FeedPage> {
   void initState() {
     super.initState();
     context.read<FetchPostCubit>().fetchPost();
-    
   }
 
   Future<void> _init() async {
@@ -46,7 +44,11 @@ class _FeedPageState extends State<FeedPage> {
     });
     try {
       await _player.setAudioSource(
-        AudioSource.uri(Uri.parse("https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3")),
+        AudioSource.uri(
+          Uri.parse(
+            "https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3",
+          ),
+        ),
       );
     } on PlayerException catch (e) {
       log("Error loading audio source: $e");
@@ -79,11 +81,9 @@ class _FeedPageState extends State<FeedPage> {
               loading: (_) => const Center(child: CircularProgressIndicator()),
               error: (_) => const Center(child: Text("Something went wrong")),
               loaded: (data) {
-
                 return ListView(
                   padding: const EdgeInsets.all(20),
                   children: [
-
                     // Row(
                     //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     //   children: const [
@@ -108,24 +108,26 @@ class _FeedPageState extends State<FeedPage> {
                     //           ),
                     //         ),
                     //   ),
-                    // ),        
+                    // ),
                     // const SizedBox(height: 40),
                     ListView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: data.posts.length,
                       itemBuilder: (context, index) {
-                       
                         return Column(
                           children: [
                             GestureDetector(
                               onTap: () {
                                 context.pushNamed(
-                              PostDetailsPage.route,
-                              extra: data.posts[index], 
-                            );
+                                  PostDetailsPage.route,
+                                  extra: data.posts[index],
+                                );
                               },
-                              child: PostCard(post: data.posts[index], mediaItems: []),
+                              child: PostCard(
+                                post: data.posts[index],
+                                mediaItems: [],
+                              ),
                             ),
                             PostActions(post: data.posts[index]),
                           ],
@@ -143,4 +145,3 @@ class _FeedPageState extends State<FeedPage> {
     );
   }
 }
-
