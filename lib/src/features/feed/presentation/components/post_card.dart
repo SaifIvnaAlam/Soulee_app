@@ -29,14 +29,9 @@ class PostCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  CircleAvatar(
-                    backgroundImage: CachedNetworkImageProvider(
-                      post.postedBy.imageUrl.isEmpty
-                          ? '"https://icons.iconarchive.com/icons/papirus-team/papirus-status/512/avatar-default-icon.png"'
-                          : post.postedBy.imageUrl,
-                    ),
-                    minRadius: 30,
-                  ),
+                  post.postedBy.imageUrl.isNotEmpty
+                      ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
+                      : CircleAvatar(minRadius: 30, child: Icon(Icons.person, size: 30)),
                   SizedBox(width: 15),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,24 +54,13 @@ class PostCard extends StatelessWidget {
           Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
           SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)
-              ? InkWell(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) {
-                        return ImageListView(imageList: post.attachment!);
-                      },
-                    ),
-                  );
-                },
-                child: ImageCarouselSlider(
-                  items: post.attachment ?? [],
-                  imageHeight: 300,
-                  dotColor:
-                      (post.attachment != null && post.attachment!.length > 1)
-                          ? AppColors.primaryColor
-                          : Colors.transparent,
-                ),
+              ? ImageCarouselSlider(
+                items: post.attachment ?? [],
+                imageHeight: 300,
+                dotColor:
+                    (post.attachment != null && post.attachment!.length > 1)
+                        ? AppColors.primaryColor
+                        : Colors.transparent,
               )
               : const SizedBox.shrink(),
           SizedBox(height: 10),

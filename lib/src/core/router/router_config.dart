@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/Chat/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/chat_page.dart';
 import 'package:soulee/src/features/Chat/chat_room/view/chat_room_view.dart';
 import 'package:soulee/src/features/HomePage/search_page.dart';
@@ -130,12 +131,14 @@ final router = GoRouter(
       path: '/${ChatPage.route}',
       builder: (context, state) {
         final record =
-            state.extra as ({String name, String id, String imageUrl});
+            state.extra
+                as ({String name, String id, String imageUrl, String userId});
 
         return ChatPage(
           id: record.id,
           imageUrl: record.imageUrl,
           name: record.name,
+          userId: record.userId,
         );
       },
     ),
@@ -171,6 +174,28 @@ final router = GoRouter(
       path: '/${SearchPage.route}',
       builder: (context, state) {
         return SearchPage();
+      },
+    ),
+    GoRoute(
+      name: CallScreen.route,
+      path: '/${CallScreen.route}',
+      builder: (context, state) {
+        final record =
+            state.extra
+                as ({
+                  String callId,
+                  bool isCaller,
+                  bool isVideoCall,
+                  String localId,
+                  String remoteId,
+                });
+        return CallScreen(
+          callId: record.callId,
+          isCaller: record.isCaller,
+          isVideoCall: record.isVideoCall,
+          localId: record.localId,
+          remoteId: record.remoteId,
+        );
       },
     ),
   ],

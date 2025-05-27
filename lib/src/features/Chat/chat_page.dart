@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/Chat/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -12,12 +14,14 @@ class ChatPage extends StatefulWidget {
     required this.name,
     required this.id,
     required this.imageUrl,
+    required this.userId,
     // required this.currentUserId,
   });
   static const route = 'chat_page';
   final String name;
   final String imageUrl;
   final String id;
+  final String userId;
   // final String currentUserId;
 
   @override
@@ -53,7 +57,13 @@ class _ChatPageState extends State<ChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: ChatAppBar(userName: widget.name, profileImageUrl: widget.imageUrl, onBack: () => Navigator.pop(context)),
+      appBar: ChatAppBar(
+        currentUserId: currentUserId,
+        userid: widget.userId,
+        userName: widget.name,
+        profileImageUrl: widget.imageUrl,
+        onBack: () => Navigator.pop(context),
+      ),
       body: Column(
         children: [
           Expanded(
@@ -150,8 +160,18 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String userName;
   final String profileImageUrl;
   final VoidCallback onBack;
+  final String userid;
+  final String currentUserId;
 
-  const ChatAppBar({super.key, required this.userName, required this.profileImageUrl, required this.onBack});
+  const ChatAppBar({
+    super.key,
+    required this.userName,
+    required this.profileImageUrl,
+    required this.onBack,
+    required this.currentUserId,
+    required this.userid,
+  });
+  
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +188,22 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
             Wrap(
               children: [
                 _roundIcon(Icons.info),
-                _roundIcon(Icons.call),
+                GestureDetector(
+                  onTap: () {
+                    final callId = const Uuid().v4();
+                    context.pushNamed(
+                      CallScreen.route,
+                      extra: (
+                        callId: callId,
+                        isCaller: true,
+                        isVideoCall: false,
+                        localId: currentUserId,
+                        remoteId: userid,
+                      ),
+                    );
+                  },
+                  child: _roundIcon(Icons.call),
+                ),
                 _roundIcon(Icons.videocam),
                 _roundIcon(Icons.person),
               ],

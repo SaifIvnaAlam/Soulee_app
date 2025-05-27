@@ -127,7 +127,7 @@ class _SearchPageState extends State<SearchPage> {
                                 AuthRepository().getCurrentUserData();
                                 context.pushNamed(
                                   ChatPage.route,
-                                  extra: (name: name, id: value, imageUrl: photoUrl,),
+                                  extra: (name: name, id: value, imageUrl: photoUrl, userId: id),
                                 );
                               });
 

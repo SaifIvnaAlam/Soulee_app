@@ -31,8 +31,7 @@ class _PostActionsState extends State<PostActions> {
                 setState(() {
                   setState(() => myReaction = reaction);
                 });
-                // Save to backend (e.g., add to post.flowers)
-              },
+              }
             ),
 
             SizedBox(width: 10),
@@ -41,13 +40,13 @@ class _PostActionsState extends State<PostActions> {
         ),
         Row(
           children: [
-            // PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
+            PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
                 Helpers.sharePost(widget.post);
               },
-              child: PostAction(svgIcon: Assets.shareIconSvg, count: ""),
+              child: PostAction(svgIcon: Assets.shareIconSvg, count: "1"),
             ),
           ],
         ),
