@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class ReactButton extends StatefulWidget {
   final void Function(String reaction) onReact;
-  final String? currentReaction; // SVG asset path
+  final String? currentReaction;
   final List<String>? reactionOptions;
 
   const ReactButton({super.key, required this.onReact, this.currentReaction, this.reactionOptions});
@@ -15,8 +14,7 @@ class ReactButton extends StatefulWidget {
 class _ReactButtonState extends State<ReactButton> {
   OverlayEntry? _overlayEntry;
 
-  List<String> get _reactions =>
-      widget.reactionOptions ?? ['assets/svg/tulip.svg', 'assets/svg/rui.svg', 'assets/svg/Shiuli.svg'];
+  List<String> get _reactions => widget.reactionOptions ?? ['👍', '❤️', '😂', '😮', '😢', '😡'];
 
   void _showReactions() {
     final renderBox = context.findRenderObject() as RenderBox;
@@ -51,7 +49,7 @@ class _ReactButtonState extends State<ReactButton> {
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 6),
-                              child: SvgPicture.asset(reaction, width: 100, height: 100),
+                              child: Text(reaction, style: TextStyle(fontSize: 28)),
                             ),
                           );
                         }).toList(),
@@ -74,22 +72,32 @@ class _ReactButtonState extends State<ReactButton> {
 
   @override
   Widget build(BuildContext context) {
-    final hasReaction = widget.currentReaction != null && widget.currentReaction!.isNotEmpty;
-
     return GestureDetector(
       onTap: () {
-        widget.onReact(hasReaction ? '' : _reactions.first);
+        if (widget.currentReaction != null && widget.currentReaction!.isNotEmpty) {
+          widget.onReact(''); // remove reaction
+        } else {
+          widget.onReact('👍'); // set default reaction
+        }
       },
       onLongPress: _showReactions,
       child: Row(
         children: [
-          if (!hasReaction)
-            Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700])
-          else
-            SvgPicture.asset(widget.currentReaction!, width: 24, height: 24),
-          SizedBox(width: 6),
+          if (widget.currentReaction == null || widget.currentReaction!.isEmpty)
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.grey, width: 2),
+              ),
+
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700]),
+              ),
+            ),
+          if (widget.currentReaction == null || widget.currentReaction!.isEmpty) SizedBox(width: 4),
           Text(
-            hasReaction ? 'Reacted' : 'React',
+            widget.currentReaction?.isNotEmpty == true ? widget.currentReaction! : '',
             style: TextStyle(color: Colors.grey[700]),
           ),
         ],
