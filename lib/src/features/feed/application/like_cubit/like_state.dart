@@ -2,7 +2,9 @@ part of 'like_cubit.dart';
 
 @freezed
 class LikeState with _$LikeState {
-  const factory LikeState.initial() = _Initial;
-  const factory LikeState.like() = _Like;
-  const factory LikeState.unlike() = _unlike;
+  const factory LikeState.initial({@Default(0) int count, String? reaction}) =
+      _Initial;
+
+  const factory LikeState.updated({required int count, String? reaction}) =
+      _Updated;
 }

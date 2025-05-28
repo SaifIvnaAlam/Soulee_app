@@ -1,18 +1,21 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
+import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class ReactButton extends StatefulWidget {
   final void Function(Reaction? reaction) onReact;
   final Reaction? currentReaction;
-  final String postId;
+  final Post post;
 
   const ReactButton({
     super.key,
     required this.onReact,
     this.currentReaction,
-    required this.postId,
+    required this.post,
   });
 
   @override
@@ -59,8 +62,8 @@ class _ReactButtonState extends State<ReactButton> {
                             onTap: () {
                               widget.onReact(reaction);
                               context.read<LikeCubit>().reactPost(
-                                widget.postId,
-                                reaction.name,
+                                widget.post.id,
+                                reaction.id,
                               );
                               _removeOverlay();
                             },
@@ -91,37 +94,65 @@ class _ReactButtonState extends State<ReactButton> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        if (widget.currentReaction == null) {
-          widget.onReact(reactions[0]);
-        } else {
-          widget.onReact(null);
-        }
-      },
-      onLongPress: _showReactions,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.grey, width: 2),
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          child: Row(
-            spacing: 4,
-            children: [
-              Visibility(
-                visible: widget.currentReaction == null,
-                replacement: Image.asset(widget.currentReaction?.icon ?? ''),
-                child: Icon(
-                  Icons.emoji_emotions_outlined,
-                  color: Colors.grey[700],
+    int reactionCount = int.tryParse(widget.post.reactionCount.toString()) ?? 0;
+
+    return BlocProvider(
+      create:
+          (_) => LikeCubit(
+            initialCount:
+                int.tryParse(widget.post.reactionCount.toString()) ?? 0,
+            initialReaction: widget.currentReaction?.id,
+          ),
+      child: BlocConsumer<LikeCubit, LikeState>(
+        listener: (context, state) {
+          state.map(initial: (_) {}, updated: (_) {});
+        },
+        builder: (context, state) {
+          final count = state.count;
+          final reaction = state.reaction;
+
+          return GestureDetector(
+            onTap: () {
+              if (widget.currentReaction == null) {
+                widget.onReact(reactions[0]);
+              } else {
+                widget.onReact(null);
+              }
+              //TODO remove react
+              context.read<LikeCubit>().reactPost(
+                widget.post.id,
+                reactions[0].id,
+              );
+            },
+            onLongPress: _showReactions,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.grey, width: 2),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Row(
+                  spacing: 4,
+                  children: [
+                    reaction == null
+                        ? Icon(
+                          Icons.emoji_emotions_outlined,
+                          color: Colors.grey[700],
+                        )
+                        : Image.asset(
+                          reactions.firstWhere((r) => r.id == reaction).icon,
+                        ),
+                    Text(
+                      count.toString(),
+                      style: TextStyle(color: Colors.grey[700]),
+                    ),
+                  ],
                 ),
               ),
-              Text('12', style: TextStyle(color: Colors.grey[700])),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

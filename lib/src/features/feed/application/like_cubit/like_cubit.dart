@@ -6,14 +6,15 @@ part 'like_state.dart';
 part 'like_cubit.freezed.dart';
 
 class LikeCubit extends Cubit<LikeState> {
-  LikeCubit() : super(LikeState.initial());
+  LikeCubit({int initialCount = 0, String? initialReaction})
+    : super(LikeState.initial(count: initialCount, reaction: initialReaction));
 
   Future<void> reactPost(String postId, String reactName) async {
-    var result = await FeedRepository().reactPost(postId, reactName);
-    if (result) {
-      emit(LikeState.like());
-    } else {
-      emit(LikeState.unlike());
+    final result = await FeedRepository().reactPost(postId, reactName);
+    if (result != null) {
+      emit(
+        LikeState.updated(count: result.count, reaction: result.reactionName),
+      );
     }
   }
 }

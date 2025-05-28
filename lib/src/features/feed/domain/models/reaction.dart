@@ -15,13 +15,13 @@ class Reaction {
     return Reaction(
       id: map['id'],
       icon: map['icon'],
-      name: map['name'],
+      name: map['react'],
       reactedBy: map['reactedBy'],
     );
   }
 
   Map<String, dynamic> toMap() {
-    return {'id': id, 'icon': icon, 'name': name, 'reactedBy': reactedBy};
+    return {'id': id, 'icon': icon, 'react': name, 'reactedBy': reactedBy};
   }
 }
 
@@ -29,8 +29,15 @@ enum ReactionEnum { r0, r1, r2, r3, r4 }
 
 List<Reaction> reactions = List.generate(5, (i) {
   return Reaction(
-    id: '$i',
+    id: 'react-$i',
     icon: 'assets/svg/reaction$i.png',
     name: 'React-$i',
   );
 });
+
+class ReactionResult {
+  final int count;
+  final String? reactionName;
+
+  ReactionResult({required this.count, this.reactionName});
+}

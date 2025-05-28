@@ -18,11 +18,39 @@ class FeedRepository implements IFeedRepository {
   @override
   Future<List<Post>> fetchPosts() async {
     try {
-      final snapshot = await FirebaseHelper.posts.get();
-      final postList =
-          snapshot.docs
-              .map((doc) => Post.fromJson(doc.data() as Map<String, dynamic>))
-              .toList();
+      final postSnapshot =
+          await FirebaseHelper.posts
+              .orderBy('postedAt', descending: true)
+              .get();
+
+      final currentUser = await AuthRepository().getCurrentUserData();
+      final postList = <Post>[];
+
+      for (var doc in postSnapshot.docs) {
+        final postData = doc.data() as Map<String, dynamic>;
+        final post = Post.fromJson(postData);
+
+        final reactionsSnapshot =
+            await FirebaseHelper.posts
+                .doc(doc.id)
+                .collection('reactions')
+                .where('reactedBy', isEqualTo: currentUser!.uuid)
+                .get();
+
+        if (reactionsSnapshot.docs.isNotEmpty) {
+          final reactionReactId = reactionsSnapshot.docs.first.data()['react'];
+
+          final userReaction = reactions.firstWhere(
+            (r) => r.id == reactionReactId,
+            orElse: () => Reaction(id: 'react-0', icon: '', name: ''),
+          );
+
+          post.currentUserReaction = userReaction;
+        }
+
+        postList.add(post);
+      }
+
       inspect(postList);
       for (var post in postList) {
         log(post.attachment.toString());
@@ -65,8 +93,8 @@ class FeedRepository implements IFeedRepository {
         postedAt: DateTime.now().toIso8601String(),
         caption: caption,
         attachment: attachmentUrls,
-        reactionCount: 16,
-        commentCount: 3,
+        reactionCount: 0,
+        commentCount: 0,
         tags: tags ?? [],
       );
 
@@ -97,8 +125,11 @@ class FeedRepository implements IFeedRepository {
       );
 
       final postRef = FirebaseHelper.posts.doc(postId);
+
       final commentsRef = postRef.collection('comments').doc(commentId);
+
       await commentsRef.set(comment.toMap());
+      await postRef.update({'commentCount': FieldValue.increment(1)});
       return true;
     } catch (e, stack) {
       log('Failed to add comment', error: e, stackTrace: stack);
@@ -121,35 +152,70 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  Future<bool> reactPost(String postId, String reactName) async {
+  Future<ReactionResult?> reactPost(String postId, String reactName) async {
     try {
-      final reactionId = const Uuid().v4();
       final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) return null;
+
       final postRef = FirebaseHelper.posts.doc(postId);
-
-      final reactPost = Reaction(
-        id: reactionId,
-        icon: '',
-        name: reactName,
-        reactedBy: currentUser!.uuid,
-      );
-
       final postSnapshot = await postRef.get();
       final data = postSnapshot.data() as Map<String, dynamic>;
-      final List<dynamic> postReactions = data['reactions'] ?? [];
 
-      if (postReactions.contains(currentUser.uuid)) {
-        // Unlike
-        //remove reaction from postReactions list
+      final List<dynamic> postReactions = List.from(data['reactions'] ?? []);
+      final reactionsCollection = postRef.collection('reactions');
+      int reactionCount = data['reactionCount'] ?? 0;
+
+      final existingReactionQuery =
+          await reactionsCollection
+              .where('reactedBy', isEqualTo: currentUser.uuid)
+              .limit(1)
+              .get();
+
+      if (existingReactionQuery.docs.isNotEmpty) {
+        final existingDoc = existingReactionQuery.docs.first;
+        final existingData = existingDoc.data();
+        final existingReaction = existingData['react'];
+
+        if (existingReaction == reactName) {
+          // Unlike
+          postReactions.remove(currentUser.uuid);
+          reactionCount = (reactionCount > 0) ? reactionCount - 1 : 0;
+
+          await existingDoc.reference.delete();
+          await postRef.update({'reactionCount': FieldValue.increment(-1)});
+          log('REACT REMOVED');
+
+          return ReactionResult(count: reactionCount, reactionName: null);
+        } else {
+          // Update like
+          await existingDoc.reference.update({'react': reactName});
+          log('REACT UPDATED');
+          return ReactionResult(count: reactionCount, reactionName: reactName);
+        }
       } else {
         // Like
-        final reactionRef = postRef.collection('reactions').doc(reactionId);
-        await reactionRef.set(reactPost.toMap());
+        final reactionId = const Uuid().v4();
+        final reactPost = Reaction(
+          id: reactionId,
+          icon: '',
+          name: reactName,
+          reactedBy: currentUser.uuid,
+        );
+
+        await reactionsCollection.doc(reactionId).set(reactPost.toMap());
+
+        postReactions.add(currentUser.uuid);
+        await postRef.update({'reactionCount': FieldValue.increment(1)});
+        log('REACTED');
+
+        return ReactionResult(
+          count: reactionCount + 1,
+          reactionName: reactName,
+        );
       }
-      return true;
     } catch (e, stack) {
       log('Error liking post: $e', stackTrace: stack);
-      return false;
+      return null;
     }
   }
 }
