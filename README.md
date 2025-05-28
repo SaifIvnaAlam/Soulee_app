@@ -75,3 +75,6 @@ Your `.vscode/launch.json` should include:
     }
   ]
 }
+
+# Build Runner
+`````flutter packages pub run build_runner watch --delete-conflicting-outputs`````

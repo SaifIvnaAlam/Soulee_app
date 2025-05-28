@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/features/Chat/chat_page.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 
-import 'package:soulee/src/features/Chat/chat_room/view/chat_room_view.dart';
 import 'package:soulee/src/features/HomePage/reel_video_page.dart';
 import 'package:soulee/src/features/HomePage/search_page.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
@@ -69,7 +68,7 @@ class NavWrapperPage extends GetView<NavPageController> {
           ),
           IconButton(
             onPressed: () {
-              // context.pushNamed(ChatPage.route);
+              context.pushNamed(ChatListPage.route);
             },
             icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30),
           ),
