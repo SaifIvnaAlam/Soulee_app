@@ -26,7 +26,7 @@ class _PostActionsState extends State<PostActions> {
         Row(
           children: [
             ReactButton(
-              postId: widget.post.id,
+              post: widget.post,
               currentReaction: myReaction,
               onReact: (reaction) {
                 setState(() {
