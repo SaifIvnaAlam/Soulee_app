@@ -1,3 +1,5 @@
+import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+
 class Post {
   final String? privacy;
   final String id;
@@ -8,6 +10,7 @@ class Post {
   final int? reactionCount;
   final int? commentCount;
   final List<String> tags;
+  Reaction? currentUserReaction;
 
   Post({
     this.privacy,
@@ -19,6 +22,7 @@ class Post {
     this.reactionCount = 0,
     this.commentCount = 0,
     required this.tags,
+    this.currentUserReaction,
   });
 
   factory Post.fromJson(Map<String, dynamic> json) {

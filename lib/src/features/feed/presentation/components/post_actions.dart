@@ -20,6 +20,10 @@ class _PostActionsState extends State<PostActions> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.post.currentUserReaction != null) {
+      myReaction = widget.post.currentUserReaction;
+    }
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

@@ -34,3 +34,10 @@ List<Reaction> reactions = List.generate(5, (i) {
     name: 'React-$i',
   );
 });
+
+class ReactionResult {
+  final int count;
+  final String? reactionName;
+
+  ReactionResult({required this.count, this.reactionName});
+}

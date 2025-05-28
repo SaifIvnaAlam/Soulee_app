@@ -17,50 +17,54 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$LikeState {
+  int get count => throw _privateConstructorUsedError;
+  String? get reaction => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() like,
-    required TResult Function() unlike,
+    required TResult Function(int count, String? reaction) initial,
+    required TResult Function(int count, String? reaction) updated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? like,
-    TResult? Function()? unlike,
+    TResult? Function(int count, String? reaction)? initial,
+    TResult? Function(int count, String? reaction)? updated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? like,
-    TResult Function()? unlike,
+    TResult Function(int count, String? reaction)? initial,
+    TResult Function(int count, String? reaction)? updated,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Like value) like,
-    required TResult Function(_unlike value) unlike,
+    required TResult Function(_Updated value) updated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Like value)? like,
-    TResult? Function(_unlike value)? unlike,
+    TResult? Function(_Updated value)? updated,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Like value)? like,
-    TResult Function(_unlike value)? unlike,
+    TResult Function(_Updated value)? updated,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
+
+  /// Create a copy of LikeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $LikeStateCopyWith<LikeState> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $LikeStateCopyWith<$Res> {
   factory $LikeStateCopyWith(LikeState value, $Res Function(LikeState) then) =
       _$LikeStateCopyWithImpl<$Res, LikeState>;
+  @useResult
+  $Res call({int count, String? reaction});
 }
 
 /// @nodoc
@@ -75,14 +79,37 @@ class _$LikeStateCopyWithImpl<$Res, $Val extends LikeState>
 
   /// Create a copy of LikeState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? count = null, Object? reaction = freezed}) {
+    return _then(
+      _value.copyWith(
+            count:
+                null == count
+                    ? _value.count
+                    : count // ignore: cast_nullable_to_non_nullable
+                        as int,
+            reaction:
+                freezed == reaction
+                    ? _value.reaction
+                    : reaction // ignore: cast_nullable_to_non_nullable
+                        as String?,
+          )
+          as $Val,
+    );
+  }
 }
 
 /// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
+abstract class _$$InitialImplCopyWith<$Res>
+    implements $LikeStateCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
     _$InitialImpl value,
     $Res Function(_$InitialImpl) then,
   ) = __$$InitialImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int count, String? reaction});
 }
 
 /// @nodoc
@@ -96,57 +123,90 @@ class __$$InitialImplCopyWithImpl<$Res>
 
   /// Create a copy of LikeState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? count = null, Object? reaction = freezed}) {
+    return _then(
+      _$InitialImpl(
+        count:
+            null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                    as int,
+        reaction:
+            freezed == reaction
+                ? _value.reaction
+                : reaction // ignore: cast_nullable_to_non_nullable
+                    as String?,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
 class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
+  const _$InitialImpl({this.count = 0, this.reaction});
+
+  @override
+  @JsonKey()
+  final int count;
+  @override
+  final String? reaction;
 
   @override
   String toString() {
-    return 'LikeState.initial()';
+    return 'LikeState.initial(count: $count, reaction: $reaction)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$InitialImpl &&
+            (identical(other.count, count) || other.count == count) &&
+            (identical(other.reaction, reaction) ||
+                other.reaction == reaction));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, count, reaction);
+
+  /// Create a copy of LikeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
+      __$$InitialImplCopyWithImpl<_$InitialImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() like,
-    required TResult Function() unlike,
+    required TResult Function(int count, String? reaction) initial,
+    required TResult Function(int count, String? reaction) updated,
   }) {
-    return initial();
+    return initial(count, reaction);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? like,
-    TResult? Function()? unlike,
+    TResult? Function(int count, String? reaction)? initial,
+    TResult? Function(int count, String? reaction)? updated,
   }) {
-    return initial?.call();
+    return initial?.call(count, reaction);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? like,
-    TResult Function()? unlike,
+    TResult Function(int count, String? reaction)? initial,
+    TResult Function(int count, String? reaction)? updated,
     required TResult orElse(),
   }) {
     if (initial != null) {
-      return initial();
+      return initial(count, reaction);
     }
     return orElse();
   }
@@ -155,8 +215,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Like value) like,
-    required TResult Function(_unlike value) unlike,
+    required TResult Function(_Updated value) updated,
   }) {
     return initial(this);
   }
@@ -165,8 +224,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Like value)? like,
-    TResult? Function(_unlike value)? unlike,
+    TResult? Function(_Updated value)? updated,
   }) {
     return initial?.call(this);
   }
@@ -175,8 +233,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Like value)? like,
-    TResult Function(_unlike value)? unlike,
+    TResult Function(_Updated value)? updated,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -187,190 +244,128 @@ class _$InitialImpl implements _Initial {
 }
 
 abstract class _Initial implements LikeState {
-  const factory _Initial() = _$InitialImpl;
-}
+  const factory _Initial({final int count, final String? reaction}) =
+      _$InitialImpl;
 
-/// @nodoc
-abstract class _$$LikeImplCopyWith<$Res> {
-  factory _$$LikeImplCopyWith(
-    _$LikeImpl value,
-    $Res Function(_$LikeImpl) then,
-  ) = __$$LikeImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$LikeImplCopyWithImpl<$Res>
-    extends _$LikeStateCopyWithImpl<$Res, _$LikeImpl>
-    implements _$$LikeImplCopyWith<$Res> {
-  __$$LikeImplCopyWithImpl(_$LikeImpl _value, $Res Function(_$LikeImpl) _then)
-    : super(_value, _then);
+  @override
+  int get count;
+  @override
+  String? get reaction;
 
   /// Create a copy of LikeState
   /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-
-class _$LikeImpl implements _Like {
-  const _$LikeImpl();
-
+abstract class _$$UpdatedImplCopyWith<$Res>
+    implements $LikeStateCopyWith<$Res> {
+  factory _$$UpdatedImplCopyWith(
+    _$UpdatedImpl value,
+    $Res Function(_$UpdatedImpl) then,
+  ) = __$$UpdatedImplCopyWithImpl<$Res>;
   @override
-  String toString() {
-    return 'LikeState.like()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LikeImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() like,
-    required TResult Function() unlike,
-  }) {
-    return like();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? like,
-    TResult? Function()? unlike,
-  }) {
-    return like?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? like,
-    TResult Function()? unlike,
-    required TResult orElse(),
-  }) {
-    if (like != null) {
-      return like();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Like value) like,
-    required TResult Function(_unlike value) unlike,
-  }) {
-    return like(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Like value)? like,
-    TResult? Function(_unlike value)? unlike,
-  }) {
-    return like?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Like value)? like,
-    TResult Function(_unlike value)? unlike,
-    required TResult orElse(),
-  }) {
-    if (like != null) {
-      return like(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Like implements LikeState {
-  const factory _Like() = _$LikeImpl;
+  @useResult
+  $Res call({int count, String? reaction});
 }
 
 /// @nodoc
-abstract class _$$unlikeImplCopyWith<$Res> {
-  factory _$$unlikeImplCopyWith(
-    _$unlikeImpl value,
-    $Res Function(_$unlikeImpl) then,
-  ) = __$$unlikeImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$unlikeImplCopyWithImpl<$Res>
-    extends _$LikeStateCopyWithImpl<$Res, _$unlikeImpl>
-    implements _$$unlikeImplCopyWith<$Res> {
-  __$$unlikeImplCopyWithImpl(
-    _$unlikeImpl _value,
-    $Res Function(_$unlikeImpl) _then,
+class __$$UpdatedImplCopyWithImpl<$Res>
+    extends _$LikeStateCopyWithImpl<$Res, _$UpdatedImpl>
+    implements _$$UpdatedImplCopyWith<$Res> {
+  __$$UpdatedImplCopyWithImpl(
+    _$UpdatedImpl _value,
+    $Res Function(_$UpdatedImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of LikeState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? count = null, Object? reaction = freezed}) {
+    return _then(
+      _$UpdatedImpl(
+        count:
+            null == count
+                ? _value.count
+                : count // ignore: cast_nullable_to_non_nullable
+                    as int,
+        reaction:
+            freezed == reaction
+                ? _value.reaction
+                : reaction // ignore: cast_nullable_to_non_nullable
+                    as String?,
+      ),
+    );
+  }
 }
 
 /// @nodoc
 
-class _$unlikeImpl implements _unlike {
-  const _$unlikeImpl();
+class _$UpdatedImpl implements _Updated {
+  const _$UpdatedImpl({required this.count, this.reaction});
+
+  @override
+  final int count;
+  @override
+  final String? reaction;
 
   @override
   String toString() {
-    return 'LikeState.unlike()';
+    return 'LikeState.updated(count: $count, reaction: $reaction)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$unlikeImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$UpdatedImpl &&
+            (identical(other.count, count) || other.count == count) &&
+            (identical(other.reaction, reaction) ||
+                other.reaction == reaction));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, count, reaction);
+
+  /// Create a copy of LikeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdatedImplCopyWith<_$UpdatedImpl> get copyWith =>
+      __$$UpdatedImplCopyWithImpl<_$UpdatedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() like,
-    required TResult Function() unlike,
+    required TResult Function(int count, String? reaction) initial,
+    required TResult Function(int count, String? reaction) updated,
   }) {
-    return unlike();
+    return updated(count, reaction);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? like,
-    TResult? Function()? unlike,
+    TResult? Function(int count, String? reaction)? initial,
+    TResult? Function(int count, String? reaction)? updated,
   }) {
-    return unlike?.call();
+    return updated?.call(count, reaction);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? like,
-    TResult Function()? unlike,
+    TResult Function(int count, String? reaction)? initial,
+    TResult Function(int count, String? reaction)? updated,
     required TResult orElse(),
   }) {
-    if (unlike != null) {
-      return unlike();
+    if (updated != null) {
+      return updated(count, reaction);
     }
     return orElse();
   }
@@ -379,37 +374,47 @@ class _$unlikeImpl implements _unlike {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Like value) like,
-    required TResult Function(_unlike value) unlike,
+    required TResult Function(_Updated value) updated,
   }) {
-    return unlike(this);
+    return updated(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Like value)? like,
-    TResult? Function(_unlike value)? unlike,
+    TResult? Function(_Updated value)? updated,
   }) {
-    return unlike?.call(this);
+    return updated?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Like value)? like,
-    TResult Function(_unlike value)? unlike,
+    TResult Function(_Updated value)? updated,
     required TResult orElse(),
   }) {
-    if (unlike != null) {
-      return unlike(this);
+    if (updated != null) {
+      return updated(this);
     }
     return orElse();
   }
 }
 
-abstract class _unlike implements LikeState {
-  const factory _unlike() = _$unlikeImpl;
+abstract class _Updated implements LikeState {
+  const factory _Updated({required final int count, final String? reaction}) =
+      _$UpdatedImpl;
+
+  @override
+  int get count;
+  @override
+  String? get reaction;
+
+  /// Create a copy of LikeState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UpdatedImplCopyWith<_$UpdatedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

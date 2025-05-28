@@ -96,64 +96,64 @@ class _ReactButtonState extends State<ReactButton> {
   Widget build(BuildContext context) {
     int reactionCount = int.tryParse(widget.post.reactionCount.toString()) ?? 0;
 
-    return BlocConsumer<LikeCubit, LikeState>(
-      listener: (context, state) {
-        state.map(
-          initial: (_) {},
-          like: (_) {
-            log('Liked');
-            reactionCount++;
-          },
-          unlike: (_) {
-            log('UNLiked');
-            reactionCount = (reactionCount > 0) ? reactionCount - 1 : 0;
-          },
-        );
-      },
-      builder: (context, state) {
-        return GestureDetector(
-          onTap: () {
-            if (widget.currentReaction == null) {
-              widget.onReact(reactions[0]);
-            } else {
-              widget.onReact(null);
-            }
-            context.read<LikeCubit>().reactPost(
-              widget.post.id,
-              reactions[0].id,
-            );
-          },
-          onLongPress: _showReactions,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey, width: 2),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              child: Row(
-                spacing: 4,
-                children: [
-                  Visibility(
-                    visible: widget.currentReaction == null,
-                    replacement: Image.asset(
-                      widget.currentReaction?.icon ?? '',
+    return BlocProvider(
+      create:
+          (_) => LikeCubit(
+            initialCount:
+                int.tryParse(widget.post.reactionCount.toString()) ?? 0,
+            initialReaction: widget.currentReaction?.id,
+          ),
+      child: BlocConsumer<LikeCubit, LikeState>(
+        listener: (context, state) {
+          state.map(initial: (_) {}, updated: (_) {});
+        },
+        builder: (context, state) {
+          final count = state.count;
+          final reaction = state.reaction;
+
+          return GestureDetector(
+            onTap: () {
+              if (widget.currentReaction == null) {
+                widget.onReact(reactions[0]);
+              } else {
+                widget.onReact(null);
+              }
+              //TODO remove react
+              context.read<LikeCubit>().reactPost(
+                widget.post.id,
+                reactions[0].id,
+              );
+            },
+            onLongPress: _showReactions,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.grey, width: 2),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Row(
+                  spacing: 4,
+                  children: [
+                    reaction == null
+                        ? Icon(
+                          Icons.emoji_emotions_outlined,
+                          color: Colors.grey[700],
+                        )
+                        : Image.asset(
+                          reactions.firstWhere((r) => r.id == reaction).icon,
+                        ),
+                    Text(
+                      count.toString(),
+                      style: TextStyle(color: Colors.grey[700]),
                     ),
-                    child: Icon(
-                      Icons.emoji_emotions_outlined,
-                      color: Colors.grey[700],
-                    ),
-                  ),
-                  Text(
-                    reactionCount.toString(),
-                    style: TextStyle(color: Colors.grey[700]),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
