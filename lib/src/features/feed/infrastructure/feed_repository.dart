@@ -125,8 +125,11 @@ class FeedRepository implements IFeedRepository {
       );
 
       final postRef = FirebaseHelper.posts.doc(postId);
+
       final commentsRef = postRef.collection('comments').doc(commentId);
+
       await commentsRef.set(comment.toMap());
+      await postRef.update({'commentCount': FieldValue.increment(1)});
       return true;
     } catch (e, stack) {
       log('Failed to add comment', error: e, stackTrace: stack);
@@ -179,13 +182,10 @@ class FeedRepository implements IFeedRepository {
           reactionCount = (reactionCount > 0) ? reactionCount - 1 : 0;
 
           await existingDoc.reference.delete();
-          await postRef.update({
-            'reactions': postReactions,
-            'reactionCount': reactionCount,
-          });
+          await postRef.update({'reactionCount': FieldValue.increment(-1)});
           log('REACT REMOVED');
 
-          return ReactionResult(count: reactionCount, reactionName: null);
+          return ReactionResult(count: reactionCount - 1, reactionName: null);
         } else {
           // Update like
           await existingDoc.reference.update({'react': reactName});
@@ -205,15 +205,13 @@ class FeedRepository implements IFeedRepository {
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
 
         postReactions.add(currentUser.uuid);
-        reactionCount++;
-
-        await postRef.update({
-          'reactions': postReactions,
-          'reactionCount': reactionCount,
-        });
+        await postRef.update({'reactionCount': FieldValue.increment(1)});
         log('REACTED');
 
-        return ReactionResult(count: reactionCount, reactionName: reactName);
+        return ReactionResult(
+          count: reactionCount + 1,
+          reactionName: reactName,
+        );
       }
     } catch (e, stack) {
       log('Error liking post: $e', stackTrace: stack);

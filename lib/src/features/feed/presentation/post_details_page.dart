@@ -28,6 +28,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
     if (widget.post.currentUserReaction != null) {
       myReaction = widget.post.currentUserReaction;
     }
+    int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
     context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -114,7 +115,10 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                         });
                       },
                     ),
-                    PostAction(svgIcon: Assets.commentIconSvg, count: '58'),
+                    PostAction(
+                      svgIcon: Assets.commentIconSvg,
+                      count: commentCount.toString(),
+                    ),
                     PostAction(svgIcon: Assets.shareIconSvg, count: '21'),
                   ],
                 ),
@@ -125,7 +129,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
                     Text(
-                      "COMMENTS (45)",
+                      "COMMENTS",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,

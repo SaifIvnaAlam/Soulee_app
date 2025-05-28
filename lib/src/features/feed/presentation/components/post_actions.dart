@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
+import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 
 class PostActions extends StatefulWidget {
   PostActions({super.key, required this.post});
@@ -23,6 +25,7 @@ class _PostActionsState extends State<PostActions> {
     if (widget.post.currentUserReaction != null) {
       myReaction = widget.post.currentUserReaction;
     }
+    int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -39,7 +42,15 @@ class _PostActionsState extends State<PostActions> {
               },
             ),
             SizedBox(width: 10),
-            PostAction(svgIcon: Assets.commentIconSvg, count: "1"),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(PostDetailsPage.route, extra: widget.post);
+              },
+              child: PostAction(
+                svgIcon: Assets.commentIconSvg,
+                count: commentCount.toString(),
+              ),
+            ),
           ],
         ),
         Row(
