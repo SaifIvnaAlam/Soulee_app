@@ -36,9 +36,7 @@ class _PostActionsState extends State<PostActions> {
               post: widget.post,
               currentReaction: myReaction,
               onReact: (reaction) {
-                setState(() {
-                  setState(() => myReaction = reaction);
-                });
+                setState(() => myReaction = reaction);
               },
             ),
             SizedBox(width: 10),

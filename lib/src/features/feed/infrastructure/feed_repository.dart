@@ -185,7 +185,7 @@ class FeedRepository implements IFeedRepository {
           await postRef.update({'reactionCount': FieldValue.increment(-1)});
           log('REACT REMOVED');
 
-          return ReactionResult(count: reactionCount - 1, reactionName: null);
+          return ReactionResult(count: reactionCount, reactionName: null);
         } else {
           // Update like
           await existingDoc.reference.update({'react': reactName});
