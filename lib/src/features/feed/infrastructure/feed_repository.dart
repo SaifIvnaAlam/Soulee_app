@@ -152,7 +152,7 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  Future<ReactionResult?> reactPost(String postId, String reactName) async {
+  Future<ReactionResult?> reactPost(String postId, String? reactId) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return null;
@@ -161,7 +161,6 @@ class FeedRepository implements IFeedRepository {
       final postSnapshot = await postRef.get();
       final data = postSnapshot.data() as Map<String, dynamic>;
 
-      final List<dynamic> postReactions = List.from(data['reactions'] ?? []);
       final reactionsCollection = postRef.collection('reactions');
       int reactionCount = data['reactionCount'] ?? 0;
 
@@ -176,43 +175,36 @@ class FeedRepository implements IFeedRepository {
         final existingData = existingDoc.data();
         final existingReaction = existingData['react'];
 
-        if (existingReaction == reactName) {
-          // Unlike
-          postReactions.remove(currentUser.uuid);
+        if (reactId == null || reactId == existingReaction) {
+          //Remove reaction
           reactionCount = (reactionCount > 0) ? reactionCount - 1 : 0;
-
           await existingDoc.reference.delete();
           await postRef.update({'reactionCount': FieldValue.increment(-1)});
           log('REACT REMOVED');
-
           return ReactionResult(count: reactionCount, reactionName: null);
         } else {
-          // Update like
-          await existingDoc.reference.update({'react': reactName});
+          //Update reaction
+          await existingDoc.reference.update({'react': reactId});
           log('REACT UPDATED');
-          return ReactionResult(count: reactionCount, reactionName: reactName);
+          return ReactionResult(count: reactionCount, reactionName: reactId);
         }
-      } else {
-        // Like
+      } else if (reactId != null) {
+        //Add reaction
         final reactionId = const Uuid().v4();
         final reactPost = Reaction(
           id: reactionId,
           icon: '',
-          name: reactName,
+          name: reactId,
           reactedBy: currentUser.uuid,
         );
 
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
-
-        postReactions.add(currentUser.uuid);
         await postRef.update({'reactionCount': FieldValue.increment(1)});
         log('REACTED');
-
-        return ReactionResult(
-          count: reactionCount + 1,
-          reactionName: reactName,
-        );
+        return ReactionResult(count: reactionCount + 1, reactionName: reactId);
       }
+
+      return ReactionResult(count: reactionCount, reactionName: null);
     } catch (e, stack) {
       log('Error liking post: $e', stackTrace: stack);
       return null;

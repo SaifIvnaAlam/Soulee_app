@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
@@ -7,16 +5,10 @@ import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class ReactButton extends StatefulWidget {
-  final void Function(Reaction? reaction) onReact;
   final Reaction? currentReaction;
   final Post post;
 
-  const ReactButton({
-    super.key,
-    required this.onReact,
-    this.currentReaction,
-    required this.post,
-  });
+  const ReactButton({super.key, this.currentReaction, required this.post});
 
   @override
   State<ReactButton> createState() => _ReactButtonState();
@@ -27,12 +19,12 @@ class _ReactButtonState extends State<ReactButton> {
 
   List<Reaction> get _reactions => reactions;
 
-  void _showReactions() {
+  void _showReactions(BuildContext blocContext) {
     final renderBox = context.findRenderObject() as RenderBox;
     final offset = renderBox.localToGlobal(Offset.zero);
 
     _overlayEntry = OverlayEntry(
-      builder: (context) {
+      builder: (_) {
         return Stack(
           children: [
             GestureDetector(
@@ -60,8 +52,7 @@ class _ReactButtonState extends State<ReactButton> {
                         _reactions.map((reaction) {
                           return GestureDetector(
                             onTap: () {
-                              widget.onReact(reaction);
-                              context.read<LikeCubit>().reactPost(
+                              blocContext.read<LikeCubit>().reactPost(
                                 widget.post.id,
                                 reaction.id,
                               );
@@ -94,8 +85,6 @@ class _ReactButtonState extends State<ReactButton> {
 
   @override
   Widget build(BuildContext context) {
-    int reactionCount = int.tryParse(widget.post.reactionCount.toString()) ?? 0;
-
     return BlocProvider(
       create:
           (_) => LikeCubit(
@@ -103,10 +92,7 @@ class _ReactButtonState extends State<ReactButton> {
                 int.tryParse(widget.post.reactionCount.toString()) ?? 0,
             initialReaction: widget.currentReaction?.id,
           ),
-      child: BlocConsumer<LikeCubit, LikeState>(
-        listener: (context, state) {
-          state.map(initial: (_) {}, updated: (_) {});
-        },
+      child: BlocBuilder<LikeCubit, LikeState>(
         builder: (context, state) {
           final count = state.count;
           final reaction = state.reaction;
@@ -114,17 +100,15 @@ class _ReactButtonState extends State<ReactButton> {
           return GestureDetector(
             onTap: () {
               if (widget.currentReaction == null) {
-                widget.onReact(reactions[0]);
+                context.read<LikeCubit>().reactPost(
+                  widget.post.id,
+                  reactions[0].id,
+                );
               } else {
-                widget.onReact(null);
+                context.read<LikeCubit>().reactPost(widget.post.id, null);
               }
-              //TODO remove react
-              context.read<LikeCubit>().reactPost(
-                widget.post.id,
-                reactions[0].id,
-              );
             },
-            onLongPress: _showReactions,
+            onLongPress: () => _showReactions(context),
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
