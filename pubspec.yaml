@@ -42,6 +42,7 @@ dependencies:
   flutter_webrtc: ^0.14.1
   http: ^1.4.0
   # flutter_callkit_incoming: ^2.5.2
+  flutter_speed_dial: ^7.0.0
   
 dev_dependencies:
   flutter_test:

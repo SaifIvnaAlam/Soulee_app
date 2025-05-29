@@ -38,15 +38,16 @@ class _ReactButtonState extends State<ReactButton> {
                 color: Colors.transparent,
                 child: AnimatedContainer(
                   duration: Duration(milliseconds: 200),
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Colors.white.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(blurRadius: 10, color: Colors.black26),
                     ],
                   ),
                   child: Row(
+                    spacing: 12,
                     mainAxisSize: MainAxisSize.min,
                     children:
                         _reactions.map((reaction) {
@@ -58,12 +59,7 @@ class _ReactButtonState extends State<ReactButton> {
                               );
                               _removeOverlay();
                             },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                              ),
-                              child: Image.asset(reaction.icon),
-                            ),
+                            child: Image.asset(reaction.icon),
                           );
                         }).toList(),
                   ),
