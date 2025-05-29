@@ -32,13 +32,7 @@ class _PostActionsState extends State<PostActions> {
       children: [
         Row(
           children: [
-            ReactButton(
-              post: widget.post,
-              currentReaction: myReaction,
-              onReact: (reaction) {
-                setState(() => myReaction = reaction);
-              },
-            ),
+            ReactButton(post: widget.post, currentReaction: myReaction),
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {

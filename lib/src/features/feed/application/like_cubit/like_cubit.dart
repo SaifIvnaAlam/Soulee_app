@@ -9,8 +9,8 @@ class LikeCubit extends Cubit<LikeState> {
   LikeCubit({int initialCount = 0, String? initialReaction})
     : super(LikeState.initial(count: initialCount, reaction: initialReaction));
 
-  Future<void> reactPost(String postId, String reactName) async {
-    final result = await FeedRepository().reactPost(postId, reactName);
+  Future<void> reactPost(String postId, String? reactId) async {
+    final result = await FeedRepository().reactPost(postId, reactId);
     if (result != null) {
       emit(
         LikeState.updated(count: result.count, reaction: result.reactionName),

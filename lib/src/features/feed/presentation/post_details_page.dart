@@ -106,15 +106,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    ReactButton(
-                      post: widget.post,
-                      currentReaction: myReaction,
-                      onReact: (reaction) {
-                        setState(() {
-                          setState(() => myReaction = reaction);
-                        });
-                      },
-                    ),
+                    ReactButton(post: widget.post, currentReaction: myReaction),
                     PostAction(
                       svgIcon: Assets.commentIconSvg,
                       count: commentCount.toString(),
