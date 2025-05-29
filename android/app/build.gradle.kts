@@ -12,6 +12,7 @@ android {
     namespace = "com.soulee.app.soulee"
     compileSdk = flutter.compileSdkVersion
     // ndkVersion = flutter.ndkVersion
+    // buildToolsVersion = "29.0.0"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

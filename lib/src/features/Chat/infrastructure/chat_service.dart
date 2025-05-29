@@ -79,7 +79,7 @@ var deviceIds = await _getUserTokens(
     required MessageModel message,
     required List<String> userTokens,
   }) async {
-    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendChatNotification');
+    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
 
     for (final token in userTokens) {
       final response = await http.post(
@@ -87,6 +87,7 @@ var deviceIds = await _getUserTokens(
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'token': token,
+          'type': 'chat',
           'chatId': chatId,
           'senderId': message.senderId,
           'message': message.content ?? message.mediaUrl ?? '',
@@ -94,9 +95,9 @@ var deviceIds = await _getUserTokens(
       );
 
       if (response.statusCode != 200) {
-        print('Failed to send notification: ${response.statusCode} ${response.body}');
+        print('❌ Failed to send chat notification: ${response.statusCode} ${response.body}');
       } else {
-        print('Notification sent to $token');
+        print('✅ Chat notification sent to $token');
       }
     }
   }

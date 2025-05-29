@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:http/http.dart' as http;
+import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCService {
@@ -19,6 +21,8 @@ class WebRTCService {
   }
 
   Future<void> startCall({required String callerId, required String receiverId, bool isVideoCall = true}) async {
+    final receiverFcmToken = await getDeviceToken(receiverId);
+
     final callId = const Uuid().v4();
     final localStream = await _createMediaStream(video: isVideoCall);
     _localStreams[callId] = localStream;
@@ -41,9 +45,70 @@ class WebRTCService {
       sessionDescription: offerData,
       isVideoCall: isVideoCall,
     );
+FirebaseHelper.users.doc(receiverId).get();
 
     await _firestore.collection('calls').doc(callId).set(callDoc.toMap());
+    await sendFCMToCall(
+      callId: callId,
+      callerId: callerId,
+      callerName: 'Caller Name', // Replace with actual caller name
+      receiverFcmToken: receiverFcmToken!,
+      isVideoCall: isVideoCall,
+    );
   }
+
+  Future<String?> getDeviceToken(String receiverId) async {
+    try {
+      DocumentSnapshot<Map<String, dynamic>> snapshot =
+          await FirebaseFirestore.instance.collection('users').doc(receiverId).get();
+
+      if (snapshot.exists) {
+        final data = snapshot.data();
+        if (data != null && data.containsKey('deviceId')) {
+          return data['deviceId'] as String?;
+        } else {
+          print('Device token not found for user: $receiverId');
+          return null;
+        }
+      } else {
+        print('User document does not exist for ID: $receiverId');
+        return null;
+      }
+    } catch (e) {
+      print('Error retrieving device token for user $receiverId: $e');
+      return null;
+    }
+  }
+
+  Future<void> sendFCMToCall({
+    required String callId,
+    required String callerId,
+    required String callerName,
+    required String receiverFcmToken,
+    required bool isVideoCall,
+  }) async {
+    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
+
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'token': receiverFcmToken,
+        'type': 'call',
+        'callId': callId,
+        'callerId': callerId,
+        'callerName': callerName,
+        'isVideoCall': isVideoCall.toString(),
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      print('❌ Failed to send call notification: ${response.statusCode} ${response.body}');
+    } else {
+      print('✅ Call notification sent to $receiverFcmToken');
+    }
+  }
+
 
   Future<void> answerCall(String callId, String receiverId) async {
     final doc = await _firestore.collection('calls').doc(callId).get();
