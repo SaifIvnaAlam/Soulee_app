@@ -2,18 +2,15 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
+import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
-import 'package:soulee/src/features/feed/domain/post_dummy_data.dart';
-import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
-import 'package:soulee/src/features/feed/presentation/components/audio_player.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
-import 'package:soulee/src/features/models/media_model.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -57,18 +54,9 @@ class _FeedPageState extends State<FeedPage> {
 
   @override
   Widget build(BuildContext context) {
-
     return SafeArea(
       child: Scaffold(
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            // FeedRepository().uploadDummyPosts(newPosts);
-            context.pushNamed(CreatePostPage.route);
-          },
-          shape: CircleBorder(),
-          backgroundColor: AppColors.primaryColor,
-          child: Icon(Icons.add, color: Colors.white),
-        ),
+        floatingActionButton: OptionsFAB(),
         backgroundColor: Colors.white,
         body: BlocBuilder<FetchPostCubit, FetchPostState>(
           builder: (context, state) {

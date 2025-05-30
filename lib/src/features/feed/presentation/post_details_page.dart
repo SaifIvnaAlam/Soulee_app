@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
 
 class PostDetailsPage extends StatefulWidget {
@@ -103,18 +105,8 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                 const SizedBox(height: 12),
 
                 /// Reactions Row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    ReactButton(post: widget.post, currentReaction: myReaction),
-                    PostAction(
-                      svgIcon: Assets.commentIconSvg,
-                      count: commentCount.toString(),
-                    ),
-                    PostAction(svgIcon: Assets.shareIconSvg, count: '21'),
-                  ],
-                ),
-                const SizedBox(height: 20),
+                PostActions(post: widget.post),
+                Divider(height: 28),
 
                 /// Comment Section Header
                 Row(
@@ -129,13 +121,13 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                     ),
                     Row(
                       children: [
-                        Text("Recent", style: TextStyle(color: Colors.grey)),
-                        Icon(Icons.arrow_drop_down),
+                        Text("Recent", style: TextStyle(color: Colors.black87)),
+                        Icon(Icons.expand_more_rounded),
                       ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
 
                 /// Comment List
                 BlocBuilder<FetchPostCommentsCubit, FetchPostCommentsState>(
@@ -159,7 +151,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: data.comments.length,
                           separatorBuilder:
-                              (_, __) => const Divider(height: 25),
+                              (_, __) => const SizedBox(height: 18),
                           itemBuilder: (context, index) {
                             final comment = data.comments[index];
                             return Row(
@@ -188,17 +180,14 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                       Row(
                                         children: [
                                           Text(
-                                            "2m",
-                                            style: TextStyle(
-                                              color: Colors.grey[600],
-                                              fontSize: 12,
+                                            Helpers.getTimeAgo(
+                                              comment.createdAt.toString(),
                                             ),
                                           ),
                                           const SizedBox(width: 10),
-                                          const Icon(
-                                            Icons.favorite,
-                                            size: 14,
-                                            color: Colors.red,
+                                          Image.asset(
+                                            reactions[0].icon,
+                                            height: 16,
                                           ),
                                           const SizedBox(width: 4),
                                           Text(
@@ -209,10 +198,9 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                             ),
                                           ),
                                           const SizedBox(width: 10),
-                                          const Icon(
-                                            Icons.reply,
-                                            size: 14,
-                                            color: Colors.blue,
+                                          Image.asset(
+                                            'assets/icons/reply.png',
+                                            height: 16,
                                           ),
                                           const SizedBox(width: 4),
                                           Text(
@@ -256,60 +244,56 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
             bottom: 0,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              color: Colors.white,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[100],
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      child: TextField(
-                        controller: commentController,
-                        decoration: const InputDecoration(
-                          hintText: 'Type your comment here...',
-                          border: InputBorder.none,
+              color: AppColors.primaryColor,
+              child: Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[100],
+                    borderRadius: BorderRadius.circular(25),
+                  ),
+                  child: TextField(
+                    controller: commentController,
+                    decoration: InputDecoration(
+                      hintText: 'Type your comment here...',
+                      border: InputBorder.none,
+                      suffix: GestureDetector(
+                        onTap: () {
+                          final comment = commentController.text.trim();
+                          if (comment.isEmpty) return;
+
+                          FeedRepository()
+                              .addCommentToPost(
+                                postId: widget.post.id,
+                                commentText: comment,
+                              )
+                              .then((success) {
+                                if (success) {
+                                  commentController.clear();
+                                  context
+                                      .read<FetchPostCommentsCubit>()
+                                      .fetchComments(widget.post.id);
+                                }
+                              });
+                        },
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.redAccent,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: const Icon(
+                              Icons.send,
+                              color: Colors.white,
+                              size: 22,
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  GestureDetector(
-                    onTap: () {
-                      final comment = commentController.text.trim();
-                      if (comment.isEmpty) return;
-
-                      FeedRepository()
-                          .addCommentToPost(
-                            postId: widget.post.id,
-                            commentText: comment,
-                          )
-                          .then((success) {
-                            if (success) {
-                              commentController.clear();
-                              context
-                                  .read<FetchPostCommentsCubit>()
-                                  .fetchComments(widget.post.id);
-                            }
-                          });
-                    },
-                    child: Container(
-                      height: 45,
-                      width: 45,
-                      decoration: BoxDecoration(
-                        color: Colors.redAccent,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.send,
-                        color: Colors.white,
-                        size: 22,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

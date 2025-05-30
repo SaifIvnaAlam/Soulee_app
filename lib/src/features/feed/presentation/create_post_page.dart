@@ -33,11 +33,17 @@ class _CreatePostPageState extends State<CreatePostPage> {
   void _submitPost() {
     final content = _textController.text.trim();
     if (content.isNotEmpty || _mediaFile != null) {
-      final newPost = {'text': content, 'mediaFile': _mediaFile, 'mediaType': _mediaType};
+      final newPost = {
+        'text': content,
+        'mediaFile': _mediaFile,
+        'mediaType': _mediaType,
+      };
 
       Navigator.pop(context, newPost); // Pass the post data back to HomePage
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please enter text or attach media.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter text or attach media.')),
+      );
     }
   }
 
@@ -47,10 +53,20 @@ class _CreatePostPageState extends State<CreatePostPage> {
     if (_mediaType == 'image') {
       return ClipRRect(
         borderRadius: BorderRadius.circular(10),
-        child: Image.file(_mediaFile!, width: double.infinity, height: 250, fit: BoxFit.cover),
+        child: Image.file(
+          _mediaFile!,
+          width: double.infinity,
+          height: 250,
+          fit: BoxFit.cover,
+        ),
       );
-    } else if (_mediaType == 'video' && _videoController != null && _videoController!.value.isInitialized) {
-      return AspectRatio(aspectRatio: _videoController!.value.aspectRatio, child: VideoPlayer(_videoController!));
+    } else if (_mediaType == 'video' &&
+        _videoController != null &&
+        _videoController!.value.isInitialized) {
+      return AspectRatio(
+        aspectRatio: _videoController!.value.aspectRatio,
+        child: VideoPlayer(_videoController!),
+      );
     }
 
     return const SizedBox.shrink();
@@ -61,20 +77,24 @@ class _CreatePostPageState extends State<CreatePostPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("CREATE", style: TextStyle(letterSpacing: 2)),
+        automaticallyImplyLeading: false,
         centerTitle: true,
-        leading: Center(
-          child: GestureDetector(
-            onTap: () {
-              context.pop();
-            },
-            child: Text("Discard", style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w700)),
-          ),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: GestureDetector(
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            GestureDetector(
+              onTap: context.pop,
+              child: Text(
+                "Discard",
+                style: TextStyle(
+                  color: AppColors.primaryColor,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            const Text("CREATE", style: TextStyle(letterSpacing: 2)),
+            GestureDetector(
               onTap: () {
                 inspect(_mediaFile);
                 context.read<CreatePostCubit>().createPost(
@@ -84,15 +104,24 @@ class _CreatePostPageState extends State<CreatePostPage> {
                 );
               },
               child: Container(
-                decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor,
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                  child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    "Publish",
+                    style: TextStyle(color: Colors.white, fontSize: 15),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       body: BlocListener<CreatePostCubit, CreatePostState>(
         listener: (context, state) {
@@ -102,7 +131,8 @@ class _CreatePostPageState extends State<CreatePostPage> {
               showDialog(
                 context: context,
                 barrierDismissible: false,
-                builder: (_) => const Center(child: CircularProgressIndicator()),
+                builder:
+                    (_) => const Center(child: CircularProgressIndicator()),
               );
             },
             success: (_) {
@@ -114,9 +144,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
         },
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
-          child: Column(
+          child: Stack(
+            alignment: Alignment.topRight,
             children: [
-              Stack(
+              // Icon(Icons.add),
+              Column(
                 children: [
                   TextField(
                     controller: captionController,
@@ -124,18 +156,20 @@ class _CreatePostPageState extends State<CreatePostPage> {
                     maxLines: null,
                     expands: false,
                     style: const TextStyle(fontSize: 18),
-                    decoration: const InputDecoration(border: InputBorder.none, hintText: 'What\'s on your mind?'),
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      hintText: 'What\'s on your mind?',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildMediaPreview(),
+                  const SizedBox(height: 12),
+                  ElevatedButton.icon(
+                    onPressed: _pickMedia,
+                    icon: const Icon(Icons.attach_file),
+                    label: const Text('Attach Image or Video'),
                   ),
                 ],
-              ),
-
-              const SizedBox(height: 12),
-              _buildMediaPreview(),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: _pickMedia,
-                icon: const Icon(Icons.attach_file),
-                label: const Text('Attach Image or Video'),
               ),
             ],
           ),
@@ -146,12 +180,17 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   Future<void> _pickMedia() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    final XFile? pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
 
     if (pickedFile != null) {
       setState(() {
         _mediaFile = File(pickedFile.path);
-        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
+        _mediaType =
+            pickedFile.mimeType?.startsWith('video') == true
+                ? 'video'
+                : 'image';
 
         if (_mediaType == 'video') {
           _videoController?.dispose();
