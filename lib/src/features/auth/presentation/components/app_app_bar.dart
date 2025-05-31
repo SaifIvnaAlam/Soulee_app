@@ -14,7 +14,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       title: Row(
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 8,
+        spacing: 18,
         children: [
           AppBackButton(),
           Text(title, style: AppTextStyles.appBarTitle),

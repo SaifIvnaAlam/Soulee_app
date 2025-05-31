@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
+import 'package:soulee/src/features/feed/presentation/components/comment_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
@@ -23,30 +25,18 @@ class PostDetailsPage extends StatefulWidget {
 
 class _PostDetailsPageState extends State<PostDetailsPage> {
   TextEditingController commentController = TextEditingController();
-  Reaction? myReaction;
+  // Reaction? myReaction;
 
   @override
   Widget build(BuildContext context) {
-    if (widget.post.currentUserReaction != null) {
-      myReaction = widget.post.currentUserReaction;
-    }
-    int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
+    // if (widget.post.currentUserReaction != null) {
+    //   myReaction = widget.post.currentUserReaction;
+    // }
+    // int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
     context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: Colors.black),
-          onPressed: () => context.pop(),
-        ),
-        title: const Text(
-          'POST',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-      ),
+      appBar: AppAppBar(title: 'POST'),
       body: Stack(
         children: [
           Padding(
@@ -102,11 +92,11 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                       fit: BoxFit.cover,
                     ),
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
 
                 /// Reactions Row
                 PostActions(post: widget.post),
-                Divider(height: 28),
+                Divider(height: 20),
 
                 /// Comment Section Header
                 Row(
@@ -151,7 +141,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: data.comments.length,
                           separatorBuilder:
-                              (_, __) => const SizedBox(height: 18),
+                              (_, __) => const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             final comment = data.comments[index];
                             return Row(
@@ -177,41 +167,8 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                       ),
                                       Text(comment.text),
                                       const SizedBox(height: 4),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            Helpers.getTimeAgo(
-                                              comment.createdAt.toString(),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 10),
-                                          Image.asset(
-                                            reactions[0].icon,
-                                            height: 16,
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            "24",
-                                            style: TextStyle(
-                                              color: Colors.grey[600],
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 10),
-                                          Image.asset(
-                                            'assets/icons/reply.png',
-                                            height: 16,
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            "2",
-                                            style: TextStyle(
-                                              color: Colors.grey[600],
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                      //TODO comment reaction
+                                      CommentActions(comment: comment),
                                     ],
                                   ),
                                 ),
@@ -286,7 +243,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                             child: const Icon(
                               Icons.send,
                               color: Colors.white,
-                              size: 22,
+                              size: 16,
                             ),
                           ),
                         ),
