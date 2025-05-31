@@ -8,6 +8,8 @@ import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
@@ -50,31 +52,10 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return PrimaryScaffold(
+      appBarTitle: widget.userType.displayName,
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: SvgPicture.asset(
-                      Assets.arrowBackLeftSvg,
-                      height: 25,
-                    ),
-                  ),
-                  SizedBox(width: 15),
-                  Text(
-                    widget.userType.displayName,
-                    style: AppTextStyles.appBarTitle,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 15),
             Expanded(
               child: SingleChildScrollView(
                 child: Form(

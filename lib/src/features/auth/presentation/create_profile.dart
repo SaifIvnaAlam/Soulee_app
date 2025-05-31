@@ -129,26 +129,9 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
         );
       },
       child: PrimaryScaffold(
+        appBarTitle: 'Create Profile',
         body: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: SvgPicture.asset(
-                      Assets.arrowBackLeftSvg,
-                      height: 25,
-                    ),
-                  ),
-                  SizedBox(width: 15),
-                  Text("Create Profile", style: AppTextStyles.appBarTitle),
-                ],
-              ),
-            ),
             SizedBox(height: 20),
             Stack(
               children: [
@@ -157,14 +140,18 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   backgroundColor: Colors.grey.shade100,
                   backgroundImage:
                       _imageFile != null ? FileImage(_imageFile!) : null,
-                  child:
-                      _imageFile == null
-                          ? Icon(
-                            Icons.person,
-                            size: 150 * 0.5,
-                            color: Colors.grey.shade400,
-                          )
-                          : null,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(99.0),
+                    child: Image.asset('assets/icons/default_user.png'),
+                  ),
+                  // child:
+                  //     _imageFile == null
+                  //         ? Icon(
+                  //           Icons.person,
+                  //           size: 150 * 0.5,
+                  //           color: Colors.grey.shade400,
+                  //         )
+                  //         : null,
                 ),
                 Positioned(
                   bottom: 4,

@@ -16,7 +16,7 @@ class PostCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5, top: 20),
+      padding: const EdgeInsets.only(bottom: 5, top: 26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -85,8 +85,8 @@ class PostCard extends StatelessWidget {
                         : Colors.transparent,
               )
               : const SizedBox.shrink(),
-          SizedBox(height: 10),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
+          // SizedBox(height: 10),
+          // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
         ],
       ),
     );
