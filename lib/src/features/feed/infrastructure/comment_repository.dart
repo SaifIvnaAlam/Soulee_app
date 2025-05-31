@@ -47,7 +47,7 @@ class CommentRepository implements ICommentRepository {
           //Remove reaction
           reactionCount = (reactionCount > 0) ? reactionCount - 1 : 0;
           await existingDoc.reference.delete();
-          await postRef.update({'reactionCount': FieldValue.increment(-1)});
+          await commentRef.update({'reactionCount': FieldValue.increment(-1)});
           log('COMMENT REACT REMOVED');
           return ReactionResult(count: reactionCount, reactionName: null);
         } else {
@@ -67,7 +67,7 @@ class CommentRepository implements ICommentRepository {
         );
 
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
-        await postRef.update({'reactionCount': FieldValue.increment(1)});
+        await commentRef.update({'reactionCount': FieldValue.increment(1)});
         log('COMMENT REACTED');
         return ReactionResult(count: reactionCount + 1, reactionName: reactId);
       }

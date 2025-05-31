@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
+import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
-import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class ReactButtonComment extends StatefulWidget {
   final Reaction? currentReaction;
   final Comment comment;
+  final String postId;
 
   const ReactButtonComment({
     super.key,
     this.currentReaction,
     required this.comment,
+    required this.postId,
   });
 
   @override
@@ -60,10 +61,11 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
                             onTap: () {
                               //TODO
 
-                              // blocContext.read<LikeCubit>().reactPost(
-                              //   widget.comment.id,
-                              //   reaction.id,
-                              // );
+                              blocContext.read<LikeCommentCubit>().reactComment(
+                                widget.postId,
+                                widget.comment.id,
+                                reaction.id,
+                              );
                               _removeOverlay();
                             },
                             child: Image.asset(reaction.icon),
@@ -90,28 +92,31 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create:
-          (_) => LikeCubit(
+          (_) => LikeCommentCubit(
             initialCount:
                 int.tryParse(widget.comment.reactionCount.toString()) ?? 0,
             initialReaction: widget.currentReaction?.id,
           ),
-      child: BlocBuilder<LikeCubit, LikeState>(
+      child: BlocBuilder<LikeCommentCubit, LikeCommentState>(
         builder: (context, state) {
           final count = state.count;
           final reaction = state.reaction;
 
           return GestureDetector(
             onTap: () {
-              //TODO
-
-              // if (widget.currentReaction == null) {
-              //   context.read<LikeCubit>().reactPost(
-              //     widget.comment.id,
-              //     reactions[0].id,
-              //   );
-              // } else {
-              //   context.read<LikeCubit>().reactPost(widget.comment.id, null);
-              // }
+              if (widget.currentReaction == null) {
+                context.read<LikeCommentCubit>().reactComment(
+                  widget.postId,
+                  widget.comment.id,
+                  reactions[0].id,
+                );
+              } else {
+                context.read<LikeCommentCubit>().reactComment(
+                  widget.postId,
+                  widget.comment.id,
+                  null,
+                );
+              }
             },
             onLongPress: () => _showReactions(context),
             child: Container(

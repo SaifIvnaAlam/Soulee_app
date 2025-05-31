@@ -8,8 +8,13 @@ import 'package:soulee/src/features/feed/presentation/components/post_action.dar
 import 'package:soulee/src/features/feed/presentation/components/react_button_comment.dart';
 
 class CommentActions extends StatefulWidget {
-  const CommentActions({super.key, required this.comment});
+  const CommentActions({
+    super.key,
+    required this.comment,
+    required this.postId,
+  });
 
+  final String postId;
   final Comment comment;
 
   @override
@@ -32,6 +37,7 @@ class _CommentActionsState extends State<CommentActions> {
       children: [
         Text(Helpers.getTimeAgo(widget.comment.createdAt.toString())),
         ReactButtonComment(
+          postId: widget.postId,
           comment: widget.comment,
           currentReaction: myReaction,
         ),

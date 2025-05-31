@@ -168,7 +168,10 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                       Text(comment.text),
                                       const SizedBox(height: 4),
                                       //TODO comment reaction
-                                      CommentActions(comment: comment),
+                                      CommentActions(
+                                        postId: widget.post.id,
+                                        comment: comment,
+                                      ),
                                     ],
                                   ),
                                 ),
