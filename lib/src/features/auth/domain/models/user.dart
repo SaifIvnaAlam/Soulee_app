@@ -11,6 +11,7 @@ class Userx {
   final bool isProfileCompleted;
   final String imageUrl;
   final String? phoneNumber;
+  final String? myStatus;
 
   Userx({
     this.phoneNumber,
@@ -23,6 +24,7 @@ class Userx {
     required this.isVerifed,
     required this.isProfileCompleted,
     required this.imageUrl,
+    this.myStatus,
   });
 
   Map<String, dynamic> toMap() {
@@ -37,6 +39,7 @@ class Userx {
       'isVerifed': isVerifed,
       'isProfileCompleted': isProfileCompleted,
       'imageUrl': imageUrl,
+      'myStatus': myStatus,
     };
   }
 
@@ -51,10 +54,39 @@ class Userx {
       refid: map['refid'] ?? '',
       name: map['name'],
       email: map['email'],
+      myStatus: map['myStatus'],
       userType: UserType.values.firstWhere(
         (e) => e.name == map['userType'],
         orElse: () => UserType.individual,
       ),
+    );
+  }
+
+  Userx copyWith({
+    String? uuid,
+    String? refid,
+    String? name,
+    String? email,
+    UserType? userType,
+    String? deviceId,
+    bool? isVerifed,
+    bool? isProfileCompleted,
+    String? imageUrl,
+    String? phoneNumber,
+    String? myStatus,
+  }) {
+    return Userx(
+      uuid: uuid ?? this.uuid,
+      refid: refid ?? this.refid,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      userType: userType ?? this.userType,
+      deviceId: deviceId ?? this.deviceId,
+      isVerifed: isVerifed ?? this.isVerifed,
+      isProfileCompleted: isProfileCompleted ?? this.isProfileCompleted,
+      imageUrl: imageUrl ?? this.imageUrl,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      myStatus: myStatus ?? this.myStatus,
     );
   }
 }
@@ -72,6 +104,23 @@ extension UserTypeExtension on UserType {
         return 'Content Creator';
       case UserType.professional:
         return 'Professional';
+    }
+  }
+}
+
+enum UserStatus { away, work, game, busy }
+
+extension UserStatusExtension on UserStatus {
+  String get text {
+    switch (this) {
+      case UserStatus.away:
+        return 'Away 😊';
+      case UserStatus.work:
+        return 'At Work 💻';
+      case UserStatus.game:
+        return 'Game 🎮';
+      case UserStatus.busy:
+        return 'Busy ❌';
     }
   }
 }
