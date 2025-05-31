@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class Comment {
   final String id;
@@ -10,6 +11,9 @@ class Comment {
   final List<String> likes; // userIds who liked
   final String? parentId; // for nested replies
   final DateTime createdAt;
+  Reaction? currentUserReaction;
+  final int? reactionCount;
+  final int? commentCount;
 
   Comment({
     required this.id,
@@ -21,6 +25,9 @@ class Comment {
     this.likes = const [],
     this.parentId,
     required this.createdAt,
+    this.currentUserReaction,
+    this.reactionCount = 0,
+    this.commentCount = 0,
   });
 
   Map<String, dynamic> toMap() {
@@ -34,6 +41,8 @@ class Comment {
       'likes': likes,
       'parentId': parentId,
       'createdAt': Timestamp.fromDate(createdAt),
+      'reactionCount': reactionCount,
+      'commentCount': commentCount,
     };
   }
 
@@ -48,6 +57,8 @@ class Comment {
       likes: List<String>.from(map['likes'] ?? []),
       parentId: map['parentId'],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
+      reactionCount: map['reactionCount'],
+      commentCount: map['commentCount'],
     );
   }
 }

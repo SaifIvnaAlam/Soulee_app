@@ -16,7 +16,7 @@ class PostCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5, top: 20),
+      padding: const EdgeInsets.only(bottom: 5, top: 26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -51,8 +51,11 @@ class PostCard extends StatelessWidget {
                       Row(
                         children: [
                           SvgPicture.asset('assets/icons/clock.svg'),
-                          SizedBox(width: 6),
+                          SizedBox(width: 4),
                           Text(Helpers.getTimeAgo(post.postedAt)),
+                          SizedBox(width: 12),
+                          //TODO post audience dynamic
+                          Icon(Icons.public, color: Colors.black54, size: 18),
                         ],
                       ),
                     ],
@@ -85,8 +88,8 @@ class PostCard extends StatelessWidget {
                         : Colors.transparent,
               )
               : const SizedBox.shrink(),
-          SizedBox(height: 10),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
+          // SizedBox(height: 10),
+          // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
         ],
       ),
     );

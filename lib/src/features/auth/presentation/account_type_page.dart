@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/auth/presentation/sign_up_page.dart';
 
 class AccountTypePage extends StatelessWidget {
@@ -16,9 +17,7 @@ class AccountTypePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Accounts types', style: TextStyle(fontSize: 20)),
-      ),
+      appBar: AppAppBar(title: 'Accounts types'),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(20),
