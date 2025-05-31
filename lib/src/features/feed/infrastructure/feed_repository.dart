@@ -139,14 +139,44 @@ class FeedRepository implements IFeedRepository {
 
   Future<List<Comment>> fetchCommentsForPost(String postId) async {
     try {
+      final postRef = FirebaseHelper.posts.doc(postId);
       final snapshot =
-          await FirebaseHelper.posts
-              .doc(postId)
+          await postRef
               .collection('comments')
               .orderBy('createdAt', descending: false)
               .get();
 
-      return snapshot.docs.map((doc) => Comment.fromMap(doc.data())).toList();
+      final currentUser = await AuthRepository().getCurrentUserData();
+      final commentList = <Comment>[];
+
+      for (var doc in snapshot.docs) {
+        final postData = doc.data();
+        final post = Comment.fromMap(postData);
+
+        final reactionsSnapshot =
+            await postRef
+                .collection('comments')
+                .doc(doc.id)
+                .collection('reactions')
+                .where('reactedBy', isEqualTo: currentUser!.uuid)
+                .get();
+
+        if (reactionsSnapshot.docs.isNotEmpty) {
+          final reactionReactId = reactionsSnapshot.docs.first.data()['react'];
+
+          final userReaction = reactions.firstWhere(
+            (r) => r.id == reactionReactId,
+            orElse: () => Reaction(id: 'react-0', icon: '', name: ''),
+          );
+
+          post.currentUserReaction = userReaction;
+        }
+
+        commentList.add(post);
+      }
+
+      return commentList;
+      // return snapshot.docs.map((doc) => Comment.fromMap(doc.data())).toList();
     } catch (e) {
       throw Exception('Failed to fetch comments: $e');
     }

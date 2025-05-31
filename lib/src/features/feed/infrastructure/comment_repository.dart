@@ -21,11 +21,6 @@ class CommentRepository implements ICommentRepository {
       final postRef = FirebaseHelper.posts.doc(postId);
       final commentRef = postRef.collection('comments').doc(commentId);
 
-      // snapshot.docs.map((doc) => Comment.fromMap(doc.data())).toList();
-
-      // final postSnapshot = await postRef.get();
-      // final data = postSnapshot.data() as Map<String, dynamic>;
-
       final commentSnapshot = await commentRef.get();
       final commentData = commentSnapshot.data() as Map<String, dynamic>;
 
