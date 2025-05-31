@@ -51,8 +51,11 @@ class PostCard extends StatelessWidget {
                       Row(
                         children: [
                           SvgPicture.asset('assets/icons/clock.svg'),
-                          SizedBox(width: 6),
+                          SizedBox(width: 4),
                           Text(Helpers.getTimeAgo(post.postedAt)),
+                          SizedBox(width: 12),
+                          //TODO post audience dynamic
+                          Icon(Icons.public, color: Colors.black54, size: 18),
                         ],
                       ),
                     ],
