@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/connectivity_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
@@ -41,6 +42,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => ProfileCubit(AuthRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),
+        //check internet connection
+        BlocProvider(create: (context) => ConnectivityCubit()),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
@@ -57,7 +60,38 @@ class App extends StatelessWidget {
           progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
         ),
         routerConfig: router,
+        builder: (context, child) {
+          return _networkListener(child);
+        },
       ),
+    );
+  }
+
+  _networkListener(Widget? child) {
+    return BlocListener<ConnectivityCubit, ConnectivityStatus>(
+      listener: (context, state) {
+        final messenger = ScaffoldMessenger.of(context);
+
+        if (state == ConnectivityStatus.disconnected) {
+          messenger.showSnackBar(
+            const SnackBar(
+              content: Text('No internet connection'),
+              backgroundColor: Colors.redAccent,
+              duration: Duration(days: 1),
+            ),
+          );
+        } else if (state == ConnectivityStatus.connected) {
+          messenger.hideCurrentSnackBar();
+          messenger.showSnackBar(
+            const SnackBar(
+              content: Text('Internet connected'),
+              backgroundColor: Colors.green,
+              duration: Duration(milliseconds: 1500),
+            ),
+          );
+        }
+      },
+      child: child,
     );
   }
 }
