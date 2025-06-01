@@ -18,7 +18,7 @@ class AppTextStyles {
     color: const Color(0xFF898989),
   );
 
-static final TextStyle appBarTitle = GoogleFonts.poppins(
+  static final TextStyle appBarTitle = GoogleFonts.poppins(
     fontWeight: FontWeight.w500,
     fontSize: 20,
     height: 26 / 18,
@@ -32,5 +32,12 @@ static final TextStyle appBarTitle = GoogleFonts.poppins(
     height: 1.2,
     letterSpacing: 0,
     color: AppColors.primaryColor,
+  );
+  static TextStyle switchTitle = GoogleFonts.lora(
+    fontWeight: FontWeight.w400,
+    fontSize: 10,
+    height: 1.2,
+    letterSpacing: 0,
+    color: Colors.black,
   );
 }
