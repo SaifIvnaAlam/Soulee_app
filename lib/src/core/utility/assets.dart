@@ -10,4 +10,9 @@ class Assets {
   static const String furParentSvg = "assets/svg/fur_parent.svg";
   static const String dateOfBirthSvg = "assets/svg/date_of_birth.svg";
   static const String genderSvg = "assets/svg/gender.svg";
+  static const String nicknameSvg = "assets/svg/nickname.svg";
+  static const String qualitySvg = "assets/svg/quality.svg";
+  static const String educationSvg = "assets/svg/education.svg";
+  static const String locationSvg = "assets/svg/location.svg";
+  static const String subjectSvg = "assets/svg/subject.svg";
 }

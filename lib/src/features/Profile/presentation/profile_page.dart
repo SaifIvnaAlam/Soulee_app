@@ -34,7 +34,7 @@ class ProfilePage extends StatefulWidget {
   static final String nicknameLabel = 'ARU';
   static final String locationLabel = 'UTTARA, DHAKA';
   static final String qualityLabel = 'PERSEVERANCE';
-  static final String universityLabel = 'AUST';
+  static final String educationLabel = 'AUST';
   static final String subjectLabel = 'CSE';
 
   @override
@@ -305,7 +305,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ),
 
-              // Compatility section
+              // Compatibility section
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -357,22 +357,20 @@ class _ProfilePageState extends State<ProfilePage> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: InfoIconText(iconPath: Assets.ageSvg, label: ProfilePage.nicknameLabel)),
+                        Expanded(child: InfoIconText(iconPath: Assets.nicknameSvg, label: ProfilePage.nicknameLabel)),
                         SizedBox(width: 16),
-                        Expanded(child: InfoIconText(iconPath: Assets.dateOfBirthSvg, label: ProfilePage.qualityLabel)),
+                        Expanded(child: InfoIconText(iconPath: Assets.qualitySvg, label: ProfilePage.qualityLabel)),
                         SizedBox(width: 16),
-                        Expanded(
-                          child: InfoIconText(iconPath: Assets.dateOfBirthSvg, label: ProfilePage.universityLabel),
-                        ),
+                        Expanded(child: InfoIconText(iconPath: Assets.educationSvg, label: ProfilePage.educationLabel)),
                       ],
                     ),
                     SizedBox(height: 16),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: InfoIconText(iconPath: Assets.furParentSvg, label: ProfilePage.locationLabel)),
+                        Expanded(child: InfoIconText(iconPath: Assets.locationSvg, label: ProfilePage.locationLabel)),
                         SizedBox(width: 16),
-                        Expanded(child: InfoIconText(iconPath: Assets.genderSvg, label: ProfilePage.subjectLabel)),
+                        Expanded(child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel)),
                         SizedBox(width: 16),
                         Expanded(child: Container()),
                       ],
