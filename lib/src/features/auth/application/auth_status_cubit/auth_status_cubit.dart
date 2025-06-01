@@ -1,8 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
-
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 part 'auth_status_state.dart';
 part 'auth_status_cubit.freezed.dart';
 
@@ -13,14 +12,16 @@ class AuthStatusCubit extends Cubit<AuthStatusState> {
 
   final IAuthRepository _authRepository;
 
- Future<void>  checkAuthStatus()async {
-      final success = await _authRepository.isSignedin();
+  Future<void> checkAuthStatus() async {
+    final success = await _authRepository.isSignedin();
 
-      if (success) {
-        emit(AuthStatusState.authenticated());
-      } else {
-        emit(AuthStatusState.unauthenticated());
-      }
+    FlutterNativeSplash.remove();
+
+    if (success) {
+      emit(AuthStatusState.authenticated());
+    } else {
+      emit(AuthStatusState.unauthenticated());
+    }
   }
 
   // void logout() async {

@@ -4,14 +4,15 @@ import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/presentation/app.dart';
 import 'package:soulee/src/core/presentation/bootstrap.dart';
 import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 void main() async {
-  AppConfig.initialize(
-    environment: Environment.dev,
-    baseUrl: 'https://dev.api.example.com',
-    appName: 'Soulee (Dev)',
-  );
+  AppConfig.initialize(environment: Environment.dev, baseUrl: 'https://dev.api.example.com', appName: 'Soulee (Dev)');
   WidgetsFlutterBinding.ensureInitialized();
+
+  //preserve splash while checking logged in status on auth_status_cubit.dart
+  FlutterNativeSplash.preserve(widgetsBinding: WidgetsFlutterBinding.ensureInitialized());
+
   await Hive.initFlutter();
   Hive.registerAdapter(HivePostAdapter());
   await bootStrap();
