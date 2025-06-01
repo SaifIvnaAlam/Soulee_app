@@ -1,23 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
-import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_actions.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
-import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
 
 class PostDetailsPage extends StatefulWidget {
-  PostDetailsPage({super.key, required this.post});
+  const PostDetailsPage({super.key, required this.post});
   static const String route = 'post_details_page';
-  Post post;
+  final Post post;
 
   @override
   State<PostDetailsPage> createState() => _PostDetailsPageState();
@@ -205,49 +200,47 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               color: AppColors.primaryColor,
-              child: Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(25),
-                  ),
-                  child: TextField(
-                    controller: commentController,
-                    decoration: InputDecoration(
-                      hintText: 'Type your comment here...',
-                      border: InputBorder.none,
-                      suffix: GestureDetector(
-                        onTap: () {
-                          final comment = commentController.text.trim();
-                          if (comment.isEmpty) return;
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.grey[100],
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                child: TextField(
+                  controller: commentController,
+                  decoration: InputDecoration(
+                    hintText: 'Type your comment here...',
+                    border: InputBorder.none,
+                    suffix: GestureDetector(
+                      onTap: () {
+                        final comment = commentController.text.trim();
+                        if (comment.isEmpty) return;
 
-                          FeedRepository()
-                              .addCommentToPost(
-                                postId: widget.post.id,
-                                commentText: comment,
-                              )
-                              .then((success) {
-                                if (success) {
-                                  commentController.clear();
-                                  context
-                                      .read<FetchPostCommentsCubit>()
-                                      .fetchComments(widget.post.id);
-                                }
-                              });
-                        },
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: Colors.redAccent,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: const Icon(
-                              Icons.send,
-                              color: Colors.white,
-                              size: 16,
-                            ),
+                        FeedRepository()
+                            .addCommentToPost(
+                              postId: widget.post.id,
+                              commentText: comment,
+                            )
+                            .then((success) {
+                              if (success) {
+                                commentController.clear();
+                                context
+                                    .read<FetchPostCommentsCubit>()
+                                    .fetchComments(widget.post.id);
+                              }
+                            });
+                      },
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.redAccent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: const Icon(
+                            Icons.send,
+                            color: Colors.white,
+                            size: 16,
                           ),
                         ),
                       ),
