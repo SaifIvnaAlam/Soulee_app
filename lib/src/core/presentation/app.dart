@@ -82,13 +82,6 @@ class App extends StatelessWidget {
           );
         } else if (state == ConnectivityStatus.connected) {
           messenger.hideCurrentSnackBar();
-          messenger.showSnackBar(
-            const SnackBar(
-              content: Text('Internet connected'),
-              backgroundColor: Colors.green,
-              duration: Duration(milliseconds: 1500),
-            ),
-          );
         }
       },
       child: child,
