@@ -15,22 +15,12 @@ class MenuSection extends StatelessWidget {
         _menuTile(context, label: 'Settings', svg: 'assets/icons/settings.svg'),
         _menuTile(context, label: 'Privacy', svg: 'assets/icons/privacy.svg'),
         _menuTile(context, label: 'Support', svg: 'assets/icons/support.svg'),
-        _menuTile(
-          context,
-          label: 'Logout',
-          svg: 'assets/icons/logout.svg',
-          isLogout: true,
-        ),
+        _menuTile(context, label: 'Logout', svg: 'assets/icons/logout.svg', isLogout: true),
       ],
     );
   }
 
-  Widget _menuTile(
-    BuildContext context, {
-    required String svg,
-    required String label,
-    bool isLogout = false,
-  }) {
+  Widget _menuTile(BuildContext context, {required String svg, required String label, bool isLogout = false}) {
     return ListTile(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       leading: SvgPicture.asset(svg, height: 34, width: 34),
@@ -63,7 +53,7 @@ class MenuSection extends StatelessWidget {
         if (label == 'Logout') {
           //TODO navigate after success logout
           AuthRepository().signOut();
-          context.go('/');
+          context.goNamed(GetStarted.route);
         }
       },
     );

@@ -4,5 +4,11 @@ import 'package:soulee/src/features/feed/domain/models/post.dart';
 
 abstract class IFeedRepository {
   Future<List<Post>> fetchPosts();
-  Future<bool> createPost({required PostedBy postedBy, String? caption, List<File>? attachments, List<String>? tags});
+  Future<List<Post>> getPostsFromHive();
+  Future<bool> createPost({
+    required PostedBy postedBy,
+    String? caption,
+    List<File>? attachments,
+    List<String>? tags,
+  });
 }

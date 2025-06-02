@@ -2,10 +2,12 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
+import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:uuid/uuid.dart';
@@ -14,6 +16,16 @@ import 'package:firebase_storage/firebase_storage.dart';
 class FeedRepository implements IFeedRepository {
   final firestore = FirebaseFirestore.instance;
   final FirebaseStorage _storage = FirebaseStorage.instance;
+
+  @override
+  Future<List<Post>> getPostsFromHive() async {
+    final box = await Hive.openBox<HivePost>('posts');
+    final posts = box.values.map((e) => e.toPost()).toList();
+
+    posts.sort((a, b) => b.postedAt.compareTo(a.postedAt));
+
+    return posts;
+  }
 
   @override
   Future<List<Post>> fetchPosts() async {
@@ -49,6 +61,13 @@ class FeedRepository implements IFeedRepository {
         }
 
         postList.add(post);
+      }
+
+      // Cache to Hive
+      final postBox = await Hive.openBox<HivePost>('posts');
+      await postBox.clear(); // Clear previous cache
+      for (var post in postList) {
+        await postBox.put(post.id, HivePost.fromPost(post));
       }
 
       inspect(postList);
