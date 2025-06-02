@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
-import 'package:soulee/src/features/Chat/infrastructure/webrtc_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/sandbox/webroomrtc.dart';
 
 class CallScreen extends StatefulWidget {
   final String callId;
@@ -25,9 +25,11 @@ class CallScreen extends StatefulWidget {
 }
 
 class _CallScreenState extends State<CallScreen> {
-  final _webrtcService = WebRTCService();
-  final RTCVideoRenderer _localRenderer = RTCVideoRenderer();
-  final RTCVideoRenderer _remoteRenderer = RTCVideoRenderer();
+  final _webrtcService = WebRTCRoomService();
+  RTCVideoRenderer _localRenderer = RTCVideoRenderer();
+  RTCVideoRenderer _remoteRenderer = RTCVideoRenderer();
+
+  String? _activeCallId;
 
   @override
   void initState() {
@@ -44,34 +46,31 @@ class _CallScreenState extends State<CallScreen> {
   Future<void> _startOrAnswerCall() async {
 var user = await AuthRepository().getCurrentUserData();
     if (widget.isCaller) {
-      await _webrtcService.startCall(
-        callId: '',
-        callerId: user!.uuid,
-        receiverId: widget.remoteId,
-        isVideoCall: widget.isVideoCall,
-      );
+      _activeCallId = await _webrtcService.createRoom(receiverId: widget.remoteId);
     } else {
-      await _webrtcService.answerCall(widget.callId, widget.localId);
+      await _webrtcService.joinRoom(widget.callId, video: widget.isVideoCall);
     }
 
-    final localStream = _webrtcService.getLocalStream(widget.callId);
-    final remoteStream = _webrtcService.getRemoteStream(widget.callId);
+    final localRenderer = _webrtcService.getLocalRenderer(widget.callId);
+    final remoteRenderer = _webrtcService.getLocalRenderer(widget.callId);
 
-    if (localStream != null) {
-      _localRenderer.srcObject = localStream;
+    if (localRenderer != null) {
+      _localRenderer = localRenderer;
     }
 
     // Watch for changes to the remote stream
     Future.delayed(const Duration(seconds: 1), () {
       setState(() {
-        _remoteRenderer.srcObject = remoteStream;
+        if (remoteRenderer != null) {
+          _remoteRenderer = remoteRenderer;
+        }
       });
     });
   }
 
   @override
   void dispose() {
-    _webrtcService.endCall(widget.callId);
+    _webrtcService.dispose(widget.callId);
     _localRenderer.dispose();
     _remoteRenderer.dispose();
     super.dispose();
@@ -79,33 +78,69 @@ var user = await AuthRepository().getCurrentUserData();
 
   @override
   Widget build(BuildContext context) {
+    final localRenderer = _activeCallId != null ? _webrtcService.getLocalRenderer(_activeCallId!) : null;
+    final remoteRenderer = _activeCallId != null ? _webrtcService.getRemoteRenderer(_activeCallId!) : null;
+    
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         children: [
           // Remote video
-          if (widget.isVideoCall)
-            Positioned.fill(
-              child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
-            )
-          else
-            const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
+          // if (widget.isVideoCall)
+          //   Positioned.fill(
+          //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
+          //   )
+          if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
 
           // Local video (small overlay)
           if (widget.isVideoCall)
-            Positioned(
-              top: 30,
-              right: 20,
-              width: 120,
-              height: 160,
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white54),
-                  borderRadius: BorderRadius.circular(8),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    color: Colors.black,
+                    child:
+                        localRenderer != null
+                            ? RTCVideoView(localRenderer, mirror: true)
+                            : const Center(child: Text("No Local Video")),
+                  ),
                 ),
-                child: RTCVideoView(_localRenderer, mirror: true),
-              ),
+                Expanded(
+                  child: Container(
+                    color: Colors.black54,
+                    child:
+                        remoteRenderer != null
+                            ? RTCVideoView(remoteRenderer)
+                            : const Center(child: Text("Waiting for Remote")),
+                  ),
+                ),
+              ],
             ),
+          // Text("Room ID: $_activeCallId"),
+          // ElevatedButton(
+          //   onPressed: () async {
+          //     if (_activeCallId != null) {
+          //       await _webrtcService.dispose(_activeCallId!);
+          //       setState(() {
+          //         _activeCallId = null;
+          //       });
+          //     }
+          //   },
+          //   child: const Text('Hang Up'),
+          //   ),
+          // Positioned(
+          //   top: 30,
+          //   right: 20,
+          //   width: 120,
+          //   height: 160,
+          //   child: Container(
+          //     decoration: BoxDecoration(
+          //       border: Border.all(color: Colors.white54),
+          //       borderRadius: BorderRadius.circular(8),
+          //     ),
+          //     child: RTCVideoView(_localRenderer, mirror: true),
+          //   ),
+          // ),
 
           // Call controls
           Positioned(

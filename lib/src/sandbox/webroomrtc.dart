@@ -17,9 +17,11 @@ class WebRTCRoomService {
 
   WebRTCRoomService({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  Future<String> createRoom({bool video = true}) async {
+  Future<String> createRoom({bool video = true, required String receiverId}) async {
     final callId = const Uuid().v4();
     final roomRef = _firestore.collection('call_test').doc(callId);
+
+    var deviceTOKEN = await getDeviceToken(receiverId);
 
     final pc = await _createPeerConnection(callId);
     _peerConnections[callId] = pc;
@@ -59,15 +61,29 @@ class WebRTCRoomService {
         }
       }
     });
-    // await sendFCMToCall(
-    //   callId: callId,
-    //   callerId: 'asasasasas',
-    //   callerName: 'Caller test',
-    //   isVideoCall: true,
-    //   receiverFcmToken:
-    //       'fRtFaiSuRf-d4omNZ3U4RB:APA91bFgQ4jBCz2dkzg-GqyC0DLTuCbkTatVLpjuav2mVJXd5GRUIUbO8NXY0p27YOVdQsVHcPwqvwVYjz4GAVGnMvHJI900EdIZy8Z_ub11hAlZ2zvrVLc',
-    // );
+
+    await sendFCMToCall(
+      callId: callId,
+      callerId: 'asasasasas',
+      callerName: 'Caller test',
+      isVideoCall: true,
+      receiverFcmToken: deviceTOKEN!,
+    );
     return callId;
+  }
+
+  
+  Future<String?> getDeviceToken(String receiverId) async {
+    try {
+      final snapshot = await _firestore.collection('users').doc(receiverId).get();
+      if (snapshot.exists) {
+        final data = snapshot.data();
+        return data?['deviceId'];
+      }
+    } catch (e) {
+      print('Error getting device token: $e');
+    }
+    return null;
   }
 
   Future<void> joinRoom(String roomId, {bool video = true}) async {

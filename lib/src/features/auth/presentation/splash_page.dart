@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
+import 'package:soulee/src/sandbox/call_test.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -16,6 +17,7 @@ class SplashPage extends StatelessWidget {
           initial: (_) {},
           firstTime: (_) => context.goNamed(WelcomePage.route),
           authenticated: (_) => context.goNamed(NavWrapperPage.route),
+          // authenticated: (_) => context.goNamed(WebRTCTestPage.route),
           unauthenticated: (_) => context.goNamed(GetStarted.route),
         );
       },

@@ -5,6 +5,7 @@ import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/sandbox/call_test.dart';
 
 import 'package:uuid/uuid.dart';
 
@@ -204,7 +205,23 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                   },
                   child: _roundIcon(Icons.call),
                 ),
-                _roundIcon(Icons.videocam),
+                GestureDetector(
+                  onTap: () {
+                    //TODO video call
+                    final callId = const Uuid().v4();
+                    context.pushNamed(
+                      CallScreen.route,
+                      extra: (
+                        callId: callId,
+                        isCaller: true,
+                        isVideoCall: true,
+                        localId: currentUserId,
+                        remoteId: userid,
+                      ),
+                    );
+                  },
+                  child: _roundIcon(Icons.videocam),
+                ),
                 _roundIcon(Icons.person),
               ],
             ),

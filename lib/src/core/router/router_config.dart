@@ -184,12 +184,20 @@ final router = GoRouter(
         );
       },
     ),
-    GoRoute(
-      name: '/',
-      path: '/',
-      builder: (context, state) {
-        return WebRTCTestPage();
-      },
-    ),
+    // GoRoute(
+    //   name: WebRTCTestPage.route,
+    //   path: '/${WebRTCTestPage.route}',
+    //   builder: (context, state) {
+    //     final record =
+    //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
+    //     return WebRTCTestPage(
+    //       callId: record.callId,
+    //       isCaller: record.isCaller,
+    //       isVideoCall: record.isVideoCall,
+    //       localId: record.localId,
+    //       remoteId: record.remoteId,
+    //     );
+    //   },
+    // ),
   ],
 );
