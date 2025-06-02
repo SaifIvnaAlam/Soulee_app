@@ -28,14 +28,14 @@ final router = GoRouter(
     //onbording
     GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
     GoRoute(name: WelcomePage.route, path: '/${WelcomePage.route}', builder: (context, state) => WelcomePage()),
-    // GoRoute(
-    //   name: OnBoardingPage.route,
-    //   path: '/${OnBoardingPage.route}',
-    //   builder: (context, state) => OnBoardingPage(),
-    // ),
+    GoRoute(
+      name: OnBoardingPage.route,
+      path: '/${OnBoardingPage.route}',
+      builder: (context, state) => OnBoardingPage(),
+    ),
     GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
     // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
-    // GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
+    GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
     //auth
     GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
     GoRoute(

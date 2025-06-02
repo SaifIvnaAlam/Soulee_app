@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -58,7 +56,7 @@ class WelcomePage extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () {
-                  context.goNamed(OnboardingPage.route);
+                  context.goNamed(OnBoardingPage.route);
                 },
                 style: ElevatedButton.styleFrom(
                   shape: CircleBorder(),
