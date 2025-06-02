@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -40,6 +42,10 @@ class MenuSection extends StatelessWidget {
 
         if (label == 'Settings') {
           // Get.to(() => const SettingsPage());
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => const SandboxPage()),
+          // );
         }
 
         if (label == 'Privacy') {
