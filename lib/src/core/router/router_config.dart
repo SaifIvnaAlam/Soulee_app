@@ -1,27 +1,20 @@
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
-
   routes: [
     //onbording
+    GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
+    GoRoute(name: WelcomePage.route, path: '/${WelcomePage.route}', builder: (context, state) => WelcomePage()),
     GoRoute(
-      name: OnBoardingPage.route,
-      path: '/${OnBoardingPage.route}',
-      builder: (context, state) => OnBoardingPage(),
+      name: OnboardingPage.route,
+      path: '/${OnboardingPage.route}',
+      builder: (context, state) => OnboardingPage(),
     ),
-    // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
-    GoRoute(
-      name: GetStarted.route,
-      path: '/',
-      builder: (context, state) => GetStarted(),
-    ),
+    GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
     //auth
-    GoRoute(
-      name: SigninPage.route,
-      path: '/${SigninPage.route}',
-      builder: (context, state) => SigninPage(),
-    ),
+    GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
     GoRoute(
       name: SignUpPage.route,
       path: '/${SignUpPage.route}',
@@ -88,24 +81,20 @@ final router = GoRouter(
         return AccountTypePage();
       },
     ),
-    GoRoute(
-      name: FeedPage.route,
-      path: '/${FeedPage.route}',
-      builder: (context, state) => FeedPage(),
-    ),
+    GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
     //wrappers
     GoRoute(
       name: NavWrapperPage.route,
       path: '/${NavWrapperPage.route}',
       builder: (context, state) => NavWrapperPage(),
     ),
+
     // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
     // GoRoute(
     //   name: ChatListPage.route,
     //   path: '/${ChatListPage.route}',
     //   builder: (context, state) => ChatListPage(),),
     // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
-
     GoRoute(
       name: CreatePostPage.route,
       path: '/${CreatePostPage.route}',
@@ -147,7 +136,7 @@ final router = GoRouter(
       builder: (context, state) {
         final record = state.extra as ({String name, String id, String imageUrl, String userId});
 
-        return ChatPage(id: record.id, imageUrl: record.imageUrl, name: record.name, userId: record.userId, );
+        return ChatPage(id: record.id, imageUrl: record.imageUrl, name: record.name, userId: record.userId);
       },
     ),
     GoRoute(
@@ -162,14 +151,7 @@ final router = GoRouter(
       path: '/${CallScreen.route}',
       builder: (context, state) {
         final record =
-            state.extra
-                as ({
-                  String callId,
-                  bool isCaller,
-                  bool isVideoCall,
-                  String localId,
-                  String remoteId,
-                });
+            state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
         return CallScreen(
           callId: record.callId,
           isCaller: record.isCaller,

@@ -59,7 +59,7 @@ class MenuSection extends StatelessWidget {
         if (label == 'Logout') {
           //TODO navigate after success logout
           AuthRepository().signOut();
-          context.go('/');
+          context.goNamed(GetStarted.route);
         }
       },
     );
