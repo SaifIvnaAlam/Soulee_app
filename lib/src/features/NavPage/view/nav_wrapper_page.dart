@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 
 import 'package:soulee/src/features/HomePage/reel_video_page.dart';
-import 'package:soulee/src/features/HomePage/search_page.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
 import 'package:soulee/src/features/feed/presentation/feed_wrapper.dart';
 import 'package:soulee/src/features/Profile/menu_page.dart';

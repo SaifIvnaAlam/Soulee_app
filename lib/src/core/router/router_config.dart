@@ -1,18 +1,41 @@
+import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
+import 'package:soulee/src/sandbox/call_test.dart';
+
+import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
+
+class NavigationService {
+  NavigationService._();
+  static final instance = NavigationService._();
+
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  BuildContext? get context => navigatorKey.currentContext;
+
+  void pushNamedIfNotCurrent(String routeName, {Object? extra}) {
+    final ctx = context;
+    if (ctx != null && ModalRoute.of(ctx)?.settings.name != routeName) {
+      ctx.pushNamed(routeName, extra: extra); // ✅ GoRouter push
+    }
+  }
+}
 
 final router = GoRouter(
+  navigatorKey: NavigationService.instance.navigatorKey,
+
   initialLocation: '/',
   routes: [
     //onbording
     GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
     GoRoute(name: WelcomePage.route, path: '/${WelcomePage.route}', builder: (context, state) => WelcomePage()),
-    GoRoute(
-      name: OnboardingPage.route,
-      path: '/${OnboardingPage.route}',
-      builder: (context, state) => OnboardingPage(),
-    ),
-    GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
+    // GoRoute(
+    //   name: OnBoardingPage.route,
+    //   path: '/${OnBoardingPage.route}',
+    //   builder: (context, state) => OnBoardingPage(),
+    // ),
+    GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
+    // GoRoute(name: GetStarted.route, path: '/', builder: (context, state) => GetStarted()),
     //auth
     GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
     GoRoute(
@@ -159,6 +182,13 @@ final router = GoRouter(
           localId: record.localId,
           remoteId: record.remoteId,
         );
+      },
+    ),
+    GoRoute(
+      name: '/',
+      path: '/',
+      builder: (context, state) {
+        return WebRTCTestPage();
       },
     ),
   ],

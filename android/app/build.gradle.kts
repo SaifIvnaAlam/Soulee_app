@@ -15,12 +15,12 @@ android {
     // buildToolsVersion = "29.0.0"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = "17"
     }
 
     defaultConfig {
@@ -47,3 +47,10 @@ android {
 flutter {
     source = "../.."
 }
+
+// java {
+//     toolchain {
+//         languageVersion.set(JavaLanguageVersion.of(17))
+//         vendor.set(JvmVendorSpec.ADOPTOPENJDK) // or JvmVendorSpec.AZUL, JvmVendorSpec.GRAAL_VM if you want to try others
+//     }
+// }

@@ -1,9 +1,8 @@
 import 'dart:convert';
-
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
-import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCService {
@@ -11,8 +10,10 @@ class WebRTCService {
   final Map<String, RTCPeerConnection> _peerConnections = {};
   final Map<String, MediaStream> _localStreams = {};
   final Map<String, MediaStream> _remoteStreams = {};
+  final Map<String, RTCVideoRenderer> _localRenderers = {};
+  final Map<String, RTCVideoRenderer> _remoteRenderers = {};
 
-  Future<MediaStream> _createMediaStream({bool video = true}) async {
+  Future<MediaStream> createMediaStream({bool video = true}) async {
     final mediaConstraints = {
       'audio': true,
       'video': video ? {'facingMode': 'user', 'width': 640, 'height': 480, 'frameRate': 30} : false,
@@ -20,12 +21,15 @@ class WebRTCService {
     return await navigator.mediaDevices.getUserMedia(mediaConstraints);
   }
 
-  Future<void> startCall({required String callerId, required String receiverId, bool isVideoCall = true}) async {
+  Future<void> startCall({required String callerId, required String receiverId, bool isVideoCall = true,  required String callId}) async {
     final receiverFcmToken = await getDeviceToken(receiverId);
-
-    final callId = const Uuid().v4();
-    final localStream = await _createMediaStream(video: isVideoCall);
+    final localStream = await createMediaStream(video: isVideoCall);
     _localStreams[callId] = localStream;
+
+    final localRenderer = RTCVideoRenderer();
+    await localRenderer.initialize();
+    localRenderer.srcObject = localStream;
+    _localRenderers[callId] = localRenderer;
 
     final peerConnection = await _createPeerConnection(callId, callerId, receiverId, isOfferer: true);
     _peerConnections[callId] = peerConnection;
@@ -45,80 +49,49 @@ class WebRTCService {
       sessionDescription: offerData,
       isVideoCall: isVideoCall,
     );
-FirebaseHelper.users.doc(receiverId).get();
 
+    final user = await AuthRepository().getCurrentUserData();
     await _firestore.collection('calls').doc(callId).set(callDoc.toMap());
+
     await sendFCMToCall(
       callId: callId,
       callerId: callerId,
-      callerName: 'Caller Name', // Replace with actual caller name
+      callerName: user!.name,
       receiverFcmToken: receiverFcmToken!,
       isVideoCall: isVideoCall,
     );
-  }
 
-  Future<String?> getDeviceToken(String receiverId) async {
-    try {
-      DocumentSnapshot<Map<String, dynamic>> snapshot =
-          await FirebaseFirestore.instance.collection('users').doc(receiverId).get();
+    _firestore.collection('calls').doc(callId).snapshots().listen((docSnapshot) async {
+      if (!docSnapshot.exists) return;
+      final data = docSnapshot.data();
+      if (data == null) return;
 
-      if (snapshot.exists) {
-        final data = snapshot.data();
-        if (data != null && data.containsKey('deviceId')) {
-          return data['deviceId'] as String?;
-        } else {
-          print('Device token not found for user: $receiverId');
-          return null;
+      final sdpAnswer = data['sdpAnswer'];
+      final typeAnswer = data['typeAnswer'];
+      if (sdpAnswer != null && typeAnswer != null) {
+        final pc = _peerConnections[callId];
+        if (pc != null) {
+          final answerDesc = RTCSessionDescription(sdpAnswer, typeAnswer);
+          await pc.setRemoteDescription(answerDesc);
         }
-      } else {
-        print('User document does not exist for ID: $receiverId');
-        return null;
       }
-    } catch (e) {
-      print('Error retrieving device token for user $receiverId: $e');
-      return null;
-    }
+    });
   }
-
-  Future<void> sendFCMToCall({
-    required String callId,
-    required String callerId,
-    required String callerName,
-    required String receiverFcmToken,
-    required bool isVideoCall,
-  }) async {
-    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
-
-    final response = await http.post(
-      uri,
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'token': receiverFcmToken,
-        'type': 'call',
-        'callId': callId,
-        'callerId': callerId,
-        'callerName': callerName,
-        'isVideoCall': isVideoCall.toString(),
-      }),
-    );
-
-    if (response.statusCode != 200) {
-      print('❌ Failed to send call notification: ${response.statusCode} ${response.body}');
-    } else {
-      print('✅ Call notification sent to $receiverFcmToken');
-    }
-  }
-
 
   Future<void> answerCall(String callId, String receiverId) async {
     final doc = await _firestore.collection('calls').doc(callId).get();
     if (!doc.exists) return;
 
     final data = CallDocument.fromMap(doc.data()!);
-    final localStream = await _createMediaStream(video: data.isVideoCall);
+    final localStream = await createMediaStream(video: data.isVideoCall);
     _localStreams[callId] = localStream;
 
-    final peerConnection = await _createPeerConnection(callId, data.callerId, receiverId);
+    final localRenderer = RTCVideoRenderer();
+    await localRenderer.initialize();
+    localRenderer.srcObject = localStream;
+    _localRenderers[callId] = localRenderer;
+
+    final peerConnection = await _createPeerConnection(callId, data.callerId, receiverId, isOfferer: false);
     _peerConnections[callId] = peerConnection;
 
     for (var track in localStream.getTracks()) {
@@ -147,8 +120,10 @@ FirebaseHelper.users.doc(receiverId).get();
     final config = {
       'iceServers': [
         {'urls': 'stun:stun.l.google.com:19302'},
+        {'urls': 'turn:openrelay.metered.ca:80', 'username': 'openrelayproject', 'credential': 'openrelayproject'}
       ],
     };
+
     final pc = await createPeerConnection(config);
 
     pc.onIceCandidate = (candidate) {
@@ -161,9 +136,19 @@ FirebaseHelper.users.doc(receiverId).get();
       _firestore.collection('calls').doc(callId).collection('candidates').add(candidateData.toMap());
     };
 
-    pc.onTrack = (event) {
-      if (event.track.kind == 'video' || event.track.kind == 'audio') {
-        _remoteStreams[callId] = event.streams.first;
+    pc.onIceConnectionState = (state) {
+      print('📡 ICE connection state: $state');
+    };
+
+    pc.onTrack = (event) async {
+      if (event.streams.isNotEmpty) {
+        final remoteStream = event.streams.first;
+        _remoteStreams[callId] = remoteStream;
+
+        final remoteRenderer = RTCVideoRenderer();
+        await remoteRenderer.initialize();
+        remoteRenderer.srcObject = remoteStream;
+        _remoteRenderers[callId] = remoteRenderer;
       }
     };
 
@@ -182,9 +167,6 @@ FirebaseHelper.users.doc(receiverId).get();
     return pc;
   }
 
-  MediaStream? getLocalStream(String callId) => _localStreams[callId];
-  MediaStream? getRemoteStream(String callId) => _remoteStreams[callId];
-
   Future<void> endCall(String callId) async {
     await _peerConnections[callId]?.close();
     _peerConnections.remove(callId);
@@ -194,9 +176,64 @@ FirebaseHelper.users.doc(receiverId).get();
     _localStreams.remove(callId);
     _remoteStreams.remove(callId);
 
+    await _localRenderers[callId]?.dispose();
+    await _remoteRenderers[callId]?.dispose();
+    _localRenderers.remove(callId);
+    _remoteRenderers.remove(callId);
+
     await _firestore.collection('calls').doc(callId).delete();
   }
+
+  MediaStream? getLocalStream(String callId) => _localStreams[callId];
+  MediaStream? getRemoteStream(String callId) => _remoteStreams[callId];
+  RTCVideoRenderer? getLocalRenderer(String callId) => _localRenderers[callId];
+  RTCVideoRenderer? getRemoteRenderer(String callId) => _remoteRenderers[callId];
+
+  Future<String?> getDeviceToken(String receiverId) async {
+    try {
+      final snapshot = await _firestore.collection('users').doc(receiverId).get();
+      if (snapshot.exists) {
+        final data = snapshot.data();
+        return data?['deviceId'];
+      }
+    } catch (e) {
+      print('Error getting device token: $e');
+    }
+    return null;
+  }
+
+  Future<void> sendFCMToCall({
+    required String callId,
+    required String callerId,
+    required String callerName,
+    required String receiverFcmToken,
+    required bool isVideoCall,
+  }) async {
+    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
+
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'token': receiverFcmToken,
+        'type': 'call',
+        'callId': callId,
+        'callerId': callerId,
+        'callerName': callerName,
+        'isVideoCall': isVideoCall.toString(),
+        'isCaller': false,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+    } else {
+      print('✅ FCM sent to $receiverFcmToken');
+    }
+  }
 }
+
+// --- Support Models ---
 
 class SessionDescription {
   final String sdp;

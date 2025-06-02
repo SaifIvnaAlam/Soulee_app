@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:soulee/src/features/Chat/infrastructure/webrtc_service.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class CallScreen extends StatefulWidget {
   final String callId;
@@ -41,9 +42,11 @@ class _CallScreenState extends State<CallScreen> {
   }
 
   Future<void> _startOrAnswerCall() async {
+var user = await AuthRepository().getCurrentUserData();
     if (widget.isCaller) {
       await _webrtcService.startCall(
-        callerId: widget.localId,
+        callId: '',
+        callerId: user!.uuid,
         receiverId: widget.remoteId,
         isVideoCall: widget.isVideoCall,
       );

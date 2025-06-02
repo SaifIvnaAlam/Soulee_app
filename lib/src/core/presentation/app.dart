@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/connectivity_cubit.dart';
@@ -19,12 +22,20 @@ import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart'
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
+import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
   @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  // late BuildContext _appContext;
+  @override
   Widget build(BuildContext context) {
+    // _appContext = context;
     return MultiBlocProvider(
       providers: [
         //auth
@@ -63,6 +74,7 @@ class App extends StatelessWidget {
         builder: (context, child) {
           return _networkListener(child);
         },
+     
       ),
     );
   }

@@ -1,0 +1,192 @@
+import 'dart:convert';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_callkit_incoming/entities/call_event.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
+import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:http/http.dart' as http;
+import 'package:soulee/src/core/router/router_config.dart';
+import 'package:uuid/uuid.dart';
+
+class WebRTCRoomService {
+  final FirebaseFirestore _firestore;
+  final Map<String, RTCPeerConnection> _peerConnections = {};
+  final Map<String, RTCVideoRenderer> _localRenderers = {};
+  final Map<String, RTCVideoRenderer> _remoteRenderers = {};
+
+  WebRTCRoomService({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
+
+  Future<String> createRoom({bool video = true}) async {
+    final callId = const Uuid().v4();
+    final roomRef = _firestore.collection('call_test').doc(callId);
+
+    final pc = await _createPeerConnection(callId);
+    _peerConnections[callId] = pc;
+
+    final localRenderer = RTCVideoRenderer();
+    await localRenderer.initialize();
+    final localStream = await _getUserMedia(video);
+    localRenderer.srcObject = localStream;
+    _localRenderers[callId] = localRenderer;
+
+    localStream.getTracks().forEach((track) {
+      pc.addTrack(track, localStream);
+    });
+
+    final offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+
+    await roomRef.set({
+      'offer': {'sdp': offer.sdp, 'type': offer.type},
+    });
+
+    roomRef.snapshots().listen((snapshot) async {
+      final data = snapshot.data();
+      if (data != null && data['answer'] != null) {
+        final answer = data['answer'];
+        final desc = RTCSessionDescription(answer['sdp'], answer['type']);
+        await pc.setRemoteDescription(desc);
+      }
+    });
+
+    _firestore.collection('call_test/$callId/candidates').snapshots().listen((snapshot) {
+      for (var docChange in snapshot.docChanges) {
+        if (docChange.type == DocumentChangeType.added) {
+          final data = docChange.doc.data();
+          final candidate = RTCIceCandidate(data!['candidate'], data['sdpMid'], data['sdpMLineIndex']);
+          pc.addCandidate(candidate);
+        }
+      }
+    });
+    // await sendFCMToCall(
+    //   callId: callId,
+    //   callerId: 'asasasasas',
+    //   callerName: 'Caller test',
+    //   isVideoCall: true,
+    //   receiverFcmToken:
+    //       'fRtFaiSuRf-d4omNZ3U4RB:APA91bFgQ4jBCz2dkzg-GqyC0DLTuCbkTatVLpjuav2mVJXd5GRUIUbO8NXY0p27YOVdQsVHcPwqvwVYjz4GAVGnMvHJI900EdIZy8Z_ub11hAlZ2zvrVLc',
+    // );
+    return callId;
+  }
+
+  Future<void> joinRoom(String roomId, {bool video = true}) async {
+    final roomRef = _firestore.collection('call_test').doc(roomId);
+    final roomSnapshot = await roomRef.get();
+    final data = roomSnapshot.data();
+    if (data == null || data['offer'] == null) return;
+
+    final pc = await _createPeerConnection(roomId);
+    _peerConnections[roomId] = pc;
+
+    final localRenderer = RTCVideoRenderer();
+    await localRenderer.initialize();
+    final localStream = await _getUserMedia(video);
+    localRenderer.srcObject = localStream;
+    _localRenderers[roomId] = localRenderer;
+
+    localStream.getTracks().forEach((track) {
+      pc.addTrack(track, localStream);
+    });
+
+    final offer = data['offer'];
+    await pc.setRemoteDescription(RTCSessionDescription(offer['sdp'], offer['type']));
+
+    final answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+
+    await roomRef.update({
+      'answer': {'sdp': answer.sdp, 'type': answer.type},
+    });
+
+    _firestore.collection('call_test/$roomId/candidates').snapshots().listen((snapshot) {
+      for (var docChange in snapshot.docChanges) {
+        if (docChange.type == DocumentChangeType.added) {
+          final data = docChange.doc.data();
+          final candidate = RTCIceCandidate(data!['candidate'], data['sdpMid'], data['sdpMLineIndex']);
+          pc.addCandidate(candidate);
+        }
+      }
+    });
+  }
+
+  Future<RTCPeerConnection> _createPeerConnection(String callId) async {
+    final config = {
+      'iceServers': [
+        {'urls': 'stun:stun.l.google.com:19302'},
+      ],
+    };
+
+    final pc = await createPeerConnection(config);
+
+    pc.onIceCandidate = (candidate) {
+      _firestore.collection('call_test/$callId/candidates').add({
+        'candidate': candidate.candidate,
+        'sdpMid': candidate.sdpMid,
+        'sdpMLineIndex': candidate.sdpMLineIndex,
+      });
+    };
+
+    pc.onTrack = (event) async {
+      if (event.streams.isNotEmpty) {
+        final remoteRenderer = RTCVideoRenderer();
+        await remoteRenderer.initialize();
+        remoteRenderer.srcObject = event.streams[0];
+        _remoteRenderers[callId] = remoteRenderer;
+      }
+    };
+
+    return pc;
+  }
+
+  Future<MediaStream> _getUserMedia(bool video) async {
+    final Map<String, dynamic> mediaConstraints = {
+      'audio': true,
+      'video': video ? {'facingMode': 'user'} : false,
+    };
+    return await navigator.mediaDevices.getUserMedia(mediaConstraints);
+  }
+
+  RTCVideoRenderer? getLocalRenderer(String callId) => _localRenderers[callId];
+  RTCVideoRenderer? getRemoteRenderer(String callId) => _remoteRenderers[callId];
+
+  Future<void> dispose(String callId) async {
+    await _peerConnections[callId]?.close();
+    _peerConnections.remove(callId);
+
+    await _localRenderers[callId]?.dispose();
+    await _remoteRenderers[callId]?.dispose();
+    _localRenderers.remove(callId);
+    _remoteRenderers.remove(callId);
+  }
+
+  Future<void> sendFCMToCall({
+    required String callId,
+    required String callerId,
+    required String callerName,
+    required String receiverFcmToken,
+    required bool isVideoCall,
+  }) async {
+    final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
+
+    final response = await http.post(
+      uri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'token': receiverFcmToken,
+        'type': 'call',
+        'callId': callId,
+        'callerId': callerId,
+        'callerName': callerName,
+        'isVideoCall': isVideoCall.toString(),
+        'isCaller': false,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+    } else {
+      print('✅ FCM sent to $receiverFcmToken');
+    }
+  }
+}
