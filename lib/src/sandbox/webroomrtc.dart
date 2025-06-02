@@ -1,12 +1,9 @@
 import 'dart:convert';
-
+import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_callkit_incoming/entities/call_event.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:http/http.dart' as http;
-import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/core/presentation/bootstrap.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCRoomService {
@@ -20,6 +17,8 @@ class WebRTCRoomService {
   Future<String> createRoom({bool video = true, required String receiverId}) async {
     final callId = const Uuid().v4();
     final roomRef = _firestore.collection('call_test').doc(callId);
+
+    print('==CALLID: $callId');
 
     var deviceTOKEN = await getDeviceToken(receiverId);
 
@@ -43,14 +42,7 @@ class WebRTCRoomService {
       'offer': {'sdp': offer.sdp, 'type': offer.type},
     });
 
-    roomRef.snapshots().listen((snapshot) async {
-      final data = snapshot.data();
-      if (data != null && data['answer'] != null) {
-        final answer = data['answer'];
-        final desc = RTCSessionDescription(answer['sdp'], answer['type']);
-        await pc.setRemoteDescription(desc);
-      }
-    });
+    listenToRoomStatus(callId, pc);
 
     _firestore.collection('call_test/$callId/candidates').snapshots().listen((snapshot) {
       for (var docChange in snapshot.docChanges) {
@@ -72,7 +64,26 @@ class WebRTCRoomService {
     return callId;
   }
 
-  
+  void listenToRoomStatus(String callId, RTCPeerConnection pc) {
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
+    roomRef.snapshots().listen((snapshot) async {
+      final data = snapshot.data();
+      if (data == null) return;
+
+      if (data['answer'] != null) {
+        final answer = data['answer'];
+        final desc = RTCSessionDescription(answer['sdp'], answer['type']);
+        await pc.setRemoteDescription(desc);
+      }
+
+      if (data['status'] == CallStatus.declined.name) {
+        log("Call was declined.");
+      } else if (data['status'] == CallStatus.ended.name) {
+        log("Call was ended.");
+      }
+    });
+  }
+
   Future<String?> getDeviceToken(String receiverId) async {
     try {
       final snapshot = await _firestore.collection('users').doc(receiverId).get();

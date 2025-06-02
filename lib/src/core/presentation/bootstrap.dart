@@ -1,9 +1,11 @@
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_callkit_incoming/entities/android_params.dart';
+import 'package:flutter_callkit_incoming/entities/call_event.dart';
 import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
 import 'package:flutter_callkit_incoming/entities/ios_params.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
@@ -11,22 +13,89 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:soulee/firebase_options.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/router/router_config.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await handleIncomingCallRemoteMessage(message); // <--- HERE
 }
+
+enum CallStatus { declined, ended, missed }
+
 Future<void> bootStrap() async {
   log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   final isFirstTime = await HiveHelper.isFirstTimeUser();
 
-
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // await FlutterCallkitIncoming.requestFullIntentPermission();
   await requestNotificationPermission();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  void navigateToCallScreen({
+    required String callId,
+    required String callerId,
+    required bool isCaller,
+    required bool isVideoCall,
+  }) async {
+    // var currentUser = await AuthRepository().getCurrentUserData();
+    final currentUserId = await HiveHelper.getCurrentUserId();
+
+    NavigationService.instance.navigatorKey.currentState?.push(
+      MaterialPageRoute(
+        builder:
+            (_) => CallScreen(
+              callId: callId,
+              localId: currentUserId ?? '',
+              // localId: 'WqF6xbomljOwWrfSzTT1S0Q7nP03',
+              remoteId: callerId,
+              isCaller: isCaller,
+              isVideoCall: isVideoCall,
+            ),
+      ),
+    );
+  }
+
+  Future<void> notifyCallerCallStatus({required String callId, required String status}) async {
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
+    await roomRef.update({'status': status});
+  }
+
+  FlutterCallkitIncoming.onEvent.listen((event) async {
+    switch (event!.event) {
+      case Event.actionCallAccept:
+        final callId = event.body['id'];
+        final extra = event.body['extra'];
+        final callerId = extra['callerId'];
+        final isVideoCall = extra['isVideoCall'] == true;
+        // final isCaller = extra['isCaller'] == true;
+
+        navigateToCallScreen(
+          callId: callId,
+          callerId: callerId,
+          isCaller: false, // Receiver
+          isVideoCall: isVideoCall,
+        );
+        break;
+
+      case Event.actionCallDecline:
+        final callId = event.body['id'];
+        await notifyCallerCallStatus(callId: callId, status: CallStatus.declined.name);
+        log('Call declined: $callId');
+        break;
+
+      case Event.actionCallEnded:
+        final callId = event.body['id'];
+        await notifyCallerCallStatus(callId: callId, status: CallStatus.ended.name);
+        log('Call ended: $callId');
+        break;
+
+      default:
+        break;
+    }
+  });
 }
 
 Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
@@ -90,5 +159,4 @@ Future<void> requestNotificationPermission() async {
   if (await Permission.notification.isDenied) {
     await Permission.notification.request();
   }
-
 }
