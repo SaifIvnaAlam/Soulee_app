@@ -8,6 +8,7 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -82,6 +83,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
+  bool isCurrentUserProfile= true;
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +191,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
 
                             // Increase compatibility and send custom knot request buttons
-                            Padding(
+                           !isCurrentUserProfile?  Padding(
                               padding: const EdgeInsets.symmetric(vertical: 20),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -207,7 +209,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   ),
                                 ],
                               ),
-                            ),
+                            ): SizedBox.shrink(),
 
                             // Profile section
                             Padding(
@@ -289,7 +291,9 @@ class _ProfilePageState extends State<ProfilePage> {
                                         ),
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [_tabButton("POST", isActive: true, onTap: () {})],
+                                          children: [_tabButton("POST", isActive: true, onTap: () {
+                                            context.pushNamed(CreatePostPage.route);
+                                          })],
                                         ),
                                       ],
                                     ),
@@ -310,14 +314,15 @@ class _ProfilePageState extends State<ProfilePage> {
 
               // Compatibility section
               const SizedBox(height: 24),
-              Row(
+                !isCurrentUserProfile?  Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
                   Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
                   Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
                 ],
-              ),
+              ): SizedBox.shrink(),
+
 
               const SizedBox(height: 24),
               // Insight
