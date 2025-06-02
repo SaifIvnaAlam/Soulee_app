@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -376,7 +375,6 @@ class _ProfilePageState extends State<ProfilePage> {
                         SizedBox(width: 16),
                         Expanded(child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel)),
                         SizedBox(width: 16),
-                        Expanded(child: Container()),
                       ],
                     ),
                   ],
@@ -476,52 +474,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 }
 
-class InfoIconText extends StatelessWidget {
-  final String iconPath;
-  final String label;
 
-  const InfoIconText({super.key, required this.iconPath, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SvgPicture.asset(
-          iconPath,
-          height: 14,
-          width: 14,
-          colorFilter: const ColorFilter.mode(Color(0xFFE93D56), BlendMode.srcIn),
-        ),
-        const SizedBox(width: 10),
-        Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: Color(0xFFE93D56))),
-      ],
-    );
-  }
-}
-
-class AffiliationItem extends StatelessWidget {
-  final String title;
-  final String imagePath;
-
-  const AffiliationItem({super.key, required this.title, required this.imagePath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(50),
-          child: Image.asset(imagePath, width: 80, height: 80, fit: BoxFit.cover),
-        ),
-        const SizedBox(height: 4),
-        const Text("WOLF", style: TextStyle(fontSize: 12)),
-      ],
-    );
-  }
-}
 
 Widget _tabButton(String label, {required bool isActive, required VoidCallback onTap}) {
   return GestureDetector(
