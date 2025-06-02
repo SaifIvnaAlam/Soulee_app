@@ -14,14 +14,12 @@ class AuthStatusCubit extends Cubit<AuthStatusState> {
   final IAuthRepository _authRepository;
 
   Future<void> checkAuthStatus() async {
-    //TODO
-
-    // final isFirstTime = await HiveHelper.isFirstTimeUser();
-    // if (isFirstTime) {
-    //   FlutterNativeSplash.remove();
-    //   emit(AuthStatusState.firstTime());
-    //   return;
-    // }
+    final isFirstTime = await HiveHelper.isFirstTimeUser();
+    if (isFirstTime) {
+      FlutterNativeSplash.remove();
+      emit(AuthStatusState.firstTime());
+      return;
+    }
 
     final success = await _authRepository.isSignedin();
 

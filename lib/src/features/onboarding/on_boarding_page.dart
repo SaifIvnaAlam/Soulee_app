@@ -1,116 +1,149 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/models/onboarding_contents.dart';
 
-import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
-
-
-class OnBoardingPage extends StatelessWidget {
-  const OnBoardingPage({super.key});
+class OnboardingPage extends StatefulWidget {
+  const OnboardingPage({super.key});
   static const String route = 'onboarding_page';
+
+  @override
+  State<OnboardingPage> createState() => _OnboardingPageState();
+}
+
+class _OnboardingPageState extends State<OnboardingPage> {
+  late PageController _controller;
+
+  @override
+  void initState() {
+    _controller = PageController();
+    super.initState();
+  }
+
+  int _currentPage = 0;
+
+  AnimatedContainer _buildDots({int? index}) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(50)),
+        color: AppColors.primaryColor.withValues(alpha: _currentPage == index ? 1 : 0.5),
+      ),
+      margin: const EdgeInsets.only(right: 5),
+      height: 8,
+      curve: Curves.easeIn,
+      width: _currentPage == index ? 24 : 8,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
+      backgroundColor: Colors.white,
+      body: Column(
         children: [
-          // Background
-          Container(color: Colors.white),
-
-          // Top wave image positioned at top of screen
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Image.asset(
-              'assets/images/wave.png',
-              fit: BoxFit.cover,
-              width: double.infinity,
-              alignment: Alignment.topCenter,
+          Image.asset(
+            'assets/images/wave.png',
+            fit: BoxFit.cover,
+            width: double.infinity,
+            alignment: Alignment.topCenter,
+          ),
+          Expanded(
+            flex: 3,
+            child: PageView.builder(
+              physics: const BouncingScrollPhysics(),
+              controller: _controller,
+              onPageChanged: (value) => setState(() => _currentPage = value),
+              itemCount: onboardContents.length,
+              itemBuilder: (context, i) {
+                return Padding(
+                  padding: const EdgeInsets.all(40.0),
+                  child: Column(
+                    children: [
+                      Expanded(child: Image.asset(onboardContents[i].image)),
+                      Text(
+                        onboardContents[i].title,
+                        style: TextStyle(
+                          color: const Color(0xFF898989),
+                          fontSize: 16,
+                          fontFamily: 'Poppins',
+                          fontWeight: FontWeight.w400,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
-
-          // Content
-          SafeArea(
+          Expanded(
+            flex: 1,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Logo under the wave
-                Padding(
-                  padding: const EdgeInsets.only(top: 150.0),
-                  child: Image.asset(
-                    'assets/images/soulee.png', // Soulee logo
-                    height: 60,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(onboardContents.length, (int index) => _buildDots(index: index)),
                 ),
-
-                // Handshake image
-                Image.asset(
-                  'assets/images/hand.png',
-                  height: 275.70,
-                  fit: BoxFit.fill,
-                ),
-
-                // Tagline
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  
-                  child: Text(
-                    "Find your desired knots.",
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w500,
-                      height: 1.29,
-                      letterSpacing: -0.41,
-                      color: const Color(0xFF898989),
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-
-                // Skip and Arrow buttons
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 24.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => SigninPage()),
-                          );
-
-                          // Skip logic
+                _currentPage + 1 == onboardContents.length
+                    ? Padding(
+                      padding: const EdgeInsets.only(bottom: 48),
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          await HiveHelper.setFirstTimeComplete();
+                          context.goNamed(GetStarted.route);
                         },
-                        child: Text(
-                          "Skip",
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primaryColor,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+                          padding: EdgeInsets.symmetric(horizontal: 48, vertical: 14),
+                        ),
+                        child: const Text(
+                          "Get Started",
                           style: TextStyle(
-                            color: const Color(0xFF898989),
+                            color: Colors.white,
                             fontSize: 16,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w400,
                           ),
                         ),
                       ),
-                      ElevatedButton(
-                        onPressed: () {
-                          // Navigator.push(
-                          //   context,
-                          //   MaterialPageRoute(builder: (context) => OnBoardingPage1()),
-                          // );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          shape: CircleBorder(),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 40, vertical: 15),
-                          backgroundColor: const Color(0xFFFF675C),
-                        ),
-                        child: Icon(Icons.navigate_next, color: Colors.white),
+                    )
+                    : Padding(
+                      padding: const EdgeInsets.only(bottom: 48),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TextButton(
+                            onPressed: () {
+                              _controller.jumpToPage(2);
+                            },
+                            child: Text(
+                              "Skip",
+                              style: TextStyle(
+                                color: const Color(0xFF898989),
+                                fontSize: 16,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              _controller.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.easeIn);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              shape: CircleBorder(),
+                              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+                              backgroundColor: const Color(0xFFFF675C),
+                            ),
+                            child: Icon(Icons.navigate_next, color: Colors.white),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                )
+                    ),
               ],
             ),
           ),

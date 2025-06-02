@@ -14,7 +14,7 @@ class SplashPage extends StatelessWidget {
       listener: (context, state) {
         state.map(
           initial: (_) {},
-          firstTime: (_) => context.goNamed(OnBoardingPage.route),
+          firstTime: (_) => context.goNamed(WelcomePage.route),
           authenticated: (_) => context.goNamed(NavWrapperPage.route),
           unauthenticated: (_) => context.goNamed(GetStarted.route),
         );

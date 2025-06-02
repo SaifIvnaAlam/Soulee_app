@@ -38,4 +38,6 @@ export 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
 // Onboarding / Login
 export 'package:soulee/src/features/LogInPage/get_started.dart';
+export 'package:soulee/src/features/onboarding/welcome_page.dart';
+export 'package:soulee/src/features/auth/presentation/splash_page.dart';
 export 'package:soulee/src/features/onboarding/on_boarding_page.dart';

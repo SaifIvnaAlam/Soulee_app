@@ -1,16 +1,17 @@
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/auth/presentation/splash_page.dart';
+import 'package:soulee/src/features/onboarding/on_boarding_page.dart';
 
 final router = GoRouter(
   initialLocation: '/',
   routes: [
     //onbording
-    GoRoute(
-      name: OnBoardingPage.route,
-      path: '/${OnBoardingPage.route}',
-      builder: (context, state) => OnBoardingPage(),
-    ),
     GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
+    GoRoute(name: WelcomePage.route, path: '/${WelcomePage.route}', builder: (context, state) => WelcomePage()),
+    GoRoute(
+      name: OnboardingPage.route,
+      path: '/${OnboardingPage.route}',
+      builder: (context, state) => OnboardingPage(),
+    ),
     GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
     //auth
     GoRoute(name: SigninPage.route, path: '/${SigninPage.route}', builder: (context, state) => SigninPage()),
