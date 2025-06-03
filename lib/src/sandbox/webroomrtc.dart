@@ -1,12 +1,11 @@
 import 'dart:convert';
-
+import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_callkit_incoming/entities/call_event.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:http/http.dart' as http;
-import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/core/presentation/bootstrap.dart';
+import 'package:soulee/src/features/Chat/application/call_cubit.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCRoomService {
@@ -17,9 +16,13 @@ class WebRTCRoomService {
 
   WebRTCRoomService({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  Future<String> createRoom({bool video = true}) async {
+  Future<String> createRoom({bool video = true, required String receiverId}) async {
     final callId = const Uuid().v4();
     final roomRef = _firestore.collection('call_test').doc(callId);
+
+    print('==CALLID: $callId');
+
+    var deviceTOKEN = await getDeviceToken(receiverId);
 
     final pc = await _createPeerConnection(callId);
     _peerConnections[callId] = pc;
@@ -39,16 +42,10 @@ class WebRTCRoomService {
 
     await roomRef.set({
       'offer': {'sdp': offer.sdp, 'type': offer.type},
+      'status': CallStatus.ringing.name,
     });
 
-    roomRef.snapshots().listen((snapshot) async {
-      final data = snapshot.data();
-      if (data != null && data['answer'] != null) {
-        final answer = data['answer'];
-        final desc = RTCSessionDescription(answer['sdp'], answer['type']);
-        await pc.setRemoteDescription(desc);
-      }
-    });
+    listenToRoomStatus(callId, pc);
 
     _firestore.collection('call_test/$callId/candidates').snapshots().listen((snapshot) {
       for (var docChange in snapshot.docChanges) {
@@ -59,18 +56,74 @@ class WebRTCRoomService {
         }
       }
     });
-    // await sendFCMToCall(
-    //   callId: callId,
-    //   callerId: 'asasasasas',
-    //   callerName: 'Caller test',
-    //   isVideoCall: true,
-    //   receiverFcmToken:
-    //       'fRtFaiSuRf-d4omNZ3U4RB:APA91bFgQ4jBCz2dkzg-GqyC0DLTuCbkTatVLpjuav2mVJXd5GRUIUbO8NXY0p27YOVdQsVHcPwqvwVYjz4GAVGnMvHJI900EdIZy8Z_ub11hAlZ2zvrVLc',
-    // );
+
+    final user = await AuthRepository().getCurrentUserData();
+
+    await sendFCMToCall(
+      callId: callId,
+      callerId: '${user?.uuid}',
+      callerName: '${user?.name}',
+      isVideoCall: true,
+      receiverFcmToken: deviceTOKEN!,
+    );
     return callId;
   }
 
+  void listenToRoomStatus(String callId, RTCPeerConnection pc) {
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
+    roomRef.snapshots().listen((snapshot) async {
+      final data = snapshot.data();
+      if (data == null) return;
+
+      if (data['answer'] != null) {
+        final answer = data['answer'];
+        final desc = RTCSessionDescription(answer['sdp'], answer['type']);
+        await pc.setRemoteDescription(desc);
+        updateCallStatus(callId: callId, status: CallStatus.answered.name);
+        log("Call was answered.");
+      }
+
+      if (data['status'] == CallStatus.declined.name) {
+        log("Call was declined.");
+      } else if (data['status'] == CallStatus.ended.name) {
+        log("Call was ended.");
+      }
+    });
+  }
+
+  Future<void> endCall(String callId) async {
+    await updateCallStatus(callId: callId, status: CallStatus.ended.name);
+    await _peerConnections[callId]?.close();
+    _peerConnections.remove(callId);
+    await _localRenderers[callId]?.dispose();
+    await _remoteRenderers[callId]?.dispose();
+    _localRenderers.remove(callId);
+    _remoteRenderers.remove(callId);
+
+    // await _firestore.collection('calls').doc(callId).delete();
+  }
+
+  Future<void> updateCallStatus({required String callId, required String status}) async {
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
+    await roomRef.update({'status': status});
+  }
+
+  Future<String?> getDeviceToken(String receiverId) async {
+    try {
+      final snapshot = await _firestore.collection('users').doc(receiverId).get();
+      if (snapshot.exists) {
+        final data = snapshot.data();
+        return data?['deviceId'];
+      }
+    } catch (e) {
+      print('Error getting device token: $e');
+    }
+    return null;
+  }
+
   Future<void> joinRoom(String roomId, {bool video = true}) async {
+    print('call joined');
+    setupCallkitListeners();
     final roomRef = _firestore.collection('call_test').doc(roomId);
     final roomSnapshot = await roomRef.get();
     final data = roomSnapshot.data();

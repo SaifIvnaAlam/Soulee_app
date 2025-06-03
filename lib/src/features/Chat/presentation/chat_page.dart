@@ -5,6 +5,7 @@ import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/sandbox/call_test.dart';
 
 import 'package:uuid/uuid.dart';
 
@@ -64,42 +65,60 @@ class _ChatPageState extends State<ChatPage> {
         profileImageUrl: widget.imageUrl,
         onBack: () => Navigator.pop(context),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: StreamBuilder<List<MessageModel>>(
-              stream: _chatService.getMessages(widget.id),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                final messages = snapshot.data ?? [];
-                return ListView.builder(
-                  reverse: true,
-                  padding: const EdgeInsets.all(12),
-                  itemCount: messages.length,
-                  itemBuilder: (context, index) {
-                    final message = messages[index];
-                    final isMe = message.senderId == currentUserId;
-                    return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: isMe ? AppColors.primaryColor : Colors.grey.shade300,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(message.content ?? '', style: TextStyle(color: isMe ? Colors.white : Colors.black)),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
+
+      body: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          image: DecorationImage(
+            image: AssetImage('assets/images/chat_bg.png'),
+            fit: BoxFit.cover,
+            opacity: 1,
+            colorFilter: ColorFilter.mode(Colors.black45, BlendMode.colorBurn),
           ),
-          Align(alignment: Alignment.bottomCenter, child: ChatInputBar(controller: _controller, onSend: _sendMessage)),
-        ],
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: StreamBuilder<List<MessageModel>>(
+                stream: _chatService.getMessages(widget.id),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  final messages = snapshot.data ?? [];
+                  return ListView.builder(
+                    reverse: true,
+                    padding: const EdgeInsets.all(12),
+                    itemCount: messages.length,
+                    itemBuilder: (context, index) {
+                      final message = messages[index];
+                      final isMe = message.senderId == currentUserId;
+                      return Align(
+                        alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(vertical: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: isMe ? AppColors.primaryColor : Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            message.content ?? '',
+                            style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: ChatInputBar(controller: _controller, onSend: _sendMessage),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -171,7 +190,6 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.currentUserId,
     required this.userid,
   });
-  
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +200,16 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: Row(
           children: [
             IconButton(icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black), onPressed: onBack),
-            CircleAvatar(radius: 24, backgroundImage: NetworkImage(profileImageUrl)),
+            // CircleAvatar(radius: 24, backgroundImage: NetworkImage(profileImageUrl)),
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(width: 2, color: AppColors.primaryColor),
+                image: DecorationImage(image: NetworkImage(profileImageUrl), fit: BoxFit.cover),
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(child: Text(userName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
             Wrap(
@@ -194,6 +221,8 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                     context.pushNamed(
                       CallScreen.route,
                       extra: (
+                        name: userName,
+                        imageUrl: profileImageUrl,
                         callId: callId,
                         isCaller: true,
                         isVideoCall: false,
@@ -204,7 +233,25 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                   },
                   child: _roundIcon(Icons.call),
                 ),
-                _roundIcon(Icons.videocam),
+                GestureDetector(
+                  onTap: () {
+                    //TODO video call
+                    final callId = const Uuid().v4();
+                    context.pushNamed(
+                      CallScreen.route,
+                      extra: (
+                        name: userName,
+                        imageUrl: profileImageUrl,
+                        callId: callId,
+                        isCaller: true,
+                        isVideoCall: true,
+                        localId: currentUserId,
+                        remoteId: userid,
+                      ),
+                    );
+                  },
+                  child: _roundIcon(Icons.videocam),
+                ),
                 _roundIcon(Icons.person),
               ],
             ),
@@ -241,5 +288,5 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(80);
+  Size get preferredSize => const Size.fromHeight(90);
 }

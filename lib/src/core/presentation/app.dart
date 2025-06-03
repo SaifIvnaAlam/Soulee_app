@@ -6,6 +6,7 @@ import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/connectivity_cubit.dart';
+import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
@@ -51,6 +52,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => ProfileCubit(AuthRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),
+        BlocProvider(create: (context) => CallCubit()),
         //check internet connection
         BlocProvider(create: (context) => ConnectivityCubit()),
       ],

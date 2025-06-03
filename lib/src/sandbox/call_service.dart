@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 
 class CallService {
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
@@ -96,6 +99,21 @@ class CallService {
       print('Room $roomId does not exist');
       return false;
     }
+
+    roomRef.snapshots().listen((snapshot) {
+  final data = snapshot.data();
+  if (data == null) return;
+
+  final status = data['status'];
+  log('Call status changed: $status');
+
+  if (status == CallStatus.declined.name) {
+    CallCubit().callDeclined();
+  } else if (status == CallStatus.ended.name) {
+    CallCubit().callEnded();
+  }
+});
+
 
     _peerConnection = await _createPeerConnection();
     _localStream = await _getUserMedia();

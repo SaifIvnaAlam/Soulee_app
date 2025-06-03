@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
@@ -24,11 +25,10 @@ class AuthRepository implements IAuthRepository {
       final refId = Uuid().v4();
 
       // Create user
-      UserCredential userCredential = await _auth
-          .createUserWithEmailAndPassword(
-            email: signupDto.email,
-            password: signupDto.password,
-          );
+      UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
+        email: signupDto.email,
+        password: signupDto.password,
+      );
 
       final firebaseUser = userCredential.user;
       await firebaseUser!.sendEmailVerification();
@@ -48,11 +48,7 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-  Future<void> _createProfile(
-    SignupDto signupDto,
-    String refId,
-    String uid,
-  ) async {
+  Future<void> _createProfile(SignupDto signupDto, String refId, String uid) async {
     if (signupDto.userType == UserType.individual) {
       final businessUser = IndividualProfile(
         refId: refId,
@@ -82,9 +78,7 @@ class AuthRepository implements IAuthRepository {
         teamCount: signupDto.teamCount ?? 0,
       );
 
-      await FirebaseHelper.contentCreatorProfile
-          .doc(uid)
-          .set(businessUser.toMap());
+      await FirebaseHelper.contentCreatorProfile.doc(uid).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.professional) {
       final businessUser = ProfessionalProfile(
         refId: refId,
@@ -95,30 +89,21 @@ class AuthRepository implements IAuthRepository {
         professional: signupDto.professional ?? '',
       );
 
-      await FirebaseHelper.professionalProfile
-          .doc(uid)
-          .set(businessUser.toMap());
+      await FirebaseHelper.professionalProfile.doc(uid).set(businessUser.toMap());
     }
   }
 
   Future<String> _uploadImage(String? imagePath, String uid) async {
     String imageUrl = "";
     if (imagePath != null) {
-      final storageRef = FirebaseStorage.instance.ref().child(
-        'profile_images/$uid.jpg',
-      );
+      final storageRef = FirebaseStorage.instance.ref().child('profile_images/$uid.jpg');
       await storageRef.putFile(File(imagePath));
       imageUrl = await storageRef.getDownloadURL();
     }
     return imageUrl;
   }
 
-  Future<bool> _createUser(
-    String imageUrl,
-    String uid,
-    String refId,
-    SignupDto dto,
-  ) async {
+  Future<bool> _createUser(String imageUrl, String uid, String refId, SignupDto dto) async {
     try {
       final user = Userx(
         imageUrl: imageUrl,
@@ -142,25 +127,20 @@ class AuthRepository implements IAuthRepository {
   @override
   Future<User> signin({required String email, required String password}) async {
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+      final credential = await _auth.signInWithEmailAndPassword(email: email, password: password);
       final user = credential.user;
 
       if (user == null) {
-        throw FirebaseAuthException(
-          code: 'USER_NULL',
-          message: 'No user found in credential.',
-        );
+        throw FirebaseAuthException(code: 'USER_NULL', message: 'No user found in credential.');
       }
+
+      await HiveHelper.setCurrentUserId(user.uid);
 
       if (!user.emailVerified) {
         await _auth.signOut();
         throw FirebaseAuthException(
           code: 'EMAIL_NOT_VERIFIED',
-          message:
-              'Email is not verified. Please verify your email before signing in.',
+          message: 'Email is not verified. Please verify your email before signing in.',
         );
       }
 
@@ -177,8 +157,7 @@ class AuthRepository implements IAuthRepository {
   Future<void> checkAndUpdateDeviceId(String userId) async {
     final doc = await FirebaseHelper.users.doc(userId).get();
 
-    final storedDeviceId =
-        (doc.data() as Map<String, dynamic>?)?['deviceId'] as String? ?? '';
+    final storedDeviceId = (doc.data() as Map<String, dynamic>?)?['deviceId'] as String? ?? '';
 
     FirebaseMessaging messaging = FirebaseMessaging.instance;
     await messaging.requestPermission();
@@ -190,9 +169,7 @@ class AuthRepository implements IAuthRepository {
     }
 
     if (currentDeviceId != storedDeviceId) {
-      await FirebaseHelper.users.doc(userId).update({
-        'deviceId': currentDeviceId,
-      });
+      await FirebaseHelper.users.doc(userId).update({'deviceId': currentDeviceId});
     }
   }
 
