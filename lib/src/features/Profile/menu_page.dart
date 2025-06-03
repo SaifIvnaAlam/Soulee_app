@@ -6,16 +6,10 @@ import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
 
-
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
 
-  static const List<UserStatus> userStatusList = [
-    UserStatus.away,
-    UserStatus.work,
-    UserStatus.game,
-    UserStatus.busy,
-  ];
+  static const List<UserStatus> userStatusList = [UserStatus.away, UserStatus.work, UserStatus.game, UserStatus.busy];
 
   @override
   Widget build(BuildContext context) {
@@ -33,18 +27,11 @@ class MenuPage extends StatelessWidget {
               BlocBuilder<ProfileCubit, ProfileState>(
                 builder: (context, state) {
                   return state.map(
-                    loading:
-                        (value) =>
-                            Center(child: CircularProgressIndicator.adaptive()),
+                    loading: (value) => Center(child: CircularProgressIndicator.adaptive()),
                     loaded: (value) {
                       return Row(
                         children: [
-                          CircleAvatar(
-                            radius: 30,
-                            backgroundImage: CachedNetworkImageProvider(
-                              value.user.imageUrl,
-                            ),
-                          ),
+                          CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
                           const SizedBox(width: 12),
                           Text(
                             value.user.name,
