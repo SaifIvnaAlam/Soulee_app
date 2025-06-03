@@ -5,6 +5,7 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:http/http.dart' as http;
 import 'package:soulee/src/core/presentation/bootstrap.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCRoomService {
@@ -41,7 +42,7 @@ class WebRTCRoomService {
 
     await roomRef.set({
       'offer': {'sdp': offer.sdp, 'type': offer.type},
-      'status': CallStatus.ringing.name
+      'status': CallStatus.ringing.name,
     });
 
     listenToRoomStatus(callId, pc);
@@ -56,10 +57,12 @@ class WebRTCRoomService {
       }
     });
 
+    final user = await AuthRepository().getCurrentUserData();
+
     await sendFCMToCall(
       callId: callId,
-      callerId: 'asasasasas',
-      callerName: 'Caller test',
+      callerId: '${user?.uuid}',
+      callerName: '${user?.name}',
       isVideoCall: true,
       receiverFcmToken: deviceTOKEN!,
     );
@@ -88,8 +91,8 @@ class WebRTCRoomService {
     });
   }
 
-    Future<void> endCall(String callId) async {
-      await updateCallStatus(callId: callId, status: CallStatus.ended.name);
+  Future<void> endCall(String callId) async {
+    await updateCallStatus(callId: callId, status: CallStatus.ended.name);
     await _peerConnections[callId]?.close();
     _peerConnections.remove(callId);
     await _localRenderers[callId]?.dispose();
@@ -100,7 +103,6 @@ class WebRTCRoomService {
     // await _firestore.collection('calls').doc(callId).delete();
   }
 
-  
   Future<void> updateCallStatus({required String callId, required String status}) async {
     final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
     await roomRef.update({'status': status});

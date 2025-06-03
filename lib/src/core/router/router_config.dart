@@ -174,8 +174,19 @@ final router = GoRouter(
       path: '/${CallScreen.route}',
       builder: (context, state) {
         final record =
-            state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
+            state.extra
+                as ({
+                  String name,
+                  String imageUrl,
+                  String callId,
+                  bool isCaller,
+                  bool isVideoCall,
+                  String localId,
+                  String remoteId,
+                });
         return CallScreen(
+          name: record.name,
+          imageUrl: record.imageUrl,
           callId: record.callId,
           isCaller: record.isCaller,
           isVideoCall: record.isVideoCall,
