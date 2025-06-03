@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -83,7 +83,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
-  bool isCurrentUserProfile= true;
+  bool isCurrentUserProfile = true;
 
   @override
   Widget build(BuildContext context) {
@@ -191,25 +191,27 @@ class _ProfilePageState extends State<ProfilePage> {
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
 
                             // Increase compatibility and send custom knot request buttons
-                           !isCurrentUserProfile?  Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 20),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  _tabButton(
-                                    ProfilePage.increaseCompatibility,
-                                    isActive: ProfilePage.canIncreaseCompatibility,
-                                    onTap: () {},
+                            !isCurrentUserProfile
+                                ? Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 20),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _tabButton(
+                                        ProfilePage.increaseCompatibility,
+                                        isActive: ProfilePage.canIncreaseCompatibility,
+                                        onTap: () {},
+                                      ),
+                                      const SizedBox(height: 20),
+                                      _tabButton(
+                                        ProfilePage.sendCustomKnotRequest,
+                                        isActive: ProfilePage.canSendCustomKnotRequest,
+                                        onTap: () {},
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 20),
-                                  _tabButton(
-                                    ProfilePage.sendCustomKnotRequest,
-                                    isActive: ProfilePage.canSendCustomKnotRequest,
-                                    onTap: () {},
-                                  ),
-                                ],
-                              ),
-                            ): SizedBox.shrink(),
+                                )
+                                : SizedBox.shrink(),
 
                             // Profile section
                             Padding(
@@ -291,9 +293,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         ),
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [_tabButton("POST", isActive: true, onTap: () {
-                                            context.pushNamed(CreatePostPage.route);
-                                          })],
+                                          children: [
+                                            _tabButton(
+                                              "POST",
+                                              isActive: true,
+                                              onTap: () {
+                                                context.pushNamed(CreatePostPage.route);
+                                              },
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -314,15 +322,16 @@ class _ProfilePageState extends State<ProfilePage> {
 
               // Compatibility section
               const SizedBox(height: 24),
-                !isCurrentUserProfile?  Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
-                  Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
-                  Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
-                ],
-              ): SizedBox.shrink(),
-
+              !isCurrentUserProfile
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+                      Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
+                      Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+                    ],
+                  )
+                  : SizedBox.shrink(),
 
               const SizedBox(height: 24),
               // Insight
@@ -388,26 +397,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildCategoryTabs()),
 
-              ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(16),
-                children: [
-                  SizedBox(
-                    height: 220,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: images.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 12),
-                      itemBuilder: (context, index) {
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: AspectRatio(aspectRatio: 0.7, child: Image.asset(images[index], fit: BoxFit.cover)),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
+              LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
 
               // Feed
               Padding(
@@ -478,8 +468,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 }
-
-
 
 Widget _tabButton(String label, {required bool isActive, required VoidCallback onTap}) {
   return GestureDetector(
