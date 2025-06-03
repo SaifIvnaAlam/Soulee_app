@@ -45,12 +45,19 @@ class _CallScreenState extends State<CallScreen> {
 
   StreamSubscription? _callStatusSubscription;
 
+  Userx? user;
+
   @override
   void initState() {
     super.initState();
+    _getCurrentUser();
     _initializeRenderers();
     _startOrAnswerCall();
     _listenToCallStatus();
+  }
+
+  _getCurrentUser() async {
+    user = await AuthRepository().getCurrentUserData();
   }
 
   void _listenToCallStatus() {
@@ -184,20 +191,74 @@ class _CallScreenState extends State<CallScreen> {
                     children: [
                       Expanded(
                         child: Container(
-                          color: Colors.black,
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                widget.imageUrl ??
+                                    'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
+                              ),
+                              fit: BoxFit.cover,
+                              opacity: 1,
+                              colorFilter: ColorFilter.mode(Colors.black54, BlendMode.colorBurn),
+                            ),
+                          ),
                           child:
                               localRenderer != null
                                   ? RTCVideoView(localRenderer, mirror: true)
-                                  : const Center(child: Text("No Local Video")),
+                                  : Center(
+                                    child: Container(
+                                      width: 75,
+                                      height: 75,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(width: 2, color: AppColors.primaryColor),
+                                        image: DecorationImage(
+                                          image: NetworkImage(
+                                            widget.imageUrl ??
+                                                'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
+                                          ),
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                         ),
                       ),
                       Expanded(
                         child: Container(
-                          color: Colors.black54,
+                          decoration: BoxDecoration(
+                            color: Colors.grey,
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                user?.imageUrl ??
+                                    'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
+                              ),
+                              fit: BoxFit.cover,
+                              opacity: 1,
+                              colorFilter: ColorFilter.mode(Colors.black54, BlendMode.colorBurn),
+                            ),
+                          ),
                           child:
                               remoteRenderer != null
                                   ? RTCVideoView(remoteRenderer)
-                                  : const Center(child: Text("Waiting for Remote")),
+                                  : Center(
+                                    child: Container(
+                                      width: 75,
+                                      height: 75,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(width: 2, color: AppColors.primaryColor),
+                                        image: DecorationImage(
+                                          image: NetworkImage(
+                                            user?.imageUrl ??
+                                                'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
+                                          ),
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                         ),
                       ),
                     ],
