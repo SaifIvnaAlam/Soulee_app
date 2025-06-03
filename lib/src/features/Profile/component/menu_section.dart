@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/features/Profile/update_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
