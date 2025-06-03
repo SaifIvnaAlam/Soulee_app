@@ -1,10 +1,15 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
@@ -84,7 +89,32 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
+  
+  File? _imageFile;
 
+  File? _selectedProfilePicture;
+
+  final ImagePicker _picker = ImagePicker();
+  final ImagePicker _profileImagePicker = ImagePicker();
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    }
+  }
+
+  Future<void> _pickProfileImage() async {
+    final pickedFile = await _profileImagePicker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _selectedProfilePicture = File(pickedFile.path);
+      });
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
@@ -94,11 +124,23 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        title: Text("Profile"),
+        centerTitle: true,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          _imageFile != null
+              ? TextButton(
+                onPressed: () {
+                  ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+                },
+                child: Text("Update"),
+              )
+              : SizedBox.shrink(),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -108,67 +150,127 @@ class _ProfilePageState extends State<ProfilePage> {
                 clipBehavior: Clip.none,
                 children: [
                   // Cover photo
-                  Container(
-                    height: 180,
-                    width: double.infinity,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(image: AssetImage('assets/images/banner.png'), fit: BoxFit.cover),
-                    ),
+                  //    CircleAvatar(
+                  // radius: 150 / 2,
+                  // backgroundColor: Colors.grey.shade100,
+                  // backgroundImage:
+                  //     _imageFile != null ? FileImage(_imageFile!) : null,
+                  // child: ClipRRect(
+                  //   borderRadius: BorderRadius.circular(99.0),
+                  //   child: Image.asset('assets/icons/default_user.png'),
+                  // ),
+                  BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, state) {
+                      return state.map(
+                        loading:
+                            (_) =>
+                                const SizedBox(height: 180, child: Center(child: CircularProgressIndicator.adaptive())),
+                        loaded: (value) {
+                          final user = value.user;
+                          final imageProvider =
+                              _imageFile != null
+                                  ? FileImage(_imageFile!)
+                                  : (user.coverImageUrl != null && user.coverImageUrl!.isNotEmpty
+                                      ? NetworkImage(user.coverImageUrl!) as ImageProvider
+                                      : const AssetImage(Assets.coverPlaceHolder));
+
+                          return Container(
+                            height: 180,
+                            width: double.infinity,
+                            decoration: BoxDecoration(image: DecorationImage(image: imageProvider, fit: BoxFit.cover)),
+                          );
+                        },
+                        error:
+                            (_) => Image.asset(
+                              Assets.coverPlaceHolder,
+                              height: 180,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                      );
+                    },
                   ),
+
                   Positioned(
                     bottom: 16,
                     right: 16,
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 2)),
-                        ],
+                    child: Material(
+                      color: Colors.white,
+                      shape: const CircleBorder(),
+                      elevation: 2,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          _pickImage();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
+                        ),
                       ),
-                      child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
                     ),
                   ),
+
                   Positioned(
                     bottom: -80,
                     left: 0,
                     right: 0,
                     child: Column(
                       children: [
-                        Stack(
-                          children: [
-                            BlocBuilder<ProfileCubit, ProfileState>(
-                              builder: (context, state) {
-                                return state.map(
-                                  loading: (value) => CircularProgressIndicator.adaptive(),
-                                  loaded: (value) {
-                                    return CircleAvatar(
-                                      radius: 60,
-                                      backgroundColor: Colors.white,
-                                      child: CircleAvatar(
-                                        radius: 57,
-                                        backgroundImage: NetworkImage(value.user.imageUrl),
-                                      ),
-                                    );
-                                  },
-                                  error: (value) {
-                                    return CircleAvatar();
-                                  },
-                                );
-                              },
-                            ),
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
-                                child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                        SizedBox(
+                          width: 120,
+                          height: 120,
+                          child: Stack(
+                            children: [
+                              BlocBuilder<ProfileCubit, ProfileState>(
+                                builder: (context, state) {
+                                  Widget content = state.map(
+                                    loading: (_) => const Center(child: CircularProgressIndicator.adaptive()),
+                                    loaded: (value) {
+                                      return CircleAvatar(
+                                        radius: 60,
+                                        backgroundColor: Colors.white,
+                                        child: CircleAvatar(
+                                          radius: 57,
+                                          backgroundImage: NetworkImage(value.user.imageUrl),
+                                        ),
+                                      );
+                                    },
+                                    error: (_) => const CircleAvatar(),
+                                  );
+
+                                  return content;
+                                },
                               ),
-                            ),
-                          ],
-                        ),
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: Material(
+                                  color: Colors.transparent,
+                                  shape: const CircleBorder(),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(100),
+                                    onTap: () {
+                                      log("Camera icon tapped!");
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primaryColor,
+                                        shape: BoxShape.circle,
+                                        boxShadow: const [
+                                          BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2)),
+                                        ],
+                                      ),
+                                      child: const Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+),
+
                         const SizedBox(height: 8),
                       ],
                     ),

@@ -15,4 +15,6 @@ class Assets {
   static const String educationSvg = "assets/svg/education.svg";
   static const String locationSvg = "assets/svg/location.svg";
   static const String subjectSvg = "assets/svg/subject.svg";
+  //PNG
+  static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
 }
