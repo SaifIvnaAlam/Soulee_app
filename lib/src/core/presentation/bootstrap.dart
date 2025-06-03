@@ -127,7 +127,7 @@ Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
         id: callId,
         nameCaller: callerName,
         appName: 'Soulee',
-        avatar: 'https://example.com/avatar.png',
+        avatar: 'assets/app_logo/appLogo.png',
         handle: 'Caller',
         type: 0,
         duration: 30000,
