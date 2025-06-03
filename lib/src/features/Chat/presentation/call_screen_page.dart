@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
@@ -36,12 +38,39 @@ class _CallScreenState extends State<CallScreen> {
 
   String? _activeCallId;
 
+  
+  StreamSubscription? _callStatusSubscription;
+
   @override
   void initState() {
     super.initState();
     _initializeRenderers();
     _startOrAnswerCall();
+    _listenToCallStatus();
   }
+
+  
+  void _listenToCallStatus() {
+    log('listening to call status');
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(widget.callId);
+
+    _callStatusSubscription = roomRef.snapshots().listen((snapshot) {
+      final data = snapshot.data();
+      if (data == null) return;
+
+      final status = data['status'];
+      if (status == CallStatus.ended.name) {
+        _handleCallEndedUI();
+      }
+    });
+  }
+
+  void _handleCallEndedUI() {
+    log('Call ended');
+    // context.pop();
+    context.read<CallCubit>().callEnded();
+  }
+
 
   Future<void> _initializeRenderers() async {
     await _localRenderer.initialize();
@@ -78,6 +107,7 @@ class _CallScreenState extends State<CallScreen> {
     _webrtcService.dispose(widget.callId);
     _localRenderer.dispose();
     _remoteRenderer.dispose();
+    _callStatusSubscription?.cancel();
     super.dispose();
   }
 
@@ -88,94 +118,92 @@ class _CallScreenState extends State<CallScreen> {
 
     return Scaffold(
       backgroundColor: Colors.black,
-      body: BlocProvider(
-        create: (context) => CallCubit(),
-        child: BlocConsumer<CallCubit, CallStatus>(
-          listener: (_, state) {
-            if (state == CallStatus.declined || state == CallStatus.ended) {
-              log('Call declined/ended. Going back to chat page.');
-              context.pop();
-            }
-          },
-          builder: (context, state) {
-            return Stack(
-              children: [
-                // Remote video
-                // if (widget.isVideoCall)
-                //   Positioned.fill(
-                //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
-                //   )
-                if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
-
-                // Local video (small overlay)
-                if (widget.isVideoCall)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          color: Colors.black,
-                          child:
-                              localRenderer != null
-                                  ? RTCVideoView(localRenderer, mirror: true)
-                                  : const Center(child: Text("No Local Video")),
-                        ),
+      body: BlocConsumer<CallCubit, CallStatus>(
+        listener: (_, state) async{
+          if (state == CallStatus.ended) {
+            await WebRTCRoomService().endCall(widget.callId);
+            log('Call declined/ended. Going back.');
+            context.pop();
+          }
+        },
+        builder: (context, state) {
+          return Stack(
+            children: [
+              // Remote video
+              // if (widget.isVideoCall)
+              //   Positioned.fill(
+              //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
+              //   )
+              if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
+      
+              // Local video (small overlay)
+              if (widget.isVideoCall)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        color: Colors.black,
+                        child:
+                            localRenderer != null
+                                ? RTCVideoView(localRenderer, mirror: true)
+                                : const Center(child: Text("No Local Video")),
                       ),
-                      Expanded(
-                        child: Container(
-                          color: Colors.black54,
-                          child:
-                              remoteRenderer != null
-                                  ? RTCVideoView(remoteRenderer)
-                                  : const Center(child: Text("Waiting for Remote")),
-                        ),
-                      ),
-                    ],
-                  ),
-                // Text("Room ID: $_activeCallId"),
-                // ElevatedButton(
-                //   onPressed: () async {
-                //     if (_activeCallId != null) {
-                //       await _webrtcService.dispose(_activeCallId!);
-                //       setState(() {
-                //         _activeCallId = null;
-                //       });
-                //     }
-                //   },
-                //   child: const Text('Hang Up'),
-                //   ),
-                // Positioned(
-                //   top: 30,
-                //   right: 20,
-                //   width: 120,
-                //   height: 160,
-                //   child: Container(
-                //     decoration: BoxDecoration(
-                //       border: Border.all(color: Colors.white54),
-                //       borderRadius: BorderRadius.circular(8),
-                //     ),
-                //     child: RTCVideoView(_localRenderer, mirror: true),
-                //   ),
-                // ),
-
-                // Call controls
-                Positioned(
-                  bottom: 50,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: FloatingActionButton(
-                      onPressed: (){
-                        context.read<CallCubit>().callEnded();
-                      },
-                      backgroundColor: Colors.red,
-                      child: const Icon(Icons.call_end),
                     ),
+                    Expanded(
+                      child: Container(
+                        color: Colors.black54,
+                        child:
+                            remoteRenderer != null
+                                ? RTCVideoView(remoteRenderer)
+                                : const Center(child: Text("Waiting for Remote")),
+                      ),
+                    ),
+                  ],
+                ),
+              // Text("Room ID: $_activeCallId"),
+              // ElevatedButton(
+              //   onPressed: () async {
+              //     if (_activeCallId != null) {
+              //       await _webrtcService.dispose(_activeCallId!);
+              //       setState(() {
+              //         _activeCallId = null;
+              //       });
+              //     }
+              //   },
+              //   child: const Text('Hang Up'),
+              //   ),
+              // Positioned(
+              //   top: 30,
+              //   right: 20,
+              //   width: 120,
+              //   height: 160,
+              //   child: Container(
+              //     decoration: BoxDecoration(
+              //       border: Border.all(color: Colors.white54),
+              //       borderRadius: BorderRadius.circular(8),
+              //     ),
+              //     child: RTCVideoView(_localRenderer, mirror: true),
+              //   ),
+              // ),
+      
+              // Call controls
+              Positioned(
+                bottom: 50,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: FloatingActionButton(
+                    onPressed: ()async {
+                      context.read<CallCubit>().callEnded();
+                    },
+                    backgroundColor: Colors.red,
+                    child: const Icon(Icons.call_end),
                   ),
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

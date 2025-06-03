@@ -88,6 +88,18 @@ class WebRTCRoomService {
     });
   }
 
+    Future<void> endCall(String callId) async {
+      await updateCallStatus(callId: callId, status: CallStatus.ended.name);
+    await _peerConnections[callId]?.close();
+    _peerConnections.remove(callId);
+    await _localRenderers[callId]?.dispose();
+    await _remoteRenderers[callId]?.dispose();
+    _localRenderers.remove(callId);
+    _remoteRenderers.remove(callId);
+
+    // await _firestore.collection('calls').doc(callId).delete();
+  }
+
   
   Future<void> updateCallStatus({required String callId, required String status}) async {
     final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
