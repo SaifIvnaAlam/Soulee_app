@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:soulee/src/features/Profile/update_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 
 class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
@@ -14,8 +14,7 @@ class EditProfilePage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
         const SizedBox(height: 6),
         TextField(
           readOnly: readOnly,
@@ -66,8 +65,7 @@ class EditProfilePage extends StatelessWidget {
 
               // Name Display
               Container(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.black),
                   borderRadius: BorderRadius.circular(20),
@@ -77,8 +75,7 @@ class EditProfilePage extends StatelessWidget {
                   children: const [
                     Icon(Icons.person_outline, size: 18),
                     SizedBox(width: 6),
-                    Text("Musarrat Tabassum",
-                        style: TextStyle(fontWeight: FontWeight.w500)),
+                    Text("Musarrat Tabassum", style: TextStyle(fontWeight: FontWeight.w500)),
                   ],
                 ),
               ),
@@ -86,18 +83,10 @@ class EditProfilePage extends StatelessWidget {
               const SizedBox(height: 30),
 
               // Email Field
-              _buildTextField(
-                icon: Icons.email_outlined,
-                hintText: "soule@gmail.com",
-                label: "Email",
-              ),
+              _buildTextField(icon: Icons.email_outlined, hintText: "soule@gmail.com", label: "Email"),
 
               // Phone Field
-              _buildTextField(
-                icon: Icons.phone_outlined,
-                hintText: "+034893733",
-                label: "Phone",
-              ),
+              _buildTextField(icon: Icons.phone_outlined, hintText: "+034893733", label: "Phone"),
 
               const SizedBox(height: 40),
 
@@ -106,21 +95,17 @@ class EditProfilePage extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    Get.to(()=>const UpdateProfilePage());
+                    Get.to(() => const UpdateProfilePage());
                     // Handle update
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFF675C),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text(
-                    "Edit Profile",
-                    style: TextStyle(fontSize: 16),
-                  ),
+                  child: const Text("Edit Profile", style: TextStyle(fontSize: 16)),
                 ),
-              )
+              ),
             ],
           ),
         ),
