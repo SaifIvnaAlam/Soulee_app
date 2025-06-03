@@ -400,38 +400,38 @@ class _ProfilePageState extends State<ProfilePage> {
               LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
 
               // Feed
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Feed", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-                    const SizedBox(height: 8),
-                    MasonryGridView.count(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 8,
-                      crossAxisSpacing: 8,
-                      itemCount: allCategoryImages.length,
-                      itemBuilder: (context, index) {
-                        final imagePath = allCategoryImages[index];
-                        final height = 250.0 + (index % 5) * 50.0;
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(horizontal: 16),
+              //   child: Column(
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       Text("Feed", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              //       const SizedBox(height: 8),
+              //       MasonryGridView.count(
+              //         shrinkWrap: true,
+              //         physics: const NeverScrollableScrollPhysics(),
+              //         crossAxisCount: 2,
+              //         mainAxisSpacing: 8,
+              //         crossAxisSpacing: 8,
+              //         itemCount: allCategoryImages.length,
+              //         itemBuilder: (context, index) {
+              //           final imagePath = allCategoryImages[index];
+              //           final height = 250.0 + (index % 5) * 50.0;
 
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            height: height,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
+              //           return ClipRRect(
+              //             borderRadius: BorderRadius.circular(12),
+              //             child: Container(
+              //               height: height,
+              //               decoration: BoxDecoration(
+              //                 image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
+              //               ),
+              //             ),
+              //           );
+              //         },
+              //       ),
+              //     ],
+              //   ),
+              // ),
             ],
           ),
         ),

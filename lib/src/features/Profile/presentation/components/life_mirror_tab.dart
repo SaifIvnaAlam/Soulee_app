@@ -41,25 +41,6 @@ class LifeMirrorTab extends StatelessWidget {
             ],
           ),
         )
-        : ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.all(16),
-          children: [
-            SizedBox(
-              height: 220,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: images.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
-                itemBuilder: (context, index) {
-                  return ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: AspectRatio(aspectRatio: 0.7, child: Image.asset(images[index], fit: BoxFit.cover)),
-                  );
-                },
-              ),
-            ),
-          ],
-        );
+        : SizedBox.shrink();
   }
 }
