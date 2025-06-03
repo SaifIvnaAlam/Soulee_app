@@ -1,26 +1,141 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
 
-class UpdateProfilePage extends StatelessWidget {
+class UpdateProfilePage extends StatefulWidget {
   const UpdateProfilePage({super.key});
 
+  @override
+  State<UpdateProfilePage> createState() => _UpdateProfilePageState();
+}
+
+class _UpdateProfilePageState extends State<UpdateProfilePage> {
+  bool isEditingPersonal = false;
+  bool isEditingWork = false;
+
+  // Controllers and state
+  // TODO: use real data from database
+  final TextEditingController nameController = TextEditingController(text: "Musarrat Tabassum");
+  final TextEditingController bioController = TextEditingController(text: "Creative thinker and problem solver");
+  final TextEditingController phoneController = TextEditingController(text: "+034893733");
+  final TextEditingController collegeController = TextEditingController(
+    text: "National University of Computer & Emerging Sciences",
+  );
+  final TextEditingController locationController = TextEditingController(text: "Islamabad, Pakistan");
+
+  String selectedGender = 'Female';
+  DateTime? selectedDOB;
+
   Widget _buildTextField({
-    required IconData icon,
-    required String hintText,
+    IconData? icon,
     required String label,
-    bool readOnly = false,
+    required TextEditingController controller,
+    bool readOnly = true,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
         const SizedBox(height: 6),
         TextField(
+          controller: controller,
           readOnly: readOnly,
           decoration: InputDecoration(
-            prefixIcon: Icon(icon),
-            hintText: hintText,
+            prefixIcon: icon != null ? Icon(icon) : null,
+            hintText: label,
+            filled: true,
+            fillColor: AppColors.gray200,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: AppColors.black),
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+
+  Widget _buildGenderDropdown() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text("Gender", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        const SizedBox(height: 6),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: AppColors.gray200,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.black),
+          ),
+          child: DropdownButton<String>(
+            value: selectedGender,
+            isExpanded: true,
+            icon: const Icon(Icons.arrow_drop_down),
+            underline: const SizedBox(),
+            onChanged:
+                isEditingPersonal
+                    ? (String? newValue) {
+                      setState(() => selectedGender = newValue ?? selectedGender);
+                    }
+                    : null,
+            items:
+                ['Male', 'Female', 'Other']
+                    .map((gender) => DropdownMenuItem(value: gender, child: Text(gender)))
+                    .toList(), // TODO: Make color matching with others
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+
+  Widget _buildDOBField() {
+    final formattedDate = selectedDOB != null ? DateFormat('yyyy-MM-dd').format(selectedDOB!) : 'Select date';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text("Date of Birth", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        const SizedBox(height: 6),
+        TextField(
+          controller: TextEditingController(text: formattedDate),
+          readOnly: true,
+          onTap:
+              isEditingPersonal
+                  ? () async {
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: selectedDOB ?? DateTime(2000),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now(),
+                    );
+                    if (picked != null) {
+                      setState(() => selectedDOB = picked);
+                    }
+                  }
+                  : null,
+          decoration: InputDecoration(
+            suffixIcon:
+                isEditingPersonal
+                    ? IconButton(
+                      icon: const Icon(Icons.calendar_today),
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: selectedDOB ?? DateTime(2000),
+                          firstDate: DateTime(1900),
+                          lastDate: DateTime.now(),
+                        );
+                        if (picked != null) {
+                          setState(() => selectedDOB = picked);
+                        }
+                      },
+                    )
+                    : null,
             filled: true,
             fillColor: Colors.grey.shade200,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -38,98 +153,79 @@ class UpdateProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: AppColors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Back Button
               Align(
                 alignment: Alignment.topLeft,
                 child: IconButton(
-                  onPressed: () => Get.back(),
-                  icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
+                  onPressed: () => Navigator.pop(context),
+                  icon: Icon(Icons.arrow_back_ios_new, color: AppColors.primaryColor),
                 ),
               ),
+              const SizedBox(height: 20),
 
-              const SizedBox(height: 10),
-
-              // Profile Image with Camera Icon
-              Stack(
+              // Personal Information Section
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundImage: AssetImage("assets/images/cat.png"), // Replace with actual path
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
-                      ),
-                      child: Icon(
-                        Icons.camera_alt,
-                        color: Color(0xFFFF675C),
-                        size: 20,
-                      ),
-                    ),
+                  const Text("Personal Information", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  IconButton(
+                    onPressed: () => setState(() => isEditingPersonal = !isEditingPersonal),
+                    icon: Icon(isEditingPersonal ? Icons.check : Icons.edit, color: AppColors.primaryColor),
                   ),
                 ],
               ),
-
-              const SizedBox(height: 10),
-
-
+              _buildTextField(label: "Name", controller: nameController, readOnly: !isEditingPersonal),
+              _buildTextField(label: "Bio", controller: bioController, readOnly: !isEditingPersonal),
+              _buildDOBField(),
+              _buildGenderDropdown(),
+              _buildTextField(
+                icon: Icons.phone_outlined,
+                label: "Phone",
+                controller: phoneController,
+                readOnly: !isEditingPersonal,
+              ),
 
               const SizedBox(height: 30),
 
-              // Name Field
-              _buildTextField(
-                icon: Icons.person_outline,
-                hintText: "Musarrat Tabassum",
-                label: "Name",
+              // Work & Education Section
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("Work & Education", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  IconButton(
+                    onPressed: () => setState(() => isEditingWork = !isEditingWork),
+                    icon: Icon(isEditingWork ? Icons.check : Icons.edit, color: AppColors.primaryColor),
+                  ),
+                ],
               ),
-
-              // Email Field
-              _buildTextField(
-                icon: Icons.email_outlined,
-                hintText: "soule@gmail.com",
-                label: "Email",
-              ),
-
-              // Phone Field
-              _buildTextField(
-                icon: Icons.phone_outlined,
-                hintText: "+034893733",
-                label: "Phone",
-              ),
+              _buildTextField(label: "College Name", controller: collegeController, readOnly: !isEditingWork),
+              _buildTextField(label: "Location", controller: locationController, readOnly: !isEditingWork),
 
               const SizedBox(height: 40),
 
-              // Edit Profile Button
+              // Update Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Handle update
+                    // Save logic here
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Profile updated!")));
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF675C),
+                    backgroundColor: AppColors.primaryColor,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text(
-                    "Update",
-                    style: TextStyle(fontSize: 16),
-                  ),
+                  child: Text("Update", style: AppTextStyles.buttonText),
                 ),
-              )
+              ),
             ],
           ),
         ),

@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/Profile/update_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
@@ -37,7 +38,8 @@ class MenuSection extends StatelessWidget {
       ),
       onTap: () {
         if (label == 'Profile') {
-          context.pushNamed(ProfilePage.route);
+          // context.pushNamed(ProfilePage.route);
+          Navigator.push(context, MaterialPageRoute(builder: (context) => UpdateProfilePage()));
         }
 
         if (label == 'Settings') {
