@@ -8,6 +8,7 @@ import 'package:soulee/src/features/Profile/presentation/components/build_text_f
 class UpdateProfilePage extends StatefulWidget {
   const UpdateProfilePage({super.key});
 
+  static const route = "edit_profile_page";
   @override
   State<UpdateProfilePage> createState() => _UpdateProfilePageState();
 }

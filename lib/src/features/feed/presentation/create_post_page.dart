@@ -48,8 +48,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
   }
 
   Widget _buildMediaPreview() {
-    if (_mediaFile == null) return const SizedBox.shrink();
+    // Return nothing if _mediaFile is null or has an empty path
+    if (_mediaFile == null || _mediaFile!.path.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
+    // Render image preview
     if (_mediaType == 'image') {
       return ClipRRect(
         borderRadius: BorderRadius.circular(10),
@@ -58,19 +62,22 @@ class _CreatePostPageState extends State<CreatePostPage> {
           width: double.infinity,
           height: 250,
           fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return const Text('Failed to load image');
+          },
         ),
-      );
-    } else if (_mediaType == 'video' &&
-        _videoController != null &&
-        _videoController!.value.isInitialized) {
-      return AspectRatio(
-        aspectRatio: _videoController!.value.aspectRatio,
-        child: VideoPlayer(_videoController!),
       );
     }
 
+    // Render video preview
+    if (_mediaType == 'video' && _videoController != null && _videoController!.value.isInitialized) {
+      return AspectRatio(aspectRatio: _videoController!.value.aspectRatio, child: VideoPlayer(_videoController!));
+    }
+
+    // Fallback widget
     return const SizedBox.shrink();
   }
+
 
   TextEditingController captionController = TextEditingController();
   @override
@@ -96,7 +103,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
               onTap: () {
-                inspect(_mediaFile);
                 context.read<CreatePostCubit>().createPost(
                   caption: captionController.text,
                   attachments: _mediaFile != null ? [_mediaFile!] : [],

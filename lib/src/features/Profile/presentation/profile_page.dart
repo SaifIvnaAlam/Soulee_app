@@ -8,6 +8,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -226,37 +227,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                         "Profile",
                                         style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18),
                                       ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "Public Profile",
-                                            style: AppTextStyles.switchTitle.copyWith(
-                                              fontSize: 16,
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 5),
-                                          Switch(
-                                            value: togglePublicProfile,
-                                            activeColor: AppColors.primaryColor,
-                                            thumbColor: WidgetStateProperty.resolveWith<Color>((
-                                              Set<WidgetState> states,
-                                            ) {
-                                              if (states.contains(WidgetState.disabled)) {
-                                                return AppColors.primaryColor;
-                                              }
-                                              return Colors.white;
-                                            }),
-                                            inactiveThumbColor: AppColors.primaryColor,
-                                            onChanged: (bool value) {
-                                              setState(() {
-                                                togglePublicProfile = value;
-                                                print(togglePublicProfile);
-                                              });
-                                            },
-                                          ),
-                                        ],
-                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          context.pushNamed(UpdateProfilePage.route);
+                                        },
+                                        child: Text("Edit Profile"),
+                                      ) 
                                     ],
                                   ),
                                   SizedBox(height: 10),

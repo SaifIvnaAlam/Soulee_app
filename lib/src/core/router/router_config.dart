@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/sandbox/call_test.dart';
 
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -184,11 +185,19 @@ final router = GoRouter(
         );
       },
     ),
+    
     GoRoute(
       name: '/',
       path: '/',
       builder: (context, state) {
         return WebRTCTestPage();
+      },
+    ),
+    GoRoute(
+      name: UpdateProfilePage.route,
+      path: '/${UpdateProfilePage.route}',
+      builder: (context, state) {
+        return UpdateProfilePage();
       },
     ),
   ],

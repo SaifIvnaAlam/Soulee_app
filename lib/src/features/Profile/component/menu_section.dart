@@ -38,8 +38,7 @@ class MenuSection extends StatelessWidget {
       ),
       onTap: () {
         if (label == 'Profile') {
-          // context.pushNamed(ProfilePage.route);
-          Navigator.push(context, MaterialPageRoute(builder: (context) => UpdateProfilePage()));
+          context.pushNamed(ProfilePage.route);
         }
 
         if (label == 'Settings') {
