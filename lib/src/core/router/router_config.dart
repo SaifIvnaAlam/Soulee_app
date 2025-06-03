@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/sandbox/call_test.dart';
 
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -195,20 +196,37 @@ final router = GoRouter(
         );
       },
     ),
-    // GoRoute(
-    //   name: WebRTCTestPage.route,
-    //   path: '/${WebRTCTestPage.route}',
-    //   builder: (context, state) {
-    //     final record =
-    //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
-    //     return WebRTCTestPage(
-    //       callId: record.callId,
-    //       isCaller: record.isCaller,
-    //       isVideoCall: record.isVideoCall,
-    //       localId: record.localId,
-    //       remoteId: record.remoteId,
-    //     );
-    //   },
-    // ),
+// <<<<<<< fix/webrtc
+//     // GoRoute(
+//     //   name: WebRTCTestPage.route,
+//     //   path: '/${WebRTCTestPage.route}',
+//     //   builder: (context, state) {
+//     //     final record =
+//     //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
+//     //     return WebRTCTestPage(
+//     //       callId: record.callId,
+//     //       isCaller: record.isCaller,
+//     //       isVideoCall: record.isVideoCall,
+//     //       localId: record.localId,
+//     //       remoteId: record.remoteId,
+//     //     );
+//     //   },
+//     // ),
+// =======
+
+    GoRoute(
+      name: '/',
+      path: '/',
+      builder: (context, state) {
+        return WebRTCTestPage();
+      },
+    ),
+    GoRoute(
+      name: UpdateProfilePage.route,
+      path: '/${UpdateProfilePage.route}',
+      builder: (context, state) {
+        return UpdateProfilePage();
+      },
+    ),
   ],
 );

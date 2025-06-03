@@ -48,7 +48,7 @@ class AppearancePage extends StatelessWidget {
                 Get.to(()=>const AppInfoPage()); // Navigate to App Info Page
               }),
               _buildSettingItem('assets/images/user.png', "Profile", () {
-                Get.to(()=>const ProfilePage()); // Navigate to Profile
+                Get.to(() => ProfilePage()); // Navigate to Profile
               }),
               _buildSettingItem('assets/images/appearnce.png', "Language", () {
                 Get.to(()=> const LanguageSelectionPage()); // Navigate to Language Selection Page

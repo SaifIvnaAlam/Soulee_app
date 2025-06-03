@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
-import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/connectivity_cubit.dart';
@@ -23,7 +20,8 @@ import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart'
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
-import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
+import 'package:upgrader/upgrader.dart';
+
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -74,14 +72,13 @@ class _AppState extends State<App> {
         ),
         routerConfig: router,
         builder: (context, child) {
-          return _networkListener(child);
+          return _networkListener(UpgradeAlert(upgrader: Upgrader(debugLogging: true), child: child!));
         },
-     
       ),
     );
   }
 
-  _networkListener(Widget? child) {
+_networkListener(Widget? child) {
     return BlocListener<ConnectivityCubit, ConnectivityStatus>(
       listener: (context, state) {
         final messenger = ScaffoldMessenger.of(context);

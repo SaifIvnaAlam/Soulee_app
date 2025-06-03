@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/core/utility/app_text_style.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
-import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
-import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
-import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 import 'sign_in_page.dart';
 
 class SignUpPage extends StatefulWidget {

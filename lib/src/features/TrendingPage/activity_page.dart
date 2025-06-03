@@ -52,36 +52,58 @@ class _ActivityPageState extends State<ActivityPage> {
         title: const Text('Top Trending', style: TextStyle(color: Colors.black)),
         centerTitle: false,
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: ListView(
-          children: [
-            _buildCategoryTabs(),
-            const SizedBox(height: 16),
-            Text(
-              "Top For You - $selectedCategoryName",
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      body: Stack(
+        children: [
+          // Main content
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListView(
+              children: [
+                _buildCategoryTabs(),
+                const SizedBox(height: 16),
+                Text(
+                  "Top For You - $selectedCategoryName",
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 12),
+                GridView.count(
+                  shrinkWrap: true,
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.7,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: List.generate(images.length, (index) {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(images[index], fit: BoxFit.cover),
+                    );
+                  }),
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            GridView.count(
-              shrinkWrap: true,
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.7,
-              physics: const NeverScrollableScrollPhysics(),
-              children: List.generate(images.length, (index) {
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    images[index],
-                    fit: BoxFit.cover,
+          ),
+
+          // Coming Soon Overlay
+          Container(
+            color: Colors.white.withOpacity(0.92),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.lock_clock, size: 64, color: Colors.grey),
+                  SizedBox(height: 12),
+                  Text(
+                    "Coming Soon",
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black54),
                   ),
-                );
-              }),
+                  SizedBox(height: 8),
+                  Text("This feature is under development.", style: TextStyle(fontSize: 14, color: Colors.black45)),
+                ],
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

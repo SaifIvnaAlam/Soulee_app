@@ -1,142 +1,137 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import 'package:soulee/src/features/LogInPage/professional_service_page.dart';
 import 'age_picker_page.dart';
 import 'location_picker_page.dart';
 import 'knot_friend_page.dart';
 
-class GroupPage extends StatefulWidget {
+class GroupPage extends StatelessWidget {
   const GroupPage({super.key});
 
   @override
-  State<GroupPage> createState() => _GroupPageState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          const _GroupContent(),
+          Container(
+            color: Colors.white.withOpacity(0.92),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.lock_clock, size: 64, color: Colors.grey),
+                  SizedBox(height: 12),
+                  Text(
+                    "Coming Soon",
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black54),
+                  ),
+                  SizedBox(height: 8),
+                  Text("This feature is under development.", style: TextStyle(fontSize: 14, color: Colors.black45)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _GroupPageState extends State<GroupPage> {
+class _GroupContent extends StatefulWidget {
+  const _GroupContent();
+
+  @override
+  State<_GroupContent> createState() => _GroupContentState();
+}
+
+class _GroupContentState extends State<_GroupContent> {
   bool isKnotTabActive = true;
 
   @override
-  Widget build(BuildContext context) => _pageTemplate(context, "Knot");
-
-  Widget _pageTemplate(BuildContext context, String title) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Back Button
-              Row(
-                children: [
-
-                ],
-              ),
-              const SizedBox(height: 8),
-
-              // Tabs
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _tabButton(
-                    "Knots",
-                    isActive: isKnotTabActive,
-                    icon: Icons.group,
-                    onTap: () {
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _tabButton(
+                  "Knots",
+                  isActive: isKnotTabActive,
+                  icon: Icons.group,
+                  onTap: () {
                     setState(() => isKnotTabActive = true);
                     Get.to(() => const KnotFriendPage());
                   },
-                  ),
-                  const SizedBox(width: 16),
-                  _tabButton(
-                    "Connection",
-                    isActive: !isKnotTabActive,
-                    icon: Icons.link,
-                    onTap: () {
-                      setState(() => isKnotTabActive = true);
-                      Get.to(() => const ProfessionalServicePage());
-                    }
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-
-              // Profile Image and Name
-              Column(
-                children: [
-                  const CircleAvatar(
-                    radius: 40,
-                    backgroundImage:
-                    AssetImage('assets/images/farhan.png'), // use correct image
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Farhan',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    '😂 Funny   🧠 Gossiping',
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-
-              // Hobbies Section
-              _sectionTitle('Hobbies'),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 20,
-                runSpacing: 16,
-                children: [
-                  _iconLabel('assets/images/skateboard.png', 'Skateboard'),
-                  _iconLabel('assets/images/bademinton.png', 'Badminton'),
-                  _iconLabel('assets/images/basketball.png', 'Basketball'),
-                  _iconLabel('assets/images/cardrive.png', 'Car Drive'),
-                ],
-              ),
-              const SizedBox(height: 24),
-
-              // Preferences Section
-              _sectionTitle('Preferences'),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 20,
-                runSpacing: 16,
-                children: [
-                  _iconLabel('assets/images/comfort.png', 'Comfort'),
-                  _iconLabel('assets/images/aesthetics.png', 'Aesthetics'),
-                  _iconLabel('assets/images/careerpath.png', 'Career Path'),
-                  _iconLabel('assets/images/lifestyle.png', 'Life Style'),
-                ],
-              ),
-              const Spacer(),
-
-              // Bottom Buttons
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _bottomButton(context, Icons.arrow_drop_down, "Select", () {}),
-                  Container(
-                    height: 56,
-                    width: 56,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFF675C),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.link, color: Colors.white),
-                  ),
-                  _bottomButton(context, Icons.filter_list, "Filter", () {}),
-                ],
-              ),
-              const SizedBox(height: 16),
-            ],
-          ),
+                ),
+                const SizedBox(width: 16),
+                _tabButton(
+                  "Connection",
+                  isActive: !isKnotTabActive,
+                  icon: Icons.link,
+                  onTap: () {
+                    setState(() => isKnotTabActive = false);
+                    Get.to(() => const ProfessionalServicePage());
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const CircleAvatar(radius: 40,
+              backgroundImage: AssetImage('assets/images/farhan.png')),
+            const SizedBox(height: 8),
+            const Text('Farhan', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            const Text('😂 Funny   🧠 Gossiping', style: TextStyle(fontSize: 14, color: Colors.grey)),
+            const SizedBox(height: 24),
+            _sectionTitle('Hobbies'),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 20,
+              runSpacing: 16,
+              children: [
+                _iconLabel('assets/images/skateboard.png', 'Skateboard'),
+                _iconLabel('assets/images/bademinton.png', 'Badminton'),
+                _iconLabel('assets/images/basketball.png', 'Basketball'),
+                _iconLabel('assets/images/cardrive.png', 'Car Drive'),
+              ],
+            ),
+            const SizedBox(height: 24),
+            _sectionTitle('Preferences'),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 20,
+              runSpacing: 16,
+              children: [
+                _iconLabel('assets/images/comfort.png', 'Comfort'),
+                _iconLabel('assets/images/aesthetics.png', 'Aesthetics'),
+                _iconLabel('assets/images/careerpath.png', 'Career Path'),
+                _iconLabel('assets/images/lifestyle.png', 'Life Style'),
+              ],
+            ),
+            const Spacer(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _bottomButton(context, Icons.arrow_drop_down, "Select", () {}),
+                Container(
+                  height: 56,
+                  width: 56,
+                  decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
+                  child: const Icon(Icons.link, color: Colors.white),
+                ),
+                _bottomButton(context, Icons.filter_list, "Filter", () {}),
+              ],
+            ),
+            const SizedBox(height: 16),
+          ],
         ),
       ),
     );
@@ -151,17 +146,11 @@ class _GroupPageState extends State<GroupPage> {
           color: isActive ? const Color(0xFFFF675C) : Colors.white,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: const Color(0xFFFF675C)),
-          boxShadow: isActive
-              ? [const BoxShadow(color: Colors.black12, blurRadius: 4)]
-              : [],
+          boxShadow: isActive ? [const BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
         ),
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: isActive ? Colors.white : const Color(0xFFFF675C),
-              size: 20,
-            ),
+            Icon(icon, color: isActive ? Colors.white : const Color(0xFFFF675C), size: 20),
             const SizedBox(width: 8),
             Text(
               label,
@@ -192,8 +181,7 @@ class _GroupPageState extends State<GroupPage> {
         Container(
           height: 56,
           width: 56,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFF5F4),
+          decoration: const BoxDecoration(color: Color(0xFFFFF5F4),
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -201,10 +189,7 @@ class _GroupPageState extends State<GroupPage> {
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12),
-        ),
+        Text(label, style: const TextStyle(fontSize: 12)),
       ],
     );
   }
@@ -213,73 +198,9 @@ class _GroupPageState extends State<GroupPage> {
     return ElevatedButton.icon(
       onPressed: () {
         if (label == "Select") {
-          showModalBottomSheet(
-            context: context,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            builder: (context) => Container(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _optionButton(
-                    "Not Like Me",
-                    Icons.thumb_down,
-                    () => Navigator.pop(context),
-                    isLike: false,
-                  ),
-                  _optionButton(
-                    "As Like Me",
-                    Icons.thumb_up,
-                    () => Navigator.pop(context),
-                    isLike: true,
-                  ),
-                ],
-              ),
-            ),
-          );
+          _showSelectBottomSheet(context);
         } else if (label == "Filter") {
-          showModalBottomSheet(
-            context: context,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            builder: (context) => Container(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _optionButton(
-                    "Control Age",
-                    Icons.calendar_today,
-                    () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const AgePickerPage(),
-                        ),
-                      );
-                    },
-                  ),
-                  _optionButton(
-                    "Select Area",
-                    Icons.location_on,
-                    () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LocationPickerPage(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          );
+          _showFilterBottomSheet(context);
         } else {
           onPressed();
         }
@@ -292,6 +213,48 @@ class _GroupPageState extends State<GroupPage> {
       ),
       icon: Icon(icon),
       label: Text(label),
+    );
+  }
+
+  void _showSelectBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder:
+          (_) => Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _optionButton("Not Like Me", Icons.thumb_down, () => Navigator.pop(context), isLike: false),
+                _optionButton("As Like Me", Icons.thumb_up, () => Navigator.pop(context), isLike: true),
+              ],
+            ),
+          ),
+    );
+  }
+
+  void _showFilterBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder:
+          (_) => Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _optionButton("Control Age", Icons.calendar_today, () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AgePickerPage()));
+                }),
+                _optionButton("Select Area", Icons.location_on, () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const LocationPickerPage()));
+                }),
+              ],
+            ),
+          ),
     );
   }
 
@@ -314,11 +277,7 @@ class _GroupPageState extends State<GroupPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                Icon(
-                  icon,
-                  color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C),
-                  size: 24,
-                ),
+                Icon(icon, color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C), size: 24),
                 const SizedBox(width: 12),
                 Text(
                   label,

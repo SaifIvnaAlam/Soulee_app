@@ -4,4 +4,7 @@ class AppColors {
   AppColors._();
   static Color primaryColor = Color(0xFFFF675C);
   static Color gray = Color(0xFFA49F9F);
+  static Color gray200 = Color(0xFFEEEEEE);
+  static Color white = Color(0xFFFFFFFF);
+  static Color black = Color(0xFF000000);
 }

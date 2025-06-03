@@ -1,17 +1,23 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
+import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+  ProfilePage({super.key, this.isCurrentUserProfile = true});
+  bool isCurrentUserProfile;
 
   static const String route = 'profile_page';
 
@@ -83,7 +89,32 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
+  
+  File? _imageFile;
 
+  File? _selectedProfilePicture;
+
+  final ImagePicker _picker = ImagePicker();
+  final ImagePicker _profileImagePicker = ImagePicker();
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    }
+  }
+
+  Future<void> _pickProfileImage() async {
+    final pickedFile = await _profileImagePicker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _selectedProfilePicture = File(pickedFile.path);
+      });
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
@@ -93,11 +124,23 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        title: Text("Profile"),
+        centerTitle: true,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
           onPressed: () => context.pop(),
         ),
+        actions: [
+          _imageFile != null
+              ? TextButton(
+                onPressed: () {
+                  ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+                },
+                child: Text("Update"),
+              )
+              : SizedBox.shrink(),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -107,67 +150,127 @@ class _ProfilePageState extends State<ProfilePage> {
                 clipBehavior: Clip.none,
                 children: [
                   // Cover photo
-                  Container(
-                    height: 180,
-                    width: double.infinity,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(image: AssetImage('assets/images/banner.png'), fit: BoxFit.cover),
-                    ),
+                  //    CircleAvatar(
+                  // radius: 150 / 2,
+                  // backgroundColor: Colors.grey.shade100,
+                  // backgroundImage:
+                  //     _imageFile != null ? FileImage(_imageFile!) : null,
+                  // child: ClipRRect(
+                  //   borderRadius: BorderRadius.circular(99.0),
+                  //   child: Image.asset('assets/icons/default_user.png'),
+                  // ),
+                  BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, state) {
+                      return state.map(
+                        loading:
+                            (_) =>
+                                const SizedBox(height: 180, child: Center(child: CircularProgressIndicator.adaptive())),
+                        loaded: (value) {
+                          final user = value.user;
+                          final imageProvider =
+                              _imageFile != null
+                                  ? FileImage(_imageFile!)
+                                  : (user.coverImageUrl != null && user.coverImageUrl!.isNotEmpty
+                                      ? NetworkImage(user.coverImageUrl!) as ImageProvider
+                                      : const AssetImage(Assets.coverPlaceHolder));
+
+                          return Container(
+                            height: 180,
+                            width: double.infinity,
+                            decoration: BoxDecoration(image: DecorationImage(image: imageProvider, fit: BoxFit.cover)),
+                          );
+                        },
+                        error:
+                            (_) => Image.asset(
+                              Assets.coverPlaceHolder,
+                              height: 180,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                      );
+                    },
                   ),
+
                   Positioned(
                     bottom: 16,
                     right: 16,
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 2)),
-                        ],
+                    child: Material(
+                      color: Colors.white,
+                      shape: const CircleBorder(),
+                      elevation: 2,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          _pickImage();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
+                        ),
                       ),
-                      child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
                     ),
                   ),
+
                   Positioned(
                     bottom: -80,
                     left: 0,
                     right: 0,
                     child: Column(
                       children: [
-                        Stack(
-                          children: [
-                            BlocBuilder<ProfileCubit, ProfileState>(
-                              builder: (context, state) {
-                                return state.map(
-                                  loading: (value) => CircularProgressIndicator.adaptive(),
-                                  loaded: (value) {
-                                    return CircleAvatar(
-                                      radius: 60,
-                                      backgroundColor: Colors.white,
-                                      child: CircleAvatar(
-                                        radius: 57,
-                                        backgroundImage: NetworkImage(value.user.imageUrl),
-                                      ),
-                                    );
-                                  },
-                                  error: (value) {
-                                    return CircleAvatar();
-                                  },
-                                );
-                              },
-                            ),
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
-                                child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                        SizedBox(
+                          width: 120,
+                          height: 120,
+                          child: Stack(
+                            children: [
+                              BlocBuilder<ProfileCubit, ProfileState>(
+                                builder: (context, state) {
+                                  Widget content = state.map(
+                                    loading: (_) => const Center(child: CircularProgressIndicator.adaptive()),
+                                    loaded: (value) {
+                                      return CircleAvatar(
+                                        radius: 60,
+                                        backgroundColor: Colors.white,
+                                        child: CircleAvatar(
+                                          radius: 57,
+                                          backgroundImage: NetworkImage(value.user.imageUrl),
+                                        ),
+                                      );
+                                    },
+                                    error: (_) => const CircleAvatar(),
+                                  );
+
+                                  return content;
+                                },
                               ),
-                            ),
-                          ],
-                        ),
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: Material(
+                                  color: Colors.transparent,
+                                  shape: const CircleBorder(),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(100),
+                                    onTap: () {
+                                      log("Camera icon tapped!");
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primaryColor,
+                                        shape: BoxShape.circle,
+                                        boxShadow: const [
+                                          BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2)),
+                                        ],
+                                      ),
+                                      child: const Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+),
+
                         const SizedBox(height: 8),
                       ],
                     ),
@@ -190,25 +293,27 @@ class _ProfilePageState extends State<ProfilePage> {
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
 
                             // Increase compatibility and send custom knot request buttons
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 20),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  _tabButton(
-                                    ProfilePage.increaseCompatibility,
-                                    isActive: ProfilePage.canIncreaseCompatibility,
-                                    onTap: () {},
+                            !widget.isCurrentUserProfile
+                                ? Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 20),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _tabButton(
+                                        ProfilePage.increaseCompatibility,
+                                        isActive: ProfilePage.canIncreaseCompatibility,
+                                        onTap: () {},
+                                      ),
+                                      const SizedBox(height: 20),
+                                      _tabButton(
+                                        ProfilePage.sendCustomKnotRequest,
+                                        isActive: ProfilePage.canSendCustomKnotRequest,
+                                        onTap: () {},
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 20),
-                                  _tabButton(
-                                    ProfilePage.sendCustomKnotRequest,
-                                    isActive: ProfilePage.canSendCustomKnotRequest,
-                                    onTap: () {},
-                                  ),
-                                ],
-                              ),
-                            ),
+                                )
+                                : SizedBox.shrink(),
 
                             // Profile section
                             Padding(
@@ -223,37 +328,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                         "Profile",
                                         style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18),
                                       ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "Public Profile",
-                                            style: AppTextStyles.switchTitle.copyWith(
-                                              fontSize: 16,
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 5),
-                                          Switch(
-                                            value: togglePublicProfile,
-                                            activeColor: AppColors.primaryColor,
-                                            thumbColor: WidgetStateProperty.resolveWith<Color>((
-                                              Set<WidgetState> states,
-                                            ) {
-                                              if (states.contains(WidgetState.disabled)) {
-                                                return AppColors.primaryColor;
-                                              }
-                                              return Colors.white;
-                                            }),
-                                            inactiveThumbColor: AppColors.primaryColor,
-                                            onChanged: (bool value) {
-                                              setState(() {
-                                                togglePublicProfile = value;
-                                                print(togglePublicProfile);
-                                              });
-                                            },
-                                          ),
-                                        ],
-                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          context.pushNamed(UpdateProfilePage.route);
+                                        },
+                                        child: Text("Edit Profile"),
+                                      ) 
                                     ],
                                   ),
                                   SizedBox(height: 10),
@@ -290,7 +370,15 @@ class _ProfilePageState extends State<ProfilePage> {
                                         ),
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [_tabButton("POST", isActive: true, onTap: () {})],
+                                          children: [
+                                            _tabButton(
+                                              "POST",
+                                              isActive: true,
+                                              onTap: () {
+                                                context.pushNamed(CreatePostPage.route);
+                                              },
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -311,14 +399,16 @@ class _ProfilePageState extends State<ProfilePage> {
 
               // Compatibility section
               const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
-                  Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
-                  Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
-                ],
-              ),
+              !widget.isCurrentUserProfile
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+                      Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
+                      Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+                    ],
+                  )
+                  : SizedBox.shrink(),
 
               const SizedBox(height: 24),
               // Insight
@@ -376,7 +466,6 @@ class _ProfilePageState extends State<ProfilePage> {
                         SizedBox(width: 16),
                         Expanded(child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel)),
                         SizedBox(width: 16),
-                        Expanded(child: Container()),
                       ],
                     ),
                   ],
@@ -385,60 +474,41 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildCategoryTabs()),
 
-              ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(16),
-                children: [
-                  SizedBox(
-                    height: 220,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: images.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 12),
-                      itemBuilder: (context, index) {
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: AspectRatio(aspectRatio: 0.7, child: Image.asset(images[index], fit: BoxFit.cover)),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
+              LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
 
               // Feed
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Feed", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-                    const SizedBox(height: 8),
-                    MasonryGridView.count(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 8,
-                      crossAxisSpacing: 8,
-                      itemCount: allCategoryImages.length,
-                      itemBuilder: (context, index) {
-                        final imagePath = allCategoryImages[index];
-                        final height = 250.0 + (index % 5) * 50.0;
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(horizontal: 16),
+              //   child: Column(
+              //     crossAxisAlignment: CrossAxisAlignment.start,
+              //     children: [
+              //       Text("Feed", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              //       const SizedBox(height: 8),
+              //       MasonryGridView.count(
+              //         shrinkWrap: true,
+              //         physics: const NeverScrollableScrollPhysics(),
+              //         crossAxisCount: 2,
+              //         mainAxisSpacing: 8,
+              //         crossAxisSpacing: 8,
+              //         itemCount: allCategoryImages.length,
+              //         itemBuilder: (context, index) {
+              //           final imagePath = allCategoryImages[index];
+              //           final height = 250.0 + (index % 5) * 50.0;
 
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            height: height,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
+              //           return ClipRRect(
+              //             borderRadius: BorderRadius.circular(12),
+              //             child: Container(
+              //               height: height,
+              //               decoration: BoxDecoration(
+              //                 image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
+              //               ),
+              //             ),
+              //           );
+              //         },
+              //       ),
+              //     ],
+              //   ),
+              // ),
             ],
           ),
         ),
@@ -472,53 +542,6 @@ class _ProfilePageState extends State<ProfilePage> {
           );
         }),
       ),
-    );
-  }
-}
-
-class InfoIconText extends StatelessWidget {
-  final String iconPath;
-  final String label;
-
-  const InfoIconText({super.key, required this.iconPath, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SvgPicture.asset(
-          iconPath,
-          height: 14,
-          width: 14,
-          colorFilter: const ColorFilter.mode(Color(0xFFE93D56), BlendMode.srcIn),
-        ),
-        const SizedBox(width: 10),
-        Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: Color(0xFFE93D56))),
-      ],
-    );
-  }
-}
-
-class AffiliationItem extends StatelessWidget {
-  final String title;
-  final String imagePath;
-
-  const AffiliationItem({super.key, required this.title, required this.imagePath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(50),
-          child: Image.asset(imagePath, width: 80, height: 80, fit: BoxFit.cover),
-        ),
-        const SizedBox(height: 4),
-        const Text("WOLF", style: TextStyle(fontSize: 12)),
-      ],
     );
   }
 }
