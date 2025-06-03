@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:soulee/src/features/Profile/notification_page_1.dart';
+import 'package:soulee/src/features/notification/presentation/notification_page.dart';
 
 class AdditionalPage extends StatelessWidget {
   const AdditionalPage({super.key});
@@ -55,7 +55,7 @@ class AdditionalPage extends StatelessWidget {
                 // Navigate to Default Page
               }),
               _buildSettingItem('assets/images/notificationline.png', "Notification", () {
-                Get.to(()=>const NotificationPage1());       // Navigate to Notification
+                Get.to(() => NotificationPage());
               }),
             ],
           ),
