@@ -1,5 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/sandbox/webroomrtc.dart';
 
@@ -44,7 +49,7 @@ class _CallScreenState extends State<CallScreen> {
   }
 
   Future<void> _startOrAnswerCall() async {
-var user = await AuthRepository().getCurrentUserData();
+    var user = await AuthRepository().getCurrentUserData();
     if (widget.isCaller) {
       _activeCallId = await _webrtcService.createRoom(receiverId: widget.remoteId);
     } else {
@@ -80,82 +85,97 @@ var user = await AuthRepository().getCurrentUserData();
   Widget build(BuildContext context) {
     final localRenderer = _activeCallId != null ? _webrtcService.getLocalRenderer(_activeCallId!) : null;
     final remoteRenderer = _activeCallId != null ? _webrtcService.getRemoteRenderer(_activeCallId!) : null;
-    
+
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Stack(
-        children: [
-          // Remote video
-          // if (widget.isVideoCall)
-          //   Positioned.fill(
-          //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
-          //   )
-          if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
-
-          // Local video (small overlay)
-          if (widget.isVideoCall)
-            Row(
+      body: BlocProvider(
+        create: (context) => CallCubit(),
+        child: BlocConsumer<CallCubit, CallStatus>(
+          listener: (_, state) {
+            if (state == CallStatus.declined || state == CallStatus.ended) {
+              log('Call declined/ended. Going back to chat page.');
+              context.pop();
+            }
+          },
+          builder: (context, state) {
+            return Stack(
               children: [
-                Expanded(
-                  child: Container(
-                    color: Colors.black,
-                    child:
-                        localRenderer != null
-                            ? RTCVideoView(localRenderer, mirror: true)
-                            : const Center(child: Text("No Local Video")),
+                // Remote video
+                // if (widget.isVideoCall)
+                //   Positioned.fill(
+                //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
+                //   )
+                if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
+
+                // Local video (small overlay)
+                if (widget.isVideoCall)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          color: Colors.black,
+                          child:
+                              localRenderer != null
+                                  ? RTCVideoView(localRenderer, mirror: true)
+                                  : const Center(child: Text("No Local Video")),
+                        ),
+                      ),
+                      Expanded(
+                        child: Container(
+                          color: Colors.black54,
+                          child:
+                              remoteRenderer != null
+                                  ? RTCVideoView(remoteRenderer)
+                                  : const Center(child: Text("Waiting for Remote")),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                Expanded(
-                  child: Container(
-                    color: Colors.black54,
-                    child:
-                        remoteRenderer != null
-                            ? RTCVideoView(remoteRenderer)
-                            : const Center(child: Text("Waiting for Remote")),
+                // Text("Room ID: $_activeCallId"),
+                // ElevatedButton(
+                //   onPressed: () async {
+                //     if (_activeCallId != null) {
+                //       await _webrtcService.dispose(_activeCallId!);
+                //       setState(() {
+                //         _activeCallId = null;
+                //       });
+                //     }
+                //   },
+                //   child: const Text('Hang Up'),
+                //   ),
+                // Positioned(
+                //   top: 30,
+                //   right: 20,
+                //   width: 120,
+                //   height: 160,
+                //   child: Container(
+                //     decoration: BoxDecoration(
+                //       border: Border.all(color: Colors.white54),
+                //       borderRadius: BorderRadius.circular(8),
+                //     ),
+                //     child: RTCVideoView(_localRenderer, mirror: true),
+                //   ),
+                // ),
+
+                // Call controls
+                Positioned(
+                  bottom: 50,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: FloatingActionButton(
+                      onPressed: (){
+                        context.read<CallCubit>().callEnded();
+                      },
+                      backgroundColor: Colors.red,
+                      child: const Icon(Icons.call_end),
+                    ),
                   ),
                 ),
               ],
-            ),
-          // Text("Room ID: $_activeCallId"),
-          // ElevatedButton(
-          //   onPressed: () async {
-          //     if (_activeCallId != null) {
-          //       await _webrtcService.dispose(_activeCallId!);
-          //       setState(() {
-          //         _activeCallId = null;
-          //       });
-          //     }
-          //   },
-          //   child: const Text('Hang Up'),
-          //   ),
-          // Positioned(
-          //   top: 30,
-          //   right: 20,
-          //   width: 120,
-          //   height: 160,
-          //   child: Container(
-          //     decoration: BoxDecoration(
-          //       border: Border.all(color: Colors.white54),
-          //       borderRadius: BorderRadius.circular(8),
-          //     ),
-          //     child: RTCVideoView(_localRenderer, mirror: true),
-          //   ),
-          // ),
-
-          // Call controls
-          Positioned(
-            bottom: 50,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: FloatingActionButton(
-                onPressed: () => Navigator.pop(context),
-                backgroundColor: Colors.red,
-                child: const Icon(Icons.call_end),
-              ),
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }

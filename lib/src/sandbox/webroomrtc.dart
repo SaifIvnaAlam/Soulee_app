@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:http/http.dart' as http;
 import 'package:soulee/src/core/presentation/bootstrap.dart';
+import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:uuid/uuid.dart';
 
 class WebRTCRoomService {
@@ -40,6 +41,7 @@ class WebRTCRoomService {
 
     await roomRef.set({
       'offer': {'sdp': offer.sdp, 'type': offer.type},
+      'status': CallStatus.ringing.name
     });
 
     listenToRoomStatus(callId, pc);
@@ -74,6 +76,8 @@ class WebRTCRoomService {
         final answer = data['answer'];
         final desc = RTCSessionDescription(answer['sdp'], answer['type']);
         await pc.setRemoteDescription(desc);
+        updateCallStatus(callId: callId, status: CallStatus.answered.name);
+        log("Call was answered.");
       }
 
       if (data['status'] == CallStatus.declined.name) {
@@ -82,6 +86,12 @@ class WebRTCRoomService {
         log("Call was ended.");
       }
     });
+  }
+
+  
+  Future<void> updateCallStatus({required String callId, required String status}) async {
+    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
+    await roomRef.update({'status': status});
   }
 
   Future<String?> getDeviceToken(String receiverId) async {
@@ -98,6 +108,8 @@ class WebRTCRoomService {
   }
 
   Future<void> joinRoom(String roomId, {bool video = true}) async {
+    print('call joined');
+    setupCallkitListeners();
     final roomRef = _firestore.collection('call_test').doc(roomId);
     final roomSnapshot = await roomRef.get();
     final data = roomSnapshot.data();
