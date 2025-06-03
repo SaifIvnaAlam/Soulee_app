@@ -11,7 +11,8 @@ import 'package:soulee/src/features/Profile/presentation/update_profile_page.dar
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+  ProfilePage({super.key, this.isCurrentUserProfile = true});
+  bool isCurrentUserProfile;
 
   static const String route = 'profile_page';
 
@@ -83,7 +84,6 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
-  bool isCurrentUserProfile = true;
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +191,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
 
                             // Increase compatibility and send custom knot request buttons
-                            !isCurrentUserProfile
+                            !widget.isCurrentUserProfile
                                 ? Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 20),
                                   child: Column(
@@ -297,7 +297,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
               // Compatibility section
               const SizedBox(height: 24),
-              !isCurrentUserProfile
+              !widget.isCurrentUserProfile
                   ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

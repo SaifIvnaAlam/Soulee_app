@@ -19,38 +19,38 @@ class ReelVideoPage extends StatelessWidget {
             children: [
               sectionHeader1("Reel"),
               const SizedBox(height: 8),
-              SizedBox(
-                height: 180,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
-                  itemBuilder: (_, index) => MediaCard(
-                    image: 'assets/images/reel_${index + 1}.png',
-                    views: '4.3M',
-                    width: 120,
-                    height: 180,
-                  ),
-                ),
-              ),
+              // SizedBox(
+              //   height: 180,
+              //   child: ListView.separated(
+              //     scrollDirection: Axis.horizontal,
+              //     itemCount: 5,
+              //     separatorBuilder: (_, __) => const SizedBox(width: 12),
+              //     itemBuilder: (_, index) => MediaCard(
+              //       image: 'assets/images/reel_${index + 1}.png',
+              //       views: '4.3M',
+              //       width: 120,
+              //       height: 180,
+              //     ),
+              //   ),
+              // ),
               const SizedBox(height: 20),
               sectionHeader2("Video"),
               const SizedBox(height: 12),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: 7,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 0.75,
-                ),
-                itemBuilder: (_, index) => MediaCard(
-                  image: 'assets/images/video_${index + 1}.png',
-                  views: '4.3M',
-                ),
-              ),
+              // GridView.builder(
+              //   shrinkWrap: true,
+              //   physics: const NeverScrollableScrollPhysics(),
+              //   itemCount: 7,
+              //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              //     crossAxisCount: 2,
+              //     crossAxisSpacing: 12,
+              //     mainAxisSpacing: 12,
+              //     childAspectRatio: 0.75,
+              //   ),
+              //   itemBuilder: (_, index) => MediaCard(
+              //     image: 'assets/images/video_${index + 1}.png',
+              //     views: '4.3M',
+              //   ),
+              // ),
             ],
           ),
         ),

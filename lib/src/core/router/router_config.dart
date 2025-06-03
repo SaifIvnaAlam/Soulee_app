@@ -185,7 +185,7 @@ final router = GoRouter(
         );
       },
     ),
-    
+
     GoRoute(
       name: '/',
       path: '/',

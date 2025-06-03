@@ -15,11 +15,20 @@ class GroupPage extends StatelessWidget {
         children: [
           const _GroupContent(),
           Container(
-            color: Colors.white.withOpacity(0.9),
-            child: const Center(
-              child: Text(
-                "Coming Soon",
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black54),
+            color: Colors.white.withOpacity(0.92),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.lock_clock, size: 64, color: Colors.grey),
+                  SizedBox(height: 12),
+                  Text(
+                    "Coming Soon",
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black54),
+                  ),
+                  SizedBox(height: 8),
+                  Text("This feature is under development.", style: TextStyle(fontSize: 14, color: Colors.black45)),
+                ],
               ),
             ),
           ),

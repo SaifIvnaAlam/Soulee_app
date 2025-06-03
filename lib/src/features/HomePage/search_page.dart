@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -118,7 +121,7 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: Text(name),
                           onTap: () {
-                         
+                            context.pushNamed(ProfilePage.route, extra: {user});
                           },
                           trailing: TextButton(
                             onPressed: () {
