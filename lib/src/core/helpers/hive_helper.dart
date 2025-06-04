@@ -39,29 +39,35 @@ class HiveHelper {
     final box = await Hive.openBox(_boxName);
     await box.delete(_userIdKey);
 
-  // TODO: Move to a more secure storage solution
-  // Spotify token storage
-//   static Future<void> saveSpotifyToken(String token, DateTime expiry) async {
-//     final box = Hive.box(_boxName);
-//     await box.put(_spotifyAccessTokenKey, token);
-//     await box.put(_spotifyTokenExpiryKey, expiry.toIso8601String());
-//   }
+    // TODO: Move to a more secure storage solution
+    // Spotify token storage
+    //   static Future<void> saveSpotifyToken(String token, DateTime expiry) async {
+    //     final box = Hive.box(_boxName);
+    //     await box.put(_spotifyAccessTokenKey, token);
+    //     await box.put(_spotifyTokenExpiryKey, expiry.toIso8601String());
+    //   }
 
-//   static String? getSpotifyToken() {
-//     final box = Hive.box(_boxName);
-//     return box.get(_spotifyAccessTokenKey);
-//   }
+    //   static String? getSpotifyToken() {
+    //     final box = Hive.box(_boxName);
+    //     return box.get(_spotifyAccessTokenKey);
+    //   }
 
-//   static DateTime? getSpotifyTokenExpiry() {
-//     final box = Hive.box(_boxName);
-//     final expiryString = box.get(_spotifyTokenExpiryKey);
-//     if (expiryString == null) return null;
-//     return DateTime.tryParse(expiryString);
-//   }
+    //   static DateTime? getSpotifyTokenExpiry() {
+    //     final box = Hive.box(_boxName);
+    //     final expiryString = box.get(_spotifyTokenExpiryKey);
+    //     if (expiryString == null) return null;
+    //     return DateTime.tryParse(expiryString);
+    //   }
 
-//   static Future<void> clearSpotifyToken() async {
-//     final box = Hive.box(_boxName);
-//     await box.delete(_spotifyAccessTokenKey);
-//     await box.delete(_spotifyTokenExpiryKey);
+    //   static Future<void> clearSpotifyToken() async {
+    //     final box = Hive.box(_boxName);
+    //     await box.delete(_spotifyAccessTokenKey);
+    //     await box.delete(_spotifyTokenExpiryKey);
   }
+
+  static getSpotifyToken() {}
+
+  static getSpotifyTokenExpiry() {}
+
+  static saveSpotifyToken(accessToken, DateTime expiry) {}
 }
