@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 
 class ReactButton extends StatefulWidget {
   final Post post;
@@ -14,6 +15,15 @@ class ReactButton extends StatefulWidget {
 }
 
 class _ReactButtonState extends State<ReactButton> {
+  void _handleReaction(BuildContext context, String? newReactionId) async {
+    int count = await context.read<LikeCubit>().reactPost(widget.post.id, newReactionId);
+
+    final matchedReaction = newReactionId != null ? reactions.firstWhere((r) => r.id == newReactionId) : null;
+    final updatedPost = widget.post.copyWith(currentUserReaction: matchedReaction, reactionCount: count);
+
+    context.read<PostsCubit>().updatePost(updatedPost);
+  }
+
   OverlayEntry? _overlayEntry;
 
   List<Reaction> get _reactions => reactions;
@@ -47,7 +57,8 @@ class _ReactButtonState extends State<ReactButton> {
                         _reactions.map((reaction) {
                           return GestureDetector(
                             onTap: () {
-                              blocContext.read<LikeCubit>().reactPost(widget.post.id, reaction.id);
+                              // blocContext.read<LikeCubit>().reactPost(widget.post.id, reaction.id);
+                              _handleReaction(blocContext, reaction.id);
                               _removeOverlay();
                             },
                             child: Image.asset(reaction.icon),
@@ -86,9 +97,9 @@ class _ReactButtonState extends State<ReactButton> {
           return GestureDetector(
             onTap: () {
               if (widget.post.currentUserReaction == null) {
-                context.read<LikeCubit>().reactPost(widget.post.id, reactions[0].id);
+                _handleReaction(context, reactions[0].id);
               } else {
-                context.read<LikeCubit>().reactPost(widget.post.id, null);
+                _handleReaction(context, null);
               }
             },
             onLongPress: () => _showReactions(context),

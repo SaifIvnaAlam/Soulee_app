@@ -2,11 +2,11 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
+import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
@@ -38,11 +38,7 @@ class _FeedPageState extends State<FeedPage> {
     });
     try {
       await _player.setAudioSource(
-        AudioSource.uri(
-          Uri.parse(
-            "https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3",
-          ),
-        ),
+        AudioSource.uri(Uri.parse("https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3")),
       );
     } on PlayerException catch (e) {
       log("Error loading audio source: $e");
@@ -55,7 +51,16 @@ class _FeedPageState extends State<FeedPage> {
       child: Scaffold(
         floatingActionButton: OptionsFAB(),
         backgroundColor: Colors.white,
-        body: BlocBuilder<FetchPostCubit, FetchPostState>(
+        body: BlocConsumer<FetchPostCubit, FetchPostState>(
+          listener: (context, state) {
+            state.map(
+              loading: (_) {},
+              loaded: (s) {
+                context.read<PostsCubit>().setPosts(s.posts);
+              },
+              error: (_) {},
+            );
+          },
           builder: (context, state) {
             return state.map(
               loading: (_) => const Center(child: CircularProgressIndicator()),
@@ -99,17 +104,11 @@ class _FeedPageState extends State<FeedPage> {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                context.pushNamed(
-                                  PostDetailsPage.route,
-                                  extra: data.posts[index],
-                                );
+                                context.pushNamed(PostDetailsPage.route, extra: data.posts[index]);
                               },
-                              child: PostCard(
-                                post: data.posts[index],
-                                mediaItems: [],
-                              ),
+                              child: PostCard(post: data.posts[index], mediaItems: []),
                             ),
-                            PostActions(post: data.posts[index]),
+                            PostActions(postId: data.posts[index].id),
                           ],
                         );
                       },

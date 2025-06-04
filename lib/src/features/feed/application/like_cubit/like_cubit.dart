@@ -11,26 +11,16 @@ class LikeCubit extends Cubit<LikeState> {
   LikeCubit({int initialCount = 0, String? initialReaction})
     : super(LikeState.initial(count: initialCount, reaction: initialReaction));
 
-  Future<void> reactPost(String postId, String? reactId) async {
+  Future<int> reactPost(String postId, String? reactId) async {
     final prevState = state;
 
-    final isRemoving =
-        (state.reaction != null &&
-            (reactId == null || reactId == state.reaction));
-    final isUpdating =
-        (state.reaction != null &&
-            reactId != null &&
-            reactId != state.reaction);
+    final isRemoving = (state.reaction != null && (reactId == null || reactId == state.reaction));
+    final isUpdating = (state.reaction != null && reactId != null && reactId != state.reaction);
     final isAdding = (state.reaction == null && reactId != null);
 
     // UI update instantly
     if (isRemoving) {
-      emit(
-        state.copyWith(
-          count: (state.count > 0 ? state.count - 1 : 0),
-          reaction: null,
-        ),
-      );
+      emit(state.copyWith(count: (state.count > 0 ? state.count - 1 : 0), reaction: null));
     } else if (isUpdating) {
       emit(state.copyWith(reaction: reactId));
     } else if (isAdding) {
@@ -41,13 +31,13 @@ class LikeCubit extends Cubit<LikeState> {
     final result = await FeedRepository().reactPost(postId, reactId);
 
     if (result != null) {
-      emit(
-        LikeState.updated(count: result.count, reaction: result.reactionName),
-      );
+      emit(LikeState.updated(count: result.count, reaction: result.reactionName));
+      return result.count;
     } else {
-      //Error: revert ui update
+      // Error: revert UI update
       emit(prevState);
       log('Reaction update failed. UI reverted.');
+      return prevState.count;
     }
   }
 }

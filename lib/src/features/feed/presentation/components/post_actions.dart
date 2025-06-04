@@ -1,37 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 
-class PostActions extends StatefulWidget {
-  PostActions({super.key, required this.post});
+class PostActions extends StatelessWidget {
+  PostActions({super.key, required this.postId});
 
-  Post post;
+  final String postId;
 
-  @override
-  State<PostActions> createState() => _PostActionsState();
-}
-
-class _PostActionsState extends State<PostActions> {
   @override
   Widget build(BuildContext context) {
-    int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
+    final post = context.select<PostsCubit, Post?>((cubit) => cubit.state[postId]);
+
+    if (post == null) return SizedBox();
+
+    final commentCount = int.tryParse(post.commentCount.toString()) ?? 0;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            ReactButton(post: widget.post),
+            ReactButton(post: post),
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
-                context.pushNamed(PostDetailsPage.route, extra: widget.post);
+                context.pushNamed(PostDetailsPage.route, extra: post);
               },
               child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
             ),
@@ -43,7 +43,7 @@ class _PostActionsState extends State<PostActions> {
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
-                Helpers.sharePost(widget.post);
+                Helpers.sharePost(post);
               },
               child: PostAction(svgIcon: Assets.shareIconSvg, count: "1"),
             ),
