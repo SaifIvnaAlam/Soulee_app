@@ -39,7 +39,9 @@ class AuthRepository implements IAuthRepository {
 
       bool isUserCreated = await _createUser(imageUrl, uid, refId, signupDto);
 
-      if (isUserCreated) await _createProfile(signupDto, refId, uid);
+      if (isUserCreated) await _createProfile(signupDto, refId);
+      log("RefId: $refId");
+      log("Uid: $uid");
 
       return true;
     } catch (e) {
@@ -48,7 +50,7 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-  Future<void> _createProfile(SignupDto signupDto, String refId, String uid) async {
+  Future<void> _createProfile(SignupDto signupDto, String refId) async {
     if (signupDto.userType == UserType.individual) {
       final businessUser = IndividualProfile(
         refId: refId,
@@ -57,7 +59,7 @@ class AuthRepository implements IAuthRepository {
         gender: signupDto.gender,
       );
 
-      await FirebaseHelper.individualProfile.doc(uid).set(businessUser.toMap());
+      await FirebaseHelper.individualProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.business) {
       final businessUser = BusinessProfile(
         refId: refId,
@@ -66,7 +68,7 @@ class AuthRepository implements IAuthRepository {
         currentAddress: signupDto.currentAddress ?? '',
       );
 
-      await FirebaseHelper.businessProfile.doc(uid).set(businessUser.toMap());
+      await FirebaseHelper.businessProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.contentCreator) {
       final businessUser = ContentCreatorProfile(
         refId: refId,
@@ -78,7 +80,7 @@ class AuthRepository implements IAuthRepository {
         teamCount: signupDto.teamCount ?? 0,
       );
 
-      await FirebaseHelper.contentCreatorProfile.doc(uid).set(businessUser.toMap());
+      await FirebaseHelper.contentCreatorProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.professional) {
       final businessUser = ProfessionalProfile(
         refId: refId,
@@ -89,7 +91,7 @@ class AuthRepository implements IAuthRepository {
         professional: signupDto.professional ?? '',
       );
 
-      await FirebaseHelper.professionalProfile.doc(uid).set(businessUser.toMap());
+      await FirebaseHelper.professionalProfile.doc(refId).set(businessUser.toMap());
     }
   }
 

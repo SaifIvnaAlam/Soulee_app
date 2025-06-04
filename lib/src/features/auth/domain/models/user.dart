@@ -59,10 +59,7 @@ class Userx {
       name: map['name'],
       email: map['email'],
       myStatus: map['myStatus'],
-      userType: UserType.values.firstWhere(
-        (e) => e.name == map['userType'],
-        orElse: () => UserType.individual,
-      ),
+      userType: UserType.values.firstWhere((e) => e.name == map['userType'], orElse: () => UserType.individual),
     );
   }
 
