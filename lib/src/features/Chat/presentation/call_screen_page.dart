@@ -70,7 +70,7 @@ class _CallScreenState extends State<CallScreen> {
 
   @override
   void initState() {
-    print('callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
+    print('callId: ${widget.callId}, callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
     super.initState();
     _getCurrentUser();
     _initializeRenderers();
