@@ -1,8 +1,6 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'dart:developer';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +16,7 @@ import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
+import 'package:soulee/src/sandbox/webroomrtc.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -36,66 +35,68 @@ Future<void> bootStrap() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   setupCallkitListeners();
-
 }
 
-  Future<void> notifyCallerCallStatus({required String callId, required String status}) async {
-    final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
-    await roomRef.update({'status': status});
-  }
+void navigateToCallScreen({
+  required String callerName,
+  required String callerImage,
+  required String callId,
+  required String callerId,
+  required bool isCaller,
+  required bool isVideoCall,
+}) async {
+  // var currentUser = await AuthRepository().getCurrentUserData();
+  final currentUserId = await HiveHelper.getCurrentUserId();
 
-  void navigateToCallScreen({
-    required String callId,
-    required String callerId,
-    required bool isCaller,
-    required bool isVideoCall,
-  }) async {
-    // var currentUser = await AuthRepository().getCurrentUserData();
-    final currentUserId = await HiveHelper.getCurrentUserId();
-
-    NavigationService.instance.navigatorKey.currentState?.push(
-      MaterialPageRoute(
-        builder:
-            (_) => CallScreen(
-              callId: callId,
-              localId: currentUserId ?? '',
-              // localId: 'WqF6xbomljOwWrfSzTT1S0Q7nP03',
-              remoteId: callerId,
-              isCaller: isCaller,
-              isVideoCall: isVideoCall,
-            ),
-      ),
-    );
-  }
+  NavigationService.instance.navigatorKey.currentState?.push(
+    MaterialPageRoute(
+      builder: //
+          (_) => CallScreen(
+            name: callerName,
+            imageUrl: callerImage,
+            callId: callId,
+            localId: currentUserId ?? '',
+            remoteId: callerId,
+            isCaller: isCaller,
+            isVideoCall: isVideoCall,
+          ),
+    ),
+  );
+}
 
 void setupCallkitListeners() {
   FlutterCallkitIncoming.onEvent.listen((event) async {
-  print('🔔 Call kit Event: ${event?.event}');
+    print('🔔 Call kit Event: ${event?.event}');
     final callId = event?.body['id'];
     final extra = event?.body['extra'];
 
     switch (event!.event) {
       case Event.actionCallAccept:
         final callerId = extra['callerId'];
+        final callerName = extra['callerName'] as String?;
+        final callerImage = extra['callerImage'] as String?;
         final isVideoCall = extra['isVideoCall'] == true;
         navigateToCallScreen(
           callId: callId,
           callerId: callerId,
           isCaller: false,
           isVideoCall: isVideoCall,
+          callerName: callerName ?? '',
+          callerImage: callerImage ?? '',
         );
+        await WebRTCRoomService().endCall(callId, CallStatus.answered.name);
         _handleCallStatusUI(CallStatus.answered.name);
         log('Call answered: $callId');
         break;
 
       case Event.actionCallDecline:
-        await notifyCallerCallStatus(callId: callId, status: CallStatus.declined.name);
+        await WebRTCRoomService().endCall(callId, CallStatus.declined.name);
         _handleCallStatusUI(CallStatus.declined.name);
         log('Call declined: $callId');
         break;
 
       case Event.actionCallEnded:
-        await notifyCallerCallStatus(callId: callId, status: CallStatus.ended.name);
+        await WebRTCRoomService().endCall(callId, CallStatus.ended.name);
         _handleCallStatusUI(CallStatus.ended.name);
         log('Call ended: $callId');
         break;
@@ -106,12 +107,15 @@ void setupCallkitListeners() {
   });
 }
 
-
-  void _handleCallStatusUI(String callStatus) {
-    if(callStatus==CallStatus.declined.name) CallCubit().callDeclined();
-    else if(callStatus==CallStatus.ended.name) CallCubit().callEnded();
-    else if(callStatus==CallStatus.missed.name) CallCubit().callMissed();
-    else if(callStatus==CallStatus.idle.name) CallCubit().reset();
+void _handleCallStatusUI(String callStatus) {
+  if (callStatus == CallStatus.declined.name)
+    CallCubit().callDeclined();
+  else if (callStatus == CallStatus.ended.name)
+    CallCubit().callEnded();
+  else if (callStatus == CallStatus.missed.name)
+    CallCubit().callMissed();
+  else if (callStatus == CallStatus.idle.name)
+    CallCubit().reset();
 }
 
 Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
@@ -119,6 +123,7 @@ Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
     final callId = message.data['callId'];
     final callerId = message.data['callerId'];
     final callerName = message.data['callerName'];
+    final callerImage = message.data['callerImage'];
     final isCaller = message.data['isCaller'];
     final isVideoCall = message.data['isVideoCall'] == 'true';
 
@@ -127,7 +132,7 @@ Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
         id: callId,
         nameCaller: callerName,
         appName: 'Soulee',
-        avatar: 'assets/app_logo/appLogo.png',
+        avatar: callerImage ?? 'assets/app_logo/appLogo.png',
         handle: 'Caller',
         type: 0,
         duration: 30000,
