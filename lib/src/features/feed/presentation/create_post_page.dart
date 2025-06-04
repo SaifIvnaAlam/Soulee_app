@@ -1,5 +1,5 @@
-import 'dart:developer';
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
@@ -10,7 +10,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
-import 'package:soulee/src/features/feed/presentation/components/options_button.dart';
+import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatePostPage extends StatefulWidget {
@@ -120,7 +120,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
       );
     }
 
-
     // Fallback widget
     return const SizedBox.shrink();
   }
@@ -130,6 +129,8 @@ class _CreatePostPageState extends State<CreatePostPage> {
   double _rotationTurns = 0.0;
   @override
   Widget build(BuildContext context) {
+    context.read<ProfilePicCubit>().getUserInfo();
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -141,17 +142,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
               onTap: context.pop,
               child: Text(
                 "Discard",
-                style: TextStyle(
-                  color: AppColors.primaryColor,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(color: AppColors.primaryColor, fontSize: 15, fontWeight: FontWeight.w500),
               ),
             ),
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
               onTap: () {
-
                 context.read<CreatePostCubit>().createPost(
                   caption: captionController.text,
                   attachments: _mediaFile != null ? [_mediaFile!] : [],
@@ -169,19 +165,10 @@ class _CreatePostPageState extends State<CreatePostPage> {
                 );
               },
               child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
-                  borderRadius: BorderRadius.circular(20),
-                ),
+                decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(20)),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    "Publish",
-                    style: TextStyle(color: Colors.white, fontSize: 15),
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
                 ),
               ),
             ),
@@ -196,8 +183,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               showDialog(
                 context: context,
                 barrierDismissible: false,
-                builder:
-                    (_) => const Center(child: CircularProgressIndicator()),
+                builder: (_) => const Center(child: CircularProgressIndicator()),
               );
             },
             success: (_) {
@@ -209,17 +195,68 @@ class _CreatePostPageState extends State<CreatePostPage> {
         },
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
-          child: Stack(
-            alignment: Alignment.topRight,
+          child: Column(
             children: [
-              //Optional Button
-              Align(
-                alignment: Alignment.topRight,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 100),
-                  child: SpeedDial(
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Profile Picture on the left
+                  BlocBuilder<ProfilePicCubit, ProfilePicState>(
+                    builder: (context, state) {
+                      return state.map(
+                        loading: (value) => Center(child: CircularProgressIndicator.adaptive()),
+                        loaded: (value) {
+                          return Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 20,
+                                backgroundImage: CachedNetworkImageProvider(value.user.imageUrl),
+                              ),
+                              const SizedBox(width: 5),
+                            ],
+                          );
+                        },
+                        error: (value) {
+                          return Center(child: Text(value.e));
+                        },
+                      );
+                    },
+                  ),
+
+                  // Post Content on the right
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // PrivacyDropdown(),
+                        TextField(
+                          controller: captionController,
+                          keyboardType: TextInputType.multiline,
+                          maxLines: null,
+                          expands: false,
+                          style: const TextStyle(fontSize: 18),
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'What\'s on your mind?',
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildMediaPreview(),
+                        const SizedBox(height: 12),
+
+                        // Optional button
+                        // ElevatedButton.icon(
+                        //   onPressed: _pickMedia,
+                        //   icon: const Icon(Icons.attach_file),
+                        //   label: const Text('Attach Image or Video'),
+                        // ),
+                      ],
+                    ),
+                  ),
+                  SpeedDial(
                     direction: SpeedDialDirection.down,
-                    backgroundColor: AppColors.primaryColor,
+                    backgroundColor: Colors.transparent,
+                    elevation: 0,
                     spacing: 8,
                     spaceBetweenChildren: 8,
                     buttonSize: const Size(44, 44),
@@ -297,33 +334,18 @@ class _CreatePostPageState extends State<CreatePostPage> {
                     child: AnimatedRotation(
                       duration: Duration(seconds: 1),
                       turns: _rotationTurns,
-                      child: Icon(Icons.add, color: Colors.white, size: 28),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.transparent,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.black, width: 2),
+                        ),
+                        child: Center(child: Icon(Icons.add, color: Colors.black, size: 28)),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              // Icon(Icons.add),
-              Column(
-                children: [
-                  TextField(
-                    controller: captionController,
-                    keyboardType: TextInputType.multiline,
-                    maxLines: null,
-                    expands: false,
-                    style: const TextStyle(fontSize: 18),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'What\'s on your mind?',
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _buildMediaPreview(),
-                  const SizedBox(height: 12),
-                  // ElevatedButton.icon(
-                  //   onPressed: _pickMedia,
-                  //   icon: const Icon(Icons.attach_file),
-                  //   label: const Text('Attach Image or Video'),
-                  // ),
                 ],
               ),
             ],
@@ -335,17 +357,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   Future<void> _pickMedia() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(
-      source: ImageSource.gallery,
-    );
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
         _mediaFile = File(pickedFile.path);
-        _mediaType =
-            pickedFile.mimeType?.startsWith('video') == true
-                ? 'video'
-                : 'image';
+        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
 
         if (_mediaType == 'video') {
           _videoController?.dispose();
