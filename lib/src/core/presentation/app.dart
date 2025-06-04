@@ -17,11 +17,11 @@ import 'package:soulee/src/features/feed/application/create_post_cubit/create_po
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
+import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:upgrader/upgrader.dart';
-
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -55,6 +55,8 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => CallCubit()),
         //check internet connection
         BlocProvider(create: (context) => ConnectivityCubit()),
+        // Profile Picture
+        BlocProvider(create: (context) => ProfilePicCubit(AuthRepository())),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
@@ -78,7 +80,7 @@ class _AppState extends State<App> {
     );
   }
 
-_networkListener(Widget? child) {
+  _networkListener(Widget? child) {
     return BlocListener<ConnectivityCubit, ConnectivityStatus>(
       listener: (context, state) {
         final messenger = ScaffoldMessenger.of(context);
