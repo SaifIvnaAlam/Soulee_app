@@ -18,13 +18,8 @@ class PostActions extends StatefulWidget {
 }
 
 class _PostActionsState extends State<PostActions> {
-  Reaction? myReaction;
-
   @override
   Widget build(BuildContext context) {
-    if (widget.post.currentUserReaction != null) {
-      myReaction = widget.post.currentUserReaction;
-    }
     int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
 
     return Row(
@@ -32,16 +27,13 @@ class _PostActionsState extends State<PostActions> {
       children: [
         Row(
           children: [
-            ReactButton(post: widget.post, currentReaction: myReaction),
+            ReactButton(post: widget.post),
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
                 context.pushNamed(PostDetailsPage.route, extra: widget.post);
               },
-              child: PostAction(
-                svgIcon: Assets.commentIconSvg,
-                count: commentCount.toString(),
-              ),
+              child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
             ),
           ],
         ),

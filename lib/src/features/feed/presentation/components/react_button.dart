@@ -5,10 +5,9 @@ import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class ReactButton extends StatefulWidget {
-  final Reaction? currentReaction;
   final Post post;
 
-  const ReactButton({super.key, this.currentReaction, required this.post});
+  const ReactButton({super.key, required this.post});
 
   @override
   State<ReactButton> createState() => _ReactButtonState();
@@ -27,10 +26,7 @@ class _ReactButtonState extends State<ReactButton> {
       builder: (_) {
         return Stack(
           children: [
-            GestureDetector(
-              onTap: _removeOverlay,
-              child: Container(color: Colors.transparent),
-            ),
+            GestureDetector(onTap: _removeOverlay, child: Container(color: Colors.transparent)),
             Positioned(
               top: offset.dy - 60,
               left: offset.dx,
@@ -42,9 +38,7 @@ class _ReactButtonState extends State<ReactButton> {
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(blurRadius: 10, color: Colors.black26),
-                    ],
+                    boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
                   ),
                   child: Row(
                     spacing: 12,
@@ -53,10 +47,7 @@ class _ReactButtonState extends State<ReactButton> {
                         _reactions.map((reaction) {
                           return GestureDetector(
                             onTap: () {
-                              blocContext.read<LikeCubit>().reactPost(
-                                widget.post.id,
-                                reaction.id,
-                              );
+                              blocContext.read<LikeCubit>().reactPost(widget.post.id, reaction.id);
                               _removeOverlay();
                             },
                             child: Image.asset(reaction.icon),
@@ -84,9 +75,8 @@ class _ReactButtonState extends State<ReactButton> {
     return BlocProvider(
       create:
           (_) => LikeCubit(
-            initialCount:
-                int.tryParse(widget.post.reactionCount.toString()) ?? 0,
-            initialReaction: widget.currentReaction?.id,
+            initialCount: int.tryParse(widget.post.reactionCount.toString()) ?? 0,
+            initialReaction: widget.post.currentUserReaction?.id,
           ),
       child: BlocBuilder<LikeCubit, LikeState>(
         builder: (context, state) {
@@ -95,11 +85,8 @@ class _ReactButtonState extends State<ReactButton> {
 
           return GestureDetector(
             onTap: () {
-              if (widget.currentReaction == null) {
-                context.read<LikeCubit>().reactPost(
-                  widget.post.id,
-                  reactions[0].id,
-                );
+              if (widget.post.currentUserReaction == null) {
+                context.read<LikeCubit>().reactPost(widget.post.id, reactions[0].id);
               } else {
                 context.read<LikeCubit>().reactPost(widget.post.id, null);
               }
@@ -116,17 +103,9 @@ class _ReactButtonState extends State<ReactButton> {
                   spacing: 4,
                   children: [
                     reaction == null
-                        ? Icon(
-                          Icons.emoji_emotions_outlined,
-                          color: Colors.grey[700],
-                        )
-                        : Image.asset(
-                          reactions.firstWhere((r) => r.id == reaction).icon,
-                        ),
-                    Text(
-                      count.toString(),
-                      style: TextStyle(color: Colors.grey[700]),
-                    ),
+                        ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700])
+                        : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
+                    Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
                   ],
                 ),
               ),
