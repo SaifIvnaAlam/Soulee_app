@@ -64,7 +64,8 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     locationController.dispose();
     super.dispose();
   }
-String _currenUserImage = '';
+
+  String _currenUserImage = '';
   Future<void> _fetchUserData() async {
     setState(() => _isLoading = true);
     User? firebaseUser = _auth.currentUser;
@@ -278,7 +279,7 @@ String _currenUserImage = '';
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text("Personal Information", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                 
+
                   IconButton(
                     onPressed: () => setState(() => isEditingPersonal = !isEditingPersonal),
                     icon: Icon(isEditingPersonal ? Icons.check : Icons.edit, color: AppColors.primaryColor),
@@ -311,7 +312,6 @@ String _currenUserImage = '';
                 ),
               ),
 
-            
               BuildTextField(label: "Name", controller: nameController, readOnly: !isEditingPersonal),
               // The "Bio" field now correctly uses bioController, which is mapped to IndividualProfile.bio
               BuildTextField(label: "Bio", controller: bioController, readOnly: !isEditingPersonal),

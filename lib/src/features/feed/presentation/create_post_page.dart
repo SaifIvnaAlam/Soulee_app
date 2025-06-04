@@ -7,6 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
@@ -120,7 +121,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
       );
     }
 
-
     // Fallback widget
     return const SizedBox.shrink();
   }
@@ -141,17 +141,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
               onTap: context.pop,
               child: Text(
                 "Discard",
-                style: TextStyle(
-                  color: AppColors.primaryColor,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: TextStyle(color: AppColors.primaryColor, fontSize: 15, fontWeight: FontWeight.w500),
               ),
             ),
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
               onTap: () {
-
                 context.read<CreatePostCubit>().createPost(
                   caption: captionController.text,
                   attachments: _mediaFile != null ? [_mediaFile!] : [],
@@ -169,19 +164,10 @@ class _CreatePostPageState extends State<CreatePostPage> {
                 );
               },
               child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
-                  borderRadius: BorderRadius.circular(20),
-                ),
+                decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(20)),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    "Publish",
-                    style: TextStyle(color: Colors.white, fontSize: 15),
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
                 ),
               ),
             ),
@@ -196,8 +182,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               showDialog(
                 context: context,
                 barrierDismissible: false,
-                builder:
-                    (_) => const Center(child: CircularProgressIndicator()),
+                builder: (_) => const Center(child: CircularProgressIndicator()),
               );
             },
             success: (_) {
@@ -230,7 +215,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           _pickMedia();
                         },
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
+                        child: SvgPicture.asset(
+                          Assets.speedDialCameraIconSvg,
+                          height: 30,
+                          color: AppColors.primaryColor,
+                        ),
                       ),
                       SpeedDialChild(
                         onTap: () async {
@@ -265,7 +254,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
                         },
 
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
+                        child: SvgPicture.asset(
+                          Assets.speedDialImageIconSvg,
+                          height: 30,
+                          color: AppColors.primaryColor,
+                        ),
                       ),
                       SpeedDialChild(
                         onTap: () {
@@ -280,7 +273,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           );
                         },
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
+                        child: SvgPicture.asset(Assets.speedDialMicIconSvg, height: 30, color: AppColors.primaryColor),
                       ),
                     ],
 
@@ -311,10 +304,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                     maxLines: null,
                     expands: false,
                     style: const TextStyle(fontSize: 18),
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      hintText: 'What\'s on your mind?',
-                    ),
+                    decoration: const InputDecoration(border: InputBorder.none, hintText: 'What\'s on your mind?'),
                   ),
                   const SizedBox(height: 12),
                   _buildMediaPreview(),
@@ -335,17 +325,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   Future<void> _pickMedia() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(
-      source: ImageSource.gallery,
-    );
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
         _mediaFile = File(pickedFile.path);
-        _mediaType =
-            pickedFile.mimeType?.startsWith('video') == true
-                ? 'video'
-                : 'image';
+        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
 
         if (_mediaType == 'video') {
           _videoController?.dispose();
