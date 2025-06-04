@@ -47,6 +47,27 @@ class _CallScreenState extends State<CallScreen> {
 
   Userx? user;
 
+  Timer? _callTimer;
+  int _elapsedSeconds = 0;
+  String _formattedTime = '';
+  void _startCallTimer() {
+    _callTimer?.cancel();
+    _callTimer = Timer.periodic(Duration(seconds: 1), (_) {
+      setState(() {
+        _elapsedSeconds++;
+        final minutes = (_elapsedSeconds ~/ 60).toString().padLeft(2, '0');
+        final seconds = (_elapsedSeconds % 60).toString().padLeft(2, '0');
+        _formattedTime = '$minutes:$seconds';
+      });
+    });
+  }
+
+  void _stopCallTimer() {
+    _callTimer?.cancel();
+    _callTimer = null;
+    _elapsedSeconds = 0;
+  }
+
   @override
   void initState() {
     print('callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
@@ -112,6 +133,7 @@ class _CallScreenState extends State<CallScreen> {
         }
       });
     });
+    _startCallTimer();
   }
 
   @override
@@ -120,6 +142,7 @@ class _CallScreenState extends State<CallScreen> {
     _localRenderer.dispose();
     _remoteRenderer.dispose();
     _callStatusSubscription?.cancel();
+    _stopCallTimer();
     super.dispose();
   }
 
@@ -162,9 +185,9 @@ class _CallScreenState extends State<CallScreen> {
                 if (!widget.isVideoCall)
                   Center(
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
                       spacing: 12,
                       children: [
+                        SizedBox(height: 90),
                         Container(
                           width: 111,
                           height: 111,
@@ -183,6 +206,11 @@ class _CallScreenState extends State<CallScreen> {
                         Text(
                           widget.name.toString(),
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                        SizedBox(height: 28),
+                        Text(
+                          _formattedTime,
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, color: Colors.white),
                         ),
                       ],
                     ),
@@ -304,7 +332,7 @@ class _CallScreenState extends State<CallScreen> {
                         context.pop();
                       },
                       backgroundColor: Colors.red,
-                      child: const Icon(Icons.call_end),
+                      child: const Icon(Icons.call_end, color: Colors.white),
                     ),
                   ),
                 ),
