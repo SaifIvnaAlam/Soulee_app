@@ -16,7 +16,7 @@ class WebRTCRoomService {
 
   WebRTCRoomService({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  Future<String> createRoom({bool video = true, required String receiverId}) async {
+  Future<String> createRoom({required bool isVideo, required String receiverId}) async {
     final callId = const Uuid().v4();
     final roomRef = _firestore.collection('call_test').doc(callId);
 
@@ -29,7 +29,7 @@ class WebRTCRoomService {
 
     final localRenderer = RTCVideoRenderer();
     await localRenderer.initialize();
-    final localStream = await _getUserMedia(video);
+    final localStream = await _getUserMedia(isVideo);
     localRenderer.srcObject = localStream;
     _localRenderers[callId] = localRenderer;
 
@@ -63,7 +63,8 @@ class WebRTCRoomService {
       callId: callId,
       callerId: '${user?.uuid}',
       callerName: '${user?.name}',
-      isVideoCall: true,
+      callerImage: '${user?.imageUrl}',
+      isVideoCall: isVideo,
       receiverFcmToken: deviceTOKEN!,
     );
     return callId;
@@ -91,8 +92,10 @@ class WebRTCRoomService {
     });
   }
 
-  Future<void> endCall(String callId) async {
-    await updateCallStatus(callId: callId, status: CallStatus.ended.name);
+  Future<void> endCall(String callId, String status) async {
+    log('endCall($callId) called');
+    updateCallStatus(callId: callId, status: CallStatus.ended.name);
+    // log('call status updated: ended');
     await _peerConnections[callId]?.close();
     _peerConnections.remove(callId);
     await _localRenderers[callId]?.dispose();
@@ -106,6 +109,7 @@ class WebRTCRoomService {
   Future<void> updateCallStatus({required String callId, required String status}) async {
     final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
     await roomRef.update({'status': status});
+    log('call status updated: $status');
   }
 
   Future<String?> getDeviceToken(String receiverId) async {
@@ -217,6 +221,7 @@ class WebRTCRoomService {
     required String callId,
     required String callerId,
     required String callerName,
+    required String callerImage,
     required String receiverFcmToken,
     required bool isVideoCall,
   }) async {
@@ -231,6 +236,7 @@ class WebRTCRoomService {
         'callId': callId,
         'callerId': callerId,
         'callerName': callerName,
+        'callerImage': callerImage,
         'isVideoCall': isVideoCall.toString(),
         'isCaller': false,
       }),
