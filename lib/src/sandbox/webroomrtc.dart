@@ -16,7 +16,7 @@ class WebRTCRoomService {
 
   WebRTCRoomService({FirebaseFirestore? firestore}) : _firestore = firestore ?? FirebaseFirestore.instance;
 
-  Future<String> createRoom({bool video = true, required String receiverId}) async {
+  Future<String> createRoom({required bool isVideo, required String receiverId}) async {
     final callId = const Uuid().v4();
     final roomRef = _firestore.collection('call_test').doc(callId);
 
@@ -29,7 +29,7 @@ class WebRTCRoomService {
 
     final localRenderer = RTCVideoRenderer();
     await localRenderer.initialize();
-    final localStream = await _getUserMedia(video);
+    final localStream = await _getUserMedia(isVideo);
     localRenderer.srcObject = localStream;
     _localRenderers[callId] = localRenderer;
 
@@ -63,9 +63,14 @@ class WebRTCRoomService {
       callId: callId,
       callerId: '${user?.uuid}',
       callerName: '${user?.name}',
-      isVideoCall: true,
-      receiverFcmToken: deviceTOKEN!,
+      callerImage: '${user?.imageUrl}',
+      isVideoCall: isVideo,
+      // receiverFcmToken: deviceTOKEN!,
+      token: deviceTOKEN!,
+      type: 'call',
     );
+
+    print('================ callID: $callId, callerId: ${user?.uuid}, name: ${user?.name}, image: ${user?.imageUrl}');
     return callId;
   }
 
@@ -91,8 +96,10 @@ class WebRTCRoomService {
     });
   }
 
-  Future<void> endCall(String callId) async {
-    await updateCallStatus(callId: callId, status: CallStatus.ended.name);
+  Future<void> endCall(String callId, String status) async {
+    log('endCall($callId) called');
+    updateCallStatus(callId: callId, status: CallStatus.ended.name);
+    // log('call status updated: ended');
     await _peerConnections[callId]?.close();
     _peerConnections.remove(callId);
     await _localRenderers[callId]?.dispose();
@@ -106,6 +113,7 @@ class WebRTCRoomService {
   Future<void> updateCallStatus({required String callId, required String status}) async {
     final roomRef = FirebaseFirestore.instance.collection('call_test').doc(callId);
     await roomRef.update({'status': status});
+    log('call status updated: $status');
   }
 
   Future<String?> getDeviceToken(String receiverId) async {
@@ -213,33 +221,91 @@ class WebRTCRoomService {
     _remoteRenderers.remove(callId);
   }
 
+  // Future<void> sendFCMToCall({
+  //   required String callId,
+  //   required String callerId,
+  //   required String callerName,
+  //   required String callerImage,
+  //   required String receiverFcmToken,
+  //   required bool isVideoCall,
+  // }) async {
+  //   final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
+
+  //   final response = await http.post(
+  //     uri,
+  //     headers: {'Content-Type': 'application/json'},
+  //     body: jsonEncode({
+  //       'token': receiverFcmToken,
+  //       'type': 'call',
+  //       'callId': callId,
+  //       'callerId': callerId,
+  //       'callerName': callerName,
+  //       'callerImage': callerImage,
+  //       'isVideoCall': isVideoCall.toString(),
+  //       'isCaller': false,
+  //     }),
+  //   );
+
+  //   if (response.statusCode != 200) {
+  //     print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+  //   } else {
+  //     print('✅ FCM sent to $receiverFcmToken');
+  //   }
+  // }
+
   Future<void> sendFCMToCall({
-    required String callId,
-    required String callerId,
-    required String callerName,
-    required String receiverFcmToken,
-    required bool isVideoCall,
+    required String token, // receiver's FCM token
+    required String type, // "chat" or "call"
+    // chat fields
+    String? chatId,
+    String? senderId,
+    String? message,
+    // call fields
+    String? callId,
+    String? callerId,
+    String? callerName,
+    String? callerImage,
+    bool? isVideoCall,
+    bool? isCaller,
   }) async {
     final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
 
-    final response = await http.post(
-      uri,
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'token': receiverFcmToken,
-        'type': 'call',
+    // Prepare base request
+    final Map<String, dynamic> body = {'token': token, 'type': type};
+
+    // Append additional fields based on type
+    if (type == 'chat') {
+      if (chatId == null || senderId == null || message == null) {
+        throw ArgumentError('Missing chat fields');
+      }
+      body.addAll({'chatId': chatId, 'senderId': senderId, 'message': message});
+    } else if (type == 'call') {
+      // if (callId == null ||
+      //     callerId == null ||
+      //     callerName == null ||
+      //     callerImage == null ||
+      //     isVideoCall == null ||
+      //     isCaller == null) {
+      //   throw ArgumentError('Missing call fields');
+      // }
+      body.addAll({
         'callId': callId,
         'callerId': callerId,
         'callerName': callerName,
+        'callerImage': callerImage,
         'isVideoCall': isVideoCall.toString(),
-        'isCaller': false,
-      }),
-    );
+        'isCaller': isCaller.toString(),
+      });
+    } else {
+      throw ArgumentError("Invalid type: must be 'chat' or 'call'");
+    }
+
+    final response = await http.post(uri, headers: {'Content-Type': 'application/json'}, body: jsonEncode(body));
 
     if (response.statusCode != 200) {
-      print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+      log('❌ Failed to send $type notification: ${response.statusCode} ${response.body}');
     } else {
-      print('✅ FCM sent to $receiverFcmToken');
+      log('✅ $type notification sent to $token');
     }
   }
 }

@@ -1,7 +1,3 @@
-
-
-
-
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -12,9 +8,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 
 class NavPageController extends GetxController {
-
-
-  RxInt pageIndex=0.obs;
+  RxInt pageIndex = 0.obs;
   //TODO: Implement NavPageController
 
   final count = 0.obs;
@@ -23,8 +17,6 @@ class NavPageController extends GetxController {
     super.onInit();
     log("Nav init=======");
     _setupCallKitEvents();
-
-
   }
 
   @override
@@ -39,8 +31,7 @@ class NavPageController extends GetxController {
 
   void increment() => count.value++;
 
-
-void _setupCallKitEvents() {
+  void _setupCallKitEvents() {
     FlutterCallkitIncoming.onEvent.listen((event) {
       final eventName = event?.event;
 
@@ -48,12 +39,16 @@ void _setupCallKitEvents() {
         final body = event?.body;
 
         final callId = body['id'] as String;
+        final callerName = body['extra']?['callerName'] as String? ?? '';
+        final callerImage = body['extra']?['callerImage'] as String? ?? '';
         final isCaller = (body['extra']?['isCaller'] ?? 'true').toLowerCase() == 'true';
         final isVideoCall = (body['extra']?['isVideoCall'] ?? false) == true;
         final localId = body['extra']?['callerId'] as String? ?? '';
         final remoteId = body['extra']?['receiverId'] as String? ?? '';
 
         final callRecord = (
+          name: callerName,
+          imageUrl: callerImage,
           callId: callId,
           isCaller: isCaller,
           isVideoCall: isVideoCall,
@@ -70,6 +65,4 @@ void _setupCallKitEvents() {
       // handle other events if needed...
     });
   }
-
-
 }

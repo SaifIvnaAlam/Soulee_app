@@ -14,17 +14,17 @@ import 'package:soulee/src/sandbox/webroomrtc.dart';
 class CallScreen extends StatefulWidget {
   final String? name;
   final String? imageUrl;
-  final String callId;
+  String? callId;
   final bool isCaller;
   final bool isVideoCall;
   final String localId;
   final String remoteId;
 
-  const CallScreen({
+  CallScreen({
     super.key,
     this.name,
     this.imageUrl,
-    required this.callId,
+    this.callId,
     required this.isCaller,
     required this.isVideoCall,
     required this.localId,
@@ -41,14 +41,36 @@ class _CallScreenState extends State<CallScreen> {
   RTCVideoRenderer _localRenderer = RTCVideoRenderer();
   RTCVideoRenderer _remoteRenderer = RTCVideoRenderer();
 
-  String? _activeCallId;
+  // String? _activeCallId;
 
   StreamSubscription? _callStatusSubscription;
 
   Userx? user;
 
+  Timer? _callTimer;
+  int _elapsedSeconds = 0;
+  String _formattedTime = '';
+  void _startCallTimer() {
+    _callTimer?.cancel();
+    _callTimer = Timer.periodic(Duration(seconds: 1), (_) {
+      setState(() {
+        _elapsedSeconds++;
+        final minutes = (_elapsedSeconds ~/ 60).toString().padLeft(2, '0');
+        final seconds = (_elapsedSeconds % 60).toString().padLeft(2, '0');
+        _formattedTime = '$minutes:$seconds';
+      });
+    });
+  }
+
+  void _stopCallTimer() {
+    _callTimer?.cancel();
+    _callTimer = null;
+    _elapsedSeconds = 0;
+  }
+
   @override
   void initState() {
+    print('callId: ${widget.callId}, callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
     super.initState();
     _getCurrentUser();
     _initializeRenderers();
@@ -69,7 +91,7 @@ class _CallScreenState extends State<CallScreen> {
       if (data == null) return;
 
       final status = data['status'];
-      if (status == CallStatus.ended.name) {
+      if (status == CallStatus.ended.name || status == CallStatus.declined.name) {
         _handleCallEndedUI();
       }
     });
@@ -77,8 +99,8 @@ class _CallScreenState extends State<CallScreen> {
 
   void _handleCallEndedUI() {
     log('Call ended');
-    // context.pop();
-    context.read<CallCubit>().callEnded();
+    context.read<CallCubit>().callEnded(callId: widget.callId);
+    context.pop();
   }
 
   Future<void> _initializeRenderers() async {
@@ -89,13 +111,15 @@ class _CallScreenState extends State<CallScreen> {
   Future<void> _startOrAnswerCall() async {
     var user = await AuthRepository().getCurrentUserData();
     if (widget.isCaller) {
-      _activeCallId = await _webrtcService.createRoom(receiverId: widget.remoteId);
+      log('_startOrAnswerCall() called');
+      widget.callId = await _webrtcService.createRoom(receiverId: widget.remoteId, isVideo: widget.isVideoCall);
+      log('_webrtcService.createRoom() complete: ${widget.callId}');
     } else {
-      await _webrtcService.joinRoom(widget.callId, video: widget.isVideoCall);
+      await _webrtcService.joinRoom(widget.callId ?? '', video: widget.isVideoCall);
     }
 
-    final localRenderer = _webrtcService.getLocalRenderer(widget.callId);
-    final remoteRenderer = _webrtcService.getLocalRenderer(widget.callId);
+    final localRenderer = _webrtcService.getLocalRenderer(widget.callId ?? '');
+    final remoteRenderer = _webrtcService.getLocalRenderer(widget.callId ?? '');
 
     if (localRenderer != null) {
       _localRenderer = localRenderer;
@@ -109,21 +133,23 @@ class _CallScreenState extends State<CallScreen> {
         }
       });
     });
+    _startCallTimer();
   }
 
   @override
   void dispose() {
-    _webrtcService.dispose(widget.callId);
+    _webrtcService.dispose(widget.callId ?? '');
     _localRenderer.dispose();
     _remoteRenderer.dispose();
     _callStatusSubscription?.cancel();
+    _stopCallTimer();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final localRenderer = _activeCallId != null ? _webrtcService.getLocalRenderer(_activeCallId!) : null;
-    final remoteRenderer = _activeCallId != null ? _webrtcService.getRemoteRenderer(_activeCallId!) : null;
+    final localRenderer = widget.callId != null ? _webrtcService.getLocalRenderer(widget.callId!) : null;
+    final remoteRenderer = widget.callId != null ? _webrtcService.getRemoteRenderer(widget.callId!) : null;
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -140,14 +166,14 @@ class _CallScreenState extends State<CallScreen> {
           ),
         ),
         child: BlocConsumer<CallCubit, CallStatus>(
-          listener: (_, state) async {
+          listener: (_, state) {
             if (state == CallStatus.ended) {
-              await WebRTCRoomService().endCall(widget.callId);
+              // WebRTCRoomService().endCall(widget.callId);
               log('Call declined/ended. Going back.');
-              context.pop();
+              // context.pop();
             }
           },
-          builder: (context, state) {
+          builder: (_, state) {
             return Stack(
               children: [
                 // Remote video
@@ -159,9 +185,9 @@ class _CallScreenState extends State<CallScreen> {
                 if (!widget.isVideoCall)
                   Center(
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
                       spacing: 12,
                       children: [
+                        SizedBox(height: 90),
                         Container(
                           width: 111,
                           height: 111,
@@ -180,6 +206,11 @@ class _CallScreenState extends State<CallScreen> {
                         Text(
                           widget.name.toString(),
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                        SizedBox(height: 28),
+                        Text(
+                          _formattedTime,
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal, color: Colors.white),
                         ),
                       ],
                     ),
@@ -297,10 +328,11 @@ class _CallScreenState extends State<CallScreen> {
                   child: Center(
                     child: FloatingActionButton(
                       onPressed: () async {
-                        context.read<CallCubit>().callEnded();
+                        await context.read<CallCubit>().callEnded(callId: widget.callId);
+                        context.pop();
                       },
                       backgroundColor: Colors.red,
-                      child: const Icon(Icons.call_end),
+                      child: const Icon(Icons.call_end, color: Colors.white),
                     ),
                   ),
                 ),
