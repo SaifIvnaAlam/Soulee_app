@@ -239,7 +239,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                     error: (_) => const CircleAvatar(),
                                   );
 
-                                  return content;
+                                  return GestureDetector(
+                                    onTap: () {
+                                      log("test");
+                                    },
+                                    child: content,
+                                  );
                                 },
                               ),
                               Positioned(

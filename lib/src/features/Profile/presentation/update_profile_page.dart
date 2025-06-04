@@ -1,9 +1,12 @@
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get_utils/get_utils.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -38,8 +41,8 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
   final TextEditingController collegeController = TextEditingController();
   final TextEditingController locationController = TextEditingController();
 
-  String? _selectedGender;
-  DateTime? _selectedDOB;
+  String _selectedGender = 'N/A';
+  DateTime? _selectedDOB = DateTime.now();
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -61,7 +64,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     locationController.dispose();
     super.dispose();
   }
-
+String _currenUserImage = '';
   Future<void> _fetchUserData() async {
     setState(() => _isLoading = true);
     User? firebaseUser = _auth.currentUser;
@@ -80,6 +83,8 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
         _currentUserData = Userx.fromMap(userDoc.data() as Map<String, dynamic>);
         nameController.text = _currentUserData?.name ?? '';
         phoneController.text = _currentUserData?.phoneNumber ?? '';
+
+        _currenUserImage = _currentUserData?.imageUrl ?? "";
       }
 
       if (_currentUserData != null && _currentUserData!.refid.isNotEmpty) {
@@ -154,35 +159,44 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
 
       WriteBatch batch = _firestore.batch();
 
+      // Upload image if new one is picked
+      String? imageUrl;
+      if (_imageFile != null) {
+        imageUrl = await _uploadImage(_imageFile!.path, userAuthId);
+      }
+
+      // Prepare user data update
       Map<String, dynamic> userxUpdateData = {
         'name': nameController.text.trim(),
         'phoneNumber': phoneController.text.trim(),
       };
+
+      if (imageUrl != null && imageUrl.isNotEmpty) {
+        userxUpdateData['imageUrl'] = imageUrl;
+      }
+
       DocumentReference userDocRef = _firestore.collection('users').doc(userAuthId);
       batch.update(userDocRef, userxUpdateData);
 
+      // Prepare individual profile data
       IndividualProfile profileToSave = IndividualProfile(
         refId: individualProfileDocId,
         bio: bioController.text.trim(),
-        dob:
-            _selectedDOB != null
-                ? DateFormat('yyyy-MM-dd').format(_selectedDOB!)
-                : "", // Use "" for non-nullable String
-        gender: _selectedGender!,
+        dob: _selectedDOB != null ? DateFormat('yyyy-MM-dd').format(_selectedDOB!) : "",
+        gender: _selectedGender,
         currentAddress: locationController.text.trim(),
         collegeName: collegeController.text.trim(),
       );
-      // Get the map from the model instance
+
       Map<String, dynamic> individualProfileMapForFirestore = profileToSave.toMap();
-
       DocumentReference profileDocRef = _firestore.collection('individuals').doc(individualProfileDocId);
-
       batch.set(profileDocRef, individualProfileMapForFirestore, SetOptions(merge: true));
 
       await batch.commit();
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Profile updated successfully!")));
+
         setState(() {
           isEditingPersonal = false;
           isEditingWork = false;
@@ -190,9 +204,15 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
           _currentUserData = _currentUserData!.copyWith(
             name: nameController.text.trim(),
             phoneNumber: phoneController.text.trim(),
+            imageUrl: imageUrl ?? _currentUserData!.imageUrl,
             isProfileCompleted: true,
           );
+
           _individualProfileData = profileToSave;
+          if (imageUrl != null) {
+            _currenUserImage = imageUrl;
+            _imageFile = null; // Clear after upload
+          }
         });
       }
     } catch (e) {
@@ -207,6 +227,28 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
         setState(() => _isSaving = false);
       }
     }
+  }
+
+  File? _imageFile;
+  final ImagePicker _picker = ImagePicker();
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    }
+  }
+
+  Future<String> _uploadImage(String? imagePath, String uid) async {
+    String imageUrl = "";
+    if (imagePath != null) {
+      final storageRef = FirebaseStorage.instance.ref().child('profile_images/$uid.jpg');
+      await storageRef.putFile(File(imagePath));
+      imageUrl = await storageRef.getDownloadURL();
+    }
+    return imageUrl;
   }
 
   @override
@@ -236,12 +278,40 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text("Personal Information", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                 
                   IconButton(
                     onPressed: () => setState(() => isEditingPersonal = !isEditingPersonal),
                     icon: Icon(isEditingPersonal ? Icons.check : Icons.edit, color: AppColors.primaryColor),
                   ),
                 ],
               ),
+              Center(
+                child: GestureDetector(
+                  onTap: _pickImage,
+                  child: CircleAvatar(
+                    radius: 75,
+                    backgroundColor: Colors.grey.shade100,
+                    backgroundImage:
+                        _imageFile != null
+                            ? FileImage(_imageFile!) as ImageProvider
+                            : (_currenUserImage.isNotEmpty ? NetworkImage(_currenUserImage) : null),
+                    child:
+                        (_imageFile == null && _currenUserImage.isEmpty)
+                            ? ClipRRect(
+                              borderRadius: BorderRadius.circular(75),
+                              child: Image.asset(
+                                'assets/icons/default_user.png',
+                                fit: BoxFit.cover,
+                                width: 150,
+                                height: 150,
+                              ),
+                            )
+                            : null,
+                  ),
+                ),
+              ),
+
+            
               BuildTextField(label: "Name", controller: nameController, readOnly: !isEditingPersonal),
               // The "Bio" field now correctly uses bioController, which is mapped to IndividualProfile.bio
               BuildTextField(label: "Bio", controller: bioController, readOnly: !isEditingPersonal),
@@ -256,7 +326,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
               ),
               BuildGenderDropdown(
                 isEditingPersonal: isEditingPersonal,
-                selectedGender: _selectedGender!,
+                selectedGender: _selectedGender,
                 onGenderChanged: (value) {
                   if (isEditingPersonal && value != null) {
                     setState(() => _selectedGender = value);

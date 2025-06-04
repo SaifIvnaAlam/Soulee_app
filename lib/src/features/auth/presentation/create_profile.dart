@@ -3,11 +3,8 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:soulee/src/core/utility/app_text_style.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
@@ -138,20 +135,15 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 CircleAvatar(
                   radius: 150 / 2,
                   backgroundColor: Colors.grey.shade100,
-                  backgroundImage:
-                      _imageFile != null ? FileImage(_imageFile!) : null,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(99.0),
-                    child: Image.asset('assets/icons/default_user.png'),
-                  ),
-                  // child:
-                  //     _imageFile == null
-                  //         ? Icon(
-                  //           Icons.person,
-                  //           size: 150 * 0.5,
-                  //           color: Colors.grey.shade400,
-                  //         )
-                  //         : null,
+                  backgroundImage: _imageFile != null ? FileImage(_imageFile!) : null,
+
+                  child:
+                      _imageFile == null
+                          ? ClipRRect(
+                            borderRadius: BorderRadius.circular(75), // same as radius
+                            child: Image.asset('assets/icons/default_user.png'),
+                          )
+                          : null,
                 ),
                 Positioned(
                   bottom: 4,
