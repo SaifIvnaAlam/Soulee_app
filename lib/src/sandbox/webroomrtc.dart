@@ -65,8 +65,12 @@ class WebRTCRoomService {
       callerName: '${user?.name}',
       callerImage: '${user?.imageUrl}',
       isVideoCall: isVideo,
-      receiverFcmToken: deviceTOKEN!,
+      // receiverFcmToken: deviceTOKEN!,
+      token: deviceTOKEN!,
+      type: 'call',
     );
+
+    print('================ callID: $callId, callerId: ${user?.uuid}, name: ${user?.name}, image: ${user?.imageUrl}');
     return callId;
   }
 
@@ -217,35 +221,91 @@ class WebRTCRoomService {
     _remoteRenderers.remove(callId);
   }
 
+  // Future<void> sendFCMToCall({
+  //   required String callId,
+  //   required String callerId,
+  //   required String callerName,
+  //   required String callerImage,
+  //   required String receiverFcmToken,
+  //   required bool isVideoCall,
+  // }) async {
+  //   final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
+
+  //   final response = await http.post(
+  //     uri,
+  //     headers: {'Content-Type': 'application/json'},
+  //     body: jsonEncode({
+  //       'token': receiverFcmToken,
+  //       'type': 'call',
+  //       'callId': callId,
+  //       'callerId': callerId,
+  //       'callerName': callerName,
+  //       'callerImage': callerImage,
+  //       'isVideoCall': isVideoCall.toString(),
+  //       'isCaller': false,
+  //     }),
+  //   );
+
+  //   if (response.statusCode != 200) {
+  //     print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+  //   } else {
+  //     print('✅ FCM sent to $receiverFcmToken');
+  //   }
+  // }
+
   Future<void> sendFCMToCall({
-    required String callId,
-    required String callerId,
-    required String callerName,
-    required String callerImage,
-    required String receiverFcmToken,
-    required bool isVideoCall,
+    required String token, // receiver's FCM token
+    required String type, // "chat" or "call"
+    // chat fields
+    String? chatId,
+    String? senderId,
+    String? message,
+    // call fields
+    String? callId,
+    String? callerId,
+    String? callerName,
+    String? callerImage,
+    bool? isVideoCall,
+    bool? isCaller,
   }) async {
     final uri = Uri.parse('https://us-central1-soulee-d16d5.cloudfunctions.net/sendNotification');
 
-    final response = await http.post(
-      uri,
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'token': receiverFcmToken,
-        'type': 'call',
+    // Prepare base request
+    final Map<String, dynamic> body = {'token': token, 'type': type};
+
+    // Append additional fields based on type
+    if (type == 'chat') {
+      if (chatId == null || senderId == null || message == null) {
+        throw ArgumentError('Missing chat fields');
+      }
+      body.addAll({'chatId': chatId, 'senderId': senderId, 'message': message});
+    } else if (type == 'call') {
+      // if (callId == null ||
+      //     callerId == null ||
+      //     callerName == null ||
+      //     callerImage == null ||
+      //     isVideoCall == null ||
+      //     isCaller == null) {
+      //   throw ArgumentError('Missing call fields');
+      // }
+      body.addAll({
         'callId': callId,
         'callerId': callerId,
         'callerName': callerName,
         'callerImage': callerImage,
         'isVideoCall': isVideoCall.toString(),
-        'isCaller': false,
-      }),
-    );
+        'isCaller': isCaller.toString(),
+      });
+    } else {
+      throw ArgumentError("Invalid type: must be 'chat' or 'call'");
+    }
+
+    final response = await http.post(uri, headers: {'Content-Type': 'application/json'}, body: jsonEncode(body));
 
     if (response.statusCode != 200) {
-      print('❌ FCM send failed: ${response.statusCode} ${response.body}');
+      log('❌ Failed to send $type notification: ${response.statusCode} ${response.body}');
     } else {
-      print('✅ FCM sent to $receiverFcmToken');
+      log('✅ $type notification sent to $token');
     }
   }
 }

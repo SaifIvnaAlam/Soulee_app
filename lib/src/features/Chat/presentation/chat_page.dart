@@ -236,19 +236,19 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 GestureDetector(
                   onTap: () {
                     //TODO video call
-                    final callId = const Uuid().v4();
-                    context.pushNamed(
-                      CallScreen.route,
-                      extra: (
-                        name: userName,
-                        imageUrl: profileImageUrl,
-                        callId: callId,
-                        isCaller: true,
-                        isVideoCall: true,
-                        localId: currentUserId,
-                        remoteId: userid,
-                      ),
-                    );
+                    // final callId = const Uuid().v4();
+                    // context.pushNamed(
+                    //   CallScreen.route,
+                    //   extra: (
+                    //     name: userName,
+                    //     imageUrl: profileImageUrl,
+                    //     callId: callId,
+                    //     isCaller: true,
+                    //     isVideoCall: true,
+                    //     localId: currentUserId,
+                    //     remoteId: userid,
+                    //   ),
+                    // );
                   },
                   child: _roundIcon(Icons.videocam),
                 ),
