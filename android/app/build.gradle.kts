@@ -11,6 +11,7 @@ plugins {
 android {
     namespace = "com.soulee.app.soulee"
     compileSdk = flutter.compileSdkVersion
+
     // ndkVersion = flutter.ndkVersion
     // buildToolsVersion = "29.0.0"
 
@@ -34,11 +35,15 @@ android {
         versionName = flutter.versionName
     }
 
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+ buildTypes {
+        getByName("release") {
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 

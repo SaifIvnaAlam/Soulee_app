@@ -2,7 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
@@ -12,6 +14,9 @@ import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 import 'package:uuid/uuid.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:video_compress/video_compress.dart';
+import 'package:path/path.dart' as path;
+
 
 class FeedRepository implements IFeedRepository {
   final firestore = FirebaseFirestore.instance;
@@ -81,32 +86,26 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  @override
+@override
   Future<bool> createPost({
     required PostedBy postedBy,
     String? caption,
     List<File>? attachments,
     List<String>? tags,
+    bool? isVideo,
   }) async {
     try {
       final postId = const Uuid().v4();
-      final List<String> attachmentUrls = [];
+
+      List<String> attachmentUrls = [];
       if (attachments != null && attachments.isNotEmpty) {
-        for (File file in attachments) {
-          final String extension = file.path.split('.').last;
-          final String fileType = extension.toLowerCase();
 
-          final fileRef = _storage.ref().child(
-            'posts/$postId/${DateTime.now().millisecondsSinceEpoch}.$fileType',
-          );
-
-          final uploadTask = await fileRef.putFile(file);
-          final url = await uploadTask.ref.getDownloadURL();
-          attachmentUrls.add(url);
-        }
+        attachmentUrls = await uploadPostAttachments(attachments: attachments, postId: postId);
       }
-
+String refId = await Uuid().v4();
       final post = Post(
+        refId: refId,
+        isVideo: isVideo,
         id: postId,
         postedBy: postedBy,
         postedAt: DateTime.now().toIso8601String(),
@@ -118,13 +117,56 @@ class FeedRepository implements IFeedRepository {
       );
 
       await firestore.collection('posts').doc(postId).set(post.toJson());
-
+      await firestore.collection('videos').doc(refId).set({'title': 'Sample Video'});
       return true;
     } catch (e) {
       print('Error creating post: $e');
       return false;
     }
   }
+
+  Future<List<String>> uploadPostAttachments({required List<File> attachments, required String postId}) async {
+    final List<String> attachmentUrls = [];
+    final FirebaseStorage _storage = FirebaseStorage.instance;
+
+    for (File file in attachments) {
+      final String extension = file.path.split('.').last.toLowerCase();
+      final bool isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(extension);
+
+      late File compressedFile;
+
+      if (isVideo) {
+        final info = await VideoCompress.compressVideo(
+          file.path,
+          quality: VideoQuality.MediumQuality,
+          deleteOrigin: false,
+        );
+        if (info == null || info.file == null) continue;
+        compressedFile = info.file!;
+      } else {
+        final dir = await getTemporaryDirectory();
+        final targetPath = path.join(dir.path, "${DateTime.now().millisecondsSinceEpoch}.$extension");
+
+        final result = await FlutterImageCompress.compressAndGetFile(file.absolute.path, targetPath, quality: 80);
+        if (result == null) continue;
+        compressedFile = File(result.path);
+      }
+
+      final String folderPath = isVideo ? 'posts/videos' : 'posts';
+      final String fileName = '${DateTime.now().millisecondsSinceEpoch}.$extension';
+
+      final Reference fileRef = _storage.ref().child('$folderPath/$postId/$fileName');
+
+      final UploadTask uploadTask = fileRef.putFile(compressedFile);
+      final TaskSnapshot snapshot = await uploadTask.whenComplete(() => {});
+      final String downloadUrl = await snapshot.ref.getDownloadURL();
+
+      attachmentUrls.add(downloadUrl);
+    }
+
+    return attachmentUrls;
+  }
+
 
   Future<bool> addCommentToPost({
     required String postId,

@@ -1,7 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/presentation/app.dart';
