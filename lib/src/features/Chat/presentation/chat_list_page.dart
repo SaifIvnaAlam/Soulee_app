@@ -115,8 +115,8 @@ class ChatListPage extends StatelessWidget {
                                 ),
                                 Text(
                                   textAlign: TextAlign.right,
-                                  Helpers.getTimeAgo(value.chats[index].createdAt.toString()),
-                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w300, color: Colors.white),
+                                  Helpers.getTimeAgo(value.chats[index].createdAt!.toDate().toString()),
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w300, color: Colors.white),
                                 ),
                               ],
                             ),
