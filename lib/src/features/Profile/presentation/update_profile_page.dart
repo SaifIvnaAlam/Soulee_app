@@ -168,7 +168,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
             _selectedDOB != null
                 ? DateFormat('yyyy-MM-dd').format(_selectedDOB!)
                 : "", // Use "" for non-nullable String
-        gender: _selectedGender,
+        gender: _selectedGender!,
         currentAddress: locationController.text.trim(),
         collegeName: collegeController.text.trim(),
       );
