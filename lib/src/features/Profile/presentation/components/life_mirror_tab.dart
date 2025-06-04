@@ -19,7 +19,7 @@ class LifeMirrorTab extends StatelessWidget {
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => SongMovieSearch(searchType: 'song')));
+                      // Navigator.push(context, MaterialPageRoute(builder: (_) => SongMovieSearch(searchType: 'song')));
                     },
                     child: const Text("Songs"),
                   ),
@@ -32,7 +32,7 @@ class LifeMirrorTab extends StatelessWidget {
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (_) => SongMovieSearch(searchType: 'movie')));
+                      // Navigator.push(context, MaterialPageRoute(builder: (_) => SongMovieSearch(searchType: 'movie')));
                     },
                     child: const Text("Movies"),
                   ),

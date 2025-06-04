@@ -2,12 +2,15 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
+import 'package:soulee/src/features/feed/presentation/components/options_button.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatePostPage extends StatefulWidget {
@@ -30,22 +33,22 @@ class _CreatePostPageState extends State<CreatePostPage> {
     super.dispose();
   }
 
-  void _submitPost() {
-    final content = _textController.text.trim();
-    if (content.isNotEmpty || _mediaFile != null) {
-      final newPost = {
-        'text': content,
-        'mediaFile': _mediaFile,
-        'mediaType': _mediaType,
-      };
+  // void _submitPost() {
+  //   final content = _textController.text.trim();
+  //   if (content.isNotEmpty || _mediaFile != null) {
+  //     final newPost = {
+  //       'text': content,
+  //       'mediaFile': _mediaFile,
+  //       'mediaType': _mediaType,
+  //     };
 
-      Navigator.pop(context, newPost); // Pass the post data back to HomePage
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter text or attach media.')),
-      );
-    }
-  }
+  //     Navigator.pop(context, newPost); // Pass the post data back to HomePage
+  //   } else {
+  //     ScaffoldMessenger.of(context).showSnackBar(
+  //       const SnackBar(content: Text('Please enter text or attach media.')),
+  //     );
+  //   }
+  // }
 
   Widget _buildMediaPreview() {
     // Return nothing if _mediaFile is null or has an empty path
@@ -71,15 +74,60 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
     // Render video preview
     if (_mediaType == 'video' && _videoController != null && _videoController!.value.isInitialized) {
-      return AspectRatio(aspectRatio: _videoController!.value.aspectRatio, child: VideoPlayer(_videoController!));
+      return SizedBox(
+        width: double.infinity,
+        height: 250,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              FittedBox(
+                fit: BoxFit.fitHeight,
+                clipBehavior: Clip.hardEdge,
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _videoController!.value.isPlaying ? _videoController!.pause() : _videoController!.play();
+                    });
+                  },
+                  child: SizedBox(
+                    width: _videoController!.value.size.width,
+                    height: _videoController!.value.size.height,
+                    child: VideoPlayer(_videoController!),
+                  ),
+                ),
+              ),
+
+              // Progress Bar
+              VideoProgressIndicator(
+                _videoController!,
+                allowScrubbing: true,
+                padding: const EdgeInsets.all(8),
+                colors: VideoProgressColors(
+                  playedColor: Colors.white,
+                  bufferedColor: Colors.grey.withOpacity(0.5),
+                  backgroundColor: Colors.black26,
+                ),
+              ),
+
+              // Optional: Play/Pause Icon
+              if (!_videoController!.value.isPlaying)
+                Center(child: Icon(Icons.play_circle_fill, size: 64, color: Colors.white70)),
+            ],
+          ),
+        ),
+      );
     }
+
 
     // Fallback widget
     return const SizedBox.shrink();
   }
 
-
+  String uploadAttachmentType = '';
   TextEditingController captionController = TextEditingController();
+  double _rotationTurns = 0.0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -103,10 +151,21 @@ class _CreatePostPageState extends State<CreatePostPage> {
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
               onTap: () {
+
                 context.read<CreatePostCubit>().createPost(
                   caption: captionController.text,
                   attachments: _mediaFile != null ? [_mediaFile!] : [],
                   tags: [''],
+                  isVideo:
+                      _mediaFile != null
+                          ? [
+                            'mp4',
+                            'mov',
+                            'avi',
+                            'mkv',
+                            'webm',
+                          ].contains(_mediaFile!.path.split('.').last.toLowerCase())
+                          : false,
                 );
               },
               child: Container(
@@ -153,6 +212,96 @@ class _CreatePostPageState extends State<CreatePostPage> {
           child: Stack(
             alignment: Alignment.topRight,
             children: [
+              //Optional Button
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 100),
+                  child: SpeedDial(
+                    direction: SpeedDialDirection.down,
+                    backgroundColor: AppColors.primaryColor,
+                    spacing: 8,
+                    spaceBetweenChildren: 8,
+                    buttonSize: const Size(44, 44),
+                    childrenButtonSize: Size(40, 40),
+                    children: [
+                      SpeedDialChild(
+                        onTap: () {
+                          _pickMedia();
+                        },
+                        shape: CircleBorder(),
+                        child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
+                      ),
+                      SpeedDialChild(
+                        onTap: () async {
+                          final picker = ImagePicker();
+                          final XFile? pickedFile = await picker.pickVideo(source: ImageSource.gallery);
+
+                          if (pickedFile != null) {
+                            final path = pickedFile.path.toLowerCase();
+                            const videoExtensions = {'.mp4', '.mov', '.avi', '.mkv', '.webm'};
+
+                            final isVideo =
+                                pickedFile.mimeType?.startsWith('video') == true ||
+                                videoExtensions.any((ext) => path.endsWith(ext));
+
+                            setState(() {
+                              _mediaFile = File(pickedFile.path);
+                              _mediaType = isVideo ? 'video' : 'image';
+
+                              if (_mediaType == 'video') {
+                                _videoController?.dispose();
+                                _videoController = VideoPlayerController.file(_mediaFile!)
+                                  ..initialize().then((_) {
+                                    setState(() {});
+                                    _videoController!.setLooping(true);
+                                    _videoController!.play();
+                                  });
+                              }
+                            });
+                          } else {
+                            debugPrint("⚠️ No video selected.");
+                          }
+                        },
+
+                        shape: CircleBorder(),
+                        child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
+                      ),
+                      SpeedDialChild(
+                        onTap: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text('Voice feature is coming soon!'),
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: Colors.black87,
+                              duration: const Duration(seconds: 2),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          );
+                        },
+                        shape: CircleBorder(),
+                        child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
+                      ),
+                    ],
+
+                    onOpen: () {
+                      setState(() {
+                        _rotationTurns = 0.125;
+                      });
+                    },
+                    onClose: () {
+                      setState(() {
+                        _rotationTurns = 0.0;
+                      });
+                    },
+                    child: AnimatedRotation(
+                      duration: Duration(seconds: 1),
+                      turns: _rotationTurns,
+                      child: Icon(Icons.add, color: Colors.white, size: 28),
+                    ),
+                  ),
+                ),
+              ),
               // Icon(Icons.add),
               Column(
                 children: [
@@ -170,11 +319,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
                   const SizedBox(height: 12),
                   _buildMediaPreview(),
                   const SizedBox(height: 12),
-                  ElevatedButton.icon(
-                    onPressed: _pickMedia,
-                    icon: const Icon(Icons.attach_file),
-                    label: const Text('Attach Image or Video'),
-                  ),
+                  // ElevatedButton.icon(
+                  //   onPressed: _pickMedia,
+                  //   icon: const Icon(Icons.attach_file),
+                  //   label: const Text('Attach Image or Video'),
+                  // ),
                 ],
               ),
             ],
