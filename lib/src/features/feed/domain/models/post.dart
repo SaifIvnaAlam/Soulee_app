@@ -1,6 +1,12 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class Post {
+  final bool? isVideo;
   final String? privacy;
   final String id;
   final PostedBy postedBy;
@@ -11,8 +17,11 @@ class Post {
   final int? commentCount;
   final List<String> tags;
   Reaction? currentUserReaction;
+  final String? refId;
 
   Post({
+    this.isVideo,
+    this.refId,
     this.privacy,
     required this.id,
     required this.postedBy,
@@ -27,6 +36,8 @@ class Post {
 
   factory Post.fromJson(Map<String, dynamic> json) {
     return Post(
+      isVideo: json['isVideo'],
+      refId: json['refId'],
       privacy: json['privacy'],
       id: json['id'],
       postedBy: PostedBy.fromMap(json['postedBy']),
@@ -42,6 +53,8 @@ class Post {
 
   Map<String, dynamic> toJson() {
     return {
+      'isVideo': isVideo,
+      'refId': refId,
       'privacy': privacy,
       'id': id,
       'postedBy': postedBy.toMap(),
@@ -98,4 +111,42 @@ class PostedBy {
   int get hashCode => id.hashCode ^ name.hashCode ^ imageUrl.hashCode;
 }
 
-class Flowers {}
+
+
+// class Attachment {
+//   String attachmentPath;
+//   String attachmentType;
+//   Attachment({required this.attachmentPath, required this.attachmentType});
+
+//   Attachment copyWith({String? attachmentPath, String? attachmentType}) {
+//     return Attachment(
+//       attachmentPath: attachmentPath ?? this.attachmentPath,
+//       attachmentType: attachmentType ?? this.attachmentType,
+//     );
+//   }
+
+//   Map<String, dynamic> toMap() {
+//     return <String, dynamic>{'attachmentPath': attachmentPath, 'attachmentType': attachmentType};
+//   }
+
+//   factory Attachment.fromMap(Map<String, dynamic> map) {
+//     return Attachment(attachmentPath: map['attachmentPath'] as String, attachmentType: map['attachmentType'] as String);
+//   }
+
+//   String toJson() => json.encode(toMap());
+
+//   factory Attachment.fromJson(String source) => Attachment.fromMap(json.decode(source) as Map<String, dynamic>);
+
+//   @override
+//   String toString() => 'Attachment(attachmentPath: $attachmentPath, attachmentType: $attachmentType)';
+
+//   @override
+//   bool operator ==(covariant Attachment other) {
+//     if (identical(this, other)) return true;
+
+//     return other.attachmentPath == attachmentPath && other.attachmentType == attachmentType;
+//   }
+
+//   @override
+//   int get hashCode => attachmentPath.hashCode ^ attachmentType.hashCode;
+// }

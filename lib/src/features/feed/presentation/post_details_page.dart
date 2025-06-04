@@ -9,11 +9,13 @@ import 'package:soulee/src/features/feed/presentation/components/app_carousel_sl
 import 'package:soulee/src/features/feed/presentation/components/comment_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
+import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 
 class PostDetailsPage extends StatefulWidget {
-  const PostDetailsPage({super.key, required this.post});
+  const PostDetailsPage({super.key, required this.post, this.isVideo = false});
   static const String route = 'post_details_page';
   final Post post;
+  final bool isVideo;
 
   @override
   State<PostDetailsPage> createState() => _PostDetailsPageState();
@@ -49,10 +51,11 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
 
                 /// Post Media
                 if (widget.post.attachment?.isNotEmpty == true)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: AppCarouselSlider(items: widget.post.attachment ?? [], imageHeight: 225),
-                  ),
+                (widget.post.attachment != null && widget.post.attachment!.isNotEmpty)
+              ? (widget.post.isVideo == true)
+                  ? VideoPlayerWidget(videoUrl: widget.post.attachment!.first)
+                  : AppCarouselSlider(items: widget.post.attachment!)
+              : const SizedBox.shrink(),
                 const SizedBox(height: 8),
 
                 /// Reactions Row

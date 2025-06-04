@@ -10,5 +10,6 @@ abstract class IFeedRepository {
     String? caption,
     List<File>? attachments,
     List<String>? tags,
+    bool? isVideo,
   });
 }

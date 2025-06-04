@@ -65,9 +65,9 @@ class HiveHelper {
     //     await box.delete(_spotifyTokenExpiryKey);
   }
 
-  static getSpotifyToken() {}
+  static getSpotifyTokenEpiry() {}
 
-  static getSpotifyTokenExpiry() {}
+  static getSpotifyToken() {}
 
   static saveSpotifyToken(accessToken, DateTime expiry) {}
 }
