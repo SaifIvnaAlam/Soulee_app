@@ -8,6 +8,8 @@ class PostsCubit extends Cubit<Map<String, Post>> {
     emit({for (final post in posts) post.id: post});
   }
 
+  List<Post> get allPosts => state.values.toList();
+
   Post? getPost(String id) => state[id];
   void updatePost(Post post) {
     final updatedPosts = Map<String, Post>.from(state);

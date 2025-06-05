@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
@@ -65,56 +66,31 @@ class _FeedPageState extends State<FeedPage> {
             return state.map(
               loading: (_) => const Center(child: CircularProgressIndicator()),
               error: (_) => const Center(child: Text("Something went wrong")),
-              loaded: (data) {
-                return ListView(
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //   children: const [
-                    //     Text("Picture", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20)),
-                    //     Text("See More"),
-                    //   ],
-                    // ),
-                    // const SizedBox(height: 14),
-                    // SizedBox(
-                    //   height: 200,
-                    //   child: ListView.separated(
-                    //     scrollDirection: Axis.horizontal,
-                    //     separatorBuilder: (_, __) => const SizedBox(width: 12),
-                    //     itemCount: singleImages.length,
-                    //     itemBuilder:
-                    //         (context, index) => ClipRRect(
-                    //           borderRadius: BorderRadius.circular(20),
-                    //           child: Container(
-                    //             decoration: BoxDecoration(color: Colors.black),
-                    //             width: 200,
-                    //             child: Image.network(singleImages[index], fit: BoxFit.cover),
-                    //           ),
-                    //         ),
-                    //   ),
-                    // ),
-                    // const SizedBox(height: 40),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: data.posts.length,
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(PostDetailsPage.route, extra: data.posts[index]);
-                              },
-                              child: PostCard(post: data.posts[index], mediaItems: []),
-                            ),
-                            PostActions(postId: data.posts[index].id),
-                          ],
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+              loaded: (_) {
+                return BlocBuilder<PostsCubit, Map<String, Post>>(
+                  builder: (context, state) {
+                    var data = state.values.toList();
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: data.length,
+                        itemBuilder: (context, index) {
+                          return Column(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                },
+                                child: PostCard(post: data[index], mediaItems: []),
+                              ),
+                              PostActions(postId: data[index].id),
+                            ],
+                          );
+                        },
+                      ),
+                    );
+                  },
                 );
               },
             );
