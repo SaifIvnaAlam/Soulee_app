@@ -1,11 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
-
-import 'package:flutter/foundation.dart';
-
+import 'package:equatable/equatable.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
-class Post {
+class Post extends Equatable {
   final bool? isVideo;
   final String? privacy;
   final String id;
@@ -92,9 +89,25 @@ class Post {
       commentCount: commentCount ?? this.commentCount,
       tags: tags ?? this.tags,
       refId: refId ?? this.refId,
-      currentUserReaction: currentUserReaction ?? this.currentUserReaction,
+      currentUserReaction: currentUserReaction,
     );
   }
+
+  @override
+  List<Object?> get props => [
+    isVideo,
+    privacy,
+    id,
+    postedBy,
+    postedAt,
+    caption,
+    attachment,
+    reactionCount,
+    commentCount,
+    tags,
+    refId,
+    currentUserReaction,
+  ];
 }
 
 class PostedBy {

@@ -11,6 +11,12 @@ class LikeCubit extends Cubit<LikeState> {
   LikeCubit({int initialCount = 0, String? initialReaction})
     : super(LikeState.initial(count: initialCount, reaction: initialReaction));
 
+  void updateFromExternal(int newCount, String? newReactionId) {
+    if (state.count != newCount || state.reaction != newReactionId) {
+      emit(LikeState.updated(count: newCount, reaction: newReactionId));
+    }
+  }
+
   Future<int> reactPost(String postId, String? reactId) async {
     final prevState = state;
 

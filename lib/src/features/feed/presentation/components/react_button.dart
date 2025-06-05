@@ -57,7 +57,6 @@ class _ReactButtonState extends State<ReactButton> {
                         _reactions.map((reaction) {
                           return GestureDetector(
                             onTap: () {
-                              // blocContext.read<LikeCubit>().reactPost(widget.post.id, reaction.id);
                               _handleReaction(blocContext, reaction.id);
                               _removeOverlay();
                             },
@@ -94,30 +93,51 @@ class _ReactButtonState extends State<ReactButton> {
           final count = state.count;
           final reaction = state.reaction;
 
-          return GestureDetector(
-            onTap: () {
-              if (widget.post.currentUserReaction == null) {
-                _handleReaction(context, reactions[0].id);
-              } else {
-                _handleReaction(context, null);
+          //listen to postsCubit update
+          return BlocListener<PostsCubit, Map<String, Post>>(
+            listenWhen: (previous, current) {
+              final prevPost = previous[widget.post.id];
+              final currentPost = current[widget.post.id];
+
+              if (prevPost == null || currentPost == null) return false;
+
+              return prevPost.reactionCount != currentPost.reactionCount ||
+                  prevPost.currentUserReaction != currentPost.currentUserReaction;
+            },
+            listener: (context, postsState) {
+              final updatedPost = postsState[widget.post.id];
+              if (updatedPost != null) {
+                context.read<LikeCubit>().updateFromExternal(
+                  updatedPost.reactionCount ?? 0,
+                  updatedPost.currentUserReaction?.id ?? null,
+                );
               }
             },
-            onLongPress: () => _showReactions(context),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.grey, width: 2),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                child: Row(
-                  spacing: 4,
-                  children: [
-                    reaction == null
-                        ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700])
-                        : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
-                    Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
-                  ],
+            child: GestureDetector(
+              onTap: () {
+                if (widget.post.currentUserReaction == null) {
+                  _handleReaction(context, reactions[0].id);
+                } else {
+                  _handleReaction(context, null);
+                }
+              },
+              onLongPress: () => _showReactions(context),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.grey, width: 2),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  child: Row(
+                    spacing: 4,
+                    children: [
+                      reaction == null
+                          ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700])
+                          : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
+                      Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
+                    ],
+                  ),
                 ),
               ),
             ),
