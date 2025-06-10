@@ -10,6 +10,8 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
+import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
+import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
@@ -120,6 +122,26 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
     final List<String> images = categoryImages[selectedCategoryName]!;
+
+    List<EditableField> fields = [
+      EditableField(iconPath: Assets.nicknameSvg, label: 'Nickname', type: FieldType.text),
+      EditableField(
+        iconPath: Assets.qualitySvg,
+        label: 'Quality',
+        type: FieldType.dropdownQuality,
+        quality: Quality.good,
+      ),
+      EditableField(iconPath: Assets.educationSvg, label: 'Education', type: FieldType.text),
+      EditableField(iconPath: Assets.subjectSvg, label: 'Subject', type: FieldType.text),
+      EditableField(iconPath: Assets.locationSvg, label: 'Hometown', type: FieldType.place),
+      EditableField(iconPath: Assets.locationSvg, label: 'Current Location', type: FieldType.place),
+      EditableField(
+        iconPath: Assets.subjectSvg,
+        label: 'Current Status',
+        type: FieldType.dropdownStatus,
+        status: CurrentStatus.studying,
+      ),
+    ];
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
@@ -452,34 +474,15 @@ class _ProfilePageState extends State<ProfilePage> {
                 padding: const EdgeInsets.all(16.0),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    // Calculate width for each item: 3 items per row, 2 gaps of 16 between them
                     double itemWidth = (constraints.maxWidth - 32) / 2;
 
                     return Wrap(
                       spacing: 16,
                       runSpacing: 16,
-                      children: [
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.nicknameSvg, label: ProfilePage.nicknameLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.qualitySvg, label: ProfilePage.qualityLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.educationSvg, label: ProfilePage.educationLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.locationSvg, label: ProfilePage.locationLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel),
-                        ),
-                      ],
+                      children:
+                          fields.map((field) {
+                            return SizedBox(width: itemWidth, child: EditableInfoItem(field: field));
+                          }).toList(),
                     );
                   },
                 ),
