@@ -89,7 +89,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   bool togglePublicProfile = true;
-  
+
   File? _imageFile;
 
   File? _selectedProfilePicture;
@@ -115,6 +115,7 @@ class _ProfilePageState extends State<ProfilePage> {
       });
     }
   }
+
   @override
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
@@ -239,7 +240,12 @@ class _ProfilePageState extends State<ProfilePage> {
                                     error: (_) => const CircleAvatar(),
                                   );
 
-                                  return content;
+                                  return GestureDetector(
+                                    onTap: () {
+                                      log("test");
+                                    },
+                                    child: content,
+                                  );
                                 },
                               ),
                               Positioned(
@@ -332,7 +338,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           context.pushNamed(UpdateProfilePage.route);
                                         },
                                         child: Text("Edit Profile"),
-                                      ) 
+                                      ),
                                     ],
                                   ),
                                   SizedBox(height: 10),
@@ -444,30 +450,38 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Calculate width for each item: 3 items per row, 2 gaps of 16 between them
+                    double itemWidth = (constraints.maxWidth - 32) / 2;
+
+                    return Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
                       children: [
-                        Expanded(child: InfoIconText(iconPath: Assets.nicknameSvg, label: ProfilePage.nicknameLabel)),
-                        SizedBox(width: 16),
-                        Expanded(child: InfoIconText(iconPath: Assets.qualitySvg, label: ProfilePage.qualityLabel)),
-                        SizedBox(width: 16),
-                        Expanded(child: InfoIconText(iconPath: Assets.educationSvg, label: ProfilePage.educationLabel)),
+                        SizedBox(
+                          width: itemWidth,
+                          child: InfoIconText(iconPath: Assets.nicknameSvg, label: ProfilePage.nicknameLabel),
+                        ),
+                        SizedBox(
+                          width: itemWidth,
+                          child: InfoIconText(iconPath: Assets.qualitySvg, label: ProfilePage.qualityLabel),
+                        ),
+                        SizedBox(
+                          width: itemWidth,
+                          child: InfoIconText(iconPath: Assets.educationSvg, label: ProfilePage.educationLabel),
+                        ),
+                        SizedBox(
+                          width: itemWidth,
+                          child: InfoIconText(iconPath: Assets.locationSvg, label: ProfilePage.locationLabel),
+                        ),
+                        SizedBox(
+                          width: itemWidth,
+                          child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel),
+                        ),
                       ],
-                    ),
-                    SizedBox(height: 16),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: InfoIconText(iconPath: Assets.locationSvg, label: ProfilePage.locationLabel)),
-                        SizedBox(width: 16),
-                        Expanded(child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel)),
-                        SizedBox(width: 16),
-                      ],
-                    ),
-                  ],
+                    );
+                  },
                 ),
               ),
 

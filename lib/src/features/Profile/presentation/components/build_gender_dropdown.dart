@@ -1,64 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
-class BuildGenderDropdown extends StatefulWidget {
-  const BuildGenderDropdown({super.key, required this.isEditingPersonal, required this.selectedGender});
-
+class BuildGenderDropdown extends StatelessWidget {
   final bool isEditingPersonal;
   final String selectedGender;
+  final ValueChanged<String?> onGenderChanged;
+  final List<String> genderOptions = ['Male', 'Female', 'Other', 'Prefer not to say'];
 
-  @override
-  State<BuildGenderDropdown> createState() => _BuildGenderDropdownState();
-}
-
-class _BuildGenderDropdownState extends State<BuildGenderDropdown> {
-  late String selectedGender;
-
-  @override
-  void initState() {
-    super.initState();
-    selectedGender = widget.selectedGender;
-  }
+  BuildGenderDropdown({
+    super.key,
+    required this.isEditingPersonal,
+    required this.selectedGender,
+    required this.onGenderChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text("Gender", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: AppColors.gray200,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppColors.black),
+    return InputDecorator(
+      decoration: InputDecoration(
+        labelText: "Gender",
+        prefixIcon: Icon(Icons.person_outline, color: AppColors.primaryColor),
+        border: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
+        enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
+        focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primaryColor)),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          isExpanded: true,
+          value: selectedGender,
+          // icon: isEditingPersonal ? Icon(Icons.arrow_drop_down, color: AppColors.primaryColor) : SizedBox.shrink(),
+          onChanged: isEditingPersonal ? onGenderChanged : null,
+          items:
+              genderOptions.map<DropdownMenuItem<String>>((String value) {
+                return DropdownMenuItem<String>(value: value, child: Text(value));
+              }).toList(),
+          style: TextStyle(
+            color: isEditingPersonal || genderOptions.contains(selectedGender) ? AppColors.black : AppColors.gray,
+            fontSize: 16,
           ),
-          child: DropdownButton<String>(
-            value: selectedGender,
-            isExpanded: true,
-            icon: const Icon(Icons.arrow_drop_down),
-            underline: const SizedBox(),
-            onChanged:
-                widget.isEditingPersonal
-                    ? (String? newValue) {
-                      if (newValue != null) {
-                        setState(() {
-                          selectedGender = newValue;
-                        });
-                      }
-                    }
-                    : null,
-            items:
-                [
-                  'Male',
-                  'Female',
-                  'Other',
-                ].map((gender) => DropdownMenuItem(value: gender, child: Text(gender))).toList(),
-          ),
+          dropdownColor: AppColors.white,
         ),
-        const SizedBox(height: 20),
-      ],
+      ),
     );
   }
 }

@@ -7,6 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
@@ -267,8 +268,16 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           _pickMedia();
                         },
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
-                      ),
+// <<<<<<< feature/edit-profile
+                        child: SvgPicture.asset(
+                          Assets.speedDialCameraIconSvg,
+                          height: 30,
+                          color: AppColors.primaryColor,
+//                         ),
+// =======
+//                         child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
+// >>>>>>> master
+//                       ),
                       SpeedDialChild(
                         onTap: () async {
                           final picker = ImagePicker();
@@ -302,7 +311,15 @@ class _CreatePostPageState extends State<CreatePostPage> {
                         },
 
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
+// <<<<<<< feature/edit-profile
+                        child: SvgPicture.asset(
+                          Assets.speedDialImageIconSvg,
+                          height: 30,
+                          color: AppColors.primaryColor,
+                        ),
+// =======
+//                         child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
+// >>>>>>> master
                       ),
                       SpeedDialChild(
                         onTap: () {
@@ -317,8 +334,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           );
                         },
                         shape: CircleBorder(),
-                        child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
-                      ),
+// <<<<<<< feature/edit-profile
+                        child: SvgPicture.asset(Assets.speedDialMicIconSvg, height: 30, color: AppColors.primaryColor),
+// =======
+//                         child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
+// >>>>>>> master
+//                       ),
                     ],
 
                     onOpen: () {

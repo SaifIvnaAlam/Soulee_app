@@ -1,73 +1,47 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart'; // For date formatting
 import 'package:soulee/src/core/utility/app_colors.dart';
 
-class BuildDobField extends StatefulWidget {
-  const BuildDobField({super.key, required this.isEditingPersonal, this.selectedDOB});
-
+class BuildDobField extends StatelessWidget {
   final bool isEditingPersonal;
-  final DateTime? selectedDOB;
+  final DateTime? initialDate;
+  final ValueChanged<DateTime?> onDateChanged;
 
-  @override
-  State<BuildDobField> createState() => _BuildDobFieldState();
-}
+  const BuildDobField({super.key, required this.isEditingPersonal, this.initialDate, required this.onDateChanged});
 
-class _BuildDobFieldState extends State<BuildDobField> {
-  DateTime? _selectedDOB;
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedDOB = widget.selectedDOB;
-  }
-
-  Future<void> _pickDate() async {
-    final picked = await showDatePicker(
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: _selectedDOB ?? DateTime(2000),
+      initialDate: initialDate ?? DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
     );
-    if (picked != null) {
-      setState(() {
-        _selectedDOB = picked;
-      });
+    if (picked != null && picked != initialDate) {
+      onDateChanged(picked);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final formattedDate = _selectedDOB != null ? DateFormat('yyyy-MM-dd').format(_selectedDOB!) : 'Select date';
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text("Date of Birth", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
-        const SizedBox(height: 6),
-        TextField(
-          controller: TextEditingController(text: formattedDate),
-          readOnly: true,
-          onTap: widget.isEditingPersonal ? _pickDate : null,
-          decoration: InputDecoration(
-            suffixIcon:
-                widget.isEditingPersonal
-                    ? IconButton(icon: const Icon(Icons.calendar_today), onPressed: _pickDate)
-                    : null,
-            filled: true,
-            fillColor: Colors.grey.shade200,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Colors.black),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: AppColors.primaryColor),
-            ),
+    return InkWell(
+      onTap: isEditingPersonal ? () => _selectDate(context) : null,
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: "Date of Birth",
+          prefixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.primaryColor),
+          border: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
+          enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
+          focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primaryColor)),
+          suffixIcon: isEditingPersonal ? Icon(Icons.arrow_drop_down, color: AppColors.primaryColor) : null,
+        ),
+        child: Text(
+          initialDate != null ? DateFormat('dd MMMM, yyyy').format(initialDate!) : 'Select Date',
+          style: TextStyle(
+            color: isEditingPersonal || initialDate != null ? AppColors.black : AppColors.gray,
+            fontSize: 16,
           ),
         ),
-        const SizedBox(height: 20),
-      ],
+      ),
     );
   }
 }
