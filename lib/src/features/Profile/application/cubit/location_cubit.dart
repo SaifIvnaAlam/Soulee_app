@@ -27,9 +27,9 @@ class LocationCubit extends Cubit<LocationState> {
     emit(state.copyWith(selected: location));
   }
 
-  Future<void> saveLocationToFirebase(Location location) async {
+  Future<void> saveLocationToFirebase(Location location, bool? isHometown) async {
     try {
-      await repository.saveLocation(location);
+      await repository.saveLocation(location, isHometown);
       emit(state.copyWith(selected: location));
     } catch (e) {
       print('Error saving location: $e');

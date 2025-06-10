@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 import '../../../core/helpers/dio_helper.dart';
+import '../../auth/domain/models/user.dart';
 
 class LocationRepository implements ILocationRepository {
   final String _apiKey;
@@ -38,8 +41,18 @@ class LocationRepository implements ILocationRepository {
   }
 
   @override
-  Future<void> saveLocation(Location location) async {
-    print(await AuthRepository().getCurrentUserData());
-    // await _firestore.collection('individuals').doc('').collection('locations').add(location.toJson());
+  Future<void> saveLocation(Location location, bool? isHometown) async {
+    final Userx? user = await AuthRepository().getCurrentUserData();
+    final String? refid = user?.refid;
+
+    if (isHometown == true) {
+      await _firestore.collection('individuals').doc(refid).set({
+        'hometown': location.address,
+      }, SetOptions(merge: true));
+    } else {
+      await _firestore.collection('individuals').doc(refid).set({
+        'currentAddress': location.address,
+      }, SetOptions(merge: true));
+    }
   }
 }

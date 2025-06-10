@@ -64,12 +64,7 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
       builder: (context) {
         return BlocProvider.value(
           value: locationCubit,
-          child: LocationPickerField(
-            label: "Select location",
-            onSelected: (location) {
-              print(location);
-            },
-          ),
+          child: LocationPickerField(label: "Select location", onSelected: (location) {}),
         );
       },
     );
@@ -77,6 +72,8 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
     if (selectedLocation != null) {
       // Update cubit state
       locationCubit.select(selectedLocation);
+      bool isHometown = widget.field.label == "Hometown" ? true : false;
+      locationCubit.saveLocationToFirebase(selectedLocation, isHometown);
 
       // Update field values
       setState(() {
