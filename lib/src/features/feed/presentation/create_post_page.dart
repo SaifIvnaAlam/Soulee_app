@@ -268,16 +268,12 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           _pickMedia();
                         },
                         shape: CircleBorder(),
-// <<<<<<< feature/edit-profile
                         child: SvgPicture.asset(
                           Assets.speedDialCameraIconSvg,
                           height: 30,
                           color: AppColors.primaryColor,
-//                         ),
-// =======
-//                         child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
-// >>>>>>> master
-//                       ),
+                        ),
+                      ),
                       SpeedDialChild(
                         onTap: () async {
                           final picker = ImagePicker();
@@ -311,15 +307,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
                         },
 
                         shape: CircleBorder(),
-// <<<<<<< feature/edit-profile
                         child: SvgPicture.asset(
                           Assets.speedDialImageIconSvg,
                           height: 30,
                           color: AppColors.primaryColor,
                         ),
-// =======
-//                         child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
-// >>>>>>> master
                       ),
                       SpeedDialChild(
                         onTap: () {
@@ -334,12 +326,8 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           );
                         },
                         shape: CircleBorder(),
-// <<<<<<< feature/edit-profile
                         child: SvgPicture.asset(Assets.speedDialMicIconSvg, height: 30, color: AppColors.primaryColor),
-// =======
-//                         child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
-// >>>>>>> master
-//                       ),
+                      ),
                     ],
 
                     onOpen: () {
