@@ -69,13 +69,32 @@ class _CallScreenState extends State<CallScreen> {
     _elapsedSeconds = 0;
   }
 
+  MediaStream? localStream;
+  MediaStreamTrack? userMic;
+  MediaStreamTrack? userVideo;
+
+  Future<void> _initLocalStream() async {
+    localStream = await navigator.mediaDevices.getUserMedia({'audio': true, 'video': true});
+
+    final audioTracks = localStream!.getAudioTracks();
+    if (audioTracks.isNotEmpty) {
+      userMic = audioTracks.first;
+    }
+
+    final videoTracks = localStream!.getAudioTracks();
+    if (videoTracks.isNotEmpty) {
+      userVideo = videoTracks.first;
+    }
+  }
+
   @override
   void initState() {
     print('callId: ${widget.callId}, callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
-    _getCurrentUser();
-    _initializeRenderers();
-    _startOrAnswerCall();
-    _listenToCallStatus();
+    _initLocalStream(); //TODO
+    // _getCurrentUser();
+    // _initializeRenderers();
+    // _startOrAnswerCall();
+    // _listenToCallStatus();
     super.initState();
   }
 
@@ -430,6 +449,9 @@ class _CallScreenState extends State<CallScreen> {
   _callMicToggle() {
     setState(() {
       isMicOn = !isMicOn;
+      if (userMic != null) {
+        userMic!.enabled = isMicOn;
+      }
     });
   }
 
