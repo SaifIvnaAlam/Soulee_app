@@ -51,15 +51,15 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
 
                 /// Post Media
                 if (widget.post.attachment?.isNotEmpty == true)
-                (widget.post.attachment != null && widget.post.attachment!.isNotEmpty)
-              ? (widget.post.isVideo == true)
-                  ? VideoPlayerWidget(videoUrl: widget.post.attachment!.first)
-                  : AppCarouselSlider(items: widget.post.attachment!)
-              : const SizedBox.shrink(),
+                  (widget.post.attachment != null && widget.post.attachment!.isNotEmpty)
+                      ? (widget.post.isVideo == true)
+                          ? VideoPlayerWidget(videoUrl: widget.post.attachment!.first)
+                          : AppCarouselSlider(items: widget.post.attachment!)
+                      : const SizedBox.shrink(),
                 const SizedBox(height: 8),
 
                 /// Reactions Row
-                PostActions(post: widget.post),
+                PostActions(postId: widget.post.id),
                 Divider(height: 20),
 
                 /// Comment Section Header

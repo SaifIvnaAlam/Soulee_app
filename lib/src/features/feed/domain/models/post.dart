@@ -1,11 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
-
-import 'package:flutter/foundation.dart';
-
+import 'package:equatable/equatable.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
-class Post {
+class Post extends Equatable {
   final bool? isVideo;
   final String? privacy;
   final String id;
@@ -16,8 +13,8 @@ class Post {
   final int? reactionCount;
   final int? commentCount;
   final List<String> tags;
-  Reaction? currentUserReaction;
   final String? refId;
+  Reaction? currentUserReaction;
 
   Post({
     this.isVideo,
@@ -43,8 +40,7 @@ class Post {
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
       caption: json['caption'],
-      attachment:
-          (json['attachment'] as List?)?.map((e) => e as String).toList(),
+      attachment: (json['attachment'] as List?)?.map((e) => e as String).toList(),
       reactionCount: json['reactionCount'],
       commentCount: json['commentCount'],
       tags: List<String>.from(json['tags'] ?? []),
@@ -66,6 +62,52 @@ class Post {
       'tags': tags,
     };
   }
+
+  Post copyWith({
+    bool? isVideo,
+    String? privacy,
+    String? id,
+    PostedBy? postedBy,
+    String? postedAt,
+    String? caption,
+    List<String>? attachment,
+    int? reactionCount,
+    int? commentCount,
+    List<String>? tags,
+    String? refId,
+    Reaction? currentUserReaction,
+  }) {
+    return Post(
+      isVideo: isVideo ?? this.isVideo,
+      privacy: privacy ?? this.privacy,
+      id: id ?? this.id,
+      postedBy: postedBy ?? this.postedBy,
+      postedAt: postedAt ?? this.postedAt,
+      caption: caption ?? this.caption,
+      attachment: attachment ?? this.attachment,
+      reactionCount: reactionCount ?? this.reactionCount,
+      commentCount: commentCount ?? this.commentCount,
+      tags: tags ?? this.tags,
+      refId: refId ?? this.refId,
+      currentUserReaction: currentUserReaction,
+    );
+  }
+
+  @override
+  List<Object?> get props => [
+    isVideo,
+    privacy,
+    id,
+    postedBy,
+    postedAt,
+    caption,
+    attachment,
+    reactionCount,
+    commentCount,
+    tags,
+    refId,
+    currentUserReaction,
+  ];
 }
 
 class PostedBy {
@@ -76,11 +118,7 @@ class PostedBy {
   PostedBy({required this.id, required this.name, required this.imageUrl});
 
   PostedBy copyWith({String? id, String? name, String? imageUrl}) {
-    return PostedBy(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      imageUrl: imageUrl ?? this.imageUrl,
-    );
+    return PostedBy(id: id ?? this.id, name: name ?? this.name, imageUrl: imageUrl ?? this.imageUrl);
   }
 
   Map<String, dynamic> toMap() {
@@ -88,11 +126,7 @@ class PostedBy {
   }
 
   factory PostedBy.fromMap(Map<String, dynamic> map) {
-    return PostedBy(
-      id: map['id'],
-      name: map['name'],
-      imageUrl: map['imageUrl'],
-    );
+    return PostedBy(id: map['id'], name: map['name'], imageUrl: map['imageUrl']);
   }
 
   @override
@@ -110,8 +144,6 @@ class PostedBy {
   @override
   int get hashCode => id.hashCode ^ name.hashCode ^ imageUrl.hashCode;
 }
-
-
 
 // class Attachment {
 //   String attachmentPath;
