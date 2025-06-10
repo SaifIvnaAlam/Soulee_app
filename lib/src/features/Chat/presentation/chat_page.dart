@@ -225,7 +225,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                         imageUrl: profileImageUrl,
                         callId: callId,
                         isCaller: true,
-                        isVideoCall: false,
+                        isVideoCall: true,
                         localId: currentUserId,
                         remoteId: userid,
                       ),
