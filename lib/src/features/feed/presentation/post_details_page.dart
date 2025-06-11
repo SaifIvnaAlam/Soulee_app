@@ -6,7 +6,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
-import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_tile.dart';
@@ -113,7 +113,15 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                               child: Text("No comments yet. Be the first to comment!"),
                             );
                           }
-                          var baseComments = data.comments.where((d) => d.parentId == null).toList();
+                          // final allComments = data.comments;
+                          // final baseComments = data.comments.where((d) => d.parentId == null).toList();
+
+                          final commentsByParentId = <String?, List<Comment>>{};
+                          for (final comment in data.comments) {
+                            commentsByParentId.putIfAbsent(comment.parentId, () => []).add(comment);
+                          }
+                          final baseComments = commentsByParentId[null] ?? [];
+
                           return ListView.separated(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
@@ -125,10 +133,11 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                 comment: comment,
                                 postId: widget.post.id,
                                 isReplying: comment.id == replyToCommentId,
-                                onReplyTap: () {
-                                  replyToCommentId = comment.id;
+                                commentsByParentId: commentsByParentId,
+                                onReplyTap: (String commentId) {
+                                  replyToCommentId = commentId;
                                   FocusScope.of(context).requestFocus(commentFocusNode);
-                                  log('Replying to $replyToCommentId');
+                                  log('Replying to ($replyToCommentId)');
                                 },
                               );
                             },

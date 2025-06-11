@@ -201,7 +201,7 @@ class FeedRepository implements IFeedRepository {
       final snapshot =
           await postRef
               .collection('comments')
-              .where('parentId', isEqualTo: null) //base comments only
+              // .where('parentId', isEqualTo: null) //base comments only
               .orderBy('createdAt', descending: false)
               .get();
 
