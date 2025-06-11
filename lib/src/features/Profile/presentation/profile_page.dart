@@ -14,6 +14,7 @@ import 'package:soulee/src/features/Profile/presentation/components/editable_fie
 import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
+import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
@@ -320,13 +321,13 @@ class _ProfilePageState extends State<ProfilePage> {
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      _tabButton(
+                                      tabButton(
                                         ProfilePage.increaseCompatibility,
                                         isActive: ProfilePage.canIncreaseCompatibility,
                                         onTap: () {},
                                       ),
                                       const SizedBox(height: 20),
-                                      _tabButton(
+                                      tabButton(
                                         ProfilePage.sendCustomKnotRequest,
                                         isActive: ProfilePage.canSendCustomKnotRequest,
                                         onTap: () {},
@@ -392,7 +393,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            _tabButton(
+                                            tabButton(
                                               "POST",
                                               isActive: true,
                                               onTap: () {
@@ -576,25 +577,4 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
   }
-}
-
-Widget _tabButton(String label, {required bool isActive, required VoidCallback onTap}) {
-  return GestureDetector(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: isActive ? const Color(0xFFFF675C) : Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFFF675C)),
-        boxShadow: isActive ? [const BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: TextStyle(color: isActive ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
-        ],
-      ),
-    ),
-  );
 }
