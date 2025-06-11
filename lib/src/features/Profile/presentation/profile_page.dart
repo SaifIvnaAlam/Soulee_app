@@ -39,12 +39,6 @@ class ProfilePage extends StatefulWidget {
 
   static final String insightLabel = '"Everyone is Everyone"';
 
-  static final String nicknameLabel = 'ARU';
-  static final String locationLabel = 'UTTARA, DHAKA';
-  static final String qualityLabel = 'PERSEVERANCE';
-  static final String educationLabel = 'AUST';
-  static final String subjectLabel = 'CSE';
-
   @override
   State<ProfilePage> createState() => _ProfilePageState();
 }
@@ -472,17 +466,39 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    double itemWidth = (constraints.maxWidth - 32) / 2;
+                child: BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    return state.map(
+                      loading: (_) {
+                        return CircularProgressIndicator.adaptive();
+                      },
+                      loaded: (value) {
+                        inspect(value);
+                        fields[0].value = value.individual_profile.nickname ?? null;
+                        fields[1].value = value.individual_profile.quality ?? null;
+                        fields[2].value = value.individual_profile.collegeName ?? null;
+                        fields[3].value = value.individual_profile.subject ?? null;
+                        fields[4].value = value.individual_profile.hometown ?? null;
+                        fields[5].value = value.individual_profile.currentAddress ?? null;
+                        fields[6].value = value.individual_profile.currentStatus ?? null;
+                        return LayoutBuilder(
+                          builder: (context, constraints) {
+                            double itemWidth = (constraints.maxWidth - 32) / 2;
 
-                    return Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children:
-                          fields.map((field) {
-                            return SizedBox(width: itemWidth, child: EditableInfoItem(field: field));
-                          }).toList(),
+                            return Wrap(
+                              spacing: 16,
+                              runSpacing: 16,
+                              children:
+                                  fields.map((field) {
+                                    return SizedBox(width: itemWidth, child: EditableInfoItem(field: field));
+                                  }).toList(),
+                            );
+                          },
+                        );
+                      },
+                      error: (e) {
+                        return Text(e.e);
+                      },
                     );
                   },
                 ),
