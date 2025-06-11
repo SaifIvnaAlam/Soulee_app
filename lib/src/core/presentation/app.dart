@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -6,9 +7,13 @@ import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/connectivity_cubit.dart';
+import 'package:soulee/src/core/utility/secrets.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
+import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
@@ -35,6 +40,8 @@ class _AppState extends State<App> {
   // late BuildContext _appContext;
   @override
   Widget build(BuildContext context) {
+    final FirebaseFirestore firestore = FirebaseFirestore.instance;
+    final ILocationRepository locationRepository = LocationRepository(Secrets.googleCloudPlacesApiKey, firestore);
     // _appContext = context;
     return MultiBlocProvider(
       providers: [
@@ -59,6 +66,8 @@ class _AppState extends State<App> {
         // Profile Picture
         BlocProvider(create: (context) => ProfilePicCubit(AuthRepository())),
         BlocProvider(create: (context) => PostsCubit({})),
+        // profile page location select
+        BlocProvider(create: (context) => LocationCubit(locationRepository)),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

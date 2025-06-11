@@ -1,6 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,14 +8,19 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
+import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
+import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
+import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({super.key, this.isCurrentUserProfile = true});
-  bool isCurrentUserProfile;
+  final bool isCurrentUserProfile;
 
   static const String route = 'profile_page';
 
@@ -37,17 +40,12 @@ class ProfilePage extends StatefulWidget {
 
   static final String insightLabel = '"Everyone is Everyone"';
 
-  static final String nicknameLabel = 'ARU';
-  static final String locationLabel = 'UTTARA, DHAKA';
-  static final String qualityLabel = 'PERSEVERANCE';
-  static final String educationLabel = 'AUST';
-  static final String subjectLabel = 'CSE';
-
   @override
   State<ProfilePage> createState() => _ProfilePageState();
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  // --- STATE AND CONSTANTS MOVED OUT OF BUILD METHOD ---
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
 
@@ -88,26 +86,52 @@ class _ProfilePageState extends State<ProfilePage> {
     return categoryImages.values.expand((list) => list).toList();
   }
 
-  bool togglePublicProfile = true;
-
   File? _imageFile;
-
   File? _selectedProfilePicture;
 
   final ImagePicker _picker = ImagePicker();
-  final ImagePicker _profileImagePicker = ImagePicker();
+
+  late final List<EditableField> fields;
+
+  bool _fieldsInitialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    fields = [
+      EditableField(iconPath: Assets.nicknameSvg, label: 'Nickname', type: FieldType.text),
+      EditableField(
+        iconPath: Assets.qualitySvg,
+        label: 'Quality',
+        type: FieldType.dropdownQuality,
+        quality: Quality.good,
+      ),
+      EditableField(iconPath: Assets.educationSvg, label: 'Education', type: FieldType.text),
+      EditableField(iconPath: Assets.subjectSvg, label: 'Subject', type: FieldType.text),
+      EditableField(iconPath: Assets.locationSvg, label: 'Hometown', type: FieldType.place),
+      EditableField(iconPath: Assets.locationSvg, label: 'Current Location', type: FieldType.place),
+      EditableField(
+        iconPath: Assets.subjectSvg,
+        label: 'Current Status',
+        type: FieldType.dropdownStatus,
+        status: CurrentStatus.studying,
+      ),
+    ];
+  }
+
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
         _imageFile = File(pickedFile.path);
+        context.read<ProfileCubit>().markAsEdited(true);
       });
     }
   }
 
   Future<void> _pickProfileImage() async {
-    final pickedFile = await _profileImagePicker.pickImage(source: ImageSource.gallery);
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       setState(() {
@@ -125,7 +149,7 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text("Profile"),
+        title: const Text("Profile"),
         centerTitle: true,
         elevation: 0,
         leading: IconButton(
@@ -133,14 +157,51 @@ class _ProfilePageState extends State<ProfilePage> {
           onPressed: () => context.pop(),
         ),
         actions: [
-          _imageFile != null
-              ? TextButton(
-                onPressed: () {
-                  ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+          BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, state) {
+              return state.maybeMap(
+                loaded: (loadedState) {
+                  bool isEdited = loadedState.personalInformationEdited;
+                  bool hasImage = _imageFile != null;
+
+                  if (isEdited || hasImage) {
+                    return TextButton(
+                      onPressed: () async {
+                        if (hasImage) {
+                          await ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+                        }
+
+                        if (isEdited) {
+                          IndividualProfileDto changedFields = IndividualProfileDto(
+                            nickname: fields[0].value,
+                            quality: fields[1].quality,
+                            collegeName: fields[2].value,
+                            subject: fields[3].value,
+                            hometown: fields[4].value,
+                            currentAddress: fields[5].value,
+                            currentStatus: fields[6].status,
+                          );
+
+                          if (changedFields != null) {
+                            await ProfileRepository().updateUserProfile(changedFields);
+                            context.read<ProfileCubit>().markAsEdited(false);
+                          }
+                          setState(() {
+                            _fieldsInitialized = false;
+                            _imageFile = null;
+                          });
+                        }
+                      },
+                      child: const Text("Update"),
+                    );
+                  }
+
+                  return const SizedBox.shrink();
                 },
-                child: Text("Update"),
-              )
-              : SizedBox.shrink(),
+                orElse: () => const SizedBox.shrink(),
+              );
+            },
+          ),
         ],
       ),
       body: SafeArea(
@@ -151,15 +212,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 clipBehavior: Clip.none,
                 children: [
                   // Cover photo
-                  //    CircleAvatar(
-                  // radius: 150 / 2,
-                  // backgroundColor: Colors.grey.shade100,
-                  // backgroundImage:
-                  //     _imageFile != null ? FileImage(_imageFile!) : null,
-                  // child: ClipRRect(
-                  //   borderRadius: BorderRadius.circular(99.0),
-                  //   child: Image.asset('assets/icons/default_user.png'),
-                  // ),
                   BlocBuilder<ProfileCubit, ProfileState>(
                     builder: (context, state) {
                       return state.map(
@@ -191,7 +243,6 @@ class _ProfilePageState extends State<ProfilePage> {
                       );
                     },
                   ),
-
                   Positioned(
                     bottom: 16,
                     right: 16,
@@ -201,9 +252,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       elevation: 2,
                       child: InkWell(
                         customBorder: const CircleBorder(),
-                        onTap: () {
-                          _pickImage();
-                        },
+                        onTap: _pickImage,
                         child: Padding(
                           padding: const EdgeInsets.all(8),
                           child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
@@ -211,7 +260,6 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
                     ),
                   ),
-
                   Positioned(
                     bottom: -80,
                     left: 0,
@@ -233,19 +281,17 @@ class _ProfilePageState extends State<ProfilePage> {
                                         backgroundColor: Colors.white,
                                         child: CircleAvatar(
                                           radius: 57,
-                                          backgroundImage: NetworkImage(value.user.imageUrl),
+                                          backgroundImage:
+                                              _selectedProfilePicture != null
+                                                  ? FileImage(_selectedProfilePicture!) as ImageProvider
+                                                  : NetworkImage(value.user.imageUrl),
                                         ),
                                       );
                                     },
                                     error: (_) => const CircleAvatar(),
                                   );
 
-                                  return GestureDetector(
-                                    onTap: () {
-                                      log("test");
-                                    },
-                                    child: content,
-                                  );
+                                  return GestureDetector(onTap: _pickProfileImage, child: content);
                                 },
                               ),
                               Positioned(
@@ -256,9 +302,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   shape: const CircleBorder(),
                                   child: InkWell(
                                     borderRadius: BorderRadius.circular(100),
-                                    onTap: () {
-                                      log("Camera icon tapped!");
-                                    },
+                                    onTap: _pickProfileImage,
                                     child: Container(
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
@@ -282,9 +326,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 100),
-
               Center(
                 child: BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
@@ -296,21 +338,19 @@ class _ProfilePageState extends State<ProfilePage> {
                         return Column(
                           children: [
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
-
-                            // Increase compatibility and send custom knot request buttons
                             !widget.isCurrentUserProfile
                                 ? Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 20),
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      _tabButton(
+                                      tabButton(
                                         ProfilePage.increaseCompatibility,
                                         isActive: ProfilePage.canIncreaseCompatibility,
                                         onTap: () {},
                                       ),
                                       const SizedBox(height: 20),
-                                      _tabButton(
+                                      tabButton(
                                         ProfilePage.sendCustomKnotRequest,
                                         isActive: ProfilePage.canSendCustomKnotRequest,
                                         onTap: () {},
@@ -376,7 +416,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            _tabButton(
+                                            tabButton(
                                               "POST",
                                               isActive: true,
                                               onTap: () {
@@ -450,36 +490,70 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Calculate width for each item: 3 items per row, 2 gaps of 16 between them
-                    double itemWidth = (constraints.maxWidth - 32) / 2;
+                child: BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    return state.map(
+                      loading: (_) {
+                        return const CircularProgressIndicator.adaptive();
+                      },
+                      loaded: (value) {
+                        // FIX: Populate the field values only once when data is first loaded.
+                        if (!_fieldsInitialized && value.individual_profile != null) {
+                          fields[0].value = value.individual_profile?.nickname;
+                          fields[1].value = value.individual_profile?.quality;
+                          fields[2].value = value.individual_profile?.collegeName;
+                          fields[3].value = value.individual_profile?.subject;
+                          fields[4].value = value.individual_profile?.hometown;
+                          fields[5].value = value.individual_profile?.currentAddress;
+                          fields[6].value = value.individual_profile?.currentStatus;
+                          _fieldsInitialized = true;
+                        }
 
-                    return Wrap(
-                      spacing: 16,
-                      runSpacing: 16,
-                      children: [
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.nicknameSvg, label: ProfilePage.nicknameLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.qualitySvg, label: ProfilePage.qualityLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.educationSvg, label: ProfilePage.educationLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.locationSvg, label: ProfilePage.locationLabel),
-                        ),
-                        SizedBox(
-                          width: itemWidth,
-                          child: InfoIconText(iconPath: Assets.subjectSvg, label: ProfilePage.subjectLabel),
-                        ),
-                      ],
+                        return LayoutBuilder(
+                          builder: (context, constraints) {
+                            double itemWidth = (constraints.maxWidth - 32) / 2;
+
+                            return Wrap(
+                              spacing: 16,
+                              runSpacing: 16,
+                              children:
+                                  fields.map((field) {
+                                    return SizedBox(
+                                      width: itemWidth,
+                                      child: EditableInfoItem(
+                                        field: field,
+                                        onTextChanged: (newValue) {
+                                          setState(() => field.value = newValue);
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onQualityChanged: (newQuality) {
+                                          setState(() {
+                                            field.quality = newQuality;
+                                            field.value = newQuality.toString();
+                                          });
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onStatusChanged: (newStatus) {
+                                          setState(() {
+                                            field.status = newStatus;
+                                            field.value = newStatus.toString();
+                                          });
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onPlaceChanged: (newPlace) {
+                                          setState(() => field.value = newPlace.toString());
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                      ),
+                                    );
+                                  }).toList(),
+                            );
+                          },
+                        );
+                      },
+                      error: (e) {
+                        return Text(e.e);
+                      },
                     );
                   },
                 ),
@@ -488,7 +562,6 @@ class _ProfilePageState extends State<ProfilePage> {
               Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildCategoryTabs()),
 
               LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-
               // Feed
               // Padding(
               //   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -557,25 +630,4 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
   }
-}
-
-Widget _tabButton(String label, {required bool isActive, required VoidCallback onTap}) {
-  return GestureDetector(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: isActive ? const Color(0xFFFF675C) : Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFFF675C)),
-        boxShadow: isActive ? [const BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: TextStyle(color: isActive ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
-        ],
-      ),
-    ),
-  );
 }

@@ -3,16 +3,26 @@ class IndividualProfile {
   final String? bio;
   final String dob;
   final String gender;
-  final String currentAddress;
+  final String? nickname;
+  final String? quality;
+  final String? currentAddress;
+  final String? hometown;
   final String? collegeName;
+  final String? subject;
+  final String? currentStatus;
 
   IndividualProfile({
     required this.refId,
     this.bio,
     required this.dob,
     required this.gender,
-    required this.currentAddress,
+    this.nickname,
+    this.quality,
+    this.currentAddress,
+    this.hometown,
     this.collegeName,
+    this.subject,
+    this.currentStatus,
   });
 
   Map<String, dynamic> toMap() {
@@ -21,8 +31,13 @@ class IndividualProfile {
       'bio': bio,
       'dob': dob,
       'gender': gender,
+      'nickname': nickname,
+      'quality': quality,
       'currentAddress': currentAddress,
+      'hometown': hometown,
       'collegeName': collegeName,
+      'subject': subject,
+      'currentStatus': currentStatus,
     };
   }
 
@@ -32,8 +47,13 @@ class IndividualProfile {
       bio: map['bio'],
       dob: map['dob'],
       gender: map['gender'],
+      nickname: map['nickname'],
+      quality: map['quality'],
       currentAddress: map['currentAddress'],
+      hometown: map['hometown'],
       collegeName: map['collegeName'],
+      subject: map['subject'],
+      currentStatus: map['currentStatus'],
     );
   }
 }
