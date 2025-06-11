@@ -1,12 +1,12 @@
 // To capitalize
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
+
 extension StringCasingExtension on String {
   String capitalize() => '${this[0].toUpperCase()}${substring(1)}';
 }
 
 // Enums
-enum Quality { excellent, good, average, poor }
-
-enum CurrentStatus { studying, working }
 
 enum FieldType { text, dropdownQuality, dropdownStatus, place }
 

@@ -1,6 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,11 +14,13 @@ import 'package:soulee/src/features/Profile/presentation/components/info_icon_te
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({super.key, this.isCurrentUserProfile = true});
-  bool isCurrentUserProfile;
+  final bool isCurrentUserProfile;
 
   static const String route = 'profile_page';
 
@@ -45,6 +45,7 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  // --- STATE AND CONSTANTS MOVED OUT OF BUILD METHOD ---
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
 
@@ -85,42 +86,19 @@ class _ProfilePageState extends State<ProfilePage> {
     return categoryImages.values.expand((list) => list).toList();
   }
 
-  bool togglePublicProfile = true;
-
   File? _imageFile;
-
-  bool personalInformationEdited = false;
-
   File? _selectedProfilePicture;
 
   final ImagePicker _picker = ImagePicker();
-  final ImagePicker _profileImagePicker = ImagePicker();
-  Future<void> _pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
 
-    if (pickedFile != null) {
-      setState(() {
-        _imageFile = File(pickedFile.path);
-      });
-    }
-  }
+  late final List<EditableField> fields;
 
-  Future<void> _pickProfileImage() async {
-    final pickedFile = await _profileImagePicker.pickImage(source: ImageSource.gallery);
-
-    if (pickedFile != null) {
-      setState(() {
-        _selectedProfilePicture = File(pickedFile.path);
-      });
-    }
-  }
+  bool _fieldsInitialized = false;
 
   @override
-  Widget build(BuildContext context) {
-    final String selectedCategoryName = categories[selectedCategory];
-    final List<String> images = categoryImages[selectedCategoryName]!;
-
-    List<EditableField> fields = [
+  void initState() {
+    super.initState();
+    fields = [
       EditableField(iconPath: Assets.nicknameSvg, label: 'Nickname', type: FieldType.text),
       EditableField(
         iconPath: Assets.qualitySvg,
@@ -139,12 +117,39 @@ class _ProfilePageState extends State<ProfilePage> {
         status: CurrentStatus.studying,
       ),
     ];
+  }
+
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+        context.read<ProfileCubit>().markAsEdited(true);
+      });
+    }
+  }
+
+  Future<void> _pickProfileImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      setState(() {
+        _selectedProfilePicture = File(pickedFile.path);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String selectedCategoryName = categories[selectedCategory];
+    final List<String> images = categoryImages[selectedCategoryName]!;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text("Profile"),
+        title: const Text("Profile"),
         centerTitle: true,
         elevation: 0,
         leading: IconButton(
@@ -156,18 +161,35 @@ class _ProfilePageState extends State<ProfilePage> {
             builder: (context, state) {
               return state.maybeMap(
                 loaded: (loadedState) {
-                  final isEdited = loadedState.personalInformationEdited;
-                  final hasImage = _imageFile != null;
+                  bool isEdited = loadedState.personalInformationEdited;
+                  bool hasImage = _imageFile != null;
 
                   if (isEdited || hasImage) {
                     return TextButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (hasImage) {
-                          ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+                          await ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
                         }
 
                         if (isEdited) {
-                          // context.read<ProfileCubit>().savePersonalInfoChanges();
+                          IndividualProfileDto changedFields = IndividualProfileDto(
+                            nickname: fields[0].value,
+                            quality: fields[1].quality,
+                            collegeName: fields[2].value,
+                            subject: fields[3].value,
+                            hometown: fields[4].value,
+                            currentAddress: fields[5].value,
+                            currentStatus: fields[6].status,
+                          );
+
+                          if (changedFields != null) {
+                            await ProfileRepository().updateUserProfile(changedFields);
+                            context.read<ProfileCubit>().markAsEdited(false);
+                          }
+                          setState(() {
+                            _fieldsInitialized = false;
+                            _imageFile = null;
+                          });
                         }
                       },
                       child: const Text("Update"),
@@ -190,15 +212,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 clipBehavior: Clip.none,
                 children: [
                   // Cover photo
-                  //    CircleAvatar(
-                  // radius: 150 / 2,
-                  // backgroundColor: Colors.grey.shade100,
-                  // backgroundImage:
-                  //     _imageFile != null ? FileImage(_imageFile!) : null,
-                  // child: ClipRRect(
-                  //   borderRadius: BorderRadius.circular(99.0),
-                  //   child: Image.asset('assets/icons/default_user.png'),
-                  // ),
                   BlocBuilder<ProfileCubit, ProfileState>(
                     builder: (context, state) {
                       return state.map(
@@ -230,7 +243,6 @@ class _ProfilePageState extends State<ProfilePage> {
                       );
                     },
                   ),
-
                   Positioned(
                     bottom: 16,
                     right: 16,
@@ -240,9 +252,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       elevation: 2,
                       child: InkWell(
                         customBorder: const CircleBorder(),
-                        onTap: () {
-                          _pickImage();
-                        },
+                        onTap: _pickImage,
                         child: Padding(
                           padding: const EdgeInsets.all(8),
                           child: Icon(Icons.camera_alt, color: AppColors.primaryColor, size: 20),
@@ -250,7 +260,6 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
                     ),
                   ),
-
                   Positioned(
                     bottom: -80,
                     left: 0,
@@ -272,19 +281,17 @@ class _ProfilePageState extends State<ProfilePage> {
                                         backgroundColor: Colors.white,
                                         child: CircleAvatar(
                                           radius: 57,
-                                          backgroundImage: NetworkImage(value.user.imageUrl),
+                                          backgroundImage:
+                                              _selectedProfilePicture != null
+                                                  ? FileImage(_selectedProfilePicture!) as ImageProvider
+                                                  : NetworkImage(value.user.imageUrl),
                                         ),
                                       );
                                     },
                                     error: (_) => const CircleAvatar(),
                                   );
 
-                                  return GestureDetector(
-                                    onTap: () {
-                                      log("test");
-                                    },
-                                    child: content,
-                                  );
+                                  return GestureDetector(onTap: _pickProfileImage, child: content);
                                 },
                               ),
                               Positioned(
@@ -295,9 +302,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   shape: const CircleBorder(),
                                   child: InkWell(
                                     borderRadius: BorderRadius.circular(100),
-                                    onTap: () {
-                                      log("Camera icon tapped!");
-                                    },
+                                    onTap: _pickProfileImage,
                                     child: Container(
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
@@ -321,9 +326,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 100),
-
               Center(
                 child: BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
@@ -335,8 +338,6 @@ class _ProfilePageState extends State<ProfilePage> {
                         return Column(
                           children: [
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
-
-                            // Increase compatibility and send custom knot request buttons
                             !widget.isCurrentUserProfile
                                 ? Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 20),
@@ -493,17 +494,21 @@ class _ProfilePageState extends State<ProfilePage> {
                   builder: (context, state) {
                     return state.map(
                       loading: (_) {
-                        return CircularProgressIndicator.adaptive();
+                        return const CircularProgressIndicator.adaptive();
                       },
                       loaded: (value) {
-                        inspect(value);
-                        fields[0].value = value.individual_profile?.nickname ?? null;
-                        fields[1].value = value.individual_profile?.quality ?? null;
-                        fields[2].value = value.individual_profile?.collegeName ?? null;
-                        fields[3].value = value.individual_profile?.subject ?? null;
-                        fields[4].value = value.individual_profile?.hometown ?? null;
-                        fields[5].value = value.individual_profile?.currentAddress ?? null;
-                        fields[6].value = value.individual_profile?.currentStatus ?? null;
+                        // FIX: Populate the field values only once when data is first loaded.
+                        if (!_fieldsInitialized && value.individual_profile != null) {
+                          fields[0].value = value.individual_profile?.nickname;
+                          fields[1].value = value.individual_profile?.quality;
+                          fields[2].value = value.individual_profile?.collegeName;
+                          fields[3].value = value.individual_profile?.subject;
+                          fields[4].value = value.individual_profile?.hometown;
+                          fields[5].value = value.individual_profile?.currentAddress;
+                          fields[6].value = value.individual_profile?.currentStatus;
+                          _fieldsInitialized = true;
+                        }
+
                         return LayoutBuilder(
                           builder: (context, constraints) {
                             double itemWidth = (constraints.maxWidth - 32) / 2;
@@ -517,10 +522,28 @@ class _ProfilePageState extends State<ProfilePage> {
                                       width: itemWidth,
                                       child: EditableInfoItem(
                                         field: field,
-                                        onTextChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
-                                        onQualityChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
-                                        onStatusChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
-                                        onPlaceChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
+                                        onTextChanged: (newValue) {
+                                          setState(() => field.value = newValue);
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onQualityChanged: (newQuality) {
+                                          setState(() {
+                                            field.quality = newQuality;
+                                            field.value = newQuality.toString();
+                                          });
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onStatusChanged: (newStatus) {
+                                          setState(() {
+                                            field.status = newStatus;
+                                            field.value = newStatus.toString();
+                                          });
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
+                                        onPlaceChanged: (newPlace) {
+                                          setState(() => field.value = newPlace.toString());
+                                          context.read<ProfileCubit>().markAsEdited(true);
+                                        },
                                       ),
                                     );
                                   }).toList(),
@@ -539,7 +562,6 @@ class _ProfilePageState extends State<ProfilePage> {
               Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildCategoryTabs()),
 
               LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-
               // Feed
               // Padding(
               //   padding: const EdgeInsets.symmetric(horizontal: 16),

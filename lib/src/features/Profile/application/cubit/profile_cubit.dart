@@ -58,10 +58,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  void markAsEdited() {
+  void markAsEdited(bool value) {
     final currentState = state;
-    if (currentState is _Loaded && currentState.personalInformationEdited == false) {
-      emit(currentState.copyWith(personalInformationEdited: true));
+    if (currentState is _Loaded) {
+      emit(currentState.copyWith(personalInformationEdited: value));
     }
   }
 }

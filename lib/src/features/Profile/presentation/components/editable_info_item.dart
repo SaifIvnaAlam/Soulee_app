@@ -5,6 +5,8 @@ import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dar
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
 import 'package:soulee/src/features/Profile/presentation/components/location_picker_field.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 
 class EditableInfoItem extends StatefulWidget {
   final EditableField field;
@@ -101,9 +103,11 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
           isExpanded: true,
           value: widget.field.quality,
           onChanged: (val) {
-            if (val != null) {
-              widget.onQualityChanged?.call(val);
-            }
+            setState(() {
+              if (val != null) {
+                widget.onQualityChanged?.call(val);
+              }
+            });
           },
           items: Quality.values.map((q) => DropdownMenuItem(value: q, child: Text(getQualityLabel(q)))).toList(),
         );
@@ -113,9 +117,11 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
           isExpanded: true,
           value: widget.field.status,
           onChanged: (val) {
-            if (val != null) {
-              widget.onStatusChanged?.call(val);
-            }
+            setState(() {
+              if (val != null) {
+                widget.onStatusChanged?.call(val);
+              }
+            });
           },
           items: CurrentStatus.values.map((s) => DropdownMenuItem(value: s, child: Text(getStatusLabel(s)))).toList(),
         );
