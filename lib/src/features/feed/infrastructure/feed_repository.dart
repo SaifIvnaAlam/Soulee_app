@@ -6,12 +6,15 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+import 'package:soulee/src/features/feed/domain/models/video_model.dart';
 import 'package:uuid/uuid.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:video_compress/video_compress.dart';
@@ -91,18 +94,19 @@ class FeedRepository implements IFeedRepository {
     bool? isVideo,
   }) async {
     try {
+      var postedByInfo = postedBy;
       final postId = const Uuid().v4();
+      String refId = await Uuid().v4();
 
       List<String> attachmentUrls = [];
       if (attachments != null && attachments.isNotEmpty) {
         attachmentUrls = await uploadPostAttachments(attachments: attachments, postId: postId);
       }
-      String refId = await Uuid().v4();
       final post = Post(
         refId: refId,
         isVideo: isVideo,
         id: postId,
-        postedBy: postedBy,
+        postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),
         caption: caption,
         attachment: attachmentUrls,
@@ -110,9 +114,24 @@ class FeedRepository implements IFeedRepository {
         commentCount: 0,
         tags: tags ?? [],
       );
+      await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
-      await firestore.collection('posts').doc(postId).set(post.toJson());
-      await firestore.collection('videos').doc(refId).set({'title': 'Sample Video'});
+      if (attachmentUrls.isNotEmpty && isVideo == true) {
+        final video = VideoModel(
+          id: refId,
+          title: '',
+          description: caption ?? "",
+          videoUrl: attachmentUrls[0],
+          thumbnailUrl: '',
+          postedBy: postedByInfo,
+          uploadedAt: DateTime.now(),
+          viewCount: 0,
+          tags: [],
+        );
+
+
+        await FirebaseHelper.videos.doc(refId).set(video.toMap());
+      }
       return true;
     } catch (e) {
       print('Error creating post: $e');

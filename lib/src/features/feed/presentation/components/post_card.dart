@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
@@ -24,8 +25,30 @@ class PostCard extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [PostedByInfo(post: post), Icon(Icons.more_vert)],
+            children: [
+              PostedByInfo(post: post),
+              PopupMenuButton<String>(
+                color: Colors.white,
+                icon: const Icon(Icons.more_vert),
+                onSelected: (value) {
+                  switch (value) {
+                    case 'delete':
+                      print('Delete post ${post.id}');
+                      break;
+                    case 'report':
+                      print('Report post ${post.id}');
+                      break;
+                  }
+                },
+                itemBuilder:
+                    (context) => [
+                      const PopupMenuItem(value: 'delete', child: Text('Delete')),
+                      const PopupMenuItem(value: 'report', child: Text('Report')),
+                    ],
+              ),
+            ],
           ),
+
           SizedBox(height: 20),
           post.caption!.isNotEmpty
               ? Text(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))

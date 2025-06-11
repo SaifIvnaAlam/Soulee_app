@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 
 abstract class IFeedRepository {
   Future<List<Post>> fetchPosts();

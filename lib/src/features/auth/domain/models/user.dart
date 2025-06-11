@@ -1,5 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 class Userx {
   final String uuid;
   final String refid;
@@ -62,6 +65,18 @@ class Userx {
       userType: UserType.values.firstWhere((e) => e.name == map['userType'], orElse: () => UserType.individual),
     );
   }
+  
+  static Future<Userx?> getCurrentUserx() async {
+    final firebaseUser = FirebaseAuth.instance.currentUser;
+    if (firebaseUser == null) return null;
+
+    final userDoc = await FirebaseFirestore.instance.collection('users').doc(firebaseUser.uid).get();
+
+    if (!userDoc.exists) return null;
+
+    return Userx.fromMap(userDoc.data()!);
+  }
+  
 
   Userx copyWith({
     String? uuid,

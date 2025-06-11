@@ -4,7 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
-import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 
 part 'create_post_state.dart';
 part 'create_post_cubit.freezed.dart';

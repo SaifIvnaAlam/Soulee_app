@@ -35,7 +35,12 @@ final router = GoRouter(
       path: '/${OnBoardingPage.route}',
       builder: (context, state) => OnBoardingPage(),
     ),
-    GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    // GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    // GoRoute(
+    //   name: VideoEditorPage.route,
+    //   path: '/${VideoEditorPage.route}',
+    //   builder: (context, state) => VideoEditorPage(),
+    // ),
     // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
     GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
     //auth

@@ -28,6 +28,7 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
 import 'package:upgrader/upgrader.dart';
 
 class App extends StatefulWidget {
@@ -70,6 +71,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => PostsCubit({})),
         // profile page location select
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
+        BlocProvider(create: (context) => VideosBloc()),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

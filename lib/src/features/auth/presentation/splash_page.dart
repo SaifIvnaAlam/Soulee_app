@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
-import 'package:soulee/src/sandbox/call_test.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
