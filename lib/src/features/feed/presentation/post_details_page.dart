@@ -2,13 +2,14 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
-import 'package:soulee/src/features/feed/presentation/components/comment_actions.dart';
+import 'package:soulee/src/features/feed/presentation/components/comment_tile.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
@@ -29,157 +30,161 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
   final commentFocusNode = FocusNode();
 
   @override
+  void initState() {
+    _getPostComments();
+    super.initState();
+  }
+
+  _getPostComments() {
+    context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
+  }
+
+  @override
   Widget build(BuildContext context) {
     // if (widget.post.currentUserReaction != null) {
     //   myReaction = widget.post.currentUserReaction;
     // }
     // int commentCount = int.tryParse(widget.post.commentCount.toString()) ?? 0;
-    context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppAppBar(title: 'POST'),
-      body: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 70),
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              children: [
-                PostedByInfo(post: widget.post),
-                const SizedBox(height: 10),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (_, _) {
+        if (replyToCommentId != null) {
+          replyToCommentId = null;
+          commentFocusNode.unfocus();
+        } else {
+          context.pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppAppBar(title: 'POST'),
+        body: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 70),
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                children: [
+                  PostedByInfo(post: widget.post),
+                  const SizedBox(height: 10),
 
-                /// Post Content
-                Text(widget.post.caption ?? '', style: const TextStyle(fontSize: 16, height: 1.5)),
-                const SizedBox(height: 16),
+                  /// Post Content
+                  Text(widget.post.caption ?? '', style: const TextStyle(fontSize: 16, height: 1.5)),
+                  const SizedBox(height: 16),
 
-                /// Post Media
-                if (widget.post.attachment?.isNotEmpty == true)
-                  (widget.post.attachment != null && widget.post.attachment!.isNotEmpty)
-                      ? (widget.post.isVideo == true)
-                          ? VideoPlayerWidget(videoUrl: widget.post.attachment!.first)
-                          : AppCarouselSlider(items: widget.post.attachment!)
-                      : const SizedBox.shrink(),
-                const SizedBox(height: 8),
+                  /// Post Media
+                  if (widget.post.attachment?.isNotEmpty == true)
+                    (widget.post.attachment != null && widget.post.attachment!.isNotEmpty)
+                        ? (widget.post.isVideo == true)
+                            ? VideoPlayerWidget(videoUrl: widget.post.attachment!.first)
+                            : AppCarouselSlider(items: widget.post.attachment!)
+                        : const SizedBox.shrink(),
+                  const SizedBox(height: 8),
 
-                /// Reactions Row
-                PostActions(postId: widget.post.id),
-                Divider(height: 20),
+                  /// Reactions Row
+                  PostActions(postId: widget.post.id),
+                  Divider(height: 20),
 
-                /// Comment Section Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Text("COMMENTS", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    Row(
-                      children: [
-                        Text("Recent", style: TextStyle(color: Colors.black87)),
-                        Icon(Icons.expand_more_rounded),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
+                  /// Comment Section Header
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: const [
+                      Text("COMMENTS", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Row(
+                        children: [
+                          Text("Recent", style: TextStyle(color: Colors.black87)),
+                          Icon(Icons.expand_more_rounded),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
 
-                /// Comment List
-                BlocBuilder<FetchPostCommentsCubit, FetchPostCommentsState>(
-                  builder: (context, state) {
-                    return state.map(
-                      initial: (_) => const SizedBox.shrink(),
-                      loading: (_) => const Center(child: CircularProgressIndicator()),
-                      loaded: (data) {
-                        if (data.comments.isEmpty) {
-                          return const Padding(
-                            padding: EdgeInsets.all(16.0),
-                            child: Text("No comments yet. Be the first to comment!"),
-                          );
-                        }
-                        return ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: data.comments.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 12),
-                          itemBuilder: (context, index) {
-                            final comment = data.comments[index];
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CircleAvatar(backgroundImage: NetworkImage(comment.userProfileUrl ?? ""), radius: 18),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(comment.userName, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                      Text(comment.text),
-                                      const SizedBox(height: 4),
-                                      CommentActions(
-                                        postId: widget.post.id,
-                                        comment: comment,
-                                        onReplyTap: () {
-                                          replyToCommentId = comment.id;
-                                          FocusScope.of(context).requestFocus(commentFocusNode);
-                                          log('Replying to $replyToCommentId');
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Icon(Icons.more_vert, size: 18, color: Colors.grey[600]),
-                              ],
+                  /// Comment List
+                  BlocBuilder<FetchPostCommentsCubit, FetchPostCommentsState>(
+                    builder: (context, state) {
+                      return state.map(
+                        initial: (_) => const SizedBox.shrink(),
+                        loading: (_) => const Center(child: CircularProgressIndicator()),
+                        loaded: (data) {
+                          if (data.comments.isEmpty) {
+                            return const Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Text("No comments yet. Be the first to comment!"),
                             );
-                          },
-                        );
-                      },
-                      error: (_) => const Center(child: Text("Failed to load comments")),
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-              ],
+                          }
+                          var baseComments = data.comments.where((d) => d.parentId == null).toList();
+                          return ListView.separated(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: baseComments.length,
+                            separatorBuilder: (_, __) => const SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final comment = baseComments[index];
+                              return CommentTile(
+                                comment: comment,
+                                postId: widget.post.id,
+                                isReplying: comment.id == replyToCommentId,
+                                onReplyTap: () {
+                                  replyToCommentId = comment.id;
+                                  FocusScope.of(context).requestFocus(commentFocusNode);
+                                  log('Replying to $replyToCommentId');
+                                },
+                              );
+                            },
+                          );
+                        },
+                        error: (_) => const Center(child: Text("Failed to load comments")),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
-          ),
 
-          /// Fixed Comment Input
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              color: AppColors.primaryColor,
+            /// Fixed Comment Input
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
-                child: TextField(
-                  focusNode: commentFocusNode,
-                  controller: commentController,
-                  decoration: InputDecoration(
-                    hintText: 'Type your comment here...',
-                    border: InputBorder.none,
-                    suffix: GestureDetector(
-                      onTap: () {
-                        final comment = commentController.text.trim();
-                        if (comment.isEmpty) return;
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                color: AppColors.primaryColor,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
+                  child: TextField(
+                    focusNode: commentFocusNode,
+                    controller: commentController,
+                    decoration: InputDecoration(
+                      hintText: 'Type your comment here...',
+                      border: InputBorder.none,
+                      suffix: GestureDetector(
+                        onTap: () {
+                          final comment = commentController.text.trim();
+                          if (comment.isEmpty) return;
 
-                        FeedRepository()
-                            .addCommentToPost(
-                              postId: widget.post.id,
-                              commentText: comment,
-                              parentCommentId: replyToCommentId,
-                            )
-                            .then((success) {
-                              if (success) {
-                                commentController.clear();
-                                replyToCommentId = null;
-                                context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
-                              }
-                            });
-                      },
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: const Icon(Icons.send, color: Colors.white, size: 16),
+                          FeedRepository()
+                              .addCommentToPost(
+                                postId: widget.post.id,
+                                commentText: comment,
+                                parentCommentId: replyToCommentId,
+                              )
+                              .then((success) {
+                                if (success) {
+                                  commentController.clear();
+                                  replyToCommentId = null;
+                                  context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
+                                }
+                              });
+                        },
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: const Icon(Icons.send, color: Colors.white, size: 16),
+                          ),
                         ),
                       ),
                     ),
@@ -187,8 +192,8 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

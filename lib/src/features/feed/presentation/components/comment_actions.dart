@@ -30,38 +30,15 @@ class _CommentActionsState extends State<CommentActions> {
     return Row(
       spacing: 8,
       children: [
-        Text(Helpers.getTimeAgo(widget.comment.createdAt.toString())),
+        Text(
+          Helpers.getTimeAgo(widget.comment.createdAt.toString()),
+          style: TextStyle(fontSize: 12, fontFamily: 'Poppins', color: Colors.grey[700]),
+        ),
         ReactButtonComment(postId: widget.postId, comment: widget.comment, currentReaction: myReaction),
         GestureDetector(
           onTap: widget.onReplyTap,
           child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
         ),
-
-        // Image.asset(
-        //   reactions[0].icon,
-        //   height: 16,
-        // ),
-        // const SizedBox(width: 4),
-        // Text(
-        //   "24",
-        //   style: TextStyle(
-        //     color: Colors.grey[600],
-        //     fontSize: 12,
-        //   ),
-        // ),
-        // const SizedBox(width: 10),
-        // Image.asset(
-        //   'assets/icons/reply.png',
-        //   height: 16,
-        // ),
-        // const SizedBox(width: 4),
-        // Text(
-        //   "2",
-        //   style: TextStyle(
-        //     color: Colors.grey[600],
-        //     fontSize: 12,
-        //   ),
-        // ),
       ],
     );
   }
