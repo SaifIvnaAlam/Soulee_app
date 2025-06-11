@@ -14,6 +14,7 @@ class FetchPostCubit extends Cubit<FetchPostState> {
   final IFeedRepository _feedRepository;
 
   Future<void> fetchPost() async {
+    emit(FetchPostState.loading());
     final connectivityResult = await Connectivity().checkConnectivity();
 
     final isOnline = !connectivityResult.contains(ConnectivityResult.none);
