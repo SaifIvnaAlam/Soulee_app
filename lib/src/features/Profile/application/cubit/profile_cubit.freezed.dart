@@ -19,7 +19,8 @@ mixin _$ProfileState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user, IndividualProfile individual_profile)
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
         loaded,
     required TResult Function(String e) error,
   }) =>
@@ -27,14 +28,18 @@ mixin _$ProfileState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) =>
@@ -126,7 +131,8 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user, IndividualProfile individual_profile)
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
         loaded,
     required TResult Function(String e) error,
   }) {
@@ -137,7 +143,9 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
     return loading?.call();
@@ -147,7 +155,9 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {
@@ -202,7 +212,10 @@ abstract class _$$LoadedImplCopyWith<$Res> {
           _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
       __$$LoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({Userx user, IndividualProfile individual_profile});
+  $Res call(
+      {Userx user,
+      IndividualProfile? individual_profile,
+      bool personalInformationEdited});
 }
 
 /// @nodoc
@@ -219,17 +232,22 @@ class __$$LoadedImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? user = null,
-    Object? individual_profile = null,
+    Object? individual_profile = freezed,
+    Object? personalInformationEdited = null,
   }) {
     return _then(_$LoadedImpl(
       user: null == user
           ? _value.user
           : user // ignore: cast_nullable_to_non_nullable
               as Userx,
-      individual_profile: null == individual_profile
+      individual_profile: freezed == individual_profile
           ? _value.individual_profile
           : individual_profile // ignore: cast_nullable_to_non_nullable
-              as IndividualProfile,
+              as IndividualProfile?,
+      personalInformationEdited: null == personalInformationEdited
+          ? _value.personalInformationEdited
+          : personalInformationEdited // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -237,16 +255,22 @@ class __$$LoadedImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl({required this.user, required this.individual_profile});
+  const _$LoadedImpl(
+      {required this.user,
+      required this.individual_profile,
+      this.personalInformationEdited = false});
 
   @override
   final Userx user;
   @override
-  final IndividualProfile individual_profile;
+  final IndividualProfile? individual_profile;
+  @override
+  @JsonKey()
+  final bool personalInformationEdited;
 
   @override
   String toString() {
-    return 'ProfileState.loaded(user: $user, individual_profile: $individual_profile)';
+    return 'ProfileState.loaded(user: $user, individual_profile: $individual_profile, personalInformationEdited: $personalInformationEdited)';
   }
 
   @override
@@ -256,11 +280,15 @@ class _$LoadedImpl implements _Loaded {
             other is _$LoadedImpl &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.individual_profile, individual_profile) ||
-                other.individual_profile == individual_profile));
+                other.individual_profile == individual_profile) &&
+            (identical(other.personalInformationEdited,
+                    personalInformationEdited) ||
+                other.personalInformationEdited == personalInformationEdited));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, individual_profile);
+  int get hashCode => Object.hash(
+      runtimeType, user, individual_profile, personalInformationEdited);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -274,33 +302,38 @@ class _$LoadedImpl implements _Loaded {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user, IndividualProfile individual_profile)
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
         loaded,
     required TResult Function(String e) error,
   }) {
-    return loaded(user, individual_profile);
+    return loaded(user, individual_profile, personalInformationEdited);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
-    return loaded?.call(user, individual_profile);
+    return loaded?.call(user, individual_profile, personalInformationEdited);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {
     if (loaded != null) {
-      return loaded(user, individual_profile);
+      return loaded(user, individual_profile, personalInformationEdited);
     }
     return orElse();
   }
@@ -343,10 +376,12 @@ class _$LoadedImpl implements _Loaded {
 abstract class _Loaded implements ProfileState {
   const factory _Loaded(
       {required final Userx user,
-      required final IndividualProfile individual_profile}) = _$LoadedImpl;
+      required final IndividualProfile? individual_profile,
+      final bool personalInformationEdited}) = _$LoadedImpl;
 
   Userx get user;
-  IndividualProfile get individual_profile;
+  IndividualProfile? get individual_profile;
+  bool get personalInformationEdited;
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -424,7 +459,8 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user, IndividualProfile individual_profile)
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
         loaded,
     required TResult Function(String e) error,
   }) {
@@ -435,7 +471,9 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
     return error?.call(e);
@@ -445,7 +483,9 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user, IndividualProfile individual_profile)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {

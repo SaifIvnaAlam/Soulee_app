@@ -57,4 +57,11 @@ class ProfileCubit extends Cubit<ProfileState> {
       log('Failed to update user status: $e');
     }
   }
+
+  void markAsEdited() {
+    final currentState = state;
+    if (currentState is _Loaded && currentState.personalInformationEdited == false) {
+      emit(currentState.copyWith(personalInformationEdited: true));
+    }
+  }
 }

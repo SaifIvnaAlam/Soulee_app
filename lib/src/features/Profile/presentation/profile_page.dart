@@ -89,6 +89,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
   File? _imageFile;
 
+  bool personalInformationEdited = false;
+
   File? _selectedProfilePicture;
 
   final ImagePicker _picker = ImagePicker();
@@ -150,14 +152,34 @@ class _ProfilePageState extends State<ProfilePage> {
           onPressed: () => context.pop(),
         ),
         actions: [
-          _imageFile != null
-              ? TextButton(
-                onPressed: () {
-                  ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+          BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, state) {
+              return state.maybeMap(
+                loaded: (loadedState) {
+                  final isEdited = loadedState.personalInformationEdited;
+                  final hasImage = _imageFile != null;
+
+                  if (isEdited || hasImage) {
+                    return TextButton(
+                      onPressed: () {
+                        if (hasImage) {
+                          ProfileRepository().updateUserCoverPicture(imagePath: _imageFile!.path);
+                        }
+
+                        if (isEdited) {
+                          // context.read<ProfileCubit>().savePersonalInfoChanges();
+                        }
+                      },
+                      child: const Text("Update"),
+                    );
+                  }
+
+                  return const SizedBox.shrink();
                 },
-                child: Text("Update"),
-              )
-              : SizedBox.shrink(),
+                orElse: () => const SizedBox.shrink(),
+              );
+            },
+          ),
         ],
       ),
       body: SafeArea(
@@ -475,13 +497,13 @@ class _ProfilePageState extends State<ProfilePage> {
                       },
                       loaded: (value) {
                         inspect(value);
-                        fields[0].value = value.individual_profile.nickname ?? null;
-                        fields[1].value = value.individual_profile.quality ?? null;
-                        fields[2].value = value.individual_profile.collegeName ?? null;
-                        fields[3].value = value.individual_profile.subject ?? null;
-                        fields[4].value = value.individual_profile.hometown ?? null;
-                        fields[5].value = value.individual_profile.currentAddress ?? null;
-                        fields[6].value = value.individual_profile.currentStatus ?? null;
+                        fields[0].value = value.individual_profile?.nickname ?? null;
+                        fields[1].value = value.individual_profile?.quality ?? null;
+                        fields[2].value = value.individual_profile?.collegeName ?? null;
+                        fields[3].value = value.individual_profile?.subject ?? null;
+                        fields[4].value = value.individual_profile?.hometown ?? null;
+                        fields[5].value = value.individual_profile?.currentAddress ?? null;
+                        fields[6].value = value.individual_profile?.currentStatus ?? null;
                         return LayoutBuilder(
                           builder: (context, constraints) {
                             double itemWidth = (constraints.maxWidth - 32) / 2;
@@ -491,7 +513,16 @@ class _ProfilePageState extends State<ProfilePage> {
                               runSpacing: 16,
                               children:
                                   fields.map((field) {
-                                    return SizedBox(width: itemWidth, child: EditableInfoItem(field: field));
+                                    return SizedBox(
+                                      width: itemWidth,
+                                      child: EditableInfoItem(
+                                        field: field,
+                                        onTextChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
+                                        onQualityChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
+                                        onStatusChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
+                                        onPlaceChanged: (_) => context.read<ProfileCubit>().markAsEdited(),
+                                      ),
+                                    );
                                   }).toList(),
                             );
                           },
