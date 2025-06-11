@@ -49,52 +49,57 @@ class _FeedPageState extends State<FeedPage> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Scaffold(
-        floatingActionButton: OptionsFAB(),
-        backgroundColor: Colors.white,
-        body: BlocConsumer<FetchPostCubit, FetchPostState>(
-          listener: (context, state) {
-            state.map(
-              loading: (_) {},
-              loaded: (s) {
-                context.read<PostsCubit>().setPosts(s.posts);
-              },
-              error: (_) {},
-            );
-          },
-          builder: (context, state) {
-            return state.map(
-              loading: (_) => const Center(child: CircularProgressIndicator()),
-              error: (_) => const Center(child: Text("Something went wrong")),
-              loaded: (_) {
-                return BlocBuilder<PostsCubit, Map<String, Post>>(
-                  builder: (context, state) {
-                    var data = state.values.toList();
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: data.length,
-                        itemBuilder: (context, index) {
-                          return Column(
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  context.pushNamed(PostDetailsPage.route, extra: data[index]);
-                                },
-                                child: PostCard(post: data[index], mediaItems: []),
-                              ),
-                              PostActions(postId: data[index].id),
-                            ],
-                          );
-                        },
-                      ),
-                    );
-                  },
-                );
-              },
-            );
-          },
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<FetchPostCubit>().fetchPost();
+        },
+        child: Scaffold(
+          floatingActionButton: OptionsFAB(),
+          backgroundColor: Colors.white,
+          body: BlocConsumer<FetchPostCubit, FetchPostState>(
+            listener: (context, state) {
+              state.map(
+                loading: (_) {},
+                loaded: (s) {
+                  context.read<PostsCubit>().setPosts(s.posts);
+                },
+                error: (_) {},
+              );
+            },
+            builder: (context, state) {
+              return state.map(
+                loading: (_) => const Center(child: CircularProgressIndicator()),
+                error: (_) => const Center(child: Text("Something went wrong")),
+                loaded: (_) {
+                  return BlocBuilder<PostsCubit, Map<String, Post>>(
+                    builder: (context, state) {
+                      var data = state.values.toList();
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: data.length,
+                          itemBuilder: (context, index) {
+                            return Column(
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                  },
+                                  child: PostCard(post: data[index], mediaItems: []),
+                                ),
+                                PostActions(postId: data[index].id),
+                              ],
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );
