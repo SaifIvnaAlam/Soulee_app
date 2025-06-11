@@ -71,7 +71,7 @@ class _CallScreenState extends State<CallScreen> {
 
   MediaStream? localStream;
   MediaStreamTrack? userMic;
-  MediaStreamTrack? userVideo;
+  MediaStreamTrack? userVideo; //TODO: toggle camera on/off on video call
 
   Future<void> _initLocalStream() async {
     localStream = await navigator.mediaDevices.getUserMedia({'audio': true, 'video': true});
@@ -90,11 +90,11 @@ class _CallScreenState extends State<CallScreen> {
   @override
   void initState() {
     print('callId: ${widget.callId}, callerName: ${widget.name}, callerImg: ${widget.imageUrl}');
-    _initLocalStream(); //TODO
-    // _getCurrentUser();
-    // _initializeRenderers();
-    // _startOrAnswerCall();
-    // _listenToCallStatus();
+    _initLocalStream();
+    _getCurrentUser();
+    _initializeRenderers();
+    _startOrAnswerCall();
+    _listenToCallStatus();
     super.initState();
   }
 
@@ -449,17 +449,18 @@ class _CallScreenState extends State<CallScreen> {
   _callMicToggle() {
     setState(() {
       isMicOn = !isMicOn;
-      if (userMic != null) {
-        userMic!.enabled = isMicOn;
-      }
     });
+    if (userMic != null) {
+      userMic!.enabled = isMicOn;
+    }
   }
 
   bool isVolumeLoud = false;
-  _callVolumeToggle() {
+  _callVolumeToggle() async {
     setState(() {
       isVolumeLoud = !isVolumeLoud;
     });
+    await Helper.setSpeakerphoneOn(isVolumeLoud);
   }
 
   Row _callControlsRow(BuildContext context) {
@@ -483,12 +484,11 @@ class _CallScreenState extends State<CallScreen> {
         FloatingActionButton(
           heroTag: 'callend',
           onPressed: () async {
-            // await context.read<CallCubit>().callEnded(callId: widget.callId);
+            await context.read<CallCubit>().callEnded(callId: widget.callId);
             context.pop();
           },
           shape: CircleBorder(),
           backgroundColor: Colors.red,
-          // child: const Icon(Icons.call_end, color: Colors.white, size: 30),
           child: SvgPicture.asset('assets/svg/call_end.svg'),
         ),
       ],
