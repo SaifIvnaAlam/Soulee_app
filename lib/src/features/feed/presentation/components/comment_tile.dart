@@ -97,6 +97,7 @@ class _CommentTileState extends State<CommentTile> {
                       postId: widget.postId,
                       commentsByParentId: widget.commentsByParentId,
                       onReplyTap: widget.onReplyTap,
+                      //TODO dynamic isReply
                       isReplying: false,
                     );
                   },

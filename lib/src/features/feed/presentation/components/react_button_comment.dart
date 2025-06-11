@@ -9,12 +9,7 @@ class ReactButtonComment extends StatefulWidget {
   final Comment comment;
   final String postId;
 
-  const ReactButtonComment({
-    super.key,
-    this.currentReaction,
-    required this.comment,
-    required this.postId,
-  });
+  const ReactButtonComment({super.key, this.currentReaction, required this.comment, required this.postId});
 
   @override
   State<ReactButtonComment> createState() => _ReactButtonCommentState();
@@ -33,10 +28,7 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
       builder: (_) {
         return Stack(
           children: [
-            GestureDetector(
-              onTap: _removeOverlay,
-              child: Container(color: Colors.transparent),
-            ),
+            GestureDetector(onTap: _removeOverlay, child: Container(color: Colors.transparent)),
             Positioned(
               top: offset.dy - 60,
               left: offset.dx,
@@ -48,9 +40,7 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(blurRadius: 10, color: Colors.black26),
-                    ],
+                    boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
                   ),
                   child: Row(
                     spacing: 12,
@@ -93,8 +83,7 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
     return BlocProvider(
       create:
           (_) => LikeCommentCubit(
-            initialCount:
-                int.tryParse(widget.comment.reactionCount.toString()) ?? 0,
+            initialCount: int.tryParse(widget.comment.reactionCount.toString()) ?? 0,
             initialReaction: widget.currentReaction?.id,
           ),
       child: BlocBuilder<LikeCommentCubit, LikeCommentState>(
@@ -105,17 +94,9 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
           return GestureDetector(
             onTap: () {
               if (widget.currentReaction == null) {
-                context.read<LikeCommentCubit>().reactComment(
-                  widget.postId,
-                  widget.comment.id,
-                  reactions[0].id,
-                );
+                context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, reactions[0].id);
               } else {
-                context.read<LikeCommentCubit>().reactComment(
-                  widget.postId,
-                  widget.comment.id,
-                  null,
-                );
+                context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, null);
               }
             },
             onLongPress: () => _showReactions(context),
@@ -125,22 +106,14 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
                 border: Border.all(color: Colors.grey, width: 2),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 child: Row(
                   spacing: 4,
                   children: [
                     reaction == null
-                        ? Icon(
-                          Icons.emoji_emotions_outlined,
-                          color: Colors.grey[700],
-                        )
-                        : Image.asset(
-                          reactions.firstWhere((r) => r.id == reaction).icon,
-                        ),
-                    Text(
-                      count.toString(),
-                      style: TextStyle(color: Colors.grey[700]),
-                    ),
+                        ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700], size: 20)
+                        : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
+                    Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
                   ],
                 ),
               ),

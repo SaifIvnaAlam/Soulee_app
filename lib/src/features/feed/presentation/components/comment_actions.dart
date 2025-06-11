@@ -31,13 +31,13 @@ class _CommentActionsState extends State<CommentActions> {
       spacing: 8,
       children: [
         Text(
-          Helpers.getTimeAgo(widget.comment.createdAt.toString()),
+          Helpers.getTimeAgo(widget.comment.createdAt.toString(), isShort: true),
           style: TextStyle(fontSize: 12, fontFamily: 'Poppins', color: Colors.grey[700]),
         ),
         ReactButtonComment(postId: widget.postId, comment: widget.comment, currentReaction: myReaction),
         GestureDetector(
           onTap: widget.onReplyTap,
-          child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
+          child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString(), isSmall: true),
         ),
       ],
     );

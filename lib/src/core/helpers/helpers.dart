@@ -3,10 +3,10 @@ import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class Helpers {
-  static String getTimeAgo(String postedAt) {
+  static String getTimeAgo(String postedAt, {bool isShort = false}) {
     try {
       final postTime = DateTime.parse(postedAt);
-      return timeago.format(postTime, allowFromNow: false);
+      return timeago.format(postTime, allowFromNow: false, locale: isShort ? 'en_short' : 'en');
     } catch (e) {
       return 'just now';
     }
