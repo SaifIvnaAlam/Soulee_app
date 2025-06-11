@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -23,7 +25,8 @@ class PostDetailsPage extends StatefulWidget {
 
 class _PostDetailsPageState extends State<PostDetailsPage> {
   TextEditingController commentController = TextEditingController();
-  // Reaction? myReaction;
+  String? replyToCommentId;
+  final commentFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -109,8 +112,15 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                       Text(comment.userName, style: const TextStyle(fontWeight: FontWeight.w600)),
                                       Text(comment.text),
                                       const SizedBox(height: 4),
-                                      //TODO comment reaction
-                                      CommentActions(postId: widget.post.id, comment: comment),
+                                      CommentActions(
+                                        postId: widget.post.id,
+                                        comment: comment,
+                                        onReplyTap: () {
+                                          replyToCommentId = comment.id;
+                                          FocusScope.of(context).requestFocus(commentFocusNode);
+                                          log('Replying to $replyToCommentId');
+                                        },
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -141,6 +151,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
                 child: TextField(
+                  focusNode: commentFocusNode,
                   controller: commentController,
                   decoration: InputDecoration(
                     hintText: 'Type your comment here...',
@@ -150,12 +161,19 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                         final comment = commentController.text.trim();
                         if (comment.isEmpty) return;
 
-                        FeedRepository().addCommentToPost(postId: widget.post.id, commentText: comment).then((success) {
-                          if (success) {
-                            commentController.clear();
-                            context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
-                          }
-                        });
+                        FeedRepository()
+                            .addCommentToPost(
+                              postId: widget.post.id,
+                              commentText: comment,
+                              parentCommentId: replyToCommentId,
+                            )
+                            .then((success) {
+                              if (success) {
+                                commentController.clear();
+                                replyToCommentId = null;
+                                context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
+                              }
+                            });
                       },
                       child: DecoratedBox(
                         decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle),
