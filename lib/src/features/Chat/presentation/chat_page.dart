@@ -58,11 +58,11 @@ class _ChatPageState extends State<ChatPage> {
     });
 
     try {
-      List<String> mediaUrl = [];
+      List<String> mediaUrls = [];
       MessageType messageType = MessageType.text;
 
       if (_mediaFile != null) {
-        mediaUrl = await _feedRepository.uploadPostAttachments(attachments: [_mediaFile!], postId: 'chat_media');
+        mediaUrls = await _feedRepository.uploadPostAttachments(attachments: [_mediaFile!], postId: 'chat_media');
         messageType = _mediaType == 'image' ? MessageType.image : MessageType.file;
       }
 
@@ -72,18 +72,19 @@ class _ChatPageState extends State<ChatPage> {
         id: const Uuid().v4(),
         senderId: currentUserId,
         content: text,
-        mediaUrl: mediaUrl.isEmpty ? null : mediaUrl.first,
+        mediaUrl: mediaUrls.isEmpty ? null : mediaUrls.first,
         type: messageType,
         timestamp: DateTime.now(),
         seenBy: [],
         reactions: {},
       );
 
+      _controller.clear();
       await _chatService.sendMessage(chatId: widget.id, message: newMessage);
 
-      log('Message sent by $currentUserId: $text, ${mediaUrl.first}');
+      final logMediaUrl = mediaUrls.isNotEmpty ? mediaUrls.first : "No Media";
+      log('Message sent by $currentUserId: $text, $logMediaUrl');
 
-      _controller.clear();
       setState(() {
         _mediaFile = null;
         _mediaType = null;
@@ -194,7 +195,7 @@ class _ChatPageState extends State<ChatPage> {
                                     height: null,
                                   ),
                                 ),
-                              if (message.content != null)
+                              if (message.content != null && message.content != '')
                                 Text(
                                   message.content ?? '',
                                   style: TextStyle(color: isMe ? Colors.white : Colors.black),
