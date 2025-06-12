@@ -5,11 +5,11 @@ import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dar
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
 import 'package:soulee/src/features/Profile/presentation/components/location_picker_field.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 
 class EditableInfoItem extends StatefulWidget {
   final EditableField field;
+  final bool? noEditAccess;
 
   /// Callbacks
   final ValueChanged<String>? onTextChanged;
@@ -20,6 +20,7 @@ class EditableInfoItem extends StatefulWidget {
   const EditableInfoItem({
     Key? key,
     required this.field,
+    this.noEditAccess = false,
     this.onTextChanged,
     this.onQualityChanged,
     this.onStatusChanged,
@@ -128,7 +129,7 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
 
       case FieldType.place:
         return GestureDetector(
-          onTap: _handlePlaceSelection,
+          onTap: widget.noEditAccess! ? () {} : _handlePlaceSelection,
           child: Text(widget.field.value ?? 'Tap to select ${widget.field.label}'),
         );
     }
@@ -141,7 +142,7 @@ class _EditableInfoItemState extends State<EditableInfoItem> {
         SvgPicture.asset(widget.field.iconPath, height: 24, width: 24),
         const SizedBox(width: 8),
         Expanded(child: _buildContent()),
-        if (widget.field.type == FieldType.text)
+        if (widget.field.type == FieldType.text && widget.noEditAccess == false)
           IconButton(icon: Icon(_editing ? Icons.check : Icons.edit, size: 20), onPressed: _toggleEdit),
       ],
     );

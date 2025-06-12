@@ -30,6 +30,23 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ProfileState.loaded(user: user, individual_profile: individualProfile));
   }
 
+  Future<void> getOtherUserInfo(String uuid) async {
+    final user = await _authRepository.getUserDataByUuid(uuid);
+
+    if (user == null) {
+      emit(ProfileState.error("Something went wrong!!"));
+      return;
+    }
+
+    final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
+    if (individualProfile == null) {
+      emit(ProfileState.error("Failed to fetch individual profile."));
+      return;
+    }
+
+    emit(ProfileState.loaded(user: user, individual_profile: individualProfile));
+  }
+
   Future<void> updateUserStatus(UserStatus newStatus) async {
     final currentState = state;
     if (currentState is! _Loaded) return;

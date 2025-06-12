@@ -1,8 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
@@ -16,11 +19,14 @@ import 'package:soulee/src/features/Profile/presentation/components/tab_button.d
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
-  ProfilePage({super.key, this.isCurrentUserProfile = true});
-  final bool isCurrentUserProfile;
+  ProfilePage({super.key, this.requestedUserUuid = ""});
+  String requestedUserUuid;
+
+  String currentUserUuid = "";
 
   static const String route = 'profile_page';
 
@@ -28,7 +34,7 @@ class ProfilePage extends StatefulWidget {
   static const String increaseCompatibility =
       canIncreaseCompatibility ? 'Increase Compatibility' : 'Can\'t Increase Compatibility';
 
-  static const bool canSendCustomKnotRequest = false;
+  static const bool canSendCustomKnotRequest = true;
   static const String sendCustomKnotRequest =
       canSendCustomKnotRequest ? 'Send Custom Knot Request' : 'Can\'t Send Custom Knot Request';
 
@@ -45,7 +51,6 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  // --- STATE AND CONSTANTS MOVED OUT OF BUILD METHOD ---
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
 
@@ -98,6 +103,9 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
+
+    _fetchCurrentUserData();
+
     fields = [
       EditableField(iconPath: Assets.nicknameSvg, label: 'Nickname', type: FieldType.text),
       EditableField(
@@ -140,10 +148,17 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  void _fetchCurrentUserData() async {
+    final _currentUserData = await AuthRepository().getCurrentUserData();
+    widget.currentUserUuid = _currentUserData?.uuid ?? "";
+  }
+
   @override
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
     final List<String> images = categoryImages[selectedCategoryName]!;
+
+    final bool isCurrentUserProfile = widget.currentUserUuid != widget.requestedUserUuid ? true : false;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
@@ -338,7 +353,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         return Column(
                           children: [
                             Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
-                            !widget.isCurrentUserProfile
+                            isCurrentUserProfile
                                 ? Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 20),
                                   child: Column(
@@ -444,7 +459,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
               // Compatibility section
               const SizedBox(height: 24),
-              !widget.isCurrentUserProfile
+              isCurrentUserProfile
                   ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

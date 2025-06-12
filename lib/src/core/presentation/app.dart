@@ -11,6 +11,7 @@ import 'package:soulee/src/core/utility/secrets.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/other_user_profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
@@ -58,6 +59,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository())),
+        BlocProvider(create: (context) => OtherUserProfileCubit(AuthRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),
         BlocProvider(create: (context) => CallCubit()),

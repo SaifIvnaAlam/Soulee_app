@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/sandbox/call_test.dart';
 
@@ -146,6 +147,14 @@ final router = GoRouter(
         return ProfilePage();
       },
     ),
+    GoRoute(
+      name: OtherUserProfilePage.route,
+      path: '/${OtherUserProfilePage.route}',
+      builder: (context, state) {
+        final String requestedUserUuid = state.extra == null ? "" : state.extra.toString();
+        return OtherUserProfilePage(requestedUserUuid: requestedUserUuid);
+      },
+    ),
     //Chat
     GoRoute(
       name: SearchPage.route,
@@ -196,23 +205,23 @@ final router = GoRouter(
         );
       },
     ),
-// <<<<<<< fix/webrtc
-//     // GoRoute(
-//     //   name: WebRTCTestPage.route,
-//     //   path: '/${WebRTCTestPage.route}',
-//     //   builder: (context, state) {
-//     //     final record =
-//     //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
-//     //     return WebRTCTestPage(
-//     //       callId: record.callId,
-//     //       isCaller: record.isCaller,
-//     //       isVideoCall: record.isVideoCall,
-//     //       localId: record.localId,
-//     //       remoteId: record.remoteId,
-//     //     );
-//     //   },
-//     // ),
-// =======
+    // <<<<<<< fix/webrtc
+    //     // GoRoute(
+    //     //   name: WebRTCTestPage.route,
+    //     //   path: '/${WebRTCTestPage.route}',
+    //     //   builder: (context, state) {
+    //     //     final record =
+    //     //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
+    //     //     return WebRTCTestPage(
+    //     //       callId: record.callId,
+    //     //       isCaller: record.isCaller,
+    //     //       isVideoCall: record.isVideoCall,
+    //     //       localId: record.localId,
+    //     //       remoteId: record.remoteId,
+    //     //     );
+    //     //   },
+    //     // ),
+    // =======
 
     // GoRoute(
     //   name: '/',
