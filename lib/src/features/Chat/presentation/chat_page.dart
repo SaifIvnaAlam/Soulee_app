@@ -12,6 +12,7 @@ import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/components/app_audio_player.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
@@ -245,31 +246,27 @@ class _ChatPageState extends State<ChatPage> {
                             color: isMe ? AppColors.primaryColor : Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: GestureDetector(
-                            onTap: () {
-                              print('=== ${message.type}');
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: 6,
-                              children: [
-                                if (message.mediaUrl != null && message.type == MessageType.image)
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(10),
-                                    child: AppImageViewer(
-                                      message.mediaUrl ?? '',
-                                      width: MediaQuery.sizeOf(context).width * 0.65,
-                                      height: null,
-                                    ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 6,
+                            children: [
+                              if (message.mediaUrl != null && message.type == MessageType.image)
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: AppImageViewer(
+                                    message.mediaUrl ?? '',
+                                    width: MediaQuery.sizeOf(context).width * 0.65,
+                                    height: null,
                                   ),
-                                if (message.mediaUrl != null && message.type == MessageType.audio) Text('audio'),
-                                if (message.content != null && message.content != '')
-                                  Text(
-                                    message.content ?? '',
-                                    style: TextStyle(color: isMe ? Colors.white : Colors.black),
-                                  ),
-                              ],
-                            ),
+                                ),
+                              if (message.mediaUrl != null && message.type == MessageType.audio)
+                                AppAudioPlayer(sourceUrl: message.mediaUrl ?? '', isSender: isMe),
+                              if (message.content != null && message.content != '')
+                                Text(
+                                  message.content ?? '',
+                                  style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                                ),
+                            ],
                           ),
                         ),
                       );
