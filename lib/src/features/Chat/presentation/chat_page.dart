@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,25 +10,16 @@ import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
-import 'package:soulee/src/sandbox/call_test.dart';
 
 import 'package:uuid/uuid.dart';
 
 class ChatPage extends StatefulWidget {
-  const ChatPage({
-    super.key,
-    required this.name,
-    required this.id,
-    required this.imageUrl,
-    required this.userId,
-    // required this.currentUserId,
-  });
+  const ChatPage({super.key, required this.name, required this.id, required this.imageUrl, required this.userId});
   static const route = 'chat_page';
   final String name;
   final String imageUrl;
   final String id;
   final String userId;
-  // final String currentUserId;
 
   @override
   State<ChatPage> createState() => _ChatPageState();
@@ -36,32 +28,113 @@ class ChatPage extends StatefulWidget {
 class _ChatPageState extends State<ChatPage> {
   final TextEditingController _controller = TextEditingController();
   final ChatService _chatService = ChatService();
-  String currentUserId = '';
-  Future<void> _sendMessage({File? media}) async {
+  final FeedRepository _feedRepository = FeedRepository();
+
+  late String currentUserId;
+  bool _isCurrentUserInitialized = false;
+
+  File? _mediaFile;
+  String? _mediaType; // 'image' or 'video'
+  bool _isSending = false;
+
+  Future<void> _initializeCurrentUser() async {
     var currentUser = await AuthRepository().getCurrentUserData();
-    final text = _controller.text.trim();
-    if (text.isEmpty) return;
+    if (currentUser != null && mounted) {
+      setState(() {
+        currentUserId = currentUser.uuid;
+        _isCurrentUserInitialized = true;
+      });
+    }
+  }
+
+  Future<void> _sendMessage() async {
+    if (_isSending || (_controller.text.trim().isEmpty && _mediaFile == null)) {
+      return;
+    }
+
     setState(() {
-      currentUserId = currentUser!.uuid;
+      _isSending = true; // Loading indicator
     });
 
-    final newMessage = MessageModel(
-      id: const Uuid().v4(),
-      senderId: currentUser!.uuid,
-      content: text,
-      mediaUrl: null,
-      type: MessageType.text,
-      timestamp: DateTime.now(),
-      seenBy: [],
-      reactions: {},
-    );
+    try {
+      List<String> mediaUrl = [];
+      MessageType messageType = MessageType.text;
 
-    _chatService.sendMessage(chatId: widget.id, message: newMessage);
-    _controller.clear();
+      if (_mediaFile != null) {
+        mediaUrl = await _feedRepository.uploadPostAttachments(attachments: [_mediaFile!], postId: 'chat_media');
+        messageType = _mediaType == 'image' ? MessageType.image : MessageType.file;
+      }
+
+      final text = _controller.text.trim();
+
+      final newMessage = MessageModel(
+        id: const Uuid().v4(),
+        senderId: currentUserId,
+        content: text,
+        mediaUrl: mediaUrl.isEmpty ? null : mediaUrl.first,
+        type: messageType,
+        timestamp: DateTime.now(),
+        seenBy: [],
+        reactions: {},
+      );
+
+      await _chatService.sendMessage(chatId: widget.id, message: newMessage);
+
+      log('Message sent by $currentUserId: $text, ${mediaUrl.first}');
+
+      _controller.clear();
+      setState(() {
+        _mediaFile = null;
+        _mediaType = null;
+      });
+    } catch (e) {
+      log("Failed to send message: $e");
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to send message.')));
+    } finally {
+      setState(() {
+        _isSending = false;
+      });
+    }
+  }
+
+  Future<void> _pickMedia() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    log('pickedFile: ${pickedFile}');
+
+    if (pickedFile != null) {
+      setState(() {
+        _mediaFile = File(pickedFile.path);
+        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
+
+        // if (_mediaType == 'video') {
+        //   _videoController?.dispose();
+        //   _videoController = VideoPlayerController.file(_mediaFile!)
+        //     ..initialize().then((_) {
+        //       setState(() {});
+        //       _videoController!.setLooping(true);
+        //       _videoController!.play();
+        //     });
+        // }
+      });
+    }
+
+    log('media picked: ${_mediaFile?.path}');
+  }
+
+  @override
+  void initState() {
+    _initializeCurrentUser();
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_isCurrentUserInitialized) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
     return Scaffold(
       appBar: ChatAppBar(
         currentUserId: currentUserId,
@@ -120,7 +193,14 @@ class _ChatPageState extends State<ChatPage> {
             ),
             Align(
               alignment: Alignment.bottomCenter,
-              child: ChatInputBar(controller: _controller, onSend: _sendMessage),
+              child: ChatInputBar(
+                controller: _controller,
+                onSend: _sendMessage,
+                onPickMedia: _pickMedia,
+                mediaFile: _mediaFile,
+                mediaType: _mediaType,
+                isSending: _isSending,
+              ),
             ),
           ],
         ),
@@ -129,29 +209,88 @@ class _ChatPageState extends State<ChatPage> {
   }
 }
 
-class ChatInputBar extends StatefulWidget {
+class ChatInputBar extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback onSend;
+  final VoidCallback onPickMedia;
+  final File? mediaFile;
+  final String? mediaType;
+  final bool isSending;
 
-  const ChatInputBar({super.key, required this.controller, required this.onSend});
+  ChatInputBar({
+    super.key,
+    required this.controller,
+    required this.onSend,
+    required this.onPickMedia,
+    this.mediaFile,
+    this.mediaType,
+    required this.isSending,
+  });
 
   @override
-  State<ChatInputBar> createState() => _ChatInputBarState();
-}
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (mediaFile != null)
+            Container(
+              height: 75,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: _buildMediaPreview(),
+            ),
+          Row(
+            children: [
+              iconButton(Icons.add),
+              const SizedBox(width: 8),
+              iconButton(Icons.insert_drive_file),
+              const SizedBox(width: 8),
+              GestureDetector(onTap: onPickMedia, child: iconButton(Icons.camera_alt)),
+              const SizedBox(width: 8),
+              iconButton(Icons.mic),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: controller,
+                          decoration: const InputDecoration(hintText: 'Say Hi', border: InputBorder.none),
+                        ),
+                      ),
+                      Visibility(
+                        visible: !isSending,
+                        replacement: SizedBox.shrink(),
+                        child: IconButton(icon: Icon(Icons.send, color: AppColors.primaryColor), onPressed: onSend),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
-class _ChatInputBarState extends State<ChatInputBar> {
   Widget _buildMediaPreview() {
-    // Return nothing if _mediaFile is null or has an empty path
-    if (_mediaFile == null || _mediaFile!.path.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    if (mediaFile == null) return const SizedBox.shrink();
 
     // Render image preview
-    if (_mediaType == 'image') {
+    if (mediaType == 'image') {
       return ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: Image.file(
-          _mediaFile!,
+          mediaFile!,
 
           // width: double.infinity,
           // height: 250,
@@ -164,127 +303,9 @@ class _ChatInputBarState extends State<ChatInputBar> {
     }
 
     // Render video preview
-    // if (_mediaType == 'video' && _videoController != null && _videoController!.value.isInitialized) {
-    //   return SizedBox(
-    //     width: double.infinity,
-    //     height: 250,
-    //     child: ClipRRect(
-    //       borderRadius: BorderRadius.circular(12),
-    //       child: Stack(
-    //         alignment: Alignment.bottomCenter,
-    //         children: [
-    //           FittedBox(
-    //             fit: BoxFit.fitHeight,
-    //             clipBehavior: Clip.hardEdge,
-    //             child: GestureDetector(
-    //               onTap: () {
-    //                 setState(() {
-    //                   _videoController!.value.isPlaying ? _videoController!.pause() : _videoController!.play();
-    //                 });
-    //               },
-    //               child: SizedBox(
-    //                 width: _videoController!.value.size.width,
-    //                 height: _videoController!.value.size.height,
-    //                 child: VideoPlayer(_videoController!),
-    //               ),
-    //             ),
-    //           ),
-
-    //           // Progress Bar
-    //           VideoProgressIndicator(
-    //             _videoController!,
-    //             allowScrubbing: true,
-    //             padding: const EdgeInsets.all(8),
-    //             colors: VideoProgressColors(
-    //               playedColor: Colors.white,
-    //               bufferedColor: Colors.grey.withOpacity(0.5),
-    //               backgroundColor: Colors.black26,
-    //             ),
-    //           ),
-
-    //           // Optional: Play/Pause Icon
-    //           if (!_videoController!.value.isPlaying)
-    //             Center(child: Icon(Icons.play_circle_fill, size: 64, color: Colors.white70)),
-    //         ],
-    //       ),
-    //     ),
-    //   );
-    // }
 
     // Fallback widget
     return const SizedBox.shrink();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (_mediaFile != null)
-            Container(
-              height: 75,
-              width: double.infinity,
-              color: Colors.white.withValues(alpha: 0.22),
-              child: _buildMediaPreview(),
-            ),
-          Row(
-            children: [
-              iconButton(Icons.add),
-              const SizedBox(width: 8),
-              iconButton(Icons.insert_drive_file),
-              const SizedBox(width: 8),
-              GestureDetector(onTap: _pickMedia, child: iconButton(Icons.camera_alt)),
-              const SizedBox(width: 8),
-              iconButton(Icons.mic),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: widget.controller,
-                          decoration: const InputDecoration(hintText: 'Say Hi', border: InputBorder.none),
-                        ),
-                      ),
-                      IconButton(icon: const Icon(Icons.send, color: Color(0xFFFF675C)), onPressed: widget.onSend),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  File? _mediaFile;
-  String? _mediaType; // 'image' or 'video'
-  Future<void> _pickMedia() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    if (pickedFile != null) {
-      setState(() {
-        _mediaFile = File(pickedFile.path);
-        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
-
-        // if (_mediaType == 'video') {
-        //   _videoController?.dispose();
-        //   _videoController = VideoPlayerController.file(_mediaFile!)
-        //     ..initialize().then((_) {
-        //       setState(() {});
-        //       _videoController!.setLooping(true);
-        //       _videoController!.play();
-        //     });
-        // }
-      });
-    }
   }
 
   Widget iconButton(IconData icon) {
