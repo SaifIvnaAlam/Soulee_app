@@ -113,7 +113,7 @@ class _AppAudioPlayerState extends State<AppAudioPlayer> {
                             _audioPlayer.seek(Duration(seconds: value.round()));
                           },
                           activeColor: color,
-                          inactiveColor: color.withOpacity(0.3),
+                          inactiveColor: color.withValues(alpha: 0.3),
                         );
                       },
                     );
