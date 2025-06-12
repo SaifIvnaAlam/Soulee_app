@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class AppImageViewer extends StatelessWidget {
   const AppImageViewer(this.imageUrl, {super.key, this.height = 100, this.width = 100});
 
-  final double height, width;
+  final double? height, width;
   final String imageUrl;
 
   @override

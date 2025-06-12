@@ -10,6 +10,7 @@ import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 import 'package:uuid/uuid.dart';
 
@@ -175,14 +176,30 @@ class _ChatPageState extends State<ChatPage> {
                         alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
                         child: Container(
                           margin: const EdgeInsets.symmetric(vertical: 4),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: isMe ? AppColors.primaryColor : Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(
-                            message.content ?? '',
-                            style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 6,
+                            children: [
+                              if (message.mediaUrl != null)
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: AppImageViewer(
+                                    message.mediaUrl ?? '',
+                                    width: MediaQuery.sizeOf(context).width * 0.65,
+                                    height: null,
+                                  ),
+                                ),
+                              if (message.content != null)
+                                Text(
+                                  message.content ?? '',
+                                  style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                                ),
+                            ],
                           ),
                         ),
                       );
@@ -217,7 +234,7 @@ class ChatInputBar extends StatelessWidget {
   final String? mediaType;
   final bool isSending;
 
-  ChatInputBar({
+  const ChatInputBar({
     super.key,
     required this.controller,
     required this.onSend,
