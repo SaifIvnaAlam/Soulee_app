@@ -34,7 +34,7 @@ class ProfilePage extends StatefulWidget {
   static const String increaseCompatibility =
       canIncreaseCompatibility ? 'Increase Compatibility' : 'Can\'t Increase Compatibility';
 
-  static const bool canSendCustomKnotRequest = false;
+  static const bool canSendCustomKnotRequest = true;
   static const String sendCustomKnotRequest =
       canSendCustomKnotRequest ? 'Send Custom Knot Request' : 'Can\'t Send Custom Knot Request';
 

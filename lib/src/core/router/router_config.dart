@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/sandbox/call_test.dart';
 
@@ -143,8 +144,15 @@ final router = GoRouter(
       name: ProfilePage.route,
       path: '/${ProfilePage.route}',
       builder: (context, state) {
+        return ProfilePage();
+      },
+    ),
+    GoRoute(
+      name: OtherUserProfilePage.route,
+      path: '/${OtherUserProfilePage.route}',
+      builder: (context, state) {
         final String requestedUserUuid = state.extra == null ? "" : state.extra.toString();
-        return ProfilePage(requestedUserUuid: requestedUserUuid);
+        return OtherUserProfilePage(requestedUserUuid: requestedUserUuid);
       },
     ),
     //Chat

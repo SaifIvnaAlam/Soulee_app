@@ -8,6 +8,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
+import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class SearchPage extends StatefulWidget {
@@ -122,7 +123,10 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: Text(name),
                           onTap: () {
-                            NavigationService.instance.pushNamedIfNotCurrent(ProfilePage.route, extra: (user['uuid']));
+                            NavigationService.instance.pushNamedIfNotCurrent(
+                              OtherUserProfilePage.route,
+                              extra: (user['uuid']),
+                            );
                           },
                           trailing: TextButton(
                             onPressed: () {

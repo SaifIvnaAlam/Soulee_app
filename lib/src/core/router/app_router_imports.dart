@@ -13,6 +13,7 @@ export 'package:soulee/src/features/HomePage/search_page.dart';
 
 // Profile
 export 'package:soulee/src/features/Profile/presentation/profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 
 // Auth - Domain
 export 'package:soulee/src/features/auth/domain/models/user.dart';

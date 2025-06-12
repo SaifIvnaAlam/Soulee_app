@@ -226,6 +226,35 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
+  Future<Userx?> getUserDataByUuid(String uuid) async {
+    try {
+      if (uuid.isEmpty) {
+        log('No user data is requested.');
+        return null;
+      }
+      log(uuid);
+
+      final userDoc = await FirebaseHelper.users.doc(uuid).get();
+
+      if (!userDoc.exists) {
+        log('User document does not exist in Firestore.');
+        return null;
+      }
+
+      final data = userDoc.data();
+      if (data == null || data is! Map<String, dynamic>) {
+        log('Invalid user data format.');
+        return null;
+      }
+
+      final userx = Userx.fromMap(data);
+      return userx;
+    } catch (e) {
+      log('Failed to fetch current user data: $e');
+      return null;
+    }
+  }
+
   Future<IndividualProfile?> getIndividualUserData({required String? refId}) async {
     try {
       if (refId == null) {

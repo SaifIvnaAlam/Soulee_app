@@ -12,8 +12,7 @@ part of 'like_comment_cubit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$LikeCommentState {
@@ -23,34 +22,40 @@ mixin _$LikeCommentState {
   TResult when<TResult extends Object?>({
     required TResult Function(int count, String? reaction) initial,
     required TResult Function(int count, String? reaction) updated,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(int count, String? reaction)? initial,
     TResult? Function(int count, String? reaction)? updated,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(int count, String? reaction)? initial,
     TResult Function(int count, String? reaction)? updated,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Updated value) updated,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Updated value)? updated,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Updated value)? updated,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 
   /// Create a copy of LikeCommentState
   /// with the given fields replaced by the non-null parameter values.
@@ -62,9 +67,8 @@ mixin _$LikeCommentState {
 /// @nodoc
 abstract class $LikeCommentStateCopyWith<$Res> {
   factory $LikeCommentStateCopyWith(
-    LikeCommentState value,
-    $Res Function(LikeCommentState) then,
-  ) = _$LikeCommentStateCopyWithImpl<$Res, LikeCommentState>;
+          LikeCommentState value, $Res Function(LikeCommentState) then) =
+      _$LikeCommentStateCopyWithImpl<$Res, LikeCommentState>;
   @useResult
   $Res call({int count, String? reaction});
 }
@@ -83,22 +87,20 @@ class _$LikeCommentStateCopyWithImpl<$Res, $Val extends LikeCommentState>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? count = null, Object? reaction = freezed}) {
-    return _then(
-      _value.copyWith(
-            count:
-                null == count
-                    ? _value.count
-                    : count // ignore: cast_nullable_to_non_nullable
-                        as int,
-            reaction:
-                freezed == reaction
-                    ? _value.reaction
-                    : reaction // ignore: cast_nullable_to_non_nullable
-                        as String?,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? count = null,
+    Object? reaction = freezed,
+  }) {
+    return _then(_value.copyWith(
+      count: null == count
+          ? _value.count
+          : count // ignore: cast_nullable_to_non_nullable
+              as int,
+      reaction: freezed == reaction
+          ? _value.reaction
+          : reaction // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
   }
 }
 
@@ -106,9 +108,8 @@ class _$LikeCommentStateCopyWithImpl<$Res, $Val extends LikeCommentState>
 abstract class _$$InitialImplCopyWith<$Res>
     implements $LikeCommentStateCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
-    _$InitialImpl value,
-    $Res Function(_$InitialImpl) then,
-  ) = __$$InitialImplCopyWithImpl<$Res>;
+          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
+      __$$InitialImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int count, String? reaction});
@@ -119,29 +120,27 @@ class __$$InitialImplCopyWithImpl<$Res>
     extends _$LikeCommentStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
-    _$InitialImpl _value,
-    $Res Function(_$InitialImpl) _then,
-  ) : super(_value, _then);
+      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of LikeCommentState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? count = null, Object? reaction = freezed}) {
-    return _then(
-      _$InitialImpl(
-        count:
-            null == count
-                ? _value.count
-                : count // ignore: cast_nullable_to_non_nullable
-                    as int,
-        reaction:
-            freezed == reaction
-                ? _value.reaction
-                : reaction // ignore: cast_nullable_to_non_nullable
-                    as String?,
-      ),
-    );
+  $Res call({
+    Object? count = null,
+    Object? reaction = freezed,
+  }) {
+    return _then(_$InitialImpl(
+      count: null == count
+          ? _value.count
+          : count // ignore: cast_nullable_to_non_nullable
+              as int,
+      reaction: freezed == reaction
+          ? _value.reaction
+          : reaction // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
   }
 }
 
@@ -266,9 +265,8 @@ abstract class _Initial implements LikeCommentState {
 abstract class _$$UpdatedImplCopyWith<$Res>
     implements $LikeCommentStateCopyWith<$Res> {
   factory _$$UpdatedImplCopyWith(
-    _$UpdatedImpl value,
-    $Res Function(_$UpdatedImpl) then,
-  ) = __$$UpdatedImplCopyWithImpl<$Res>;
+          _$UpdatedImpl value, $Res Function(_$UpdatedImpl) then) =
+      __$$UpdatedImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int count, String? reaction});
@@ -279,29 +277,27 @@ class __$$UpdatedImplCopyWithImpl<$Res>
     extends _$LikeCommentStateCopyWithImpl<$Res, _$UpdatedImpl>
     implements _$$UpdatedImplCopyWith<$Res> {
   __$$UpdatedImplCopyWithImpl(
-    _$UpdatedImpl _value,
-    $Res Function(_$UpdatedImpl) _then,
-  ) : super(_value, _then);
+      _$UpdatedImpl _value, $Res Function(_$UpdatedImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of LikeCommentState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? count = null, Object? reaction = freezed}) {
-    return _then(
-      _$UpdatedImpl(
-        count:
-            null == count
-                ? _value.count
-                : count // ignore: cast_nullable_to_non_nullable
-                    as int,
-        reaction:
-            freezed == reaction
-                ? _value.reaction
-                : reaction // ignore: cast_nullable_to_non_nullable
-                    as String?,
-      ),
-    );
+  $Res call({
+    Object? count = null,
+    Object? reaction = freezed,
+  }) {
+    return _then(_$UpdatedImpl(
+      count: null == count
+          ? _value.count
+          : count // ignore: cast_nullable_to_non_nullable
+              as int,
+      reaction: freezed == reaction
+          ? _value.reaction
+          : reaction // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
   }
 }
 
