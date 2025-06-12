@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:record/record.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
@@ -34,10 +37,6 @@ class _ChatPageState extends State<ChatPage> {
   late String currentUserId;
   bool _isCurrentUserInitialized = false;
 
-  File? _mediaFile;
-  String? _mediaType; // 'image' or 'video'
-  bool _isSending = false;
-
   Future<void> _initializeCurrentUser() async {
     var currentUser = await AuthRepository().getCurrentUserData();
     if (currentUser != null && mounted) {
@@ -48,8 +47,83 @@ class _ChatPageState extends State<ChatPage> {
     }
   }
 
-  Future<void> _sendMessage() async {
-    if (_isSending || (_controller.text.trim().isEmpty && _mediaFile == null)) {
+  // ===== MEDIA FILE (IMAGE/VIDEO) =====
+  File? _mediaFile;
+  String? _mediaType; // 'image' or 'video'
+  bool _isSending = false;
+  Future<void> _pickMedia() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    log('pickedFile: ${pickedFile}');
+
+    if (pickedFile != null) {
+      setState(() {
+        _mediaFile = File(pickedFile.path);
+        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
+
+        // if (_mediaType == 'video') {
+        //   _videoController?.dispose();
+        //   _videoController = VideoPlayerController.file(_mediaFile!)
+        //     ..initialize().then((_) {
+        //       setState(() {});
+        //       _videoController!.setLooping(true);
+        //       _videoController!.play();
+        //     });
+        // }
+      });
+    }
+
+    log('media picked: ${_mediaFile?.path}');
+  }
+
+  // ===== AUDIO RECORDING =====
+  late AudioRecorder _audioRecorder;
+  bool _isRecording = false;
+  Future<void> _startRecording() async {
+    // mic permission
+    final status = await Permission.microphone.request();
+    if (!status.isGranted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Microphone permission is required to record audio.')));
+      return;
+    }
+
+    try {
+      final directory = await getTemporaryDirectory();
+      final path = '${directory.path}/audio_message_${DateTime.now().millisecondsSinceEpoch}.m4a';
+
+      await _audioRecorder.start(const RecordConfig(), path: path);
+
+      setState(() {
+        _isRecording = true;
+      });
+    } catch (e) {
+      log("Failed to start recording: $e");
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _audioRecorder.stop();
+
+      setState(() {
+        _isRecording = false;
+      });
+
+      if (path != null) {
+        final audioFile = File(path);
+        await _sendMessage(fileToSend: audioFile, mediaType: MessageType.audio.name);
+      }
+    } catch (e) {
+      log("Failed to stop recording: $e");
+    }
+  }
+
+  // ===== SEND MESSAGE =====
+  Future<void> _sendMessage({File? fileToSend, String? mediaType}) async {
+    if (_isSending || (_controller.text.trim().isEmpty && fileToSend == null)) {
       return;
     }
 
@@ -61,9 +135,16 @@ class _ChatPageState extends State<ChatPage> {
       List<String> mediaUrls = [];
       MessageType messageType = MessageType.text;
 
-      if (_mediaFile != null) {
-        mediaUrls = await _feedRepository.uploadPostAttachments(attachments: [_mediaFile!], postId: 'chat_media');
-        messageType = _mediaType == 'image' ? MessageType.image : MessageType.file;
+      if (fileToSend != null && mediaType != null) {
+        mediaUrls = await _feedRepository.uploadPostAttachments(attachments: [fileToSend], postId: 'chat_media');
+
+        if (mediaType == 'image') {
+          messageType = MessageType.image;
+        } else if (mediaType == 'video') {
+          messageType = MessageType.video;
+        } else if (mediaType == 'audio') {
+          messageType = MessageType.audio;
+        }
       }
 
       final text = _controller.text.trim();
@@ -99,36 +180,18 @@ class _ChatPageState extends State<ChatPage> {
     }
   }
 
-  Future<void> _pickMedia() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    log('pickedFile: ${pickedFile}');
-
-    if (pickedFile != null) {
-      setState(() {
-        _mediaFile = File(pickedFile.path);
-        _mediaType = pickedFile.mimeType?.startsWith('video') == true ? 'video' : 'image';
-
-        // if (_mediaType == 'video') {
-        //   _videoController?.dispose();
-        //   _videoController = VideoPlayerController.file(_mediaFile!)
-        //     ..initialize().then((_) {
-        //       setState(() {});
-        //       _videoController!.setLooping(true);
-        //       _videoController!.play();
-        //     });
-        // }
-      });
-    }
-
-    log('media picked: ${_mediaFile?.path}');
-  }
-
   @override
   void initState() {
     _initializeCurrentUser();
+    _audioRecorder = AudioRecorder();
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _audioRecorder.dispose();
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -182,25 +245,31 @@ class _ChatPageState extends State<ChatPage> {
                             color: isMe ? AppColors.primaryColor : Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 6,
-                            children: [
-                              if (message.mediaUrl != null)
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                  child: AppImageViewer(
-                                    message.mediaUrl ?? '',
-                                    width: MediaQuery.sizeOf(context).width * 0.65,
-                                    height: null,
+                          child: GestureDetector(
+                            onTap: () {
+                              print('=== ${message.type}');
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 6,
+                              children: [
+                                if (message.mediaUrl != null && message.type == MessageType.image)
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: AppImageViewer(
+                                      message.mediaUrl ?? '',
+                                      width: MediaQuery.sizeOf(context).width * 0.65,
+                                      height: null,
+                                    ),
                                   ),
-                                ),
-                              if (message.content != null && message.content != '')
-                                Text(
-                                  message.content ?? '',
-                                  style: TextStyle(color: isMe ? Colors.white : Colors.black),
-                                ),
-                            ],
+                                if (message.mediaUrl != null && message.type == MessageType.audio) Text('audio'),
+                                if (message.content != null && message.content != '')
+                                  Text(
+                                    message.content ?? '',
+                                    style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       );
@@ -213,11 +282,14 @@ class _ChatPageState extends State<ChatPage> {
               alignment: Alignment.bottomCenter,
               child: ChatInputBar(
                 controller: _controller,
-                onSend: _sendMessage,
+                onSend: () => _sendMessage(fileToSend: _mediaFile, mediaType: _mediaType),
                 onPickMedia: _pickMedia,
                 mediaFile: _mediaFile,
                 mediaType: _mediaType,
                 isSending: _isSending,
+                isRecording: _isRecording,
+                onStartRecording: _startRecording,
+                onStopRecording: _stopRecording,
               ),
             ),
           ],
@@ -234,6 +306,10 @@ class ChatInputBar extends StatelessWidget {
   final File? mediaFile;
   final String? mediaType;
   final bool isSending;
+  //audio
+  final bool isRecording;
+  final VoidCallback onStartRecording;
+  final VoidCallback onStopRecording;
 
   const ChatInputBar({
     super.key,
@@ -243,10 +319,36 @@ class ChatInputBar extends StatelessWidget {
     this.mediaFile,
     this.mediaType,
     required this.isSending,
+    required this.isRecording,
+    required this.onStartRecording,
+    required this.onStopRecording,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (isRecording) {
+      return DecoratedBox(
+        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2)),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              const Icon(Icons.mic, color: Colors.red, size: 30),
+              const SizedBox(width: 12),
+              const Expanded(child: Text("Recording...", style: TextStyle(color: Colors.white))),
+              GestureDetector(
+                onTap: onStopRecording,
+                child: const CircleAvatar(
+                  radius: 25,
+                  backgroundColor: Colors.red,
+                  child: Icon(Icons.stop, color: Colors.white, size: 30),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -270,7 +372,7 @@ class ChatInputBar extends StatelessWidget {
               const SizedBox(width: 8),
               GestureDetector(onTap: onPickMedia, child: iconButton(Icons.camera_alt)),
               const SizedBox(width: 8),
-              iconButton(Icons.mic),
+              GestureDetector(onTap: onStartRecording, child: iconButton(Icons.mic)),
               const SizedBox(width: 8),
               Expanded(
                 child: Container(

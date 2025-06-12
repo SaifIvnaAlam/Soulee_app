@@ -24,6 +24,9 @@
 <!-- For Android 12 and above devices, the following permission is also required. -->
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+<!-- For voice message -->
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+
     <application
         android:label="soulee"
         android:name="${applicationName}"

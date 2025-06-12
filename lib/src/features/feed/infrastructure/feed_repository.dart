@@ -127,6 +127,7 @@ class FeedRepository implements IFeedRepository {
     for (File file in attachments) {
       final String extension = file.path.split('.').last.toLowerCase();
       final bool isVideo = ['mp4', 'mov', 'avi', 'mkv', 'webm'].contains(extension);
+      final bool isImage = ['jpg', 'jpeg', 'png', 'mkv', 'webm'].contains(extension);
 
       late File compressedFile;
 
@@ -138,13 +139,15 @@ class FeedRepository implements IFeedRepository {
         );
         if (info == null || info.file == null) continue;
         compressedFile = info.file!;
-      } else {
+      } else if (isImage) {
         final dir = await getTemporaryDirectory();
         final targetPath = path.join(dir.path, "${DateTime.now().millisecondsSinceEpoch}.$extension");
 
         final result = await FlutterImageCompress.compressAndGetFile(file.absolute.path, targetPath, quality: 80);
         if (result == null) continue;
         compressedFile = File(result.path);
+      } else {
+        compressedFile = file;
       }
 
       final String folderPath = isVideo ? 'posts/videos' : 'posts';
