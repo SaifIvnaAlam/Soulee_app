@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-enum MessageType { text, image, audio, file }
+enum MessageType { text, image, video, audio, file }
 
 class MessageModel {
   final String id;
@@ -37,12 +37,12 @@ class MessageModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'senderId': senderId,
-        'content': content,
-        'mediaUrl': mediaUrl,
-        'type': type.name,
-        'timestamp': Timestamp.fromDate(timestamp),
-        'seenBy': seenBy,
-        'reactions': reactions,
-      };
+    'senderId': senderId,
+    'content': content,
+    'mediaUrl': mediaUrl,
+    'type': type.name,
+    'timestamp': Timestamp.fromDate(timestamp),
+    'seenBy': seenBy,
+    'reactions': reactions,
+  };
 }

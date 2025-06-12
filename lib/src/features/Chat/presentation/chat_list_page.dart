@@ -33,11 +33,15 @@ class ChatListPage extends StatelessWidget {
                     var chat = value.chats[index];
                     return GestureDetector(
                       onTap: () {
+                        if (chat.userId == null) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("User doesn't exist!")));
+                          return;
+                        }
                         context.pushNamed(
                           ChatPage.route,
                           extra: (
-                            name: value.chats[index].otherUserName,
-                            id: value.chats[index].id,
+                            name: chat.otherUserName,
+                            id: chat.id,
                             imageUrl: chat.otherUserImage,
                             userId: chat.userId,
                           ),
