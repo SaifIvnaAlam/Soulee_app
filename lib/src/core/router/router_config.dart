@@ -143,7 +143,8 @@ final router = GoRouter(
       name: ProfilePage.route,
       path: '/${ProfilePage.route}',
       builder: (context, state) {
-        return ProfilePage();
+        final String requestedUserUuid = state.extra == null ? "" : state.extra.toString();
+        return ProfilePage(requestedUserUuid: requestedUserUuid);
       },
     ),
     //Chat
@@ -196,23 +197,23 @@ final router = GoRouter(
         );
       },
     ),
-// <<<<<<< fix/webrtc
-//     // GoRoute(
-//     //   name: WebRTCTestPage.route,
-//     //   path: '/${WebRTCTestPage.route}',
-//     //   builder: (context, state) {
-//     //     final record =
-//     //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
-//     //     return WebRTCTestPage(
-//     //       callId: record.callId,
-//     //       isCaller: record.isCaller,
-//     //       isVideoCall: record.isVideoCall,
-//     //       localId: record.localId,
-//     //       remoteId: record.remoteId,
-//     //     );
-//     //   },
-//     // ),
-// =======
+    // <<<<<<< fix/webrtc
+    //     // GoRoute(
+    //     //   name: WebRTCTestPage.route,
+    //     //   path: '/${WebRTCTestPage.route}',
+    //     //   builder: (context, state) {
+    //     //     final record =
+    //     //         state.extra as ({String callId, bool isCaller, bool isVideoCall, String localId, String remoteId});
+    //     //     return WebRTCTestPage(
+    //     //       callId: record.callId,
+    //     //       isCaller: record.isCaller,
+    //     //       isVideoCall: record.isVideoCall,
+    //     //       localId: record.localId,
+    //     //       remoteId: record.remoteId,
+    //     //     );
+    //     //   },
+    //     // ),
+    // =======
 
     // GoRoute(
     //   name: '/',

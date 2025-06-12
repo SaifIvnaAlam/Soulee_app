@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -48,7 +49,7 @@ class _SearchPageState extends State<SearchPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-          onPressed: () => context.pop()
+          onPressed: () => context.pop(),
         ),
       ),
       body: SafeArea(
@@ -121,7 +122,7 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: Text(name),
                           onTap: () {
-                            context.pushNamed(ProfilePage.route, extra: {user});
+                            NavigationService.instance.pushNamedIfNotCurrent(ProfilePage.route, extra: (user['uuid']));
                           },
                           trailing: TextButton(
                             onPressed: () {
@@ -133,7 +134,6 @@ class _SearchPageState extends State<SearchPage> {
                                   extra: (name: name, id: value, imageUrl: photoUrl, userId: id),
                                 );
                               });
-
                             },
                             child: Text("Chat"),
                           ),
