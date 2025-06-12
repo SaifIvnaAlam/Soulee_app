@@ -12,57 +12,67 @@ part of 'profile_cubit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$ProfileState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user) loaded,
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
+        loaded,
     required TResult Function(String e) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
-  }) => throw _privateConstructorUsedError;
+  }) =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ProfileStateCopyWith<$Res> {
   factory $ProfileStateCopyWith(
-    ProfileState value,
-    $Res Function(ProfileState) then,
-  ) = _$ProfileStateCopyWithImpl<$Res, ProfileState>;
+          ProfileState value, $Res Function(ProfileState) then) =
+      _$ProfileStateCopyWithImpl<$Res, ProfileState>;
 }
 
 /// @nodoc
@@ -82,9 +92,8 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
 /// @nodoc
 abstract class _$$LoadingImplCopyWith<$Res> {
   factory _$$LoadingImplCopyWith(
-    _$LoadingImpl value,
-    $Res Function(_$LoadingImpl) then,
-  ) = __$$LoadingImplCopyWithImpl<$Res>;
+          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
+      __$$LoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -92,9 +101,8 @@ class __$$LoadingImplCopyWithImpl<$Res>
     extends _$ProfileStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
-    _$LoadingImpl _value,
-    $Res Function(_$LoadingImpl) _then,
-  ) : super(_value, _then);
+      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -123,7 +131,9 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user) loaded,
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
+        loaded,
     required TResult Function(String e) error,
   }) {
     return loading();
@@ -133,7 +143,9 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
     return loading?.call();
@@ -143,7 +155,9 @@ class _$LoadingImpl implements _Loading {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {
@@ -195,11 +209,13 @@ abstract class _Loading implements ProfileState {
 /// @nodoc
 abstract class _$$LoadedImplCopyWith<$Res> {
   factory _$$LoadedImplCopyWith(
-    _$LoadedImpl value,
-    $Res Function(_$LoadedImpl) then,
-  ) = __$$LoadedImplCopyWithImpl<$Res>;
+          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
+      __$$LoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({Userx user});
+  $Res call(
+      {Userx user,
+      IndividualProfile? individual_profile,
+      bool personalInformationEdited});
 }
 
 /// @nodoc
@@ -207,37 +223,54 @@ class __$$LoadedImplCopyWithImpl<$Res>
     extends _$ProfileStateCopyWithImpl<$Res, _$LoadedImpl>
     implements _$$LoadedImplCopyWith<$Res> {
   __$$LoadedImplCopyWithImpl(
-    _$LoadedImpl _value,
-    $Res Function(_$LoadedImpl) _then,
-  ) : super(_value, _then);
+      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? user = null}) {
-    return _then(
-      _$LoadedImpl(
-        null == user
-            ? _value.user
-            : user // ignore: cast_nullable_to_non_nullable
-                as Userx,
-      ),
-    );
+  $Res call({
+    Object? user = null,
+    Object? individual_profile = freezed,
+    Object? personalInformationEdited = null,
+  }) {
+    return _then(_$LoadedImpl(
+      user: null == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as Userx,
+      individual_profile: freezed == individual_profile
+          ? _value.individual_profile
+          : individual_profile // ignore: cast_nullable_to_non_nullable
+              as IndividualProfile?,
+      personalInformationEdited: null == personalInformationEdited
+          ? _value.personalInformationEdited
+          : personalInformationEdited // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
   }
 }
 
 /// @nodoc
 
 class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(this.user);
+  const _$LoadedImpl(
+      {required this.user,
+      required this.individual_profile,
+      this.personalInformationEdited = false});
 
   @override
   final Userx user;
+  @override
+  final IndividualProfile? individual_profile;
+  @override
+  @JsonKey()
+  final bool personalInformationEdited;
 
   @override
   String toString() {
-    return 'ProfileState.loaded(user: $user)';
+    return 'ProfileState.loaded(user: $user, individual_profile: $individual_profile, personalInformationEdited: $personalInformationEdited)';
   }
 
   @override
@@ -245,11 +278,17 @@ class _$LoadedImpl implements _Loaded {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LoadedImpl &&
-            (identical(other.user, user) || other.user == user));
+            (identical(other.user, user) || other.user == user) &&
+            (identical(other.individual_profile, individual_profile) ||
+                other.individual_profile == individual_profile) &&
+            (identical(other.personalInformationEdited,
+                    personalInformationEdited) ||
+                other.personalInformationEdited == personalInformationEdited));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user);
+  int get hashCode => Object.hash(
+      runtimeType, user, individual_profile, personalInformationEdited);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -263,32 +302,38 @@ class _$LoadedImpl implements _Loaded {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user) loaded,
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
+        loaded,
     required TResult Function(String e) error,
   }) {
-    return loaded(user);
+    return loaded(user, individual_profile, personalInformationEdited);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
-    return loaded?.call(user);
+    return loaded?.call(user, individual_profile, personalInformationEdited);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {
     if (loaded != null) {
-      return loaded(user);
+      return loaded(user, individual_profile, personalInformationEdited);
     }
     return orElse();
   }
@@ -329,9 +374,14 @@ class _$LoadedImpl implements _Loaded {
 }
 
 abstract class _Loaded implements ProfileState {
-  const factory _Loaded(final Userx user) = _$LoadedImpl;
+  const factory _Loaded(
+      {required final Userx user,
+      required final IndividualProfile? individual_profile,
+      final bool personalInformationEdited}) = _$LoadedImpl;
 
   Userx get user;
+  IndividualProfile? get individual_profile;
+  bool get personalInformationEdited;
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -343,9 +393,8 @@ abstract class _Loaded implements ProfileState {
 /// @nodoc
 abstract class _$$ErrorImplCopyWith<$Res> {
   factory _$$ErrorImplCopyWith(
-    _$ErrorImpl value,
-    $Res Function(_$ErrorImpl) then,
-  ) = __$$ErrorImplCopyWithImpl<$Res>;
+          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
+      __$$ErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String e});
 }
@@ -355,23 +404,22 @@ class __$$ErrorImplCopyWithImpl<$Res>
     extends _$ProfileStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
-    _$ErrorImpl _value,
-    $Res Function(_$ErrorImpl) _then,
-  ) : super(_value, _then);
+      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? e = null}) {
-    return _then(
-      _$ErrorImpl(
-        null == e
-            ? _value.e
-            : e // ignore: cast_nullable_to_non_nullable
-                as String,
-      ),
-    );
+  $Res call({
+    Object? e = null,
+  }) {
+    return _then(_$ErrorImpl(
+      null == e
+          ? _value.e
+          : e // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
@@ -411,7 +459,9 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
-    required TResult Function(Userx user) loaded,
+    required TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)
+        loaded,
     required TResult Function(String e) error,
   }) {
     return error(e);
@@ -421,7 +471,9 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
-    TResult? Function(Userx user)? loaded,
+    TResult? Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult? Function(String e)? error,
   }) {
     return error?.call(e);
@@ -431,7 +483,9 @@ class _$ErrorImpl implements _Error {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
-    TResult Function(Userx user)? loaded,
+    TResult Function(Userx user, IndividualProfile? individual_profile,
+            bool personalInformationEdited)?
+        loaded,
     TResult Function(String e)? error,
     required TResult orElse(),
   }) {

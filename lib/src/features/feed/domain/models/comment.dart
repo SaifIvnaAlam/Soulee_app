@@ -4,16 +4,19 @@ import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 class Comment {
   final String id;
   final String postId;
+  final String? parentId; // for nested replies
+  final String text;
+  // final List<String> likes; // userIds who liked
+  final DateTime createdAt;
+  //counters
+  final int? reactionCount;
+  final int? commentCount;
+  //commenter info
   final String userId;
   final String userName;
   final String? userProfileUrl;
-  final String text;
-  final List<String> likes; // userIds who liked
-  final String? parentId; // for nested replies
-  final DateTime createdAt;
+  //frontend only
   Reaction? currentUserReaction;
-  final int? reactionCount;
-  final int? commentCount;
 
   Comment({
     required this.id,
@@ -22,7 +25,7 @@ class Comment {
     required this.userName,
     this.userProfileUrl,
     required this.text,
-    this.likes = const [],
+    // this.likes = const [],
     this.parentId,
     required this.createdAt,
     this.currentUserReaction,
@@ -38,7 +41,7 @@ class Comment {
       'userName': userName,
       'userProfileUrl': userProfileUrl,
       'text': text,
-      'likes': likes,
+      // 'likes': likes,
       'parentId': parentId,
       'createdAt': Timestamp.fromDate(createdAt),
       'reactionCount': reactionCount,
@@ -54,7 +57,7 @@ class Comment {
       userName: map['userName'],
       userProfileUrl: map['userProfileUrl'],
       text: map['text'],
-      likes: List<String>.from(map['likes'] ?? []),
+      // likes: List<String>.from(map['likes'] ?? []),
       parentId: map['parentId'],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
       reactionCount: map['reactionCount'],

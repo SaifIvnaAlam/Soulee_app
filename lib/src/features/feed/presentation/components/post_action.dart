@@ -6,6 +6,7 @@ class PostAction extends StatelessWidget {
   final String count;
   final Color iconColor;
   final double iconSize;
+  final bool isSmall;
 
   const PostAction({
     super.key,
@@ -13,6 +14,7 @@ class PostAction extends StatelessWidget {
     required this.count,
     this.iconColor = Colors.grey,
     this.iconSize = 20,
+    this.isSmall = false,
   });
 
   @override
@@ -23,7 +25,15 @@ class PostAction extends StatelessWidget {
         border: Border.all(color: Colors.grey, width: 2),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: count.isNotEmpty ? 20 : 10, vertical: 5),
+        padding: EdgeInsets.symmetric(
+          horizontal:
+              count.isNotEmpty
+                  ? 20
+                  : isSmall
+                  ? 2
+                  : 6,
+          vertical: isSmall ? 2 : 5,
+        ),
         child: Row(
           children: [
             SvgPicture.asset(

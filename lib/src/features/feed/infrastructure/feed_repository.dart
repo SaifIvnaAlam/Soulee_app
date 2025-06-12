@@ -17,10 +17,9 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:path/path.dart' as path;
 
-
 class FeedRepository implements IFeedRepository {
   final firestore = FirebaseFirestore.instance;
-  final FirebaseStorage _storage = FirebaseStorage.instance;
+  // final FirebaseStorage _storage = FirebaseStorage.instance;
 
   @override
   Future<List<Post>> getPostsFromHive() async {
@@ -35,10 +34,7 @@ class FeedRepository implements IFeedRepository {
   @override
   Future<List<Post>> fetchPosts() async {
     try {
-      final postSnapshot =
-          await FirebaseHelper.posts
-              .orderBy('postedAt', descending: true)
-              .get();
+      final postSnapshot = await FirebaseHelper.posts.orderBy('postedAt', descending: true).get();
 
       final currentUser = await AuthRepository().getCurrentUserData();
       final postList = <Post>[];
@@ -86,7 +82,7 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-@override
+  @override
   Future<bool> createPost({
     required PostedBy postedBy,
     String? caption,
@@ -99,10 +95,9 @@ class FeedRepository implements IFeedRepository {
 
       List<String> attachmentUrls = [];
       if (attachments != null && attachments.isNotEmpty) {
-
         attachmentUrls = await uploadPostAttachments(attachments: attachments, postId: postId);
       }
-String refId = await Uuid().v4();
+      String refId = await Uuid().v4();
       final post = Post(
         refId: refId,
         isVideo: isVideo,
@@ -167,11 +162,7 @@ String refId = await Uuid().v4();
     return attachmentUrls;
   }
 
-
-  Future<bool> addCommentToPost({
-    required String postId,
-    required String commentText,
-  }) async {
+  Future<bool> addCommentToPost({required String postId, required String commentText, String? parentCommentId}) async {
     try {
       final commentId = const Uuid().v4();
       var currentUser = await AuthRepository().getCurrentUserData();
@@ -183,6 +174,7 @@ String refId = await Uuid().v4();
         userName: currentUser.name,
         userProfileUrl: currentUser.imageUrl,
         createdAt: DateTime.now(),
+        parentId: parentCommentId,
       );
 
       final postRef = FirebaseHelper.posts.doc(postId);
@@ -191,6 +183,11 @@ String refId = await Uuid().v4();
 
       await commentsRef.set(comment.toMap());
       await postRef.update({'commentCount': FieldValue.increment(1)});
+      if (parentCommentId != null) {
+        final parentCommentsRef = postRef.collection('comments').doc(parentCommentId);
+        await parentCommentsRef.update({'commentCount': FieldValue.increment(1)});
+      }
+      log(parentCommentId == null ? 'comment posted to $postId' : 'Replied to comment $parentCommentId');
       return true;
     } catch (e, stack) {
       log('Failed to add comment', error: e, stackTrace: stack);
@@ -204,6 +201,7 @@ String refId = await Uuid().v4();
       final snapshot =
           await postRef
               .collection('comments')
+              // .where('parentId', isEqualTo: null) //base comments only
               .orderBy('createdAt', descending: false)
               .get();
 
@@ -256,10 +254,7 @@ String refId = await Uuid().v4();
       int reactionCount = data['reactionCount'] ?? 0;
 
       final existingReactionQuery =
-          await reactionsCollection
-              .where('reactedBy', isEqualTo: currentUser.uuid)
-              .limit(1)
-              .get();
+          await reactionsCollection.where('reactedBy', isEqualTo: currentUser.uuid).limit(1).get();
 
       if (existingReactionQuery.docs.isNotEmpty) {
         final existingDoc = existingReactionQuery.docs.first;
@@ -282,12 +277,7 @@ String refId = await Uuid().v4();
       } else if (reactId != null) {
         //Add reaction
         final reactionId = const Uuid().v4();
-        final reactPost = Reaction(
-          id: reactionId,
-          icon: '',
-          name: reactId,
-          reactedBy: currentUser.uuid,
-        );
+        final reactPost = Reaction(id: reactionId, icon: '', name: reactId, reactedBy: currentUser.uuid);
 
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
         await postRef.update({'reactionCount': FieldValue.increment(1)});
