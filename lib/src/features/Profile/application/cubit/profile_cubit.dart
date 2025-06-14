@@ -22,10 +22,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
 
     final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
-    if (individualProfile == null) {
-      emit(ProfileState.error("Failed to fetch individual profile."));
-      return;
-    }
+    // if (individualProfile == null) {
+    //   emit(ProfileState.error("Failed to fetch individual profile."));
+    //   return;
+    // }
 
     emit(ProfileState.loaded(user: user, individual_profile: individualProfile));
   }

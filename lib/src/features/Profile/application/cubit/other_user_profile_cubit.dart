@@ -1,9 +1,7 @@
-import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:soulee/src/core/helpers/firebase_helper.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/core/domain/error.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
@@ -19,17 +17,9 @@ class OtherUserProfileCubit extends Cubit<OtherUserProfileState> {
     final user = await _authRepository.getUserDataByUuid(uuid);
 
     if (user == null) {
-      emit(OtherUserProfileState.error("Something went wrong!!"));
+      emit(OtherUserProfileState.error(ErrorModel(status: '404', errorText: 'User not found')));
       return;
     }
-
-    // final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
-    // if (individualProfile == null) {
-    //   emit(OtherUserProfileState.error("Failed to fetch individual profile."));
-    //   return;
-    // }
-
-    // emit(OtherUserProfileState.loaded(user: user, individual_profile: individualProfile));
     emit(OtherUserProfileState.loaded(user: user));
   }
 }

@@ -46,4 +46,5 @@ class Helpers {
     log('Generated thumbnail at: $thumbnailPath');
     return thumbnailPath;
   }
+  
 }

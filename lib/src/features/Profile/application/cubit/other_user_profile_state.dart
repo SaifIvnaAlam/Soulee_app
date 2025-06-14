@@ -5,8 +5,6 @@ class OtherUserProfileState with _$OtherUserProfileState {
   const factory OtherUserProfileState.loading() = _Loading;
   const factory OtherUserProfileState.loaded({
     required Userx user,
-    // required IndividualProfile? individual_profile,
-    @Default(false) bool personalInformationEdited,
   }) = _Loaded;
-  const factory OtherUserProfileState.error(String e) = _Error;
+  const factory OtherUserProfileState.error(ErrorModel e) = _Error;
 }

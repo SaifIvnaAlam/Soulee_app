@@ -53,7 +53,6 @@ class MenuPage extends StatelessWidget {
                   );
                 },
               ),
-
               const SizedBox(height: 26),
               MyStatusSection(),
               const SizedBox(height: 26),
