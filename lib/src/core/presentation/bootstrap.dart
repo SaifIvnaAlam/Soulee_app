@@ -5,6 +5,7 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_callkit_incoming/entities/android_params.dart';
 import 'package:flutter_callkit_incoming/entities/call_event.dart';
 import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
@@ -16,6 +17,7 @@ import 'package:soulee/firebase_options.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/sandbox/webroomrtc.dart';
 
@@ -27,6 +29,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> bootStrap() async {
   log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
+
+  //app rotation, only portrait
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  //statusbar color
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(statusBarColor: AppColors.primaryColor));
+
   await Hive.initFlutter();
   final isFirstTime = await HiveHelper.isFirstTimeUser();
 
