@@ -30,7 +30,7 @@ class AppCarouselSlider extends StatelessWidget {
                   builder: (BuildContext context) {
                     return ClipRRect(
                       borderRadius: BorderRadius.circular(10.0),
-                      child: AppImageViewer(url, height: imageHeight, width: double.infinity),
+                      child: AppImageViewer(url, height: imageHeight, width: double.infinity, fit: BoxFit.fitWidth),
                     );
                   },
                 );

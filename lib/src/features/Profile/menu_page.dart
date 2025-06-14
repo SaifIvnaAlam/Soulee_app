@@ -2,18 +2,18 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
 
-  static const List<UserStatus> userStatusList = [UserStatus.away, UserStatus.work, UserStatus.game, UserStatus.busy];
-
   @override
   Widget build(BuildContext context) {
-    context.read<ProfileCubit>().getUserInfo();
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -22,29 +22,40 @@ class MenuPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 24),
               // User Avatar and Name
               BlocBuilder<ProfileCubit, ProfileState>(
                 builder: (context, state) {
                   return state.map(
                     loading: (value) => Center(child: CircularProgressIndicator.adaptive()),
                     loaded: (value) {
-                      return Row(
-                        children: [
-                          CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
-                          const SizedBox(width: 12),
-                          Text(
-                            value.user.name,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontFamily: 'Poppins',
-                              fontWeight: FontWeight.w600,
-                              height: 1.20,
-                              color: Color(0xFFFF675C),
-                            ),
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () => context.pushNamed(ProfilePage.route),
+                        child: Padding(
+                          padding: const EdgeInsets.all(6.0),
+                          child: Row(
+                            spacing: 12,
+                            children: [
+                              CircleAvatar(
+                                radius: 30,
+                                backgroundImage: CachedNetworkImageProvider(value.user.imageUrl),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  value.user.name,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontFamily: 'Poppins',
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.20,
+                                    color: Color(0xFFFF675C),
+                                  ),
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward_ios, size: 18, color: AppColors.primaryColor),
+                            ],
                           ),
-                        ],
+                        ),
                       );
                     },
                     error: (value) {
@@ -53,11 +64,10 @@ class MenuPage extends StatelessWidget {
                   );
                 },
               ),
-
               const SizedBox(height: 26),
               MyStatusSection(),
               const SizedBox(height: 26),
-              MenuSection(),
+              BlocProvider(create: (context) => LogoutCubit(AuthRepository()), child: MenuSection()),
             ],
           ),
         ),

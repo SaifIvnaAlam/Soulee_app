@@ -100,22 +100,16 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
               }
             },
             onLongPress: () => _showReactions(context),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.grey, width: 2),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                child: Row(
-                  spacing: 4,
-                  children: [
-                    reaction == null
-                        ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700], size: 20)
-                        : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
-                    Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
-                  ],
-                ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              child: Row(
+                spacing: 4,
+                children: [
+                  reaction == null
+                      ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700], size: 20)
+                      : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
+                  Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
+                ],
               ),
             ),
           );

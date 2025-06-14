@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
-import 'package:soulee/src/sandbox/call_test.dart';
 
-import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class NavigationService {
   NavigationService._();

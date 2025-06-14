@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
+
 import 'location_state.dart';
 
 class LocationCubit extends Cubit<LocationState> {

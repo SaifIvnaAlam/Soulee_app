@@ -34,8 +34,6 @@ abstract class $LocationStateCopyWith<$Res> {
       _$LocationStateCopyWithImpl<$Res, LocationState>;
   @useResult
   $Res call({List<Location> results, bool isLoading, Location? selected});
-
-  $LocationCopyWith<$Res>? get selected;
 }
 
 /// @nodoc
@@ -72,20 +70,6 @@ class _$LocationStateCopyWithImpl<$Res, $Val extends LocationState>
               as Location?,
     ) as $Val);
   }
-
-  /// Create a copy of LocationState
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LocationCopyWith<$Res>? get selected {
-    if (_value.selected == null) {
-      return null;
-    }
-
-    return $LocationCopyWith<$Res>(_value.selected!, (value) {
-      return _then(_value.copyWith(selected: value) as $Val);
-    });
-  }
 }
 
 /// @nodoc
@@ -97,9 +81,6 @@ abstract class _$$LocationStateImplCopyWith<$Res>
   @override
   @useResult
   $Res call({List<Location> results, bool isLoading, Location? selected});
-
-  @override
-  $LocationCopyWith<$Res>? get selected;
 }
 
 /// @nodoc

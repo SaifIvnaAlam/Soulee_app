@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button_comment.dart';
 
 class CommentActions extends StatefulWidget {
@@ -34,10 +32,26 @@ class _CommentActionsState extends State<CommentActions> {
           Helpers.getTimeAgo(widget.comment.createdAt.toString(), isShort: true),
           style: TextStyle(fontSize: 12, fontFamily: 'Poppins', color: Colors.grey[700]),
         ),
+        Container(
+          height: 6,
+          width: 6,
+          decoration: BoxDecoration(color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+        ),
         ReactButtonComment(postId: widget.postId, comment: widget.comment, currentReaction: myReaction),
-        GestureDetector(
+        InkWell(
           onTap: widget.onReplyTap,
-          child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString(), isSmall: true),
+          borderRadius: BorderRadius.circular(55),
+          // child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString(), isSmall: true),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              spacing: 6,
+              children: [
+                Icon(Icons.chat_outlined, color: Colors.grey, size: 18),
+                Text(commentCount.toString(), style: TextStyle(color: Colors.grey[700])),
+              ],
+            ),
+          ),
         ),
       ],
     );

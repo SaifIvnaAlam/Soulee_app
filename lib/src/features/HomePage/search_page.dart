@@ -1,14 +1,9 @@
-import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/core/router/router_config.dart';
-import 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
-import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class SearchPage extends StatefulWidget {
@@ -122,11 +117,21 @@ class _SearchPageState extends State<SearchPage> {
                             child: photoUrl.isEmpty ? const Icon(Icons.person) : null,
                           ),
                           title: Text(name),
-                          onTap: () {
-                            NavigationService.instance.pushNamedIfNotCurrent(
-                              OtherUserProfilePage.route,
-                              extra: (user['uuid']),
-                            );
+                          onTap: () async {
+                            var currentUser = await Userx.getCurrentUserx();
+
+                            if (currentUser != null) {
+                              if (currentUser.uuid == user['uuid']) {
+                                context.pushNamed(ProfilePage.route);
+                              } else {
+                                context.pushNamed(OtherUserProfilePage.route, extra: user['uuid']);
+                              }
+                            } else {
+                              // Optional: handle unauthenticated user (e.g., show login screen or snackbar)
+                              ScaffoldMessenger.of(
+                                context,
+                              ).showSnackBar(SnackBar(content: Text('Please log in to view profiles.')));
+                            }
                           },
                           trailing: TextButton(
                             onPressed: () {
