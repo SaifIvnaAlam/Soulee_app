@@ -32,16 +32,16 @@ class _CommentTileState extends State<CommentTile> {
   Widget build(BuildContext context) {
     final replies = widget.commentsByParentId[widget.comment.id] ?? [];
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.primaryColor.withValues(alpha: widget.isReplying ? 0.15 : 0),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(2),
-        child: Column(
-          children: [
-            Row(
+    return Padding(
+      padding: const EdgeInsets.all(2),
+      child: Column(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor.withValues(alpha: widget.isReplying ? 0.15 : 0),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(backgroundImage: NetworkImage(widget.comment.userProfileUrl ?? ""), radius: 18),
@@ -81,30 +81,30 @@ class _CommentTileState extends State<CommentTile> {
                 Icon(Icons.more_vert, size: 18, color: Colors.grey[600]),
               ],
             ),
+          ),
 
-            if (_areRepliesVisible && replies.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 38.0, top: 8.0),
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: replies.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final reply = replies[index];
-                    return CommentTile(
-                      comment: reply,
-                      postId: widget.postId,
-                      commentsByParentId: widget.commentsByParentId,
-                      onReplyTap: widget.onReplyTap,
-                      //TODO dynamic isReply
-                      isReplying: false,
-                    );
-                  },
-                ),
+          if (_areRepliesVisible && replies.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(left: 38.0, top: 8.0),
+              child: ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: replies.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final reply = replies[index];
+                  return CommentTile(
+                    comment: reply,
+                    postId: widget.postId,
+                    commentsByParentId: widget.commentsByParentId,
+                    onReplyTap: widget.onReplyTap,
+                    //TODO dynamic isReply
+                    isReplying: false,
+                  );
+                },
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

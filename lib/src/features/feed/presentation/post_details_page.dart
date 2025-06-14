@@ -135,7 +135,9 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                 isReplying: comment.id == replyToCommentId,
                                 commentsByParentId: commentsByParentId,
                                 onReplyTap: (String commentId) {
-                                  replyToCommentId = commentId;
+                                  setState(() {
+                                    replyToCommentId = commentId;
+                                  });
                                   FocusScope.of(context).requestFocus(commentFocusNode);
                                   log('Replying to ($replyToCommentId)');
                                 },
