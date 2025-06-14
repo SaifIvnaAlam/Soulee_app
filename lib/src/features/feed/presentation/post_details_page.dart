@@ -132,7 +132,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                               return CommentTile(
                                 comment: comment,
                                 postId: widget.post.id,
-                                isReplying: comment.id == replyToCommentId,
+                                replyToCommentId: replyToCommentId,
                                 commentsByParentId: commentsByParentId,
                                 onReplyTap: (String commentId) {
                                   setState(() {

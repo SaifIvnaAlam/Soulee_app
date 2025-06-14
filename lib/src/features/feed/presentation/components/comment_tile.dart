@@ -9,15 +9,12 @@ class CommentTile extends StatefulWidget {
     required this.comment,
     required this.postId,
     required this.onReplyTap,
-    required this.isReplying,
-    // required this.replies,
     required this.commentsByParentId,
+    required this.replyToCommentId,
   });
   final Comment comment;
   final String postId;
-  // final VoidCallback? onReplyTap;
-  final bool isReplying;
-  // final List<Comment> replies;
+  final String? replyToCommentId;
   final Map<String?, List<Comment>> commentsByParentId;
   final ValueChanged<String> onReplyTap;
 
@@ -31,6 +28,8 @@ class _CommentTileState extends State<CommentTile> {
   @override
   Widget build(BuildContext context) {
     final replies = widget.commentsByParentId[widget.comment.id] ?? [];
+    // NEW: The widget determines its own 'isReplying' status
+    final bool isReplying = widget.comment.id == widget.replyToCommentId;
 
     return Padding(
       padding: const EdgeInsets.all(2),
@@ -38,7 +37,7 @@ class _CommentTileState extends State<CommentTile> {
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.primaryColor.withValues(alpha: widget.isReplying ? 0.15 : 0),
+              color: AppColors.primaryColor.withValues(alpha: isReplying ? 0.15 : 0),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -98,8 +97,7 @@ class _CommentTileState extends State<CommentTile> {
                     postId: widget.postId,
                     commentsByParentId: widget.commentsByParentId,
                     onReplyTap: widget.onReplyTap,
-                    //TODO dynamic isReply
-                    isReplying: false,
+                    replyToCommentId: widget.replyToCommentId,
                   );
                 },
               ),
