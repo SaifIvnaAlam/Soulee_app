@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -9,9 +7,6 @@ import 'package:soulee/src/features/feed/presentation/components/post_actions.da
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
-import 'package:audio_session/audio_session.dart';
-import 'package:just_audio/just_audio.dart';
-
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -23,28 +18,28 @@ class FeedPage extends StatefulWidget {
 }
 
 class _FeedPageState extends State<FeedPage> {
-  final _player = AudioPlayer();
+  // final _player = AudioPlayer();
 
-  @override
-  void initState() {
-    super.initState();
-    context.read<FetchPostCubit>().fetchPost();
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   context.read<FetchPostCubit>().fetchPost();
+  // }
 
-  Future<void> _init() async {
-    final session = await AudioSession.instance;
-    await session.configure(const AudioSessionConfiguration.speech());
-    _player.errorStream.listen((e) {
-      print('A stream error occurred: $e');
-    });
-    try {
-      await _player.setAudioSource(
-        AudioSource.uri(Uri.parse("https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3")),
-      );
-    } on PlayerException catch (e) {
-      log("Error loading audio source: $e");
-    }
-  }
+  // Future<void> _init() async {
+  //   final session = await AudioSession.instance;
+  //   await session.configure(const AudioSessionConfiguration.speech());
+  //   _player.errorStream.listen((e) {
+  //     print('A stream error occurred: $e');
+  //   });
+  //   try {
+  //     await _player.setAudioSource(
+  //       AudioSource.uri(Uri.parse("https://s3.amazonaws.com/scifri-episodes/scifri20181123-episode.mp3")),
+  //     );
+  //   } on PlayerException catch (e) {
+  //     log("Error loading audio source: $e");
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {

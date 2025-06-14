@@ -2,10 +2,20 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class AppImageViewer extends StatelessWidget {
-  const AppImageViewer(this.imageUrl, {super.key, this.height = 100, this.width = 100});
+  const AppImageViewer(
+    this.imageUrl, {
+    super.key,
+    this.height = 100,
+    this.width = 100,
+    this.placeholderWidget,
+    this.errorWidget,
+    this.fit,
+  });
 
   final double? height, width;
   final String imageUrl;
+  final Widget? placeholderWidget, errorWidget;
+  final BoxFit? fit;
 
   @override
   Widget build(BuildContext context) {
@@ -13,9 +23,9 @@ class AppImageViewer extends StatelessWidget {
       imageUrl: imageUrl,
       height: height,
       width: width,
-      fit: BoxFit.cover,
-      placeholder: (_, _) => _buildImg(child: Center(child: CircularProgressIndicator())),
-      errorWidget: (_, _, _) => _buildImg(child: Image.asset('assets/images/mediacontrol.png')),
+      fit: fit ?? BoxFit.cover,
+      placeholder: (_, _) => _buildImg(child: Center(child: placeholderWidget ?? CircularProgressIndicator())),
+      errorWidget: (_, _, _) => _buildImg(child: errorWidget ?? Image.asset('assets/images/mediacontrol.png')),
     );
   }
 
