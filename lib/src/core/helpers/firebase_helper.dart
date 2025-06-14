@@ -1,6 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseHelper {
+  static final FirebaseAuth _auth = FirebaseAuth.instance;
+
   static CollectionReference get users =>
       FirebaseFirestore.instance.collection('users');
   static CollectionReference get individualProfile =>
@@ -14,4 +17,9 @@ class FirebaseHelper {
   static CollectionReference get posts =>
       FirebaseFirestore.instance.collection('posts');
   static CollectionReference get videos => FirebaseFirestore.instance.collection('videos');
+//Current User Dto
+  static String get currentUserId => _auth.currentUser?.uid ?? '';
+  static DocumentReference get currentUserDoc => FirebaseFirestore.instance.collection('users').doc(currentUserId);  
+
+
 }

@@ -99,7 +99,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       PhoneNumberField(
                         phoneController: _phoneController,
                         label: 'Phone Number',
-                        hintText: '1711122233',
+                        hintText: 'Enter your phone number',
                       ),
 
                       if (widget.userType == UserType.individual) ...[
