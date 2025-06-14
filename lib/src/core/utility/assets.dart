@@ -21,4 +21,6 @@ class Assets {
   static const String speedDialImageIconSvg = "assets/svg/speed_dial_image_icon.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
+  //JSON
+  static const String PhoneNumberCountryCodes = "assets/json/PhoneNumberCountryCodes.json";
 }

@@ -34,22 +34,26 @@ class _CreatePostPageState extends State<CreatePostPage> {
     super.dispose();
   }
 
-  // void _submitPost() {
-  //   final content = _textController.text.trim();
-  //   if (content.isNotEmpty || _mediaFile != null) {
-  //     final newPost = {
-  //       'text': content,
-  //       'mediaFile': _mediaFile,
-  //       'mediaType': _mediaType,
-  //     };
+  bool _canPost = false;
 
-  //     Navigator.pop(context, newPost); // Pass the post data back to HomePage
-  //   } else {
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       const SnackBar(content: Text('Please enter text or attach media.')),
-  //     );
-  //   }
-  // }
+  @override
+  void initState() {
+    super.initState();
+
+    captionController.addListener(_validatePostContent);
+  }
+
+  void _validatePostContent() {
+    final hasText = captionController.text.trim().isNotEmpty;
+    final hasMedia = _mediaFile != null;
+    final isValid = hasText || hasMedia;
+
+    if (_canPost != isValid) {
+      setState(() {
+        _canPost = isValid;
+      });
+    }
+  }
 
   Widget _buildMediaPreview() {
     // Return nothing if _mediaFile is null or has an empty path
@@ -148,25 +152,31 @@ class _CreatePostPageState extends State<CreatePostPage> {
             ),
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
-              onTap: () {
-                context.read<CreatePostCubit>().createPost(
-                  caption: captionController.text,
-                  attachments: _mediaFile != null ? [_mediaFile!] : [],
-                  tags: [''],
-                  isVideo:
-                      _mediaFile != null
-                          ? [
-                            'mp4',
-                            'mov',
-                            'avi',
-                            'mkv',
-                            'webm',
-                          ].contains(_mediaFile!.path.split('.').last.toLowerCase())
-                          : false,
-                );
-              },
+              onTap:
+                  _canPost
+                      ? () {
+                        context.read<CreatePostCubit>().createPost(
+                          caption: captionController.text,
+                          attachments: _mediaFile != null ? [_mediaFile!] : [],
+                          tags: [''],
+                          isVideo:
+                              _mediaFile != null
+                                  ? [
+                                    'mp4',
+                                    'mov',
+                                    'avi',
+                                    'mkv',
+                                    'webm',
+                                  ].contains(_mediaFile!.path.split('.').last.toLowerCase())
+                                  : false,
+                        );
+                      }
+                      : null, // disables tap if not valid
               child: Container(
-                decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(
+                  color: _canPost ? AppColors.primaryColor : Colors.grey.shade400,
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -290,6 +300,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                             setState(() {
                               _mediaFile = File(pickedFile.path);
                               _mediaType = isVideo ? 'video' : 'image';
+                              _validatePostContent();
 
                               if (_mediaType == 'video') {
                                 _videoController?.dispose();

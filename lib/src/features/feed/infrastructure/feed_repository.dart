@@ -128,10 +128,10 @@ class FeedRepository implements IFeedRepository {
           viewCount: 0,
           tags: [],
         );
-
-
         await FirebaseHelper.videos.doc(refId).set(video.toMap());
       }
+      await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
+
       return true;
     } catch (e) {
       print('Error creating post: $e');
