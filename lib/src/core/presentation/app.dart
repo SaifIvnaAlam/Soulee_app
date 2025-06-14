@@ -13,8 +13,10 @@ import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetc
 import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/other_user_profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/send_knot_request_cubit/cubit/knot_request_cubit.dart';
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
+import 'package:soulee/src/features/Profile/infrastructure/user_repository.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
@@ -28,6 +30,7 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
 import 'package:upgrader/upgrader.dart';
 
 class App extends StatefulWidget {
@@ -70,6 +73,8 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => PostsCubit({})),
         // profile page location select
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
+        BlocProvider(create: (context) => VideosBloc()),
+        BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

@@ -1,9 +1,6 @@
-import 'dart:developer';
 import 'dart:io';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -17,11 +14,9 @@ import 'package:soulee/src/features/Profile/presentation/components/info_icon_te
 import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({super.key, this.requestedUserUuid = ""});

@@ -16,7 +16,6 @@ class AppImageViewer extends StatelessWidget {
   final String imageUrl;
   final Widget? placeholderWidget, errorWidget;
   final BoxFit? fit;
-
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(

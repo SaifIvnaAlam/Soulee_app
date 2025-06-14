@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 
-import 'package:soulee/src/features/HomePage/reel_video_page.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
 import 'package:soulee/src/features/feed/presentation/feed_wrapper.dart';
 import 'package:soulee/src/features/Profile/menu_page.dart';
 import 'package:soulee/src/features/TrendingPage/activity_page.dart';
 import 'package:soulee/src/features/notification/presentation/notification_page.dart';
+import 'package:soulee/src/features/thread_videos/presentations/videos_page.dart';
 import '../controller/nav_page_controller.dart';
 
 class NavWrapperPage extends GetView<NavPageController> {
@@ -38,7 +38,7 @@ class NavWrapperPage extends GetView<NavPageController> {
     FeedWrapper(),
     ActivityPage(),
     GroupPage(),
-    ReelVideoPage(),
+    VideosPage(),
     NotificationPage(),
     MenuPage(),
   ];

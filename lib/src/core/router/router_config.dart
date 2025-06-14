@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
-import 'package:soulee/src/sandbox/call_test.dart';
 
-import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class NavigationService {
   NavigationService._();
@@ -35,7 +32,12 @@ final router = GoRouter(
       path: '/${OnBoardingPage.route}',
       builder: (context, state) => OnBoardingPage(),
     ),
-    GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    // GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    // GoRoute(
+    //   name: VideoEditorPage.route,
+    //   path: '/${VideoEditorPage.route}',
+    //   builder: (context, state) => VideoEditorPage(),
+    // ),
     // GoRoute(name: SplashPage.route, path: '/', builder: (context, state) => SplashPage()),
     GoRoute(name: GetStarted.route, path: '/${GetStarted.route}', builder: (context, state) => GetStarted()),
     //auth

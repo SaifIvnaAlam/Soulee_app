@@ -13,4 +13,5 @@ class FirebaseHelper {
       FirebaseFirestore.instance.collection('professionals');
   static CollectionReference get posts =>
       FirebaseFirestore.instance.collection('posts');
+  static CollectionReference get videos => FirebaseFirestore.instance.collection('videos');
 }

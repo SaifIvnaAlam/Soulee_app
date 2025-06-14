@@ -1,6 +1,7 @@
 // hive_post.dart
 import 'package:hive/hive.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 
 part 'hive_post.g.dart';
 
