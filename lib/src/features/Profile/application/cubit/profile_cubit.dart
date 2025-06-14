@@ -11,7 +11,9 @@ part 'profile_state.dart';
 part 'profile_cubit.freezed.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._authRepository) : super(ProfileState.loading());
+  ProfileCubit(this._authRepository) : super(ProfileState.loading()) {
+    getUserInfo();
+  }
 
   final AuthRepository _authRepository;
   Future<void> getUserInfo() async {

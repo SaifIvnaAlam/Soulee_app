@@ -95,7 +95,7 @@ class ChatListPage extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        value.chats[index].otherUserName ?? 'Unknown User',
+                                        chat.otherUserName ?? 'Unknown User',
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
@@ -105,7 +105,7 @@ class ChatListPage extends StatelessWidget {
                                       Row(
                                         children: [
                                           Text(
-                                            '${value.chats[index].lastMessage}',
+                                            chat.lastMessage ?? 'No message yet!',
                                             style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,

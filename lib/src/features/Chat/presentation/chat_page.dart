@@ -2,12 +2,14 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
@@ -327,55 +329,48 @@ class ChatInputBar extends StatefulWidget {
 
 class _ChatInputBarState extends State<ChatInputBar> {
   bool isShowExtraOptions = false;
-  _toggleShowExtraOptions() {
+  _toggleShowExtraOptions({bool? val}) {
     setState(() {
-      isShowExtraOptions = !isShowExtraOptions;
+      isShowExtraOptions = val ?? !isShowExtraOptions;
     });
   }
 
-  _showExtraOptions() {
-    return Container(
-      decoration: BoxDecoration(color: Colors.white.withOpacity(0.33), borderRadius: BorderRadius.circular(10)),
-      padding: EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
-        children: [
-          Row(
-            children: [
-              _roundIcon(Icons.theaters_outlined, text: 'Movies'),
-              _roundIcon(Icons.theaters_outlined, text: 'Quiz'),
-              _roundIcon(Icons.theaters_outlined, text: 'Music'),
-              _roundIcon(Icons.theaters_outlined, text: 'NSFW'),
-            ],
-          ),
-          Row(
-            children: [
-              _roundIcon(Icons.theaters_outlined, text: 'Sypnosis'),
-              _roundIcon(Icons.theaters_outlined, text: 'Game'),
-              _roundIcon(Icons.theaters_outlined, text: 'Theme'),
-              _roundIcon(Icons.theaters_outlined, text: 'Emoji'),
-            ],
-          ),
-          Row(children: [_roundIcon(Icons.theaters_outlined, text: 'Global')]),
-        ],
-      ),
+  _showExtraOptions(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        _roundIcon(context, 'Movies'),
+        _roundIcon(context, 'Quiz'),
+        _roundIcon(context, 'Music'),
+        _roundIcon(context, 'NSFW'),
+        _roundIcon(context, 'Sypnosis'),
+        _roundIcon(context, 'Game'),
+        _roundIcon(context, 'Theme'),
+        _roundIcon(context, 'Emoji'),
+        _roundIcon(context, 'Global'),
+      ],
     );
   }
 
-  static Widget _roundIcon(IconData icon, {String? text, IconData? secondIcon}) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(55)),
-      child: Row(
-        spacing: 6,
-        children: [
-          Icon(icon, color: Colors.white, size: 16),
-          if (text != null)
-            Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white)),
-          if (secondIcon != null) Icon(secondIcon, color: Colors.white, size: 16),
-        ],
+  static Widget _roundIcon(BuildContext context, String text, {String? icon, VoidCallback? onTap}) {
+    return InkWell(
+      onTap:
+          onTap ??
+          () {
+            AppSnackbar.show(context, message: "Coming Soon!", backgroundColor: Colors.orange);
+          },
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(55)),
+        child: Row(
+          spacing: 8,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgPicture.asset(icon ?? 'assets/icons/${text.toLowerCase()}.svg'),
+            Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: Colors.white)),
+          ],
+        ),
       ),
     );
   }
@@ -407,67 +402,76 @@ class _ChatInputBarState extends State<ChatInputBar> {
     }
     return Padding(
       padding: const EdgeInsets.all(12),
-      child: Stack(
-        alignment: Alignment.bottomLeft,
-        clipBehavior: Clip.none,
+      child: Column(
+        spacing: 8,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          AnimatedSize(
+            duration: Durations.medium2,
+            alignment: Alignment.bottomCenter,
+            child: isShowExtraOptions ? _showExtraOptions(context) : SizedBox(),
+          ),
+          if (widget.mediaFile != null)
+            Container(
+              height: 75,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: _buildMediaPreview(),
+            ),
+          Row(
             children: [
-              if (widget.mediaFile != null)
-                Container(
-                  height: 75,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: _buildMediaPreview(),
+              GestureDetector(
+                onTap: () {
+                  _toggleShowExtraOptions();
+                },
+                child: AnimatedRotation(
+                  turns: isShowExtraOptions ? 0.125 : 0,
+                  duration: Durations.medium2,
+                  child: iconButton(Icons.add),
                 ),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      _toggleShowExtraOptions();
-                    },
-                    child: iconButton(Icons.add),
-                  ),
-                  const SizedBox(width: 8),
-                  iconButton(Icons.insert_drive_file),
-                  const SizedBox(width: 8),
-                  GestureDetector(onTap: widget.onPickMedia, child: iconButton(Icons.camera_alt)),
-                  const SizedBox(width: 8),
-                  GestureDetector(onTap: widget.onStartRecording, child: iconButton(Icons.mic)),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: widget.controller,
-                              decoration: const InputDecoration(hintText: 'Say Hi', border: InputBorder.none),
-                            ),
-                          ),
-                          Visibility(
-                            visible: !widget.isSending,
-                            replacement: SizedBox.shrink(),
-                            child: IconButton(
-                              icon: Icon(Icons.send, color: AppColors.primaryColor),
-                              onPressed: widget.onSend,
-                            ),
-                          ),
-                        ],
+              ),
+              const SizedBox(width: 8),
+              iconButton(Icons.insert_drive_file),
+              const SizedBox(width: 8),
+              GestureDetector(onTap: widget.onPickMedia, child: iconButton(Icons.camera_alt)),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: () {
+                  widget.onStartRecording;
+                  _toggleShowExtraOptions(val: false);
+                },
+                child: iconButton(Icons.mic),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: widget.controller,
+                          decoration: const InputDecoration(hintText: 'Say Hi', border: InputBorder.none),
+                        ),
                       ),
-                    ),
+                      Visibility(
+                        visible: !widget.isSending,
+                        replacement: CircularProgressIndicator(),
+                        child: IconButton(
+                          icon: Icon(Icons.send, color: AppColors.primaryColor),
+                          onPressed: widget.onSend,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ],
           ),
-          if (isShowExtraOptions) Positioned(bottom: 50, child: _showExtraOptions()),
         ],
       ),
     );

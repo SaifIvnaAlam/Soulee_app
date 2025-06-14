@@ -16,6 +16,7 @@ import 'package:soulee/src/features/Profile/presentation/components/tab_button.d
 import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({super.key, this.requestedUserUuid = ""});
@@ -157,15 +158,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        title: const Text("Profile"),
-        centerTitle: true,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-          onPressed: () => context.pop(),
-        ),
+      appBar: AppAppBar(
+        title: 'Profile',
         actions: [
           BlocBuilder<ProfileCubit, ProfileState>(
             builder: (context, state) {

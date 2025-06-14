@@ -16,7 +16,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   late VideoPlayerController _controller;
   bool _isInitialized = false;
   bool _isMuted = false;
-  bool _showControls = false;
+  bool _showControls = true;
   Timer? _hideTimer;
 
   @override
@@ -26,7 +26,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
       ..initialize().then((_) {
         setState(() => _isInitialized = true);
         _controller.setLooping(true);
-        _controller.play();
+        // _controller.play();
+        _controller.pause();
         _startHideTimer();
       });
   }

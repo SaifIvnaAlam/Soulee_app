@@ -17,7 +17,12 @@ class PostedByInfo extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(99),
-          child: AppImageViewer(post.postedBy.imageUrl, height: size, width: size),
+          child: AppImageViewer(
+            post.postedBy.imageUrl,
+            height: size,
+            width: size,
+            placeholderWidget: Image.asset('assets/images/user.png'),
+          ),
         ),
         // ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
         // : CircleAvatar(minRadius: 30, child: Icon(Icons.person, size: 30)),

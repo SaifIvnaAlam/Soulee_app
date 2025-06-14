@@ -37,10 +37,10 @@ class ChatService {
     await messageRef.set(message.toMap());
 
     await _firestore.collection('chats').doc(chatId).update({
-      'lastMessage': message.content ?? message.mediaUrl ?? '',
+      'lastMessage': message.content ?? message.type, // ?? message.mediaUrl,
       'lastUpdated': FieldValue.serverTimestamp(),
     });
-var deviceIds = await _getUserTokens(
+    var deviceIds = await _getUserTokens(
       chatId,
       excludeUserId:
           "fENo4O9PRNqN1MswIlZW2b:APA91bGuehw_P3ENH99DXOOUYsQOVHJG4UNgJops4cAHsfhtmyTZEliwidY39x9sEWJBwZj7v8H38zzXpSUFQNv7ezSM_eDUeffnDXsyPr5yISNNc9-brs0",
@@ -73,7 +73,6 @@ var deviceIds = await _getUserTokens(
     await messageRef.update({'reactions.$userId': reaction});
   }
 
-
   Future<void> sendFCMToChat({
     required String chatId,
     required MessageModel message,
@@ -102,7 +101,6 @@ var deviceIds = await _getUserTokens(
     }
   }
 
-
   /// Placeholder for fetching FCM tokens of chat participants
   Future<List<String>> _getUserTokens(String chatId, {required String excludeUserId}) async {
     final chatDoc = await _firestore.collection('chats').doc(chatId).get();
@@ -118,7 +116,7 @@ var deviceIds = await _getUserTokens(
     return tokens;
   }
 
-Future<List<ChatRoomModel>> getUserChatRooms() async {
+  Future<List<ChatRoomModel>> getUserChatRooms() async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) {
@@ -167,5 +165,4 @@ Future<List<ChatRoomModel>> getUserChatRooms() async {
       return [];
     }
   }
-
 }
