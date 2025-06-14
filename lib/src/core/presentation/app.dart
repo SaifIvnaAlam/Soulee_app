@@ -58,7 +58,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LikeCommentCubit()),
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
         //user
-        BlocProvider(create: (context) => ProfileCubit(AuthRepository())),
+        BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => OtherUserProfileCubit(AuthRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),
@@ -87,7 +87,9 @@ class _AppState extends State<App> {
         ),
         routerConfig: router,
         builder: (context, child) {
-          return _networkListener(UpgradeAlert(upgrader: Upgrader(debugLogging: true), child: child!));
+          return _networkListener(
+            UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+          );
         },
       ),
     );

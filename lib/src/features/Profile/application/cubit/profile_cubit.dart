@@ -11,7 +11,9 @@ part 'profile_state.dart';
 part 'profile_cubit.freezed.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._authRepository) : super(ProfileState.loading());
+  ProfileCubit(this._authRepository) : super(ProfileState.loading()) {
+    getUserInfo();
+  }
 
   final AuthRepository _authRepository;
   Future<void> getUserInfo() async {
@@ -22,10 +24,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
 
     final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
-    if (individualProfile == null) {
-      emit(ProfileState.error("Failed to fetch individual profile."));
-      return;
-    }
+    // if (individualProfile == null) {
+    //   emit(ProfileState.error("Failed to fetch individual profile."));
+    //   return;
+    // }
 
     emit(ProfileState.loaded(user: user, individual_profile: individualProfile));
   }
