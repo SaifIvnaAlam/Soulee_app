@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
+import 'package:soulee/src/features/NavPage/controller/nav_page_controller.dart';
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -24,6 +27,11 @@ class MenuSection extends StatelessWidget {
         // If success, pop the loading dialog and navigate
         if (state is LogoutSuccess) {
           context.pop();
+
+          if (Get.isRegistered<NavPageController>()) {
+            final navPageController = Get.find<NavPageController>();
+            navPageController.pageIndex.value = 0;
+          }
           context.goNamed(GetStarted.route);
         }
         // If failure, pop the dialog and show an error message

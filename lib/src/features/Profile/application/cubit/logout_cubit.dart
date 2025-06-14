@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 // Make sure to import your actual AuthRepository path
 // --- STATES ---
@@ -28,6 +29,7 @@ class LogoutCubit extends Cubit<LogoutState> {
     emit(LogoutLoading());
     try {
       await _authRepository.signOut();
+      await HiveHelper.clearCurrentUserId();
       emit(LogoutSuccess());
     } catch (e) {
       emit(LogoutFailure(e.toString()));
