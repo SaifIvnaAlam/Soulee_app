@@ -10,13 +10,28 @@ import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
-class SigninPage extends StatelessWidget {
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  bool rememberMe = false;
-
+class SigninPage extends StatefulWidget {
   SigninPage({super.key});
   static String route = "sign_in_page";
+
+  @override
+  State<SigninPage> createState() => _SigninPageState();
+}
+
+class _SigninPageState extends State<SigninPage> {
+  final emailController = TextEditingController();
+
+  final passwordController = TextEditingController();
+
+  bool rememberMe = false;
+
+  bool _obscurePassword = true;
+
+  void _togglePasswordVisibility() {
+    setState(() {
+      _obscurePassword = !_obscurePassword;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,13 +111,17 @@ class SigninPage extends StatelessWidget {
             ),
             child: TextField(
               controller: passwordController,
-              obscureText: true,
+              obscureText: _obscurePassword,
               decoration: InputDecoration(
                 hintText: 'Enter your password',
 
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 border: InputBorder.none,
-                suffixIcon: const Icon(Icons.visibility_off, color: Colors.grey),
+                suffixIcon: IconButton(
+                  icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
+                  color: Colors.grey,
+                  onPressed: () => _togglePasswordVisibility(),
+                ),
               ),
             ),
           ),
