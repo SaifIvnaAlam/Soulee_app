@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
+import 'package:soulee/src/features/auth/presentation/components/phone_number_field.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'sign_in_page.dart';
@@ -67,14 +68,10 @@ class _SignUpPageState extends State<SignUpPage> {
                                 : 'Name',
                         hintText: 'Enter your full name',
                       ),
-                      if (widget.userType == UserType.business ||
-                          widget.userType == UserType.contentCreator)
+                      if (widget.userType == UserType.business || widget.userType == UserType.contentCreator)
                         TopLabelTextField(
                           controller: _ownerNameController,
-                          label:
-                              widget.userType == UserType.business
-                                  ? 'Owner Name'
-                                  : 'Founder Name',
+                          label: widget.userType == UserType.business ? 'Owner Name' : 'Founder Name',
                           hintText: 'Owner Name',
                           keyboardType: TextInputType.emailAddress,
                         ),
@@ -90,17 +87,19 @@ class _SignUpPageState extends State<SignUpPage> {
                           hintText: 'Enter your designation',
                         ),
                       ],
+
                       TopLabelTextField(
                         controller: _emailController,
                         label: 'Email',
                         hintText: 'Enter your email',
                         keyboardType: TextInputType.emailAddress,
                       ),
-                      TopLabelTextField(
-                        controller: _phoneController,
+
+                      // const SizedBox(height: 5),
+                      PhoneNumberField(
+                        phoneController: _phoneController,
                         label: 'Phone Number',
-                        hintText: '01711122233',
-                        keyboardType: TextInputType.emailAddress,
+                        hintText: '1711122233',
                       ),
 
                       if (widget.userType == UserType.individual) ...[
@@ -123,10 +122,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               hint: Text('Select Gender'),
                               items:
                                   ['Male', 'Female'].map((String items) {
-                                    return DropdownMenuItem(
-                                      value: items,
-                                      child: Text(items),
-                                    );
+                                    return DropdownMenuItem(value: items, child: Text(items));
                                   }).toList(),
                               onChanged: (val) {
                                 setState(() {
@@ -136,19 +132,13 @@ class _SignUpPageState extends State<SignUpPage> {
                               decoration: InputDecoration(
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Color(0xFFEDF1F3),
-                                  ),
+                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Color(0xFFEDF1F3),
-                                  ),
+                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
                                 ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                ),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 10),
                               ),
                             ),
                           ],
@@ -171,21 +161,13 @@ class _SignUpPageState extends State<SignUpPage> {
                               onTap: () => _selectDate(context),
                               child: Container(
                                 height: 46,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 14),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: const Color(0xFFEDF1F3),
-                                  ),
+                                  border: Border.all(color: const Color(0xFFEDF1F3)),
                                   boxShadow: const [
-                                    BoxShadow(
-                                      color: Color(0x3DE4E5E7),
-                                      blurRadius: 2,
-                                      offset: Offset(0, 1),
-                                    ),
+                                    BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
                                   ],
                                 ),
                                 child: Row(
@@ -196,21 +178,14 @@ class _SignUpPageState extends State<SignUpPage> {
                                           : 'Select your birth date',
 
                                       style: TextStyle(
-                                        color:
-                                            selectedDate != null
-                                                ? const Color(0xFF1A1C1E)
-                                                : const Color(0xFF6C7278),
+                                        color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
                                         fontSize: 14,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
                                     const Spacer(),
-                                    const Icon(
-                                      Icons.calendar_today_outlined,
-                                      color: Color(0xFF6C7278),
-                                      size: 16,
-                                    ),
+                                    const Icon(Icons.calendar_today_outlined, color: Color(0xFF6C7278), size: 16),
                                   ],
                                 ),
                               ),
@@ -241,18 +216,12 @@ class _SignUpPageState extends State<SignUpPage> {
                 bool isInvalidForm() {
                   switch (widget.userType) {
                     case UserType.individual:
-                      return email.isEmpty ||
-                          name.isEmpty ||
-                          dob == null ||
-                          gender == null;
+                      return email.isEmpty || name.isEmpty || dob == null || gender == null;
                     case UserType.business:
                     case UserType.contentCreator:
                       return email.isEmpty || name.isEmpty || ownerName.isEmpty;
                     case UserType.professional:
-                      return email.isEmpty ||
-                          name.isEmpty ||
-                          professional.isEmpty ||
-                          designation.isEmpty;
+                      return email.isEmpty || name.isEmpty || professional.isEmpty || designation.isEmpty;
                   }
                 }
 
@@ -296,63 +265,56 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _buildBackButton(BuildContext context) {
-    return Container(
-      width: 32,
-      height: 32,
-      decoration: const BoxDecoration(
-        color: Color(0xFFFF675C),
-        shape: BoxShape.circle,
-      ),
-      child: IconButton(
-        padding: EdgeInsets.zero,
-        icon: const Icon(Icons.navigate_before, color: Colors.white, size: 18),
-        onPressed: () => context.pop(),
-      ),
-    );
-  }
+  // Widget _buildBackButton(BuildContext context) {
+  //   return Container(
+  //     width: 32,
+  //     height: 32,
+  //     decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
+  //     child: IconButton(
+  //       padding: EdgeInsets.zero,
+  //       icon: const Icon(Icons.navigate_before, color: Colors.white, size: 18),
+  //       onPressed: () => context.pop(),
+  //     ),
+  //   );
+  // }
 
-  Widget _buildTitle() {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Sign up',
-          style: TextStyle(
-            color: Color(0xFF1A1C1E),
-            fontSize: 32,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w700,
-            height: 1.30,
-            letterSpacing: -0.64,
-          ),
-        ),
-        Text(
-          'Create an account to continue!',
-          style: TextStyle(
-            color: Color(0xFF6C7278),
-            fontSize: 12,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w500,
-            height: 1.40,
-            letterSpacing: -0.12,
-          ),
-        ),
-      ],
-    );
-  }
+  // Widget _buildTitle() {
+  //   return const Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     children: [
+  //       Text(
+  //         'Sign up',
+  //         style: TextStyle(
+  //           color: Color(0xFF1A1C1E),
+  //           fontSize: 32,
+  //           fontFamily: 'Poppins',
+  //           fontWeight: FontWeight.w700,
+  //           height: 1.30,
+  //           letterSpacing: -0.64,
+  //         ),
+  //       ),
+  //       Text(
+  //         'Create an account to continue!',
+  //         style: TextStyle(
+  //           color: Color(0xFF6C7278),
+  //           fontSize: 12,
+  //           fontFamily: 'Poppins',
+  //           fontWeight: FontWeight.w500,
+  //           height: 1.40,
+  //           letterSpacing: -0.12,
+  //         ),
+  //       ),
+  //     ],
+  //   );
+  // }
 
-  // Widget _buildDatePicker(BuildContext context, DateTime? selectedDate) {
-  Widget _buildVisibilityToggle(bool obscure, bool isConfirm) {
-    return IconButton(
-      icon: Icon(
-        obscure ? Icons.visibility_off : Icons.visibility,
-        color: const Color(0xFF6C7278),
-        size: 16,
-      ),
-      onPressed: () {},
-    );
-  }
+  // // Widget _buildDatePicker(BuildContext context, DateTime? selectedDate) {
+  // Widget _buildVisibilityToggle(bool obscure, bool isConfirm) {
+  //   return IconButton(
+  //     icon: Icon(obscure ? Icons.visibility_off : Icons.visibility, color: const Color(0xFF6C7278), size: 16),
+  //     onPressed: () {},
+  //   );
+  // }
 
   Widget _buildLoginRedirect(BuildContext context) {
     return Row(
@@ -360,12 +322,7 @@ class _SignUpPageState extends State<SignUpPage> {
       children: [
         const Text(
           'Already have an account? ',
-          style: TextStyle(
-            color: Color(0xFF6C7278),
-            fontSize: 12,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w500,
-          ),
+          style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins', fontWeight: FontWeight.w500),
         ),
         GestureDetector(
           onTap: () {

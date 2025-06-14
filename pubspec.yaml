@@ -81,6 +81,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/svg/
+    - assets/json/
 
 flutter_launcher_icons:
   android: "launcher_icon"
