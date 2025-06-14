@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -57,7 +59,7 @@ class MenuPage extends StatelessWidget {
               const SizedBox(height: 26),
               MyStatusSection(),
               const SizedBox(height: 26),
-              MenuSection(),
+              BlocProvider(create: (context) => LogoutCubit(AuthRepository()), child: MenuSection()),
             ],
           ),
         ),
