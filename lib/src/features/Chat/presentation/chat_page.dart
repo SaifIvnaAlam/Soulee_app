@@ -479,14 +479,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
                           decoration: const InputDecoration(hintText: 'Say Hi', border: InputBorder.none),
                         ),
                       ),
-                      Visibility(
-                        visible: !widget.isSending,
-                        replacement: CircularProgressIndicator(),
-                        child: IconButton(
-                          icon: Icon(Icons.send, color: AppColors.primaryColor),
-                          onPressed: widget.onSend,
-                        ),
-                      ),
+                      IconButton(icon: Icon(Icons.send, color: AppColors.primaryColor), onPressed: widget.onSend),
                     ],
                   ),
                 ),
