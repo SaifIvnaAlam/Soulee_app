@@ -40,6 +40,8 @@ class _ChatPageState extends State<ChatPage> {
   late String currentUserId;
   bool _isCurrentUserInitialized = false;
 
+  List<MessageModel> _pendingMessages = []; // <--- ADD THIS LINE
+
   Future<void> _initializeCurrentUser() async {
     var currentUser = await AuthRepository().getCurrentUserData();
     if (currentUser != null && mounted) {
@@ -151,52 +153,95 @@ class _ChatPageState extends State<ChatPage> {
       return;
     }
 
+    // temporary ID for the local display
+    final String tempMessageId = const Uuid().v4();
+
+    // Determine the type for the local message
+    MessageType localMessageType;
+    if (fileToSend != null && mediaType != null) {
+      if (mediaType == 'image') {
+        localMessageType = MessageType.image;
+      } else if (mediaType == 'video') {
+        localMessageType = MessageType.video;
+      } else if (mediaType == 'audio') {
+        localMessageType = MessageType.audio;
+      } else {
+        localMessageType = MessageType.text;
+      }
+    } else {
+      localMessageType = MessageType.text;
+    }
+
+    // Create a MessageModel to display immediately
+    final MessageModel localMessage = MessageModel(
+      id: tempMessageId,
+      senderId: currentUserId,
+      content: _controller.text.trim(),
+      mediaUrl: fileToSend?.path,
+      type: localMessageType,
+      timestamp: DateTime.now(),
+      seenBy: [],
+      reactions: {},
+    );
+
     setState(() {
-      _isSending = true; // Loading indicator
+      _isSending = true;
+      _pendingMessages.insert(0, localMessage);
+      _controller.clear();
+      _mediaFile = null;
+      _mediaType = null;
     });
 
     try {
       List<String> mediaUrls = [];
-      MessageType messageType = MessageType.text;
+      MessageType actualMessageType;
 
       if (fileToSend != null && mediaType != null) {
         mediaUrls = await _feedRepository.uploadPostAttachments(attachments: [fileToSend], postId: 'chat_media');
 
         if (mediaType == 'image') {
-          messageType = MessageType.image;
+          actualMessageType = MessageType.image;
         } else if (mediaType == 'video') {
-          messageType = MessageType.video;
+          actualMessageType = MessageType.video;
         } else if (mediaType == 'audio') {
-          messageType = MessageType.audio;
+          actualMessageType = MessageType.audio;
+        } else {
+          actualMessageType = MessageType.text;
         }
+      } else {
+        actualMessageType = MessageType.text; // If no file, it's a text message
       }
 
-      final text = _controller.text.trim();
+      final text = localMessage.content;
 
+      // Create the actual message to send to Firestore
       final newMessage = MessageModel(
         id: const Uuid().v4(),
         senderId: currentUserId,
         content: text,
         mediaUrl: mediaUrls.isEmpty ? null : mediaUrls.first,
-        type: messageType,
+        type: actualMessageType,
         timestamp: DateTime.now(),
         seenBy: [],
         reactions: {},
       );
 
-      _controller.clear();
-      await _chatService.sendMessage(chatId: widget.id, message: newMessage);
-
-      final logMediaUrl = mediaUrls.isNotEmpty ? mediaUrls.first : "No Media";
-      log('Message sent by $currentUserId: $text, $logMediaUrl');
+      _chatService.sendMessage(chatId: widget.id, message: newMessage);
 
       setState(() {
-        _mediaFile = null;
-        _mediaType = null;
+        _pendingMessages = [];
       });
+
+      final logMediaUrl = mediaUrls.isNotEmpty ? mediaUrls.first : "No Media";
+
+      log('Message sent by $currentUserId: $text, $logMediaUrl');
     } catch (e) {
       log("Failed to send message: $e");
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to send message.')));
+      // If sending fails remove the pending message
+      setState(() {
+        _pendingMessages.removeWhere((msg) => msg.id == tempMessageId);
+      });
     } finally {
       setState(() {
         _isSending = false;
@@ -234,7 +279,7 @@ class _ChatPageState extends State<ChatPage> {
       ),
 
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Colors.white,
           image: DecorationImage(
             image: AssetImage('assets/images/chat_bg.png'),
@@ -252,26 +297,40 @@ class _ChatPageState extends State<ChatPage> {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(child: CircularProgressIndicator());
                   }
-                  final messages = snapshot.data ?? [];
+                  final fetchedMessages = snapshot.data ?? [];
+                  final List<MessageModel> allMessages = [];
+                  allMessages.addAll(_pendingMessages);
+                  allMessages.addAll(
+                    fetchedMessages.where((msg) => !_pendingMessages.any((pending) => pending.id == msg.id)),
+                  );
+
+                  allMessages.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+
                   return ListView.builder(
                     reverse: true,
                     padding: const EdgeInsets.all(12),
-                    itemCount: messages.length,
+                    itemCount: allMessages.length,
                     itemBuilder: (context, index) {
-                      final message = messages[index];
+                      final message = allMessages[index];
                       final isMe = message.senderId == currentUserId;
+
+                      // Check if this message is a pending one
+                      final isPending = _pendingMessages.contains(message);
+
                       return Align(
                         alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
                         child: Container(
                           margin: const EdgeInsets.symmetric(vertical: 4),
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: isMe ? AppColors.primaryColor : Colors.white,
+                            color:
+                                isMe
+                                    ? AppColors.primaryColor.withOpacity(isPending ? 0.6 : 1.0)
+                                    : Colors.white.withOpacity(isPending ? 0.6 : 1.0),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 6,
                             children: [
                               if (message.mediaUrl != null && message.type == MessageType.image)
                                 ClipRRect(
@@ -288,6 +347,14 @@ class _ChatPageState extends State<ChatPage> {
                                 Text(
                                   message.content ?? '',
                                   style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                                ),
+                              if (isMe && isPending)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4.0),
+                                  child: Text(
+                                    'Sending...',
+                                    style: TextStyle(color: isMe ? Colors.white70 : Colors.black54, fontSize: 12),
+                                  ),
                                 ),
                             ],
                           ),
