@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
@@ -51,12 +49,10 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
     super.initState();
 
     context.read<OtherUserProfileCubit>().getOtherUserInfo(widget.requestedUserUuid);
-
   }
 
   @override
   Widget build(BuildContext context) {
-    
     return Scaffold(
       backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
@@ -91,42 +87,50 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                   : const AssetImage(Assets.coverPlaceHolder));
                           return Column(
                             children: [
-                              Container(
-                                height: 180,
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
-                                ),
-                              ),
-                              Positioned(
-                                bottom: -70,
-                                left: 0,
-                                right: 0,
-                                child: Column(
-                                  children: [
-                                    SizedBox(
-                                      width: 120,
-                                      height: 120,
-                                      child: CircleAvatar(
-                                        radius: 60,
-                                        backgroundColor: Colors.white,
+                              // Cover + Avatar with overlap
+                              Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Container(
+                                    height: 180,
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: -60,
+                                    left: 0,
+                                    right: 0,
+                                    child: Center(
+                                      child: SizedBox(
+                                        width: 120,
+                                        height: 120,
                                         child: CircleAvatar(
-                                          radius: 57,
-                                          backgroundImage: NetworkImage(value.user.imageUrl),
+                                          radius: 60,
+                                          backgroundColor: Colors.white,
+                                          child: CircleAvatar(
+                                            radius: 57,
+                                            backgroundImage: NetworkImage(value.user.imageUrl),
+                                          ),
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 8),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
+
+                              // Add spacing after avatar
+                              const SizedBox(height: 70),
+                              // User name
                               Text(value.user.name, style: AppTextStyles.primaryColorTitleStyle),
+
+                              // Buttons
                               Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 20),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                  
                                     tabButton(
                                       OtherUserProfilePage.sendCustomKnotRequest,
                                       isActive: OtherUserProfilePage.canSendCustomKnotRequest,
@@ -151,6 +155,8 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                   ],
                                 ),
                               ),
+
+                              // Profile Info
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 20),
                                 child: Column(
@@ -165,13 +171,13 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                         ),
                                       ],
                                     ),
-                                    SizedBox(height: 10),
+                                    const SizedBox(height: 10),
                                     Container(
                                       decoration: BoxDecoration(
                                         border: Border.all(color: AppColors.gray),
                                         borderRadius: BorderRadius.circular(20),
                                       ),
-                                      padding: EdgeInsets.all(20),
+                                      padding: const EdgeInsets.all(20),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
@@ -197,14 +203,16 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                               InfoIconText(iconPath: Assets.genderSvg, label: ProfilePage.genderLabel),
                                             ],
                                           ),
-                                  
                                         ],
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+
                               const SizedBox(height: 100),
+
+                              // Insight Section
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 16),
                                 child: Column(
@@ -235,7 +243,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                             ),
                       );
                     },
-                  ),    
+                  ),
                 ],
               ),
             ],
