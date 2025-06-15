@@ -14,6 +14,7 @@ export 'package:soulee/src/features/HomePage/search_page.dart';
 // Profile
 export 'package:soulee/src/features/Profile/presentation/profile_page.dart';
 export 'package:soulee/src/features/Profile/presentation/other_user_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 
 // Auth - Domain
 export 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -35,7 +36,7 @@ export 'package:soulee/src/features/feed/presentation/feed_page.dart';
 export 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 
 // Navigation
-export 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
+export 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 
 // Onboarding / Login
 export 'package:soulee/src/features/LogInPage/get_started.dart';

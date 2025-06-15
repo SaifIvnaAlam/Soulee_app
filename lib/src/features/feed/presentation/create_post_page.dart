@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
+import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';

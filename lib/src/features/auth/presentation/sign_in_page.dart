@@ -8,7 +8,7 @@ import 'package:soulee/src/features/auth/presentation/components/app_back_button
 import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
-import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
+import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 
 class SigninPage extends StatefulWidget {
   SigninPage({super.key});

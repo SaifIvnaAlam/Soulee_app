@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
-
 
 class NavigationService {
   NavigationService._();
@@ -110,11 +108,7 @@ final router = GoRouter(
     ),
     GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
     //wrappers
-    GoRoute(
-      name: NavWrapperPage.route,
-      path: '/${NavWrapperPage.route}',
-      builder: (context, state) => NavWrapperPage(),
-    ),
+    GoRoute(name: NavWrapperPage.route, path: '/${NavWrapperPage.route}', builder: NavWrapper.routeBuilder),
 
     // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
     // GoRoute(
