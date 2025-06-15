@@ -22,48 +22,7 @@ class MenuPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // User Avatar and Name
-              BlocBuilder<ProfileCubit, ProfileState>(
-                builder: (context, state) {
-                  return state.map(
-                    loading: (value) => Center(child: CircularProgressIndicator.adaptive()),
-                    loaded: (value) {
-                      return InkWell(
-                        borderRadius: BorderRadius.circular(10),
-                        onTap: () => context.pushNamed(ProfilePage.route),
-                        child: Padding(
-                          padding: const EdgeInsets.all(6.0),
-                          child: Row(
-                            spacing: 12,
-                            children: [
-                              CircleAvatar(
-                                radius: 30,
-                                backgroundImage: CachedNetworkImageProvider(value.user.imageUrl),
-                              ),
-                              Expanded(
-                                child: Text(
-                                  value.user.name,
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontFamily: 'Poppins',
-                                    fontWeight: FontWeight.w600,
-                                    height: 1.20,
-                                    color: Color(0xFFFF675C),
-                                  ),
-                                ),
-                              ),
-                              Icon(Icons.arrow_forward_ios, size: 18, color: AppColors.primaryColor),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                    error: (value) {
-                      return Center(child: Text(value.e));
-                    },
-                  );
-                },
-              ),
+              _buildProfileOverview(),
               const SizedBox(height: 26),
               MyStatusSection(),
               const SizedBox(height: 26),
@@ -72,6 +31,47 @@ class MenuPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  BlocBuilder<ProfileCubit, ProfileState> _buildProfileOverview() {
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        return state.map(
+          loading: (value) => Center(child: CircularProgressIndicator.adaptive()),
+          loaded: (value) {
+            return InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => context.pushNamed(ProfilePage.route),
+              child: Padding(
+                padding: const EdgeInsets.all(6.0),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
+                    Expanded(
+                      child: Text(
+                        value.user.name,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontFamily: 'Poppins',
+                          fontWeight: FontWeight.w600,
+                          height: 1.20,
+                          color: Color(0xFFFF675C),
+                        ),
+                      ),
+                    ),
+                    Icon(Icons.arrow_forward_ios, size: 18, color: AppColors.primaryColor),
+                  ],
+                ),
+              ),
+            );
+          },
+          error: (value) {
+            return Center(child: Text(value.e));
+          },
+        );
+      },
     );
   }
 }
