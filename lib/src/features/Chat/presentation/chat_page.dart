@@ -83,7 +83,10 @@ class _ChatPageState extends State<ChatPage> {
   // ===== AUDIO RECORDING =====
   late AudioRecorder _audioRecorder;
   bool _isRecording = false;
+
+  final Stopwatch _recordingStopwatch = Stopwatch();
   Future<void> _startRecording() async {
+    log('_startRecording() called');
     // mic permission
     final status = await Permission.microphone.request();
     if (!status.isGranted) {
@@ -97,6 +100,8 @@ class _ChatPageState extends State<ChatPage> {
       final directory = await getTemporaryDirectory();
       final path = '${directory.path}/audio_message_${DateTime.now().millisecondsSinceEpoch}.m4a';
 
+      _recordingStopwatch.reset();
+      _recordingStopwatch.start();
       await _audioRecorder.start(const RecordConfig(), path: path);
 
       setState(() {
@@ -110,10 +115,24 @@ class _ChatPageState extends State<ChatPage> {
   Future<void> _stopRecording() async {
     try {
       final path = await _audioRecorder.stop();
+      _recordingStopwatch.stop();
+      final duration = _recordingStopwatch.elapsed;
 
       setState(() {
         _isRecording = false;
       });
+
+      if (duration.inSeconds < 4) {
+        AppSnackbar.show(context, message: 'Recording is too short.', backgroundColor: Colors.amber);
+        if (path != null) {
+          try {
+            File(path).delete();
+          } catch (e) {
+            log("Failed to delete short audio file: $e");
+          }
+        }
+        return;
+      }
 
       if (path != null) {
         final audioFile = File(path);
@@ -121,6 +140,8 @@ class _ChatPageState extends State<ChatPage> {
       }
     } catch (e) {
       log("Failed to stop recording: $e");
+    } finally {
+      _recordingStopwatch.reset();
     }
   }
 
@@ -440,7 +461,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: () {
-                  widget.onStartRecording;
+                  widget.onStartRecording();
                   _toggleShowExtraOptions(val: false);
                 },
                 child: iconButton(Icons.mic),
