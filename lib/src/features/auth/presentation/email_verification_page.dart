@@ -5,7 +5,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
 
 class EmailVerificationPage extends StatelessWidget {
@@ -21,21 +21,11 @@ class EmailVerificationPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Center(
-              child: SvgPicture.asset(
-                Assets.emailVerificationSvg,
-                width: 100,
-                height: 100,
-                fit: BoxFit.contain,
-              ),
-            ),
+            Center(child: SvgPicture.asset(Assets.emailVerificationSvg, width: 100, height: 100, fit: BoxFit.contain)),
             SizedBox(height: 20),
-            Text(
-              "verification link has been sent to your email",
-              style: AppTextStyles.bodyPeragraphGray,
-            ),
+            Text("verification link has been sent to your email", style: AppTextStyles.bodyPeragraphGray),
             SizedBox(height: 50),
-            RoundedMaterialButton(
+            SignInSignUpButton(
               onTap: () {
                 context.pushReplacementNamed(SigninPage.route);
               },
@@ -49,11 +39,7 @@ class EmailVerificationPage extends StatelessWidget {
                   children: [
                     const Text(
                       'Didn’t got the link?',
-                      style: TextStyle(
-                        color: Color(0xFF6C7278),
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                      ),
+                      style: TextStyle(color: Color(0xFF6C7278), fontSize: 14, fontFamily: 'Poppins'),
                     ),
                   ],
                 ),
@@ -61,11 +47,7 @@ class EmailVerificationPage extends StatelessWidget {
                   onPressed: () {},
                   child: Text(
                     'Resend',
-                    style: TextStyle(
-                      color: AppColors.primaryColor,
-                      fontSize: 12,
-                      fontFamily: 'Poppins',
-                    ),
+                    style: TextStyle(color: AppColors.primaryColor, fontSize: 12, fontFamily: 'Poppins'),
                   ),
                 ),
               ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
 
 class RestPasswordEmailSuccessPage extends StatelessWidget {
@@ -79,7 +79,7 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
             // Continue button
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
-              child: RoundedMaterialButton(
+              child: SignInSignUpButton(
                 onTap: () {
                   context.pushReplacement(SigninPage.route);
                 },

@@ -5,7 +5,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
-import 'package:soulee/src/features/auth/presentation/components/sign_in_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
@@ -146,7 +146,7 @@ class _SigninPageState extends State<SigninPage> {
               builder: (context, state) {
                 final isLoading = state.maybeWhen(loading: () => true, orElse: () => false);
 
-                return SignInButton(
+                return SignInSignUpButton(
                   text: 'Sign in',
                   isLoading: isLoading,
                   onTap: () {

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 
-class SignInButton extends StatelessWidget {
+class SignInSignUpButton extends StatelessWidget {
   final VoidCallback? onTap;
   final String text;
   final bool isLoading;
 
-  const SignInButton({super.key, required this.onTap, required this.text, this.isLoading = false});
+  const SignInSignUpButton({super.key, required this.onTap, required this.text, this.isLoading = false});
 
   @override
   Widget build(BuildContext context) {
