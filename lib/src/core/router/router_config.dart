@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 
 class NavigationService {
   NavigationService._();
@@ -148,7 +152,23 @@ final router = GoRouter(
       name: ProfilePageNew.route,
       path: '/${ProfilePageNew.route}',
       builder: (context, state) {
-        return ProfilePageNew(user: state.extra as Userx);
+        final record =
+            state.extra
+                as ({
+                  Userx user,
+                  IndividualProfile? indi,
+                  BusinessProfile? busi,
+                  ProfessionalProfile? pro,
+                  ContentCreatorProfile? cc,
+                });
+
+        return ProfilePageNew(
+          user: record.user,
+          indiProf: record.indi,
+          busiProf: record.busi,
+          proProf: record.pro,
+          ccProf: record.cc,
+        );
       },
     ),
     GoRoute(

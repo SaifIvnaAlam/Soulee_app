@@ -10,14 +10,22 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 class ProfilePageNew extends StatefulWidget {
   static const String route = 'profile_page_new';
-  const ProfilePageNew({super.key, required this.user});
+  const ProfilePageNew({super.key, required this.user, this.indiProf, this.busiProf, this.proProf, this.ccProf});
 
   final Userx user;
+  final IndividualProfile? indiProf;
+  final BusinessProfile? busiProf;
+  final ProfessionalProfile? proProf;
+  final ContentCreatorProfile? ccProf;
 
   @override
   State<ProfilePageNew> createState() => _ProfilePageNewState();
@@ -44,19 +52,29 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
-      body: Column(
-        spacing: 10,
-        children: [
-          _coverAndProfileImage(),
-          SizedBox(height: 50),
-          Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle),
-          if (isCurentUser) _compatibilityAndKnotRequestBtn(),
-          _profileSection(context),
-          if (isCurentUser) _compatibilitySection(),
-          _insightSection(),
-          _bottomTabSection(),
-          // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          spacing: 10,
+          children: [
+            _coverAndProfileImage(),
+            SizedBox(height: 50),
+            Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle),
+            if (isCurentUser) _compatibilityAndKnotRequestBtn(),
+            _profileSection(context),
+            if (isCurentUser) _compatibilitySection(),
+            _insightSection(),
+            //usertypes profile section
+            // if (widget.user.userType == UserType.business)
+            //   Column(
+            //     children: [
+            //       Text("Business", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            //       Text(widget.busiProf?.ownerName ?? '111'),
+            //     ],
+            //   ),
+            _bottomTabSection(),
+            // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
+          ],
+        ),
       ),
     );
   }

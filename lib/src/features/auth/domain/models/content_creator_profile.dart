@@ -30,7 +30,7 @@ class ContentCreatorProfile {
     };
   }
 
-  factory ContentCreatorProfile.fromMap(Map<String, dynamic> map, String id) {
+  factory ContentCreatorProfile.fromMap(Map<String, dynamic> map) {
     return ContentCreatorProfile(
       refId: map['refId'],
       ownerName: map['ownerName'],
