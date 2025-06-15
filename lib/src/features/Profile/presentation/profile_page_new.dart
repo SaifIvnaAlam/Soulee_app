@@ -1,0 +1,227 @@
+import 'dart:developer';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+
+class ProfilePageNew extends StatefulWidget {
+  static const String route = 'profile_page_new';
+  const ProfilePageNew({super.key, required this.user});
+
+  final Userx user;
+
+  @override
+  State<ProfilePageNew> createState() => _ProfilePageNewState();
+}
+
+class _ProfilePageNewState extends State<ProfilePageNew> {
+  final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
+  int selectedCategory = 0;
+  bool isCurentUser = false;
+  _checkCurentUser() async {
+    String? currentUserId = await HiveHelper.getCurrentUserId();
+    isCurentUser = widget.user.uuid == currentUserId;
+    log(currentUserId.toString());
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    _checkCurentUser();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppAppBar(title: 'Profile'),
+      body: Column(
+        spacing: 10,
+        children: [
+          _coverAndProfileImage(),
+          SizedBox(height: 50),
+          Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle),
+          if (isCurentUser) _compatibilityAndKnotRequestBtn(),
+          _profileSection(context),
+          if (isCurentUser) _compatibilitySection(),
+          _insightSection(),
+          _bottomTabSection(),
+          // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
+        ],
+      ),
+    );
+  }
+
+  Padding _bottomTabSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: List.generate(categories.length, (index) {
+            final isSelected = selectedCategory == index;
+            return Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedCategory = index;
+                  });
+                },
+                child: Text(
+                  categories[index],
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: isSelected ? Colors.red : Colors.grey,
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+
+  Padding _compatibilityAndKnotRequestBtn() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: 10,
+        children: [
+          tabButton(ProfilePage.increaseCompatibility, isActive: ProfilePage.canIncreaseCompatibility, onTap: () {}),
+          tabButton(ProfilePage.sendCustomKnotRequest, isActive: ProfilePage.canSendCustomKnotRequest, onTap: () {}),
+        ],
+      ),
+    );
+  }
+
+  Padding _insightSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+          const SizedBox(height: 8),
+          Center(
+            child: Text(
+              ProfilePage.insightLabel,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+
+  Row _compatibilitySection() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+        Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
+        Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+      ],
+    );
+  }
+
+  Padding _profileSection(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              TextButton(
+                onPressed: () {
+                  context.pushNamed(UpdateProfilePage.route);
+                },
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+                    SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: AppColors.gray),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            padding: EdgeInsets.all(20),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InfoIconText(iconPath: Assets.ageSvg, label: ProfilePage.ageLabel),
+                    const SizedBox(height: 16),
+                    InfoIconText(iconPath: Assets.dateOfBirthSvg, label: ProfilePage.dateOfBirthLabel),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    InfoIconText(iconPath: Assets.furParentSvg, label: ProfilePage.furParentLabel),
+                    const SizedBox(height: 16),
+                    InfoIconText(iconPath: Assets.genderSvg, label: ProfilePage.genderLabel),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    tabButton(
+                      "POST",
+                      isActive: true,
+                      onTap: () {
+                        context.pushNamed(CreatePostPage.route);
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Stack _coverAndProfileImage() {
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      clipBehavior: Clip.none,
+      children: [
+        AppImageViewer('imageUrl', height: 225, width: double.infinity),
+        Positioned(
+          bottom: -50,
+          child: Hero(
+            tag: widget.user.uuid,
+            child: CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+          ),
+        ),
+      ],
+    );
+  }
+}

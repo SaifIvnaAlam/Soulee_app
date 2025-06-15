@@ -7,6 +7,7 @@ import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
@@ -42,13 +43,17 @@ class MenuPage extends StatelessWidget {
           loaded: (value) {
             return InkWell(
               borderRadius: BorderRadius.circular(10),
-              onTap: () => context.pushNamed(ProfilePage.route),
+              onTap: () => context.pushNamed(ProfilePageNew.route, extra: value.user),
+              // onTap: () => context.pushNamed(ProfilePage.route),
               child: Padding(
                 padding: const EdgeInsets.all(6.0),
                 child: Row(
                   spacing: 12,
                   children: [
-                    CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
+                    Hero(
+                      tag: value.user.uuid,
+                      child: CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
+                    ),
                     Expanded(
                       child: Text(
                         value.user.name,

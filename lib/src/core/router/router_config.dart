@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
 
 class NavigationService {
   NavigationService._();
@@ -141,6 +142,13 @@ final router = GoRouter(
       path: '/${ProfilePage.route}',
       builder: (context, state) {
         return ProfilePage();
+      },
+    ),
+    GoRoute(
+      name: ProfilePageNew.route,
+      path: '/${ProfilePageNew.route}',
+      builder: (context, state) {
+        return ProfilePageNew(user: state.extra as Userx);
       },
     ),
     GoRoute(
