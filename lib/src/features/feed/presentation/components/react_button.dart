@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
@@ -50,7 +52,7 @@ class _ReactButtonState extends State<ReactButton> {
                   duration: Duration(milliseconds: 200),
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
                   ),
@@ -64,7 +66,17 @@ class _ReactButtonState extends State<ReactButton> {
                               _handleReaction(blocContext, reaction.id);
                               _removeOverlay();
                             },
-                            child: Image.asset(reaction.icon),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: AppColors.primaryColor, width: 2),
+                              ),
+                              child: CircleAvatar(
+                                radius: 20,
+                                backgroundColor: AppColors.primaryColor.withAlpha(50),
+                                child: Image.asset(reaction.icon),
+                              ),
+                            ),
                           );
                         }).toList(),
                   ),
@@ -137,7 +149,7 @@ class _ReactButtonState extends State<ReactButton> {
                     spacing: 4,
                     children: [
                       reaction == null
-                          ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700])
+                          ? Image.asset(Assets.noReactionIconPng)
                           : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
                       Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
                     ],
