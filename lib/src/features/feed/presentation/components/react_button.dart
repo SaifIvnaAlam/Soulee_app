@@ -16,7 +16,11 @@ class ReactButton extends StatefulWidget {
 
 class _ReactButtonState extends State<ReactButton> {
   void _handleReaction(BuildContext context, String? newReactionId) async {
-    int count = await context.read<LikeCubit>().reactPost(widget.post.id, newReactionId);
+    int count = await context.read<LikeCubit>().reactPost(
+      postId: widget.post.id,
+      reactId: newReactionId,
+      notificationRecieverId: widget.post.postedBy.id,
+    );
 
     final matchedReaction = newReactionId != null ? reactions.firstWhere((r) => r.id == newReactionId) : null;
     final updatedPost = widget.post.copyWith(currentUserReaction: matchedReaction, reactionCount: count);

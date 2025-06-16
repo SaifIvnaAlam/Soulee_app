@@ -282,7 +282,7 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  Future<ReactionResult?> reactPost(String postId, String? reactId) async {
+  Future<ReactionResult?> reactPost({required String postId, String? reactId, required notificationRecieverId}) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return null;
@@ -323,6 +323,16 @@ class FeedRepository implements IFeedRepository {
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
         await postRef.update({'reactionCount': FieldValue.increment(1)});
         log('REACTED');
+        //Notification
+        await NotificationServices().sendNotification(
+          receiverUid: notificationRecieverId,
+          type: NotificationType.knotRequest,
+          payload: NotificationPayload(
+            title: 'New reaction',
+            body: "${currentUser.name} reacted to your post",
+            image: currentUser.imageUrl,
+          ),
+        );
         return ReactionResult(count: reactionCount + 1, reactionName: reactId);
       }
 
