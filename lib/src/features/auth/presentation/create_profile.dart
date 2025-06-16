@@ -10,7 +10,7 @@ import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
-import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 
 class CreateProfilePage extends StatefulWidget {
@@ -116,12 +116,9 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
             context.pushReplacementNamed(EmailVerificationPage.route);
           },
           error: (_) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text("Something went wrong"),
-                backgroundColor: Colors.red,
-              ),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text("Something went wrong"), backgroundColor: Colors.red));
           },
         );
       },
@@ -158,11 +155,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
-                      child: const Icon(
-                        Icons.add,
-                        size: 16,
-                        color: Colors.white,
-                      ),
+                      child: const Icon(Icons.add, size: 16, color: Colors.white),
                     ),
                   ),
                 ),
@@ -208,21 +201,13 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                               onTap: () => _selectDate(context),
                               child: Container(
                                 height: 46,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 14),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: const Color(0xFFEDF1F3),
-                                  ),
+                                  border: Border.all(color: const Color(0xFFEDF1F3)),
                                   boxShadow: const [
-                                    BoxShadow(
-                                      color: Color(0x3DE4E5E7),
-                                      blurRadius: 2,
-                                      offset: Offset(0, 1),
-                                    ),
+                                    BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
                                   ],
                                 ),
                                 child: Row(
@@ -233,21 +218,14 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                           : 'Select your birth date',
 
                                       style: TextStyle(
-                                        color:
-                                            selectedDate != null
-                                                ? const Color(0xFF1A1C1E)
-                                                : const Color(0xFF6C7278),
+                                        color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
                                         fontSize: 14,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
                                     const Spacer(),
-                                    const Icon(
-                                      Icons.calendar_today_outlined,
-                                      color: Color(0xFF6C7278),
-                                      size: 16,
-                                    ),
+                                    const Icon(Icons.calendar_today_outlined, color: Color(0xFF6C7278), size: 16),
                                   ],
                                 ),
                               ),
@@ -290,10 +268,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                               hint: Text('Select Gender'),
                               items:
                                   ['Male', 'Female'].map((String items) {
-                                    return DropdownMenuItem(
-                                      value: items,
-                                      child: Text(items),
-                                    );
+                                    return DropdownMenuItem(value: items, child: Text(items));
                                   }).toList(),
                               onChanged: (val) {
                                 setState(() {
@@ -303,19 +278,13 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                               decoration: InputDecoration(
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Color(0xFFEDF1F3),
-                                  ),
+                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(
-                                    color: Color(0xFFEDF1F3),
-                                  ),
+                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
                                 ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                ),
+                                contentPadding: EdgeInsets.symmetric(horizontal: 10),
                               ),
                             ),
                           ],
@@ -351,16 +320,14 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               ),
             ),
             // Spacer(),
-            RoundedMaterialButton(
+            SignInSignUpButton(
               onTap: () async {
                 final hometownAddress = _homeController.text.trim();
                 final currentAddress = _currentAddressController.text.trim();
                 final regiNumber = _regiNumberController.text.trim();
                 final category = _categoryController.text.trim();
                 final foundingDate = selectedDate.toString();
-                final teamCount = int.tryParse(
-                  _teamCountController.text.trim(),
-                );
+                final teamCount = int.tryParse(_teamCountController.text.trim());
                 final company = _companyController.text.trim();
                 final industry = _industryController.text.trim();
 
@@ -371,10 +338,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     case UserType.business:
                       return regiNumber.isEmpty || currentAddress.isEmpty;
                     case UserType.contentCreator:
-                      return selectedDate == null ||
-                          currentAddress.isEmpty ||
-                          category.isEmpty ||
-                          teamCount == null;
+                      return selectedDate == null || currentAddress.isEmpty || category.isEmpty || teamCount == null;
                     case UserType.professional:
                       return company.isEmpty || industry.isEmpty;
                   }
@@ -393,29 +357,21 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 final confirmPassword = _rePasswordController.text.trim();
 
                 if (password.isEmpty || confirmPassword.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Password fields cannot be empty'),
-                    ),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(const SnackBar(content: Text('Password fields cannot be empty')));
                   return;
                 }
 
                 if (password.length < 6) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Password must be at least 6 characters long',
-                      ),
-                    ),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(const SnackBar(content: Text('Password must be at least 6 characters long')));
                   return;
                 }
 
                 if (password != confirmPassword) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Passwords do not match')),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
                   return;
                 }
 
