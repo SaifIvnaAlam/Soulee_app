@@ -10,6 +10,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
+import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
 import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
@@ -634,10 +635,14 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 6,
                 children: [
-                  Text(
-                    userName,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                    overflow: TextOverflow.ellipsis,
+                  GestureDetector(
+                    onTap:
+                        () => context.pushNamed(AboutProfile.route, extra: (name: userName, imageUrl: profileImageUrl)),
+                    child: Text(
+                      userName,
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   Row(
                     children: [

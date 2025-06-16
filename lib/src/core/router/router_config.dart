@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
+import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 
 class NavigationService {
   NavigationService._();
@@ -113,7 +110,11 @@ final router = GoRouter(
     ),
     GoRoute(name: FeedPage.route, path: '/${FeedPage.route}', builder: (context, state) => FeedPage()),
     //wrappers
-    GoRoute(name: NavWrapperPage.route, path: '/${NavWrapperPage.route}', builder: NavWrapper.routeBuilder),
+    GoRoute(
+      name: NavWrapperPage.route,
+      path: '/${NavWrapperPage.route}',
+      builder: (context, state) => NavWrapperPage(),
+    ),
 
     // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
     // GoRoute(
@@ -146,29 +147,6 @@ final router = GoRouter(
       path: '/${ProfilePage.route}',
       builder: (context, state) {
         return ProfilePage();
-      },
-    ),
-    GoRoute(
-      name: ProfilePageNew.route,
-      path: '/${ProfilePageNew.route}',
-      builder: (context, state) {
-        final record =
-            state.extra
-                as ({
-                  Userx user,
-                  IndividualProfile? indi,
-                  BusinessProfile? busi,
-                  ProfessionalProfile? pro,
-                  ContentCreatorProfile? cc,
-                });
-
-        return ProfilePageNew(
-          user: record.user,
-          indiProf: record.indi,
-          busiProf: record.busi,
-          proProf: record.pro,
-          ccProf: record.cc,
-        );
       },
     ),
     GoRoute(
@@ -259,6 +237,15 @@ final router = GoRouter(
       path: '/${UpdateProfilePage.route}',
       builder: (context, state) {
         return UpdateProfilePage();
+      },
+    ),
+    GoRoute(
+      name: AboutProfile.route,
+      path: '/${AboutProfile.route}',
+      builder: (context, state) {
+        final record = state.extra as ({String name, String imageUrl});
+
+        return AboutProfile(name: record.name, imageUrl: record.imageUrl);
       },
     ),
   ],
