@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class NavigationService {
@@ -113,7 +118,7 @@ final router = GoRouter(
     GoRoute(
       name: NavWrapperPage.route,
       path: '/${NavWrapperPage.route}',
-      builder: (context, state) => NavWrapperPage(),
+      builder: NavWrapper.routeBuilder,
     ),
 
     // GoRoute(name: ChatroomView.route, path: '/${ChatroomView.route}', builder: (context, state) => ChatroomView()),
@@ -149,6 +154,29 @@ final router = GoRouter(
     //     return ProfilePage();
     //   },
     // ),
+    GoRoute(
+      name: ProfilePageNew.route,
+      path: '/${ProfilePageNew.route}',
+      builder: (context, state) {
+        final record =
+            state.extra
+                as ({
+                  Userx user,
+                  IndividualProfile? indi,
+                  BusinessProfile? busi,
+                  ProfessionalProfile? pro,
+                  ContentCreatorProfile? cc,
+                });
+
+        return ProfilePageNew(
+          user: record.user,
+          indiProf: record.indi,
+          busiProf: record.busi,
+          proProf: record.pro,
+          ccProf: record.cc,
+        );
+      },
+    ),
     GoRoute(
       name: OtherUserProfilePage.route,
       path: '/${OtherUserProfilePage.route}',
