@@ -17,7 +17,7 @@ class LikeCubit extends Cubit<LikeState> {
     }
   }
 
-  Future<int> reactPost(String postId, String? reactId) async {
+  Future<int> reactPost({required String postId, String? reactId, required notificationRecieverId}) async {
     final prevState = state;
 
     final isRemoving = (state.reaction != null && (reactId == null || reactId == state.reaction));
@@ -34,7 +34,11 @@ class LikeCubit extends Cubit<LikeState> {
     }
 
     // Backend update
-    final result = await FeedRepository().reactPost(postId, reactId);
+    final result = await FeedRepository().reactPost(
+      postId: postId,
+      reactId: reactId,
+      notificationRecieverId: notificationRecieverId,
+    );
 
     if (result != null) {
       emit(LikeState.updated(count: result.count, reaction: result.reactionName));

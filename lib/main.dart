@@ -17,12 +17,14 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(HivePostAdapter());
   await bootStrap();
-  
-  setupCallkitListeners(); 
-  
+
+  setupCallkitListeners();
+
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     handleIncomingCallRemoteMessage(message);
-});
+  });
+
+  await localNotificationService.initialize();
 
   runApp(const App());
 }

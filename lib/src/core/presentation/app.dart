@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
+import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/connectivity_cubit.dart';
 import 'package:soulee/src/core/utility/secrets.dart';
@@ -30,8 +31,12 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
+import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
 import 'package:upgrader/upgrader.dart';
+
+final localNotificationService = LocalNotificationService();
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -75,6 +80,8 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
         BlocProvider(create: (context) => VideosBloc()),
         BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
+        // notification
+        BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,

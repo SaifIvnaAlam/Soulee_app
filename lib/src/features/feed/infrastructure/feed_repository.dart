@@ -5,8 +5,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
@@ -184,7 +186,12 @@ class FeedRepository implements IFeedRepository {
     return attachmentUrls;
   }
 
-  Future<bool> addCommentToPost({required String postId, required String commentText, String? parentCommentId}) async {
+  Future<bool> addCommentToPost({
+    required String postId,
+    required String commentText,
+    String? parentCommentId,
+    required String notificationReceiverId,
+  }) async {
     try {
       final commentId = const Uuid().v4();
       var currentUser = await AuthRepository().getCurrentUserData();
@@ -209,6 +216,18 @@ class FeedRepository implements IFeedRepository {
         final parentCommentsRef = postRef.collection('comments').doc(parentCommentId);
         await parentCommentsRef.update({'commentCount': FieldValue.increment(1)});
       }
+
+      //Notification
+      await NotificationServices().sendNotification(
+        receiverUid: notificationReceiverId,
+        type: NotificationType.comment,
+        payload: NotificationPayload(
+          title: '${currentUser.name} commented on your post',
+          body: commentText,
+          image: currentUser.imageUrl,
+          postId: postId,
+        ),
+      );
       log(parentCommentId == null ? 'comment posted to $postId' : 'Replied to comment $parentCommentId');
       return true;
     } catch (e, stack) {
@@ -263,7 +282,7 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  Future<ReactionResult?> reactPost(String postId, String? reactId) async {
+  Future<ReactionResult?> reactPost({required String postId, String? reactId, required notificationRecieverId}) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return null;
@@ -304,6 +323,16 @@ class FeedRepository implements IFeedRepository {
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
         await postRef.update({'reactionCount': FieldValue.increment(1)});
         log('REACTED');
+        //Notification
+        await NotificationServices().sendNotification(
+          receiverUid: notificationRecieverId,
+          type: NotificationType.knotRequest,
+          payload: NotificationPayload(
+            title: 'New reaction',
+            body: "${currentUser.name} reacted to your post",
+            image: currentUser.imageUrl,
+          ),
+        );
         return ReactionResult(count: reactionCount + 1, reactionName: reactId);
       }
 

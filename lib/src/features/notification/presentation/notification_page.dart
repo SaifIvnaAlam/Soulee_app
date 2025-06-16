@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
 
@@ -62,12 +63,23 @@ class NotificationPage extends StatelessWidget {
                 return AppNotification.fromMap(data);
               }).toList();
 
-          return ListView.builder(
+          return ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             itemCount: notifications.length,
-            itemBuilder:
-                (_, i) =>
-                    ListTile(title: Text(notifications[i].title, style: const TextStyle(fontWeight: FontWeight.w600))),
+            separatorBuilder: (_, _) => SizedBox(height: 8),
+            itemBuilder: (_, i) {
+              final notif = notifications[i];
+              return ListTile(
+                onTap: () {
+                  //TODO route, read=true
+                },
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                title: Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                subtitle: Text(notif.payload.body, style: const TextStyle(fontWeight: FontWeight.normal), maxLines: 5),
+              );
+            },
           );
         },
       ),
