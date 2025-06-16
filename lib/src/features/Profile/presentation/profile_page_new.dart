@@ -8,6 +8,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
@@ -32,7 +33,7 @@ class ProfilePageNew extends StatefulWidget {
 }
 
 class _ProfilePageNewState extends State<ProfilePageNew> {
-  final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
+  final List<String> categories = ['Feed', 'Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
   bool isCurentUser = false;
   _checkCurentUser() async {
@@ -182,7 +183,14 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: 10,
         children: [
-          tabButton(ProfilePage.increaseCompatibility, isActive: ProfilePage.canIncreaseCompatibility, onTap: () {}),
+          tabButton(
+            ProfilePage.increaseCompatibility,
+            isActive: ProfilePage.canIncreaseCompatibility,
+            onTap: () async {
+              log("tapeed");
+              await ProfileRepository().updateInsight('');
+            },
+          ),
           tabButton(ProfilePage.sendCustomKnotRequest, isActive: ProfilePage.canSendCustomKnotRequest, onTap: () {}),
         ],
       ),
@@ -195,11 +203,22 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+          GestureDetector(
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+                builder: (context) => UpdateInsightSheet(insight: ''),
+              );
+            },
+
+            child: Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+          ),
           const SizedBox(height: 8),
           Center(
             child: Text(
-              ProfilePage.insightLabel,
+              ProfilePage.insight,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
             ),
@@ -304,6 +323,60 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class UpdateInsightSheet extends StatefulWidget {
+  final String insight;
+
+  const UpdateInsightSheet({super.key, required this.insight});
+
+  @override
+  State<UpdateInsightSheet> createState() => _UpdateInsightSheetState();
+}
+
+class _UpdateInsightSheetState extends State<UpdateInsightSheet> {
+  late TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.insight);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _updateInsight() {
+    final updatedText = _controller.text.trim();
+    if (updatedText.isNotEmpty) {
+      // e.g., InsightRepository.updateInsight(widget.insight.id, updatedText);
+      Navigator.pop(context); // Close the sheet
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(left: 16, right: 16, top: 24, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Update Insight', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _controller,
+            decoration: InputDecoration(labelText: 'Your insight', border: OutlineInputBorder()),
+            maxLines: 4,
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(onPressed: _updateInsight, child: Text('Save Changes')),
+        ],
+      ),
     );
   }
 }

@@ -33,48 +33,35 @@ You should also configure flavor-specific logic using an `AppConfig` singleton o
 
 ---
 
-## 🛠 Configurations
+## 🧪 Environment Configuration for Flutter (VS Code)
 
-Your `.vscode/launch.json` should include:
+To run your Flutter app in different environments (e.g., `dev`, `prod`), you can use VS Code's launch configurations.
+
+### 🔧 VS Code Launch Configuration
+
+Add this to your `.vscode/launch.json`:
 
 ```json
 {
-  "version": "0.1.0",
   "configurations": [
     {
-      "name": "Flutter Dev",
-      "request": "launch",
+      "name": "Flutter (lib/main_dev.dart)",
       "type": "dart",
-      "program": "lib/main_dev.dart",
-      "args": ["--flavor", "dev"],
-      "flutterMode": "debug"
+      "request": "launch",
+      "program": "lib/main_dev.dart"
     },
     {
-      "name": "Flutter Prod",
-      "request": "launch",
+      "name": "Flutter (lib/main_prod.dart)",
       "type": "dart",
-      "program": "lib/main_prod.dart",
-      "args": ["--flavor", "prod"],
-      "flutterMode": "release"
-    },
-    {
-      "name": "Flutter Profile (Dev)",
       "request": "launch",
-      "type": "dart",
-      "program": "lib/main_dev.dart",
-      "args": ["--flavor", "dev"],
-      "flutterMode": "profile"
-    },
-    {
-      "name": "Flutter Profile (Prod)",
-      "request": "launch",
-      "type": "dart",
-      "program": "lib/main_prod.dart",
-      "args": ["--flavor", "prod"],
-      "flutterMode": "profile"
+      "program": "lib/main_prod.dart"
     }
   ]
 }
 
 # Build Runner
-`````flutter packages pub run build_runner watch --delete-conflicting-outputs`````
+```flutter packages pub run build_runner watch --delete-conflicting-outputs```
+
+
+
+

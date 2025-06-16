@@ -222,7 +222,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                     const SizedBox(height: 8),
                                     Center(
                                       child: Text(
-                                        ProfilePage.insightLabel,
+                                        ProfilePage.insight,
                                         textAlign: TextAlign.center,
                                         style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
                                       ),

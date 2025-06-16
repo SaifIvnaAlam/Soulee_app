@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
-import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class NavigationService {
   NavigationService._();
@@ -32,7 +32,7 @@ final router = GoRouter(
       path: '/${OnBoardingPage.route}',
       builder: (context, state) => OnBoardingPage(),
     ),
-    // GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
+    GoRoute(name: SandboxPage.route, path: '/${SandboxPage.route}', builder: (context, state) => SandboxPage()),
     // GoRoute(
     //   name: VideoEditorPage.route,
     //   path: '/${VideoEditorPage.route}',
@@ -142,13 +142,13 @@ final router = GoRouter(
         return SelectAccountTypePage();
       },
     ),
-    GoRoute(
-      name: ProfilePage.route,
-      path: '/${ProfilePage.route}',
-      builder: (context, state) {
-        return ProfilePage();
-      },
-    ),
+    // GoRoute(
+    //   name: ProfilePage.route,
+    //   path: '/${ProfilePage.route}',
+    //   builder: (context, state) {
+    //     return ProfilePage();
+    //   },
+    // ),
     GoRoute(
       name: OtherUserProfilePage.route,
       path: '/${OtherUserProfilePage.route}',

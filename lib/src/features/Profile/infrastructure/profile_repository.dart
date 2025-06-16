@@ -1,9 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
+import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class ProfileRepository {
@@ -53,6 +55,21 @@ class ProfileRepository {
       await docRef.update(individualProfile.toMap());
     } catch (e) {
       print("Error updating user profile: $e");
+    }
+  }
+
+Future<void> updateInsight(String insight) async {
+    try {
+      var docSnap = await FirebaseHelper.currentUserDoc.get();
+
+      final data = docSnap.data() as Map<String, dynamic>;
+      var user = Userx.fromMap(data);
+      if (user.userType == UserType.individual) {
+        FirebaseHelper.individualProfile.doc(user.refid).update({'bio': 'This is the test bio'});
+      }
+      inspect(user);
+    } catch (e) {
+      log("Error updating Insight $e");
     }
   }
 }

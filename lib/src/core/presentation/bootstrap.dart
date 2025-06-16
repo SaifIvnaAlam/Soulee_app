@@ -27,7 +27,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> bootStrap() async {
-  log("Main running");
+  // log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
 
   //app rotation, only portrait
