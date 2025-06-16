@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
@@ -106,7 +108,7 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
                 spacing: 4,
                 children: [
                   reaction == null
-                      ? Icon(Icons.emoji_emotions_outlined, color: Colors.grey[700], size: 20)
+                      ? SvgPicture.asset(Assets.noReactionIconSvg)
                       : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
                   Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
                 ],

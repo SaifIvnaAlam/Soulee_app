@@ -19,6 +19,7 @@ class Assets {
   static const String speedDialCameraIconSvg = "assets/svg/speed_dial_camera_icon.svg";
   static const String speedDialAttachmentIconSvg = "assets/svg/speed_dial_attachment_icon.svg";
   static const String speedDialImageIconSvg = "assets/svg/speed_dial_image_icon.svg";
+  static const String noReactionIconSvg = "assets/svg/reaction5.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   //JSON
