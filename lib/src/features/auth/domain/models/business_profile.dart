@@ -12,20 +12,15 @@ class BusinessProfile {
   });
 
   Map<String, dynamic> toMap() {
-    return {
-      'refId': refId,
-      'ownerName': ownerName,
-      'regiNumber': regiNumber,
-      'currentAddress': currentAddress,
-    };
+    return {'refId': refId, 'ownerName': ownerName, 'regiNumber': regiNumber, 'currentAddress': currentAddress};
   }
 
   factory BusinessProfile.fromMap(Map<String, dynamic> map) {
     return BusinessProfile(
-      refId: map['refId'],
-      ownerName: map['ownerName'],
-      regiNumber: map['regiNumber'],
-      currentAddress: map['currentAddress'],
+      refId: map['refId'] ?? '',
+      ownerName: map['ownerName'] ?? '',
+      regiNumber: map['regiNumber'] ?? '',
+      currentAddress: map['currentAddress'] ?? '',
     );
   }
 }

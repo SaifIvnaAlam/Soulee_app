@@ -502,14 +502,14 @@ class _ProfilePageState extends State<ProfilePage> {
                       },
                       loaded: (value) {
                         // FIX: Populate the field values only once when data is first loaded.
-                        if (!_fieldsInitialized && value.individual_profile != null) {
-                          fields[0].value = value.individual_profile?.nickname;
-                          fields[1].value = value.individual_profile?.quality;
-                          fields[2].value = value.individual_profile?.collegeName;
-                          fields[3].value = value.individual_profile?.subject;
-                          fields[4].value = value.individual_profile?.hometown;
-                          fields[5].value = value.individual_profile?.currentAddress;
-                          fields[6].value = value.individual_profile?.currentStatus;
+                        if (!_fieldsInitialized && value.individualProfile != null) {
+                          fields[0].value = value.individualProfile?.nickname;
+                          fields[1].value = value.individualProfile?.quality;
+                          fields[2].value = value.individualProfile?.collegeName;
+                          fields[3].value = value.individualProfile?.subject;
+                          fields[4].value = value.individualProfile?.hometown;
+                          fields[5].value = value.individualProfile?.currentAddress;
+                          fields[6].value = value.individualProfile?.currentStatus;
                           _fieldsInitialized = true;
                         }
 

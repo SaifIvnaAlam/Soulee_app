@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -256,29 +257,69 @@ class AuthRepository implements IAuthRepository {
   }
 
   Future<IndividualProfile?> getIndividualUserData({required String? refId}) async {
+    return _getUserDataByTypes<IndividualProfile>(refId: refId, userType: UserType.individual);
+  }
+
+  Future<BusinessProfile?> getBusinessUserData({required String? refId}) async {
+    return _getUserDataByTypes<BusinessProfile>(refId: refId, userType: UserType.business);
+  }
+
+  Future<ProfessionalProfile?> getProfessionalUserData({required String? refId}) async {
+    return _getUserDataByTypes<ProfessionalProfile>(refId: refId, userType: UserType.professional);
+  }
+
+  Future<ContentCreatorProfile?> getContentCreatorUserData({required String? refId}) async {
+    return _getUserDataByTypes<ContentCreatorProfile>(refId: refId, userType: UserType.contentCreator);
+  }
+
+  Future<T?> _getUserDataByTypes<T>({required String? refId, required UserType userType}) async {
     try {
       if (refId == null) {
-        log('No user is currently signed in.');
+        log('No refId provided.');
         return null;
       }
 
-      final userDoc = await FirebaseHelper.individualProfile.doc(refId).get();
+      DocumentReference userDocRef;
+      switch (userType) {
+        case UserType.individual:
+          userDocRef = FirebaseHelper.individualProfile.doc(refId);
+          break;
+        case UserType.business:
+          userDocRef = FirebaseHelper.businessProfile.doc(refId);
+          break;
+        case UserType.contentCreator:
+          userDocRef = FirebaseHelper.contentCreatorProfile.doc(refId);
+          break;
+        case UserType.professional:
+          userDocRef = FirebaseHelper.professionalProfile.doc(refId);
+          break;
+      }
+
+      final userDoc = await userDocRef.get();
 
       if (!userDoc.exists) {
-        log('User document does not exist in Firestore.');
+        log('User document does not exist in ${userType.name} collection.');
         return null;
       }
 
       final data = userDoc.data();
       if (data == null || data is! Map<String, dynamic>) {
-        log('Invalid user data format.');
+        log('Invalid user data format for ${userType.name}.');
         return null;
       }
 
-      final individualUser = IndividualProfile.fromMap(data);
-      return individualUser;
+      switch (userType) {
+        case UserType.individual:
+          return IndividualProfile.fromMap(data) as T;
+        case UserType.business:
+          return BusinessProfile.fromMap(data) as T;
+        case UserType.contentCreator:
+          return ContentCreatorProfile.fromMap(data) as T;
+        case UserType.professional:
+          return ProfessionalProfile.fromMap(data) as T;
+      }
     } catch (e) {
-      log('Failed to fetch current user data: $e');
+      log('Failed to fetch user data for ${userType.name}: $e');
       return null;
     }
   }

@@ -7,7 +7,7 @@ Widget tabButton(String label, {required bool isActive, required VoidCallback on
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
         color: isActive ? const Color(0xFFFF675C) : Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: const Color(0xFFFF675C)),
         boxShadow: isActive ? [const BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
       ),

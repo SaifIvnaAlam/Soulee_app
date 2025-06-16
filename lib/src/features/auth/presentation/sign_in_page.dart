@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
-import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
-import 'package:soulee/src/features/auth/presentation/reset_password_page.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
-import 'package:soulee/src/features/NavPage/view/nav_wrapper_page.dart';
 
 class SigninPage extends StatefulWidget {
   SigninPage({super.key});

@@ -40,10 +40,10 @@ Future<void> bootStrap() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.playIntegrity,
-    // webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
-  );
+  // await FirebaseAppCheck.instance.activate(
+  //   androidProvider: AndroidProvider.playIntegrity,
+  //   // webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
+  // );
   // await FlutterCallkitIncoming.requestFullIntentPermission();
   await requestNotificationPermission();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);

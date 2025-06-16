@@ -10,26 +10,32 @@ class AppImageViewer extends StatelessWidget {
     this.placeholderWidget,
     this.errorWidget,
     this.fit,
+    this.isCircle = false,
   });
 
   final double? height, width;
   final String imageUrl;
   final Widget? placeholderWidget, errorWidget;
   final BoxFit? fit;
+  final bool isCircle;
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: imageUrl,
-      height: height,
-      width: width,
-      fit: fit ?? BoxFit.cover,
-      placeholder: (_, _) => _buildImg(child: Center(child: placeholderWidget ?? CircularProgressIndicator())),
-      errorWidget: (_, _, _) => _buildImg(child: errorWidget ?? Image.asset('assets/images/mediacontrol.png')),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(isCircle ? height ?? 100 : 0),
+      child: CachedNetworkImage(
+        imageUrl: imageUrl,
+        height: height,
+        width: width,
+        fit: fit ?? BoxFit.cover,
+        placeholder: (_, _) => _buildImg(child: Center(child: placeholderWidget ?? CircularProgressIndicator())),
+        errorWidget: (_, _, _) => _buildImg(child: errorWidget ?? Image.asset('assets/images/mediacontrol.png')),
+        fadeInDuration: Durations.medium2,
+      ),
     );
   }
 
   SizedBox _buildImg({required Widget child}) {
-    return SizedBox(height: height, child: ColoredBox(color: Colors.grey.shade300, child: child));
+    return SizedBox(height: height, width: width, child: ColoredBox(color: Colors.grey.shade300, child: child));
   }
 }

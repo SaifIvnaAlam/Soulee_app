@@ -65,7 +65,7 @@ class Userx {
       userType: UserType.values.firstWhere((e) => e.name == map['userType'], orElse: () => UserType.individual),
     );
   }
-  
+
   static Future<Userx?> getCurrentUserx() async {
     final firebaseUser = FirebaseAuth.instance.currentUser;
     if (firebaseUser == null) return null;
@@ -76,7 +76,6 @@ class Userx {
 
     return Userx.fromMap(userDoc.data()!);
   }
-  
 
   Userx copyWith({
     String? uuid,
