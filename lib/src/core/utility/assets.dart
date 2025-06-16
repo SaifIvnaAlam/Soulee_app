@@ -22,6 +22,7 @@ class Assets {
   static const String noReactionIconSvg = "assets/svg/reaction5.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
+  static const String noReactionIconPng = "assets/svg/reaction5.png";
   //JSON
   static const String PhoneNumberCountryCodes = "assets/json/PhoneNumberCountryCodes.json";
 }
