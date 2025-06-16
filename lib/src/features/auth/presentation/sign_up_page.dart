@@ -4,7 +4,7 @@ import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/presentation/components/phone_number_field.dart';
-import 'package:soulee/src/features/auth/presentation/components/sign_up_button.dart';
+import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/create_profile.dart';
 import 'sign_in_page.dart';
 
@@ -199,8 +199,7 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
             ),
             // Spacer(),
-            RoundedMaterialButton(
-              text: "Next",
+            SignInSignUpButton(
               onTap: () {
                 final email = _emailController.text.trim();
                 final phoneNo = _phoneController.text.trim();
@@ -256,6 +255,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   );
                 }
               },
+              text: "Next",
             ),
             const SizedBox(height: 16),
             _buildLoginRedirect(context),
