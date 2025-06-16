@@ -12,6 +12,9 @@ class AppConfig {
   }
 
   static AppConfig get instance => _instance;
+  
+   String get collectionPrefix =>
+      switch (environment) { Environment.dev => 'dev_', Environment.prod => '' };
 }
 
 enum Environment { dev, prod }

@@ -40,7 +40,7 @@ class ProfilePage extends StatefulWidget {
   static final String ageLabel = '24';
   static final String dateOfBirthLabel = 'Jan 12';
 
-  static final String insightLabel = '"Everyone is Everyone"';
+  static final String insight = 'Everyone is Everyone';
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -50,42 +50,8 @@ class _ProfilePageState extends State<ProfilePage> {
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
 
-  final Map<String, List<String>> categoryImages = {
-    'Memories': [
-      'assets/images/movie1.png',
-      'assets/images/movie2.png',
-      'assets/images/movie3.png',
-      'assets/images/movie4.png',
-    ],
-    'Affiliations': [
-      'assets/images/movie4.png',
-      'assets/images/movie3.png',
-      'assets/images/movie2.png',
-      'assets/images/movie1.png',
-    ],
-    'Love Languages': [
-      'assets/images/movie2.png',
-      'assets/images/movie1.png',
-      'assets/images/movie4.png',
-      'assets/images/movie3.png',
-    ],
-    'Life Mirror': [
-      'assets/images/movie1.png',
-      'assets/images/movie4.png',
-      'assets/images/movie2.png',
-      'assets/images/movie3.png',
-    ],
-    'Thoughts': [
-      'assets/images/movie1.png',
-      'assets/images/movie2.png',
-      'assets/images/movie3.png',
-      'assets/images/movie4.png',
-    ],
-  };
-
-  List<String> get allCategoryImages {
-    return categoryImages.values.expand((list) => list).toList();
-  }
+  
+ 
 
   File? _imageFile;
   File? _selectedProfilePicture;
@@ -152,7 +118,6 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final String selectedCategoryName = categories[selectedCategory];
-    final List<String> images = categoryImages[selectedCategoryName]!;
 
     final bool isCurrentUserProfile = widget.currentUserUuid != widget.requestedUserUuid ? true : false;
 
@@ -186,10 +151,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             currentStatus: fields[6].status,
                           );
 
-                          if (changedFields != null) {
-                            await ProfileRepository().updateUserProfile(changedFields);
-                            context.read<ProfileCubit>().markAsEdited(false);
-                          }
+                          await ProfileRepository().updateUserProfile(changedFields);
+                          context.read<ProfileCubit>().markAsEdited(false);
                           setState(() {
                             _fieldsInitialized = false;
                             _imageFile = null;
@@ -470,7 +433,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(height: 8),
                     Center(
                       child: Text(
-                        ProfilePage.insightLabel,
+                        ProfilePage.insight,
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
                       ),
@@ -565,40 +528,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
               Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildCategoryTabs()),
 
-              LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-              // Feed
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 16),
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Text("Feed", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              //       const SizedBox(height: 8),
-              //       MasonryGridView.count(
-              //         shrinkWrap: true,
-              //         physics: const NeverScrollableScrollPhysics(),
-              //         crossAxisCount: 2,
-              //         mainAxisSpacing: 8,
-              //         crossAxisSpacing: 8,
-              //         itemCount: allCategoryImages.length,
-              //         itemBuilder: (context, index) {
-              //           final imagePath = allCategoryImages[index];
-              //           final height = 250.0 + (index % 5) * 50.0;
-
-              //           return ClipRRect(
-              //             borderRadius: BorderRadius.circular(12),
-              //             child: Container(
-              //               height: height,
-              //               decoration: BoxDecoration(
-              //                 image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
-              //               ),
-              //             ),
-              //           );
-              //         },
-              //       ),
-              //     ],
-              //   ),
-              // ),
+              // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
             ],
           ),
         ),
