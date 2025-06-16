@@ -66,8 +66,9 @@ class NotificationPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             itemCount: notifications.length,
             itemBuilder:
-                (_, i) =>
-                    ListTile(title: Text(notifications[i].title, style: const TextStyle(fontWeight: FontWeight.w600))),
+                (_, i) => ListTile(
+                  title: Text(notifications[i].payload.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                ),
           );
         },
       ),

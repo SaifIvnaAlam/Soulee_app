@@ -1,124 +1,114 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
-import 'package:firebase_auth/firebase_auth.dart';
-
-enum NotificationType {
-  like,
-  comment,
-  follow,
-  mention,
-  message,
-  knotRequest,
-}
+enum NotificationType { like, comment, follow, mention, message, knotRequest }
 
 extension NotificationTypeExtension on NotificationType {
   String get name => toString().split('.').last;
 
   static NotificationType fromString(String value) {
-    return NotificationType.values.firstWhere(
-      (e) => e.name == value,
-      orElse: () => NotificationType.message,
+    return NotificationType.values.firstWhere((e) => e.name == value, orElse: () => NotificationType.like);
+  }
+}
+
+@immutable
+class NotificationPayload {
+  final String title;
+  final String body;
+  final String image;
+  final String? postId;
+  final String? chatId;
+  final String? commentId;
+
+  const NotificationPayload({
+    required this.title,
+    required this.body,
+    required this.image,
+    this.postId,
+    this.chatId,
+    this.commentId,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {'title': title, 'body': body, 'image': image, 'postId': postId, 'chatId': chatId, 'commentId': commentId};
+  }
+
+  factory NotificationPayload.fromMap(Map<String, dynamic> map) {
+    return NotificationPayload(
+      title: map['title'] as String? ?? 'No Title',
+      body: map['body'] as String? ?? '',
+      image: map['image'] as String? ?? '',
+      postId: map['postId'] as String?,
+      chatId: map['chatId'] as String?,
+      commentId: map['commentId'] as String?,
     );
   }
 }
 
 class AppNotification {
   final String id;
-  final String title;
-  final String body;
   final NotificationType type;
   final String senderUid;
   final DateTime createdAt;
   final bool read;
+  final NotificationPayload payload;
 
   const AppNotification({
     required this.id,
-    required this.title,
-    required this.body,
     required this.type,
     required this.senderUid,
     required this.createdAt,
+    required this.payload,
     this.read = false,
   });
 
-  /// Async factory that auto-fills senderUid from current user
-  static Future<AppNotification> fromCurrentUser({
-    required String id,
-    required String title,
-    required String body,
-    required NotificationType type,
-    DateTime? createdAt,
-    bool read = false,
-  }) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) {
-      throw Exception("No current user signed in");
-    }
-
-    return AppNotification(
-      id: id,
-      title: title,
-      body: body,
-      type: type,
-      senderUid: user.uid,
-      createdAt: createdAt ?? DateTime.now(),
-      read: read,
-    );
-  }
-
   AppNotification copyWith({
     String? id,
-    String? title,
-    String? body,
     NotificationType? type,
     String? senderUid,
     DateTime? createdAt,
     bool? read,
+    NotificationPayload? payload,
   }) {
     return AppNotification(
       id: id ?? this.id,
-      title: title ?? this.title,
-      body: body ?? this.body,
       type: type ?? this.type,
       senderUid: senderUid ?? this.senderUid,
       createdAt: createdAt ?? this.createdAt,
       read: read ?? this.read,
+      payload: payload ?? this.payload,
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'title': title,
-      'body': body,
       'type': type.name,
       'senderUid': senderUid,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'read': read,
+      'payload': payload.toMap(),
     };
   }
 
   factory AppNotification.fromMap(Map<String, dynamic> map) {
     return AppNotification(
       id: map['id'] as String,
-      title: map['title'] as String,
-      body: map['body'] as String,
       type: NotificationTypeExtension.fromString(map['type'] as String),
       senderUid: map['senderUid'] as String,
-      createdAt:
-          DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
       read: map['read'] as bool? ?? false,
+      payload: NotificationPayload.fromMap(Map<String, dynamic>.from(map['payload'] ?? {})),
     );
   }
 
   String toJson() => json.encode(toMap());
 
-  factory AppNotification.fromJson(String source) =>
-      AppNotification.fromMap(json.decode(source));
+  factory AppNotification.fromJson(String source) => AppNotification.fromMap(json.decode(source));
 
   @override
   String toString() {
-    return 'AppNotification(id: $id, title: $title, body: $body, type: $type, senderUid: $senderUid, createdAt: $createdAt, read: $read)';
+    return 'AppNotification(id: $id, type: $type, senderUid: $senderUid, createdAt: $createdAt, read: $read)';
   }
 
   @override
@@ -127,22 +117,15 @@ class AppNotification {
 
     return other is AppNotification &&
         other.id == id &&
-        other.title == title &&
-        other.body == body &&
         other.type == type &&
         other.senderUid == senderUid &&
         other.createdAt == createdAt &&
-        other.read == read;
+        other.read == read &&
+        other.payload == payload;
   }
 
   @override
   int get hashCode {
-    return id.hashCode ^
-        title.hashCode ^
-        body.hashCode ^
-        type.hashCode ^
-        senderUid.hashCode ^
-        createdAt.hashCode ^
-        read.hashCode;
+    return id.hashCode ^ type.hashCode ^ senderUid.hashCode ^ createdAt.hashCode ^ read.hashCode ^ payload.hashCode;
   }
 }
