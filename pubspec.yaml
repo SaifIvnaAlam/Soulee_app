@@ -66,6 +66,8 @@ dependencies:
   # pro_video_editor: ^0.1.7
   media_kit: ^1.2.0
   # easy_video_editor: ^0.1.2
+  flutter_local_notifications: ^19.2.1
+  rxdart: ^0.28.0
 
 dev_dependencies:
   flutter_test:
