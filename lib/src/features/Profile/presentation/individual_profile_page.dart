@@ -9,7 +9,7 @@ import 'package:soulee/src/features/Profile/presentation/components/compatibilit
 import 'package:soulee/src/features/Profile/presentation/components/cover_and_profile_image.dart';
 import 'package:soulee/src/features/Profile/presentation/components/individual_profile_section.dart';
 import 'package:soulee/src/features/Profile/presentation/components/insight_section.dart';
-import 'package:soulee/src/features/Profile/presentation/components/user_extra_info.dart';
+import 'package:soulee/src/features/Profile/presentation/components/individual_user_extra_info.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 import '../../auth/domain/models/individual_profile.dart';
@@ -63,7 +63,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
             //usertypes profile section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: UserExtraInfo(indiProf: widget.indiProf),
+              child: IndividualUserExtraInfo(indiProf: widget.indiProf),
             ),
             SizedBox(height: 8),
             BottomTabSection(selectedCategory: selectedCategory, categories: categories),

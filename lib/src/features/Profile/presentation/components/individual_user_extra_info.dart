@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 
-class UserExtraInfo extends StatelessWidget {
-  const UserExtraInfo({Key? key, required this.indiProf}) : super(key: key);
+class IndividualUserExtraInfo extends StatelessWidget {
+  const IndividualUserExtraInfo({Key? key, required this.indiProf}) : super(key: key);
 
   final IndividualProfile indiProf;
 
