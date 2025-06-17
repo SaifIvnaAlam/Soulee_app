@@ -83,16 +83,28 @@ class NotificationPage extends StatelessWidget {
               final notif = notifications[i];
               return Dismissible(
                 key: Key(notif.id),
-                onDismissed: (DismissDirection direction) {
+                onDismissed: (_) {
                   //delete notification
                   notifications.removeAt(i);
                   context.read<NotificationCubit>().deleteNotification(notif.id);
                 },
+                // confirmDismiss: (_) async {
+                //   //TODO: confirm before delete
+                // },
                 background: DecoratedBox(
                   decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(10)),
                   child: Align(
                     alignment: Alignment.centerRight,
-                    child: Padding(padding: const EdgeInsets.all(8.0), child: Icon(Icons.delete, color: Colors.white)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          Text('Delete', style: TextStyle(color: Colors.white)),
+                          Icon(Icons.delete, color: Colors.white),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 direction: DismissDirection.endToStart,
