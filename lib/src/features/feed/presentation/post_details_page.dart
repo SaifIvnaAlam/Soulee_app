@@ -199,6 +199,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                                 postId: widget.post.id,
                                                 commentText: comment,
                                                 parentCommentId: replyToCommentId,
+                                                notificationReceiverId: widget.post.postedBy.id,
                                               )
                                               .then((success) {
                                                 if (success) {

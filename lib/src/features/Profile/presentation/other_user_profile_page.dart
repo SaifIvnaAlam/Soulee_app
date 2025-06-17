@@ -139,9 +139,12 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                         if (currentUser != null) {
                                           await NotificationServices().sendNotification(
                                             receiverUid: value.user.uuid,
-                                            title: 'Knot Request',
-                                            body: "${currentUser.name} Sent you knot request",
                                             type: NotificationType.knotRequest,
+                                            payload: NotificationPayload(
+                                              title: 'Knot Request',
+                                              body: "${currentUser.name} Sent you knot request",
+                                              image: currentUser.imageUrl,
+                                            ),
                                           );
                                         }
                                       },
