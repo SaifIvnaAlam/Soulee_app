@@ -41,50 +41,67 @@ class FeedRepository implements IFeedRepository {
     try {
       final postSnapshot = await FirebaseHelper.posts.orderBy('postedAt', descending: true).get();
 
-      final currentUser = await AuthRepository().getCurrentUserData();
-      final postList = <Post>[];
+      final postList = await _processPostSnapshot(postSnapshot);
 
-      for (var doc in postSnapshot.docs) {
-        final postData = doc.data() as Map<String, dynamic>;
-        final post = Post.fromJson(postData);
-
-        final reactionsSnapshot =
-            await FirebaseHelper.posts
-                .doc(doc.id)
-                .collection('reactions')
-                .where('reactedBy', isEqualTo: currentUser!.uuid)
-                .get();
-
-        if (reactionsSnapshot.docs.isNotEmpty) {
-          final reactionReactId = reactionsSnapshot.docs.first.data()['react'];
-
-          final userReaction = reactions.firstWhere(
-            (r) => r.id == reactionReactId,
-            orElse: () => Reaction(id: 'react-0', icon: '', name: ''),
-          );
-
-          post.currentUserReaction = userReaction;
-        }
-
-        postList.add(post);
-      }
-
-      // Cache to Hive
       final postBox = await Hive.openBox<HivePost>('posts');
-      await postBox.clear(); // Clear previous cache
+      await postBox.clear();
+
       for (var post in postList) {
         await postBox.put(post.id, HivePost.fromPost(post));
       }
 
-      inspect(postList);
-      for (var post in postList) {
-        log(post.attachment.toString());
-      }
+      log('Successfully fetched and cached ${postList.length} posts for the main feed.');
       return postList;
     } catch (e) {
       log('Error fetching posts: $e');
       return [];
     }
+  }
+
+  Future<List<Post>> fetchUserPosts({required String userId}) async {
+    try {
+      log('Fetching posts for user: $userId');
+      final postSnapshot =
+          await FirebaseHelper.posts.where('authorId', isEqualTo: userId).orderBy('postedAt', descending: true).get();
+      final postList = await _processPostSnapshot(postSnapshot);
+
+      log('Successfully fetched ${postList.length} posts for user $userId.');
+      return postList;
+    } catch (e) {
+      log('Error fetching user posts for $userId: $e');
+      return [];
+    }
+  }
+
+  Future<List<Post>> _processPostSnapshot(QuerySnapshot postSnapshot) async {
+    final postList = <Post>[];
+    final currentUser = await AuthRepository().getCurrentUserData();
+
+    if (currentUser == null) {
+      return postSnapshot.docs.map((doc) => Post.fromJson(doc.data() as Map<String, dynamic>)).toList();
+    }
+
+    for (var doc in postSnapshot.docs) {
+      final postData = doc.data() as Map<String, dynamic>;
+      final post = Post.fromJson(postData);
+
+      final reactionsSnapshot =
+          await FirebaseHelper.posts
+              .doc(doc.id)
+              .collection('reactions')
+              .where('reactedBy', isEqualTo: currentUser.uuid)
+              .limit(1)
+              .get();
+
+      if (reactionsSnapshot.docs.isNotEmpty) {
+        final reactionId = reactionsSnapshot.docs.first.data()['react'] as String?;
+        if (reactionId != null) {
+          post.currentUserReaction = reactions.firstWhere((r) => r.id == reactionId, orElse: () => reactions[0]);
+        }
+      }
+      postList.add(post);
+    }
+    return postList;
   }
 
   @override
