@@ -69,13 +69,13 @@ class MenuSection extends StatelessWidget {
               switch (value.user.userType) {
                 case UserType.individual:
                   context.pushNamed(
-                    BusinessProfilePage.route,
+                    IndividualProfilePage.route,
                     extra: (user: value.user, indiProf: value.individualProfile),
                   );
                 case UserType.business:
                   context.pushNamed(
                     BusinessProfilePage.route,
-                    extra: (user: value.user, indiProf: value.individualProfile),
+                    extra: (user: value.user, busiProf: value.businessProfile),
                   );
                 default:
                   context.pushNamed(

@@ -7,7 +7,8 @@ import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
@@ -43,17 +44,25 @@ class MenuPage extends StatelessWidget {
           loaded: (value) {
             return InkWell(
               borderRadius: BorderRadius.circular(10),
-              onTap:
-                  () => context.pushNamed(
-                    ProfilePageNew.route,
-                    extra: (
-                      user: value.user,
-                      indi: value.individualProfile,
-                      busi: value.businessProfile,
-                      pro: value.professionalProfile,
-                      cc: value.contentCreatorProfile,
-                    ),
-                  ),
+              onTap: () {
+                switch (value.user.userType) {
+                  case UserType.individual:
+                    context.pushNamed(
+                      IndividualProfilePage.route,
+                      extra: (user: value.user, indiProf: value.individualProfile),
+                    );
+                  case UserType.business:
+                    context.pushNamed(
+                      BusinessProfilePage.route,
+                      extra: (user: value.user, busiProf: value.businessProfile),
+                    );
+                  default:
+                    context.pushNamed(
+                      IndividualProfilePage.route,
+                      extra: (user: value.user, indiProf: value.individualProfile),
+                    );
+                }
+              },
               // onTap: () => context.pushNamed(ProfilePage.route),
               child: Padding(
                 padding: const EdgeInsets.all(6.0),

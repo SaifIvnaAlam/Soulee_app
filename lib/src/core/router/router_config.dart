@@ -287,9 +287,9 @@ final router = GoRouter(
       name: BusinessProfilePage.route,
       path: '/${BusinessProfilePage.route}',
       builder: (context, state) {
-        final record = state.extra as ({Userx user, IndividualProfile indiProf});
+        final record = state.extra as ({Userx user, BusinessProfile busiProf});
 
-        return BusinessProfilePage(user: record.user, indiProf: record.indiProf);
+        return BusinessProfilePage(user: record.user, busiProf: record.busiProf);
       },
     ),
   ],
