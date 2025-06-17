@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
+import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
@@ -280,6 +281,15 @@ final router = GoRouter(
         final record = state.extra as ({Userx user, IndividualProfile indiProf});
 
         return IndividualProfilePage(user: record.user, indiProf: record.indiProf);
+      },
+    ),
+    GoRoute(
+      name: BusinessProfilePage.route,
+      path: '/${BusinessProfilePage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({Userx user, IndividualProfile indiProf});
+
+        return BusinessProfilePage(user: record.user, indiProf: record.indiProf);
       },
     ),
   ],

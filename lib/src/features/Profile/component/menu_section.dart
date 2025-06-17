@@ -6,7 +6,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -66,7 +66,7 @@ class MenuSection extends StatelessWidget {
             },
             loaded: (value) {
               context.pushNamed(
-                IndividualProfilePage.route,
+                BusinessProfilePage.route,
                 extra: (user: value.user, indiProf: value.individualProfile),
               );
             },
