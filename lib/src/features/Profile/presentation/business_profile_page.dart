@@ -4,24 +4,23 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/domain/models/about_item_model.dart';
 import 'package:soulee/src/features/Profile/presentation/components/cover_and_left_side_profile_image.dart';
 import 'package:soulee/src/features/Profile/presentation/components/profile_about_section.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-
-import '../../auth/domain/models/individual_profile.dart';
 import '../../auth/domain/models/user.dart';
 
 class BusinessProfilePage extends StatefulWidget {
   static const String route = 'business_profile_page';
 
-  const BusinessProfilePage({Key? key, required this.user, required this.indiProf}) : super(key: key);
+  const BusinessProfilePage({Key? key, required this.user, required this.busiProf}) : super(key: key);
 
   final Userx user;
-  final IndividualProfile indiProf;
+  final BusinessProfile busiProf;
 
   @override
-  State<BusinessProfilePage> createState() => _IndividualProfilePageState();
+  State<BusinessProfilePage> createState() => _BusinessProfilePageState();
 }
 
-class _IndividualProfilePageState extends State<BusinessProfilePage> {
+class _BusinessProfilePageState extends State<BusinessProfilePage> {
   final List<String> categories = ['Feed', 'Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
   bool isCurentUser = false;
@@ -54,14 +53,14 @@ class _IndividualProfilePageState extends State<BusinessProfilePage> {
                   SizedBox(height: 50),
                   ProfileAboutSection(
                     title: 'About',
-                    items: const [
+                    items: [
                       [
-                        AboutItem(svgAsset: Assets.personSvg, text: 'Jane Cooper'),
-                        AboutItem(svgAsset: Assets.businessIdSvg, text: '546547'),
+                        AboutItem(svgAsset: Assets.personSvg, text: widget.busiProf.ownerName),
+                        AboutItem(svgAsset: Assets.businessIdSvg, text: widget.busiProf.regiNumber),
                       ],
                       [
-                        AboutItem(svgAsset: Assets.locationMarkerSvg, text: 'Bangladesh'),
-                        AboutItem(svgAsset: Assets.emailEnvelopeSvg, text: 'contact@souleeapp.com'),
+                        AboutItem(svgAsset: Assets.locationMarkerSvg, text: widget.busiProf.currentAddress),
+                        AboutItem(svgAsset: Assets.emailEnvelopeSvg, text: widget.user.email),
                       ],
                     ],
                   ),
