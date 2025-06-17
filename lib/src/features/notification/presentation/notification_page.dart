@@ -81,15 +81,35 @@ class NotificationPage extends StatelessWidget {
             separatorBuilder: (_, _) => SizedBox(height: 8),
             itemBuilder: (_, i) {
               final notif = notifications[i];
-              return ListTile(
-                onTap: () {
-                  //TODO route, read=true
+              return Dismissible(
+                key: Key(notif.id),
+                onDismissed: (DismissDirection direction) {
+                  //delete notification
+                  notifications.removeAt(i);
+                  context.read<NotificationCubit>().deleteNotification(notif.id);
                 },
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
-                leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
-                title: Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
-                subtitle: Text(notif.payload.body, style: const TextStyle(fontWeight: FontWeight.normal), maxLines: 5),
+                background: DecoratedBox(
+                  decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(10)),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(padding: const EdgeInsets.all(8.0), child: Icon(Icons.delete, color: Colors.white)),
+                  ),
+                ),
+                direction: DismissDirection.endToStart,
+                child: ListTile(
+                  onTap: () {
+                    //TODO route, read=true
+                  },
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                  leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                  title: Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                  subtitle: Text(
+                    notif.payload.body,
+                    style: const TextStyle(fontWeight: FontWeight.normal),
+                    maxLines: 5,
+                  ),
+                ),
               );
             },
           );

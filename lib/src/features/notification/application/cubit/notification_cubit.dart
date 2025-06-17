@@ -90,6 +90,14 @@ class NotificationCubit extends Cubit<NotificationState> {
     log('Marked ${unreadSnapshot.docs.length} notifications as read.');
   }
 
+  Future<void> deleteNotification(String notificationId) async {
+    try {
+      await _notificationRepository.deleteNotification(notificationId);
+    } catch (e) {
+      log('Failed to delete notification from cubit: $e');
+    }
+  }
+
   @override
   Future<void> close() {
     _notificationSubscription?.cancel();
