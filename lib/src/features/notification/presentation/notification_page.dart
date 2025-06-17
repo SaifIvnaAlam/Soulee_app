@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
+import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
 
@@ -108,19 +109,32 @@ class NotificationPage extends StatelessWidget {
                   ),
                 ),
                 direction: DismissDirection.endToStart,
-                child: ListTile(
-                  onTap: () {
-                    //TODO route, read=true
-                  },
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
-                  leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
-                  title: Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
-                  subtitle: Text(
-                    notif.payload.body,
-                    style: const TextStyle(fontWeight: FontWeight.normal),
-                    maxLines: 5,
-                  ),
+                child: Stack(
+                  alignment: Alignment.topRight,
+                  children: [
+                    ListTile(
+                      onTap: () {
+                        //TODO route, read=true
+                      },
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                      leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                      title: Text(
+                        notif.payload.title,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        maxLines: 3,
+                      ),
+                      subtitle: Text(
+                        notif.payload.body,
+                        style: const TextStyle(fontWeight: FontWeight.normal),
+                        maxLines: 5,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(Helpers.getTimeAgo(notif.createdAt.toString()), style: TextStyle(color: Colors.grey)),
+                    ),
+                  ],
                 ),
               );
             },
