@@ -1,8 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
 
@@ -27,7 +29,17 @@ class NotificationPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F7F7),
       appBar: AppBar(
-        title: const Text('Notifications'),
+        title: Row(
+          children: [
+            Expanded(child: const Text('Notifications')),
+            TextButton(
+              onPressed: () {
+                context.read<NotificationCubit>().markAllAsRead();
+              },
+              child: Row(children: [Icon(Icons.check), Text('Mark as Read')]),
+            ),
+          ],
+        ),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 1,
