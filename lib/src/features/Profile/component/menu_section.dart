@@ -5,7 +5,8 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -57,9 +58,24 @@ class MenuSection extends StatelessWidget {
         ),
       ),
       onTap: () {
-        // if (label == 'Profile') {
-        //   context.pushNamed(ProfilePageNew.route, );
-        // }
+        if (label == 'Profile') {
+          final state = context.read<ProfileCubit>().state;
+          state.mapOrNull(
+            loading: (_) {
+              return Center(child: CircularProgressIndicator.adaptive());
+            },
+            loaded: (value) {
+              context.pushNamed(
+                IndividualProfilePage.route,
+                extra: (user: value.user, indiProf: value.individualProfile),
+              );
+            },
+            error: (e) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: ${e.e}')));
+            },
+          );
+          return;
+        }
 
         if (label == 'Settings') {
           // Get.to(() => const SettingsPage());
