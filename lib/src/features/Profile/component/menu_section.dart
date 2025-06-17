@@ -62,9 +62,7 @@ class MenuSection extends StatelessWidget {
           final state = context.read<ProfileCubit>().state;
           state.mapOrNull(
             loading: (_) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Profile is loading, please wait...')));
+              return Center(child: CircularProgressIndicator.adaptive());
             },
             loaded: (value) {
               context.pushNamed(
