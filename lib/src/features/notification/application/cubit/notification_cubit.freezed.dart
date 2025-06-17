@@ -20,9 +20,9 @@ mixin _$NotificationState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
+    required TResult Function(List<AppNotification> notifications,
+            int unreadCount, AppNotification? newNotification)
+        loaded,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -30,8 +30,9 @@ mixin _$NotificationState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
+    TResult? Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -39,8 +40,9 @@ mixin _$NotificationState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
+    TResult Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -50,8 +52,6 @@ mixin _$NotificationState {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
     required TResult Function(_Error value) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -60,7 +60,6 @@ mixin _$NotificationState {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult? Function(_Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -69,7 +68,6 @@ mixin _$NotificationState {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) =>
@@ -140,9 +138,9 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
+    required TResult Function(List<AppNotification> notifications,
+            int unreadCount, AppNotification? newNotification)
+        loaded,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -153,8 +151,9 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
+    TResult? Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -165,8 +164,9 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
+    TResult Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -182,8 +182,6 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
     required TResult Function(_Error value) error,
   }) {
     return initial(this);
@@ -195,7 +193,6 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult? Function(_Error value)? error,
   }) {
     return initial?.call(this);
@@ -207,7 +204,6 @@ class _$InitialImpl implements _Initial {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -265,9 +261,9 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
+    required TResult Function(List<AppNotification> notifications,
+            int unreadCount, AppNotification? newNotification)
+        loaded,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -278,8 +274,9 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
+    TResult? Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -290,8 +287,9 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
+    TResult Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -307,8 +305,6 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
     required TResult Function(_Error value) error,
   }) {
     return loading(this);
@@ -320,7 +316,6 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult? Function(_Error value)? error,
   }) {
     return loading?.call(this);
@@ -332,7 +327,6 @@ class _$LoadingImpl implements _Loading {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -353,7 +347,10 @@ abstract class _$$LoadedImplCopyWith<$Res> {
           _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
       __$$LoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({List<AppNotification> notifications});
+  $Res call(
+      {List<AppNotification> notifications,
+      int unreadCount,
+      AppNotification? newNotification});
 }
 
 /// @nodoc
@@ -370,12 +367,22 @@ class __$$LoadedImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? notifications = null,
+    Object? unreadCount = null,
+    Object? newNotification = freezed,
   }) {
     return _then(_$LoadedImpl(
-      null == notifications
+      notifications: null == notifications
           ? _value._notifications
           : notifications // ignore: cast_nullable_to_non_nullable
               as List<AppNotification>,
+      unreadCount: null == unreadCount
+          ? _value.unreadCount
+          : unreadCount // ignore: cast_nullable_to_non_nullable
+              as int,
+      newNotification: freezed == newNotification
+          ? _value.newNotification
+          : newNotification // ignore: cast_nullable_to_non_nullable
+              as AppNotification?,
     ));
   }
 }
@@ -383,7 +390,10 @@ class __$$LoadedImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(final List<AppNotification> notifications)
+  const _$LoadedImpl(
+      {required final List<AppNotification> notifications,
+      required this.unreadCount,
+      this.newNotification})
       : _notifications = notifications;
 
   final List<AppNotification> _notifications;
@@ -395,8 +405,13 @@ class _$LoadedImpl implements _Loaded {
   }
 
   @override
+  final int unreadCount;
+  @override
+  final AppNotification? newNotification;
+
+  @override
   String toString() {
-    return 'NotificationState.loaded(notifications: $notifications)';
+    return 'NotificationState.loaded(notifications: $notifications, unreadCount: $unreadCount, newNotification: $newNotification)';
   }
 
   @override
@@ -405,12 +420,19 @@ class _$LoadedImpl implements _Loaded {
         (other.runtimeType == runtimeType &&
             other is _$LoadedImpl &&
             const DeepCollectionEquality()
-                .equals(other._notifications, _notifications));
+                .equals(other._notifications, _notifications) &&
+            (identical(other.unreadCount, unreadCount) ||
+                other.unreadCount == unreadCount) &&
+            (identical(other.newNotification, newNotification) ||
+                other.newNotification == newNotification));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_notifications));
+      runtimeType,
+      const DeepCollectionEquality().hash(_notifications),
+      unreadCount,
+      newNotification);
 
   /// Create a copy of NotificationState
   /// with the given fields replaced by the non-null parameter values.
@@ -425,12 +447,12 @@ class _$LoadedImpl implements _Loaded {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
+    required TResult Function(List<AppNotification> notifications,
+            int unreadCount, AppNotification? newNotification)
+        loaded,
     required TResult Function(String message) error,
   }) {
-    return loaded(notifications);
+    return loaded(notifications, unreadCount, newNotification);
   }
 
   @override
@@ -438,11 +460,12 @@ class _$LoadedImpl implements _Loaded {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
+    TResult? Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult? Function(String message)? error,
   }) {
-    return loaded?.call(notifications);
+    return loaded?.call(notifications, unreadCount, newNotification);
   }
 
   @override
@@ -450,13 +473,14 @@ class _$LoadedImpl implements _Loaded {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
+    TResult Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (loaded != null) {
-      return loaded(notifications);
+      return loaded(notifications, unreadCount, newNotification);
     }
     return orElse();
   }
@@ -467,8 +491,6 @@ class _$LoadedImpl implements _Loaded {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
     required TResult Function(_Error value) error,
   }) {
     return loaded(this);
@@ -480,7 +502,6 @@ class _$LoadedImpl implements _Loaded {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult? Function(_Error value)? error,
   }) {
     return loaded?.call(this);
@@ -492,7 +513,6 @@ class _$LoadedImpl implements _Loaded {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -504,181 +524,20 @@ class _$LoadedImpl implements _Loaded {
 }
 
 abstract class _Loaded implements NotificationState {
-  const factory _Loaded(final List<AppNotification> notifications) =
-      _$LoadedImpl;
+  const factory _Loaded(
+      {required final List<AppNotification> notifications,
+      required final int unreadCount,
+      final AppNotification? newNotification}) = _$LoadedImpl;
 
   List<AppNotification> get notifications;
+  int get unreadCount;
+  AppNotification? get newNotification;
 
   /// Create a copy of NotificationState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
       throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class _$$NewNotificationReceivedImplCopyWith<$Res> {
-  factory _$$NewNotificationReceivedImplCopyWith(
-          _$NewNotificationReceivedImpl value,
-          $Res Function(_$NewNotificationReceivedImpl) then) =
-      __$$NewNotificationReceivedImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({AppNotification newNotification});
-}
-
-/// @nodoc
-class __$$NewNotificationReceivedImplCopyWithImpl<$Res>
-    extends _$NotificationStateCopyWithImpl<$Res, _$NewNotificationReceivedImpl>
-    implements _$$NewNotificationReceivedImplCopyWith<$Res> {
-  __$$NewNotificationReceivedImplCopyWithImpl(
-      _$NewNotificationReceivedImpl _value,
-      $Res Function(_$NewNotificationReceivedImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of NotificationState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? newNotification = null,
-  }) {
-    return _then(_$NewNotificationReceivedImpl(
-      null == newNotification
-          ? _value.newNotification
-          : newNotification // ignore: cast_nullable_to_non_nullable
-              as AppNotification,
-    ));
-  }
-}
-
-/// @nodoc
-
-class _$NewNotificationReceivedImpl implements _NewNotificationReceived {
-  const _$NewNotificationReceivedImpl(this.newNotification);
-
-  @override
-  final AppNotification newNotification;
-
-  @override
-  String toString() {
-    return 'NotificationState.newNotificationReceived(newNotification: $newNotification)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NewNotificationReceivedImpl &&
-            (identical(other.newNotification, newNotification) ||
-                other.newNotification == newNotification));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, newNotification);
-
-  /// Create a copy of NotificationState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$NewNotificationReceivedImplCopyWith<_$NewNotificationReceivedImpl>
-      get copyWith => __$$NewNotificationReceivedImplCopyWithImpl<
-          _$NewNotificationReceivedImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
-    required TResult Function(String message) error,
-  }) {
-    return newNotificationReceived(newNotification);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
-    TResult? Function(String message)? error,
-  }) {
-    return newNotificationReceived?.call(newNotification);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (newNotificationReceived != null) {
-      return newNotificationReceived(newNotification);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
-    required TResult Function(_Error value) error,
-  }) {
-    return newNotificationReceived(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
-    TResult? Function(_Error value)? error,
-  }) {
-    return newNotificationReceived?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
-    TResult Function(_Error value)? error,
-    required TResult orElse(),
-  }) {
-    if (newNotificationReceived != null) {
-      return newNotificationReceived(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _NewNotificationReceived implements NotificationState {
-  const factory _NewNotificationReceived(
-      final AppNotification newNotification) = _$NewNotificationReceivedImpl;
-
-  AppNotification get newNotification;
-
-  /// Create a copy of NotificationState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NewNotificationReceivedImplCopyWith<_$NewNotificationReceivedImpl>
-      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -751,9 +610,9 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(List<AppNotification> notifications) loaded,
-    required TResult Function(AppNotification newNotification)
-        newNotificationReceived,
+    required TResult Function(List<AppNotification> notifications,
+            int unreadCount, AppNotification? newNotification)
+        loaded,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -764,8 +623,9 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(List<AppNotification> notifications)? loaded,
-    TResult? Function(AppNotification newNotification)? newNotificationReceived,
+    TResult? Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -776,8 +636,9 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(List<AppNotification> notifications)? loaded,
-    TResult Function(AppNotification newNotification)? newNotificationReceived,
+    TResult Function(List<AppNotification> notifications, int unreadCount,
+            AppNotification? newNotification)?
+        loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -793,8 +654,6 @@ class _$ErrorImpl implements _Error {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Loaded value) loaded,
-    required TResult Function(_NewNotificationReceived value)
-        newNotificationReceived,
     required TResult Function(_Error value) error,
   }) {
     return error(this);
@@ -806,7 +665,6 @@ class _$ErrorImpl implements _Error {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult? Function(_Error value)? error,
   }) {
     return error?.call(this);
@@ -818,7 +676,6 @@ class _$ErrorImpl implements _Error {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Loaded value)? loaded,
-    TResult Function(_NewNotificationReceived value)? newNotificationReceived,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
 import 'package:soulee/src/features/feed/presentation/feed_wrapper.dart';
 import 'package:soulee/src/features/Profile/menu_page.dart';
@@ -77,10 +78,15 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<NotificationCubit, NotificationState>(
+      listenWhen: (previous, current) {
+        return current.maybeMap(loaded: (loadedState) => loadedState.newNotification != null, orElse: () => false);
+      },
       listener: (context, state) {
         state.mapOrNull(
-          newNotificationReceived: (n) {
-            context.read<NotificationCubit>().showInAppNotification(n.newNotification);
+          loaded: (loadedState) {
+            if (loadedState.newNotification != null) {
+              context.read<NotificationCubit>().showInAppNotification(loadedState.newNotification!);
+            }
           },
         );
       },
@@ -111,14 +117,37 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: List.generate(pageList.length, (index) {
+                  final isNotificationIcon = index == 4;
+
                   return GestureDetector(
                     onTap: () {
                       context.read<NavigationCubit>().navigateTo(index);
+
+                      // if (isNotificationIcon) {
+                      //   context.read<NotificationCubit>().markAllAsRead();
+                      // }
                     },
                     child: BlocBuilder<NavigationCubit, int>(
                       builder: (context, currentPageIndex) {
                         final iconPath = currentPageIndex == index ? selectedItem[index] : unselectedItem[index];
-                        return Image.asset(iconPath, height: 32, width: 32);
+                        final iconWidget = Image.asset(iconPath, height: 32, width: 32);
+
+                        if (isNotificationIcon) {
+                          return BlocBuilder<NotificationCubit, NotificationState>(
+                            builder: (context, notifState) {
+                              final unreadCount = notifState.mapOrNull(loaded: (state) => state.unreadCount) ?? 0;
+
+                              return Badge(
+                                label: Text('$unreadCount'),
+                                isLabelVisible: unreadCount > 0,
+                                backgroundColor: AppColors.primaryColor,
+                                child: iconWidget,
+                              );
+                            },
+                          );
+                        }
+
+                        return iconWidget;
                       },
                     ),
                   );

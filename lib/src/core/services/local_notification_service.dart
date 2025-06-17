@@ -7,7 +7,7 @@ class LocalNotificationService {
 
   Future<void> initialize() async {
     // Initialization settings for Android
-    const AndroidInitializationSettings androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const AndroidInitializationSettings androidSettings = AndroidInitializationSettings('@drawable/launcher_icon');
 
     // Initialization settings for iOS
     const DarwinInitializationSettings iosSettings = DarwinInitializationSettings(

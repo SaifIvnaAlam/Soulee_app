@@ -50,7 +50,7 @@ class AppNotification {
   final NotificationType type;
   final String senderUid;
   final DateTime createdAt;
-  final bool read;
+  final bool read, isMuted;
   final NotificationPayload payload;
 
   const AppNotification({
@@ -60,6 +60,7 @@ class AppNotification {
     required this.createdAt,
     required this.payload,
     this.read = false,
+    this.isMuted = false,
   });
 
   AppNotification copyWith({
@@ -68,6 +69,7 @@ class AppNotification {
     String? senderUid,
     DateTime? createdAt,
     bool? read,
+    bool? isMuted,
     NotificationPayload? payload,
   }) {
     return AppNotification(
@@ -76,6 +78,7 @@ class AppNotification {
       senderUid: senderUid ?? this.senderUid,
       createdAt: createdAt ?? this.createdAt,
       read: read ?? this.read,
+      isMuted: isMuted ?? this.isMuted,
       payload: payload ?? this.payload,
     );
   }
@@ -87,6 +90,7 @@ class AppNotification {
       'senderUid': senderUid,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'read': read,
+      'isMuted': isMuted,
       'payload': payload.toMap(),
     };
   }
@@ -98,6 +102,7 @@ class AppNotification {
       senderUid: map['senderUid'] as String,
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
       read: map['read'] as bool? ?? false,
+      isMuted: map['isMuted'] as bool? ?? false,
       payload: NotificationPayload.fromMap(Map<String, dynamic>.from(map['payload'] ?? {})),
     );
   }
@@ -108,7 +113,7 @@ class AppNotification {
 
   @override
   String toString() {
-    return 'AppNotification(id: $id, type: $type, senderUid: $senderUid, createdAt: $createdAt, read: $read)';
+    return 'AppNotification(id: $id, type: $type, senderUid: $senderUid, createdAt: $createdAt, read: $read, isMuted: $isMuted)';
   }
 
   @override
@@ -121,11 +126,18 @@ class AppNotification {
         other.senderUid == senderUid &&
         other.createdAt == createdAt &&
         other.read == read &&
+        other.isMuted == isMuted &&
         other.payload == payload;
   }
 
   @override
   int get hashCode {
-    return id.hashCode ^ type.hashCode ^ senderUid.hashCode ^ createdAt.hashCode ^ read.hashCode ^ payload.hashCode;
+    return id.hashCode ^
+        type.hashCode ^
+        senderUid.hashCode ^
+        createdAt.hashCode ^
+        read.hashCode ^
+        isMuted.hashCode ^
+        payload.hashCode;
   }
 }
