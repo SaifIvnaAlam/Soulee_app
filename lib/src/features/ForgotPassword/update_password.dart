@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:soulee/src/features/auth/presentation/rest_password_emai_success_page.dart';
-
 
 class UpdatePassword extends StatefulWidget {
   const UpdatePassword({super.key});
@@ -41,15 +39,8 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                 child: Container(
                   width: 32,
                   height: 32,
-                  decoration: const BoxDecoration(
-                    color: primaryColor,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.navigate_before,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+                  decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),
+                  child: const Icon(Icons.navigate_before, color: Colors.white, size: 20),
                 ),
               ),
             ),
@@ -109,9 +100,7 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                         padding: const EdgeInsets.symmetric(vertical: 15),
                         elevation: 4,
                         shadowColor: const Color(0x0C000000),
@@ -146,13 +135,7 @@ class _UpdatePasswordState extends State<UpdatePassword> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0C000000),
-            blurRadius: 15,
-            offset: Offset(0, 4),
-          )
-        ],
+        boxShadow: const [BoxShadow(color: Color(0x0C000000), blurRadius: 15, offset: Offset(0, 4))],
       ),
       child: TextField(
         controller: controller,
@@ -162,20 +145,11 @@ class _UpdatePasswordState extends State<UpdatePassword> {
           hintStyle: hintStyle,
           prefixIcon: const Icon(Icons.lock_outline, color: textColor),
           suffixIcon: IconButton(
-            icon: Icon(
-              isVisible ? Icons.visibility_off : Icons.visibility,
-              color: textColor,
-            ),
+            icon: Icon(isVisible ? Icons.visibility_off : Icons.visibility, color: textColor),
             onPressed: onToggleVisibility,
           ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(30),
-            borderSide: BorderSide.none,
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            vertical: 15,
-            horizontal: 20,
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
+          contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
         ),
       ),
     );
