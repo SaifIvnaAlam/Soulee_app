@@ -59,7 +59,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
                         AboutItem(svgAsset: Assets.businessIdSvg, text: widget.busiProf.regiNumber),
                       ],
                       [
-                        AboutItem(svgAsset: Assets.locationMarkerSvg, text: widget.busiProf.currentAddress),
+                        AboutItem(svgAsset: Assets.locationSvg, text: widget.busiProf.currentAddress),
                         AboutItem(svgAsset: Assets.emailEnvelopeSvg, text: widget.user.email),
                       ],
                     ],

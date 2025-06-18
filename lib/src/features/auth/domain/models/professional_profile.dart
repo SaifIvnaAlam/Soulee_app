@@ -28,12 +28,12 @@ class ProfessionalProfile {
 
   factory ProfessionalProfile.fromMap(Map<String, dynamic> map) {
     return ProfessionalProfile(
-      refId: map['refId'],
-      professional: map['professional'],
-      designation: map['designation'],
-      company: map['company'],
-      industry: map['industry'],
-      availability: map['availability'],
+      refId: map['refId'] ?? '',
+      professional: map['professional'] ?? '',
+      designation: map['designation'] ?? '',
+      company: map['company'] ?? '',
+      industry: map['industry'] ?? '',
+      availability: map['availability'] ?? '',
     );
   }
 }
