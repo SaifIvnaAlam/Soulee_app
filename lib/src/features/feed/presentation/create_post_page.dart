@@ -12,6 +12,7 @@ import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
+import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatePostPage extends StatefulWidget {
@@ -279,7 +280,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                         },
                         shape: CircleBorder(),
                         child: SvgPicture.asset(
-                          Assets.speedDialCameraIconSvg,
+                          Assets.speedDialImageIconSvg,
                           height: 30,
                           color: AppColors.primaryColor,
                         ),
@@ -297,33 +298,52 @@ class _CreatePostPageState extends State<CreatePostPage> {
                                 pickedFile.mimeType?.startsWith('video') == true ||
                                 videoExtensions.any((ext) => path.endsWith(ext));
 
-                            setState(() {
-                              _mediaFile = File(pickedFile.path);
-                              _mediaType = isVideo ? 'video' : 'image';
-                              _validatePostContent();
+                            if (isVideo) {
+                              final result = await context.pushNamed(
+                                VideoEditorPage.route,
+                                extra: (videoFile: File(pickedFile.path)),
+                              );
 
-                              if (_mediaType == 'video') {
-                                _videoController?.dispose();
-                                _videoController = VideoPlayerController.file(_mediaFile!)
-                                  ..initialize().then((_) {
-                                    setState(() {});
-                                    _videoController!.setLooping(true);
-                                    _videoController!.play();
-                                  });
+                              // edited video
+                              if (result != null && result is Map<String, File?>) {
+                                final File? editedVideo = result['video'];
+                                final File? thumbnail = result['thumbnail'];
+                                // inspect(thumbnail);
+
+                                if (editedVideo != null) {
+                                  _videoController?.dispose();
+                                  _videoController = VideoPlayerController.file(editedVideo)
+                                    ..initialize().then((_) {
+                                      setState(() {
+                                        _mediaFile = editedVideo;
+                                        _mediaType = 'video';
+                                        _validatePostContent();
+                                      });
+                                      _videoController!.setLooping(true);
+                                      _videoController!.play();
+                                    });
+                                }
                               }
-                            });
+                            } else {
+                              // If not a video => image
+                              setState(() {
+                                _mediaFile = File(pickedFile.path);
+                                _mediaType = 'image';
+                                _validatePostContent();
+                              });
+                            }
                           } else {
                             debugPrint("⚠️ No video selected.");
                           }
                         },
-
-                        shape: CircleBorder(),
+                        shape: const CircleBorder(),
                         child: SvgPicture.asset(
-                          Assets.speedDialImageIconSvg,
-                          height: 30,
+                          Assets.speedDialVideoIconSvg,
+                          height: 20,
                           color: AppColors.primaryColor,
                         ),
                       ),
+
                       SpeedDialChild(
                         onTap: () {
                           ScaffoldMessenger.of(context).showSnackBar(

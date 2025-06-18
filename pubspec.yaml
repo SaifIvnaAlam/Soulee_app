@@ -68,6 +68,8 @@ dependencies:
   # easy_video_editor: ^0.1.2
   flutter_local_notifications: ^19.2.1
   rxdart: ^0.28.0
+  ffmpeg_kit_flutter_new: ^2.0.0
+  video_editor: ^3.0.0
 
 dev_dependencies:
   flutter_test:
