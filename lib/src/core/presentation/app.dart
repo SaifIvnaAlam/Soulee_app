@@ -24,6 +24,7 @@ import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
@@ -68,6 +69,7 @@ class _AppState extends State<App> {
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => OtherUserProfileCubit(AuthRepository())),
+        BlocProvider(create: (context) => FetchUserPostsCubit(FeedRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),
         BlocProvider(create: (context) => CallCubit()),

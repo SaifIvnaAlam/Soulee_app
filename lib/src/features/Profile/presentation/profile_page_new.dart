@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -16,24 +17,34 @@ import 'package:soulee/src/features/auth/domain/models/content_creator_profile.d
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
+import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 
 class ProfilePageNew extends StatefulWidget {
   static const String route = 'profile_page_new';
-  const ProfilePageNew({super.key, required this.user, this.indiProf, this.busiProf, this.proProf, this.ccProf});
+  const ProfilePageNew({
+    super.key,
+    required this.user,
+    this.individual,
+    this.business,
+    this.professinal,
+    this.contentCreator,
+  });
 
   final Userx user;
-  final IndividualProfile? indiProf;
-  final BusinessProfile? busiProf;
-  final ProfessionalProfile? proProf;
-  final ContentCreatorProfile? ccProf;
+  final IndividualProfile? individual;
+  final BusinessProfile? business;
+  final ProfessionalProfile? professinal;
+  final ContentCreatorProfile? contentCreator;
 
   @override
   State<ProfilePageNew> createState() => _ProfilePageNewState();
 }
 
 class _ProfilePageNewState extends State<ProfilePageNew> {
-  final List<String> categories = ['Feed', 'Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
+  final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
   bool isCurentUser = false;
   _checkCurentUser() async {
@@ -46,6 +57,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
   @override
   void initState() {
     _checkCurentUser();
+    context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
     super.initState();
   }
 
@@ -71,9 +83,53 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             _bottomTabSection(),
             // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
             SizedBox(height: 16),
+            _buildFeedPosts(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildFeedPosts() {
+    return Column(
+      children: [
+        Text('FEED', style: AppTextStyles.primaryColorTitleStyle),
+        BlocBuilder<FetchUserPostsCubit, FetchUserPostsState>(
+          builder: (context, state) {
+            return state.when(
+              initial: () => const SizedBox.shrink(),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              empty: () => const Text('No post yet!', style: TextStyle(color: Colors.grey)),
+              error: (message) => Center(child: Text(message)),
+              loaded: (posts) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: posts.length,
+                    itemBuilder: (context, index) {
+                      final post = posts[index];
+                      return Column(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              context.pushNamed(PostDetailsPage.route, extra: post);
+                            },
+                            child: PostCard(post: post, mediaItems: const []),
+                          ),
+                          //TODO modify post actions
+                          PostActions(postId: post.id),
+                        ],
+                      );
+                    },
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ],
     );
   }
 
@@ -84,16 +140,16 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 4,
           children: [
-            Text("Individual Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
             const SizedBox(height: 4),
-            _labelText(label: 'Nickname', text: widget.indiProf?.nickname ?? ''),
-            _labelText(label: 'Bio', text: widget.indiProf?.bio ?? ''),
-            _labelText(label: 'Gender', text: widget.indiProf?.gender ?? ''),
-            _labelText(label: 'College', text: widget.indiProf?.collegeName ?? ''),
-            _labelText(label: 'Subject', text: widget.indiProf?.subject ?? ''),
-            _labelText(label: 'Current Address', text: widget.indiProf?.currentAddress ?? ''),
-            _labelText(label: 'Hometown', text: widget.indiProf?.hometown ?? ''),
-            _labelText(label: 'Bio', text: widget.indiProf?.bio ?? ''),
+            _labelText(label: 'Nickname', text: widget.individual?.nickname ?? ''),
+            _labelText(label: 'Bio', text: widget.individual?.bio ?? ''),
+            _labelText(label: 'Gender', text: widget.individual?.gender ?? ''),
+            _labelText(label: 'College', text: widget.individual?.collegeName ?? ''),
+            _labelText(label: 'Subject', text: widget.individual?.subject ?? ''),
+            _labelText(label: 'Current Address', text: widget.individual?.currentAddress ?? ''),
+            _labelText(label: 'Hometown', text: widget.individual?.hometown ?? ''),
+            _labelText(label: 'Bio', text: widget.individual?.bio ?? ''),
           ],
         );
       case UserType.business:
@@ -103,9 +159,9 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           children: [
             Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
             const SizedBox(height: 4),
-            _labelText(label: 'Owner', text: widget.busiProf?.ownerName ?? ''),
-            _labelText(label: 'Registratoin No', text: widget.busiProf?.regiNumber ?? ''),
-            _labelText(label: 'Current Address', text: widget.busiProf?.currentAddress ?? ''),
+            _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
+            _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
+            _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
           ],
         );
       case UserType.professional:
@@ -115,11 +171,11 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           children: [
             Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
             const SizedBox(height: 4),
-            _labelText(label: 'Company', text: widget.proProf?.company ?? ''),
-            _labelText(label: 'Designation', text: widget.proProf?.designation ?? ''),
-            _labelText(label: 'Industry', text: widget.proProf?.industry ?? ''),
-            _labelText(label: 'Professional', text: widget.proProf?.professional ?? ''),
-            _labelText(label: 'Availability', text: widget.proProf?.availability ?? ''),
+            _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
+            _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
+            _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
+            _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
+            _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
           ],
         );
       case UserType.contentCreator:
@@ -129,12 +185,12 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           children: [
             Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
             const SizedBox(height: 4),
-            _labelText(label: 'Category', text: widget.ccProf?.category ?? ''),
-            _labelText(label: 'Founding Date', text: widget.ccProf?.foundingDate ?? ''),
-            _labelText(label: 'Owner', text: widget.ccProf?.ownerName ?? ''),
-            _labelText(label: 'Address', text: widget.ccProf?.currentAddress ?? ''),
-            _labelText(label: 'Gender', text: widget.ccProf?.gender ?? ''),
-            _labelText(label: 'Team Size', text: widget.ccProf?.teamCount.toString() ?? ''),
+            _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
+            _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
+            _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
+            _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
+            _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
+            _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
           ],
         );
     }

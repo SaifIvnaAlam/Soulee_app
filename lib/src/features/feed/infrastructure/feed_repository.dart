@@ -65,7 +65,7 @@ class FeedRepository implements IFeedRepository {
 
       final postList = await _processPostSnapshot(postSnapshot);
 
-      log('Successfully fetched and cached ${postList.length} posts for the user $userId');
+      log('Successfully fetched ${postList.length} posts for the user $userId');
       return postList;
     } catch (e) {
       log('Error fetching posts: $e');
