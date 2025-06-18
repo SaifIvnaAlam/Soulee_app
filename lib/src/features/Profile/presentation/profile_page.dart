@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,9 +12,7 @@ import 'package:soulee/src/features/Profile/infrastructure/profile_repository.da
 import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
 import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
-import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
-import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
@@ -49,9 +48,6 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
-
-  
- 
 
   File? _imageFile;
   File? _selectedProfilePicture;
@@ -191,7 +187,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               _imageFile != null
                                   ? FileImage(_imageFile!)
                                   : (user.coverImageUrl != null && user.coverImageUrl!.isNotEmpty
-                                      ? NetworkImage(user.coverImageUrl!) as ImageProvider
+                                      ? CachedNetworkImageProvider(user.coverImageUrl!) as ImageProvider
                                       : const AssetImage(Assets.coverPlaceHolder));
 
                           return Container(

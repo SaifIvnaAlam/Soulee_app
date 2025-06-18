@@ -1,6 +1,8 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 class VideoCard extends StatelessWidget {
   final String? thumbnailUrl;
@@ -11,7 +13,7 @@ class VideoCard extends StatelessWidget {
   final String views;
   VoidCallback ontap;
 
-   VideoCard({
+  VideoCard({
     super.key,
     required this.thumbnailUrl,
     required this.avatarUrl,
@@ -19,7 +21,7 @@ class VideoCard extends StatelessWidget {
     required this.timeAgo,
     required this.description,
     required this.views,
-    required this.ontap
+    required this.ontap,
   });
 
   @override
@@ -37,7 +39,7 @@ class VideoCard extends StatelessWidget {
             children: [
               // Background: Thumbnail or fallback icon
               _buildBackground(),
-        
+
               // Dark gradient overlay
               Container(
                 decoration: BoxDecoration(
@@ -48,7 +50,7 @@ class VideoCard extends StatelessWidget {
                   ),
                 ),
               ),
-        
+
               // Content overlay
               Positioned(bottom: 16, left: 16, right: 16, child: _buildOverlayContent()),
             ],
@@ -64,10 +66,10 @@ class VideoCard extends StatelessWidget {
     }
 
     if (thumbnailUrl!.startsWith('http') || thumbnailUrl!.startsWith('https')) {
-      return Image.network(
+      return AppImageViewer(
         thumbnailUrl!,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => const Center(child: Icon(Icons.broken_image, size: 80, color: Colors.grey)),
+        errorWidget: const Center(child: Icon(Icons.broken_image, size: 80, color: Colors.grey)),
       );
     }
 
@@ -96,7 +98,7 @@ class VideoCard extends StatelessWidget {
         // Avatar and title
         Row(
           children: [
-            CircleAvatar(backgroundImage: NetworkImage(avatarUrl), radius: 20),
+            CircleAvatar(backgroundImage: CachedNetworkImageProvider(avatarUrl), radius: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Column(

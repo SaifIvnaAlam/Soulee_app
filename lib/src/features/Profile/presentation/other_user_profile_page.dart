@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
@@ -83,7 +84,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                           final user = value.user;
                           final imageProvider =
                               (user.coverImageUrl != null && user.coverImageUrl!.isNotEmpty
-                                  ? NetworkImage(user.coverImageUrl!) as ImageProvider
+                                  ? CachedNetworkImageProvider(user.coverImageUrl!) as ImageProvider
                                   : const AssetImage(Assets.coverPlaceHolder));
                           return Column(
                             children: [
@@ -111,7 +112,7 @@ class _OtherUserProfilePageState extends State<OtherUserProfilePage> {
                                           backgroundColor: Colors.white,
                                           child: CircleAvatar(
                                             radius: 57,
-                                            backgroundImage: NetworkImage(value.user.imageUrl),
+                                            backgroundImage: CachedNetworkImageProvider(value.user.imageUrl),
                                           ),
                                         ),
                                       ),
