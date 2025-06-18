@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
@@ -8,6 +10,7 @@ import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
 
 class NavigationService {
@@ -290,6 +293,14 @@ final router = GoRouter(
         final record = state.extra as ({Userx user, BusinessProfile busiProf});
 
         return BusinessProfilePage(user: record.user, busiProf: record.busiProf);
+      },
+    ),
+    GoRoute(
+      name: VideoEditorPage.route,
+      path: '/${VideoEditorPage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({File videoFile});
+        return VideoEditorPage(videoFile: record.videoFile);
       },
     ),
   ],

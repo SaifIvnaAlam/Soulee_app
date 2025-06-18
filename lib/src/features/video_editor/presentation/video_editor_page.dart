@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:video_editor/video_editor.dart';
 
 class VideoEditorPage extends StatefulWidget {
+  static const String route = 'video_editor_page';
+
   const VideoEditorPage({super.key, required this.videoFile});
   final File videoFile;
 
@@ -23,7 +25,7 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoEditorController.file(widget.videoFile);
+    _controller = VideoEditorController.file(widget.videoFile, maxDuration: Duration(minutes: 10));
     _controller.initialize().then((_) => setState(() {}));
   }
 
@@ -242,7 +244,11 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
             ),
             const VerticalDivider(endIndent: 22, indent: 22),
             Expanded(
-              child: IconButton(onPressed: _exportVideo, icon: const Icon(Icons.check), tooltip: 'Export video'),
+              child: IconButton(
+                onPressed: _exportVideo, // Call our export function
+                icon: const Icon(Icons.check),
+                tooltip: 'Export video',
+              ),
             ),
           ],
         ),

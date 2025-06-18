@@ -299,17 +299,16 @@ class _CreatePostPageState extends State<CreatePostPage> {
                                 videoExtensions.any((ext) => path.endsWith(ext));
 
                             if (isVideo) {
-                              final result = await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => VideoEditorPage(videoFile: File(pickedFile.path)),
-                                ),
+                              final result = await context.pushNamed(
+                                VideoEditorPage.route,
+                                extra: (videoFile: File(pickedFile.path)),
                               );
 
                               // edited video
                               if (result != null && result is Map<String, File?>) {
                                 final File? editedVideo = result['video'];
                                 final File? thumbnail = result['thumbnail'];
+                                // inspect(thumbnail);
 
                                 if (editedVideo != null) {
                                   _videoController?.dispose();
