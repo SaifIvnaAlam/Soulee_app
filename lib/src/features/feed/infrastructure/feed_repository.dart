@@ -58,17 +58,17 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
-  Future<List<Post>> fetchUserPosts({required String userId}) async {
+  Future<List<Post>> fetchUserPosts(String userId) async {
     try {
-      log('Fetching posts for user: $userId');
       final postSnapshot =
-          await FirebaseHelper.posts.where('authorId', isEqualTo: userId).orderBy('postedAt', descending: true).get();
+          await FirebaseHelper.users.doc(userId).collection('createdPosts').orderBy('postedAt', descending: true).get();
+
       final postList = await _processPostSnapshot(postSnapshot);
 
-      log('Successfully fetched ${postList.length} posts for user $userId.');
+      log('Successfully fetched and cached ${postList.length} posts for the user $userId');
       return postList;
     } catch (e) {
-      log('Error fetching user posts for $userId: $e');
+      log('Error fetching posts: $e');
       return [];
     }
   }
