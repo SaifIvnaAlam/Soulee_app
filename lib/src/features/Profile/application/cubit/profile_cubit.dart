@@ -38,16 +38,10 @@ class ProfileCubit extends Cubit<ProfileState> {
       case UserType.business:
         busiProf = await _authRepository.getBusinessUserData(refId: user.uuid);
       case UserType.contentCreator:
-        proProf = await _authRepository.getProfessionalUserData(refId: user.uuid);
-      case UserType.professional:
         ccProf = await _authRepository.getContentCreatorUserData(refId: user.uuid);
+      case UserType.professional:
+        proProf = await _authRepository.getProfessionalUserData(refId: user.uuid);
     }
-
-    // final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
-    // if (individualProfile == null) {
-    //   emit(ProfileState.error("Failed to fetch individual profile."));
-    //   return;
-    // }
 
     emit(
       ProfileState.loaded(

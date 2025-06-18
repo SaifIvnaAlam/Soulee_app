@@ -6,8 +6,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -66,23 +65,16 @@ class MenuSection extends StatelessWidget {
               return Center(child: CircularProgressIndicator.adaptive());
             },
             loaded: (value) {
-              switch (value.user.userType) {
-                case UserType.individual:
-                  context.pushNamed(
-                    IndividualProfilePage.route,
-                    extra: (user: value.user, indiProf: value.individualProfile),
-                  );
-                case UserType.business:
-                  context.pushNamed(
-                    BusinessProfilePage.route,
-                    extra: (user: value.user, busiProf: value.businessProfile),
-                  );
-                default:
-                  context.pushNamed(
-                    IndividualProfilePage.route,
-                    extra: (user: value.user, indiProf: value.individualProfile),
-                  );
-              }
+              context.pushNamed(
+                ProfilePageNew.route,
+                extra: (
+                  user: value.user,
+                  individual: value.individualProfile,
+                  business: value.businessProfile,
+                  professional: value.professionalProfile,
+                  contentCreator: value.contentCreatorProfile,
+                ),
+              );
             },
             error: (e) {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: ${e.e}')));

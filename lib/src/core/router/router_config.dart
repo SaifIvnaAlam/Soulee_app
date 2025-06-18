@@ -160,18 +160,18 @@ final router = GoRouter(
             state.extra
                 as ({
                   Userx user,
-                  IndividualProfile? indi,
-                  BusinessProfile? busi,
-                  ProfessionalProfile? pro,
-                  ContentCreatorProfile? cc,
+                  IndividualProfile? individual,
+                  BusinessProfile? business,
+                  ProfessionalProfile? professional,
+                  ContentCreatorProfile? contentCreator,
                 });
 
         return ProfilePageNew(
           user: record.user,
-          indiProf: record.indi,
-          busiProf: record.busi,
-          proProf: record.pro,
-          ccProf: record.cc,
+          individual: record.individual,
+          business: record.business,
+          professinal: record.professional,
+          contentCreator: record.contentCreator,
         );
       },
     ),

@@ -32,13 +32,13 @@ class ContentCreatorProfile {
 
   factory ContentCreatorProfile.fromMap(Map<String, dynamic> map) {
     return ContentCreatorProfile(
-      refId: map['refId'],
-      ownerName: map['ownerName'],
-      foundingDate: map['foundingDate'],
-      currentAddress: map['currentAddress'],
-      category: map['category'],
-      teamCount: map['teamCount'],
-      gender: map['gender'],
+      refId: map['refId'] ?? '',
+      ownerName: map['ownerName'] ?? '',
+      foundingDate: map['foundingDate'] ?? '',
+      currentAddress: map['currentAddress'] ?? '',
+      category: map['category'] ?? '',
+      teamCount: map['teamCount'] ?? '',
+      gender: map['gender'] ?? '',
     );
   }
 }
