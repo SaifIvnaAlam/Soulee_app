@@ -16,9 +16,9 @@ class Assets {
   static const String locationSvg = "assets/svg/location.svg";
   static const String subjectSvg = "assets/svg/subject.svg";
   static const String speedDialMicIconSvg = "assets/svg/speed_dial_mic_icon.svg";
-  static const String speedDialCameraIconSvg = "assets/svg/speed_dial_camera_icon.svg";
   static const String speedDialAttachmentIconSvg = "assets/svg/speed_dial_attachment_icon.svg";
   static const String speedDialImageIconSvg = "assets/svg/speed_dial_image_icon.svg";
+  static const String speedDialVideoIconSvg = "assets/svg/speed_dial_video_icon.svg";
   static const String noReactionIconSvg = "assets/svg/reaction5.svg";
   static const String personSvg = "assets/svg/person.svg";
   static const String businessIdSvg = "assets/svg/business_id.svg";

@@ -279,7 +279,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                         },
                         shape: CircleBorder(),
                         child: SvgPicture.asset(
-                          Assets.speedDialCameraIconSvg,
+                          Assets.speedDialImageIconSvg,
                           height: 30,
                           color: AppColors.primaryColor,
                         ),
@@ -319,8 +319,8 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
                         shape: CircleBorder(),
                         child: SvgPicture.asset(
-                          Assets.speedDialImageIconSvg,
-                          height: 30,
+                          Assets.speedDialVideoIconSvg,
+                          height: 20,
                           color: AppColors.primaryColor,
                         ),
                       ),
