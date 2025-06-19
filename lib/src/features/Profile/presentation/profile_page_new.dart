@@ -75,7 +75,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           children: [
             _coverAndProfileImage(isIndividual: isIndividual),
             Visibility(visible: isIndividual, child: _individualUserOverview(), replacement: _otherUsersOverview()),
-            if (isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
+            if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
             _userProfileSection(),
             //usertypes profile section
             if (isIndividual) ...[
@@ -365,18 +365,19 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              TextButton(
-                onPressed: () {
-                  context.pushNamed(UpdateProfilePage.route);
-                },
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
-                    SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
-                  ],
+              if (isCurentUser)
+                TextButton(
+                  onPressed: () {
+                    context.pushNamed(UpdateProfilePage.route);
+                  },
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+                      SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
           Container(
