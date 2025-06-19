@@ -37,67 +37,104 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
     super.dispose();
   }
 
-  /// Exports processed video -> FFmpeg command.
+  // Exports processed video -> FFmpeg command.
   Future<Map<String, File>?> _exportVideoAndCover() async {
     _isExporting.value = true;
 
-    // trim start
     final start = _controller.startTrim.inMilliseconds / 1000;
-    final duration = _controller.endTrim.inMilliseconds / 1000 - start;
+    final end = _controller.endTrim.inMilliseconds / 1000;
+    final duration = end - start;
 
-    // selected cover data
+    if (duration <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invalid trim selection')));
+      _isExporting.value = false;
+      return null;
+    }
+
     final coverData = _controller.selectedCoverVal;
+    final coverTimeOriginal = (coverData?.timeMs ?? _controller.startTrim.inMilliseconds) / 1000;
+    final coverTime = (coverTimeOriginal - start).clamp(0, duration); // relative to trimmed video
 
-    // cover's timestamp
-    final coverTime = (coverData?.timeMs ?? _controller.startTrim.inMilliseconds) / 1000;
-
-    // output paths
     final tempDir = await getTemporaryDirectory();
     final epoch = DateTime.now().millisecondsSinceEpoch;
     final videoPath = '${tempDir.path}/${epoch}_trimmed.mp4';
     final thumbPath = '${tempDir.path}/${epoch}_thumbnail.jpg';
 
-    // video rotate command creation
-    String rotationCommand = "";
+    // FFmpeg rotation filter
+    String rotationFilter = "";
     final rotation = _controller.rotation;
     if (rotation == 90) {
-      rotationCommand = "-vf 'transpose=1'";
+      rotationFilter = "-vf transpose=1";
     } else if (rotation == 180) {
-      rotationCommand = "-vf 'transpose=1,transpose=1'";
+      rotationFilter = "-vf transpose=1,transpose=1";
     } else if (rotation == 270) {
-      rotationCommand = "-vf 'transpose=2'";
+      rotationFilter = "-vf transpose=2";
     }
 
-    final command =
-        '-y -i "${widget.videoFile.path}" '
-        // Video Output
-        '-ss $start -t $duration $rotationCommand -c:v libx264 -preset ultrafast -c:a aac "$videoPath" '
-        // Thumbnail Output
-        '-ss $coverTime $rotationCommand -vframes 1 "$thumbPath"';
+    // Trim command: use input seeking (fastest)
+    final trimCommand = [
+      '-y',
+      '-ss',
+      '$start',
+      '-t',
+      '$duration',
+      '-i',
+      '"${widget.videoFile.path}"',
+      if (rotationFilter.isNotEmpty) rotationFilter,
+      '-c:v',
+      'libx264',
+      '-preset',
+      'ultrafast',
+      '-c:a',
+      'aac',
+      '"$videoPath"',
+    ].join(' ');
 
-    // Exporting
-    log("Running FFmpeg command: $command");
-    final session = await FFmpegKit.execute(command);
-    final returnCode = await session.getReturnCode();
+    log("Running FFmpeg trim command: $trimCommand");
+    final trimSession = await FFmpegKit.execute(trimCommand);
+    final trimCode = await trimSession.getReturnCode();
+
+    if (!ReturnCode.isSuccess(trimCode)) {
+      final logs = await trimSession.getAllLogsAsString();
+      debugPrint("Video trim failed. Logs: $logs");
+      _isExporting.value = false;
+      return null;
+    }
+
+    // Thumbnail command (from trimmed video)
+    final thumbCommand = [
+      '-y',
+      '-ss',
+      '$coverTime',
+      '-i',
+      '"$videoPath"',
+      if (rotationFilter.isNotEmpty) rotationFilter,
+      '-vframes',
+      '1',
+      '"$thumbPath"',
+    ].join(' ');
+
+    log("Running FFmpeg thumbnail command: $thumbCommand");
+    final thumbSession = await FFmpegKit.execute(thumbCommand);
+    final thumbCode = await thumbSession.getReturnCode();
 
     _isExporting.value = false;
 
-    if (ReturnCode.isSuccess(returnCode)) {
-      debugPrint("FFmpeg export successful. Video: $videoPath, Thumb: $thumbPath");
+    if (ReturnCode.isSuccess(thumbCode)) {
       final videoFile = File(videoPath);
       final thumbFile = File(thumbPath);
 
       if (await videoFile.exists() && await thumbFile.exists()) {
         return {'video': videoFile, 'thumbnail': thumbFile};
       } else {
-        debugPrint("FFmpeg reported success, but output file(s) are missing.");
-        return null;
+        debugPrint("Success code, but output files missing.");
       }
     } else {
-      final logs = await session.getAllLogsAsString();
-      debugPrint("FFmpeg failed with return code $returnCode. Logs: $logs");
-      return null;
+      final logs = await thumbSession.getAllLogsAsString();
+      debugPrint("Thumbnail extraction failed. Logs: $logs");
     }
+
+    return null;
   }
 
   void _processExport() async {
