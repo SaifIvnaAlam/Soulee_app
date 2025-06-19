@@ -1,8 +1,10 @@
 import 'dart:developer';
-
+import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -10,6 +12,8 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
+import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/components/profile-pic-blob.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
@@ -73,9 +77,9 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
         child: Column(
           spacing: 12,
           children: [
-            _coverAndProfileImage(isIndividual: isIndividual),
+            _coverAndProfileImage(isIndividual: isIndividual, isCurrentUser: isCurentUser),
             Visibility(visible: isIndividual, child: _individualUserOverview(), replacement: _otherUsersOverview()),
-            if (isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
+            if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
             _userProfileSection(),
             //usertypes profile section
             if (isIndividual) ...[
@@ -365,18 +369,19 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              TextButton(
-                onPressed: () {
-                  context.pushNamed(UpdateProfilePage.route);
-                },
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
-                    SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
-                  ],
+              if (isCurentUser)
+                TextButton(
+                  onPressed: () {
+                    context.pushNamed(UpdateProfilePage.route);
+                  },
+                  child: Row(
+                    spacing: 8,
+                    children: [
+                      Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+                      SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
           Container(
@@ -592,7 +597,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     );
   }
 
-  Stack _coverAndProfileImage({required bool isIndividual}) {
+  Widget _coverAndProfileImage({required bool isIndividual, required bool isCurrentUser}) {
     return Stack(
       alignment: isIndividual ? Alignment.bottomCenter : Alignment.bottomLeft,
       clipBehavior: Clip.none,
@@ -604,7 +609,30 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             tag: widget.user.uuid,
             child: Padding(
               padding: EdgeInsets.only(left: isIndividual ? 0 : 28.0),
-              child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
+              child: Stack(
+                alignment: Alignment.bottomRight,
+                clipBehavior: Clip.none,
+                children: [
+                  CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+                  if (isCurrentUser)
+                    Material(
+                      color: Colors.white.withValues(alpha: 0.33),
+                      shape: const CircleBorder(),
+                      elevation: 2,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          //TODO image picker and update to firestore
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              // child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
             ),
           ),
         ),

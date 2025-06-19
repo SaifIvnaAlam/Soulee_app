@@ -11,10 +11,10 @@ import 'package:soulee/src/core/utility/connectivity_cubit.dart';
 import 'package:soulee/src/core/utility/secrets.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/other_user_profile_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/send_knot_request_cubit/cubit/knot_request_cubit.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
+import 'package:soulee/src/features/Profile/application/send_knot_request_cubit/knot_request_cubit.dart';
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/user_repository.dart';
@@ -68,7 +68,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
-        BlocProvider(create: (context) => OtherUserProfileCubit(AuthRepository())),
+        BlocProvider(create: (context) => ProfileSearchCubit(AuthRepository())),
         BlocProvider(create: (context) => FetchUserPostsCubit(FeedRepository())),
         //chat
         BlocProvider(create: (context) => FetchChatRoomListCubit()),

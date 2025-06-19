@@ -4,8 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
-import 'package:soulee/src/features/Profile/application/cubit/logout_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
 
 class MenuSection extends StatelessWidget {

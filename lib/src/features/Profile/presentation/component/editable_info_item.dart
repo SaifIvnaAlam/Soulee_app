@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
-import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
-import 'package:soulee/src/features/Profile/presentation/components/location_picker_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/editable_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/location_picker_field.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 
 class EditableInfoItem extends StatefulWidget {

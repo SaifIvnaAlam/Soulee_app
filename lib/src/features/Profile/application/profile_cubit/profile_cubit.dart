@@ -34,56 +34,14 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     switch (userType) {
       case UserType.individual:
-        indiProf = await _authRepository.getIndividualUserData(refId: user.uuid);
-      case UserType.business:
-        busiProf = await _authRepository.getBusinessUserData(refId: user.uuid);
-      case UserType.contentCreator:
-        ccProf = await _authRepository.getContentCreatorUserData(refId: user.uuid);
-      case UserType.professional:
-        proProf = await _authRepository.getProfessionalUserData(refId: user.uuid);
-    }
-
-    emit(
-      ProfileState.loaded(
-        user: user,
-        individualProfile: indiProf,
-        businessProfile: busiProf,
-        professionalProfile: proProf,
-        contentCreatorProfile: ccProf,
-      ),
-    );
-  }
-
-  Future<void> getOtherUserInfo(String uuid) async {
-    final user = await _authRepository.getUserDataByUuid(uuid);
-
-    if (user == null) {
-      emit(ProfileState.error("Something went wrong!!"));
-      return;
-    }
-
-    UserType userType = user.userType;
-    IndividualProfile? indiProf;
-    BusinessProfile? busiProf;
-    ProfessionalProfile? proProf;
-    ContentCreatorProfile? ccProf;
-
-    switch (userType) {
-      case UserType.individual:
         indiProf = await _authRepository.getIndividualUserData(refId: user.refid);
       case UserType.business:
         busiProf = await _authRepository.getBusinessUserData(refId: user.refid);
       case UserType.contentCreator:
-        proProf = await _authRepository.getProfessionalUserData(refId: user.refid);
-      case UserType.professional:
         ccProf = await _authRepository.getContentCreatorUserData(refId: user.refid);
+      case UserType.professional:
+        proProf = await _authRepository.getProfessionalUserData(refId: user.refid);
     }
-
-    // final individualProfile = await _authRepository.getIndividualUserData(refId: user.refid);
-    // if (individualProfile == null) {
-    //   emit(ProfileState.error("Failed to fetch individual profile."));
-    //   return;
-    // }
 
     emit(
       ProfileState.loaded(

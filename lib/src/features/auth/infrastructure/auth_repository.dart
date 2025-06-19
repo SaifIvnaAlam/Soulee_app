@@ -106,6 +106,26 @@ class AuthRepository implements IAuthRepository {
     return imageUrl;
   }
 
+  Future<String> updateUserProfileImage({required String uid, required String imagePath}) async {
+    try {
+      final newImageUrl = await _uploadImage(imagePath, uid);
+
+      if (newImageUrl.isEmpty) {
+        throw Exception("Failed to upload image, URL is empty.");
+      }
+
+      final userDocRef = FirebaseHelper.users.doc(uid);
+      await userDocRef.update({'imageUrl': newImageUrl});
+
+      log('Successfully uploaded and updated imageUrl for user $uid.');
+
+      return '';
+    } catch (e) {
+      log('Error in updateUserImageUrl flow: $e');
+      rethrow;
+    }
+  }
+
   Future<bool> _createUser(String imageUrl, String uid, String refId, SignupDto dto) async {
     try {
       final user = Userx(

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:soulee/src/features/Profile/application/cubit/location_cubit.dart';
-import 'package:soulee/src/features/Profile/application/cubit/location_state.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_state.dart';
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 
 class LocationPickerField extends StatefulWidget {
