@@ -32,8 +32,6 @@ class MovieRepository implements IMovieRepository {
         headers: {'Authorization': 'Bearer $tmdbToken'},
       );
 
-      print(response);
-
       final results = response['results'] as List<dynamic>;
       return results.map((item) => Movie.fromJson(item)).toList();
     } catch (e) {

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -131,7 +132,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           const SizedBox(height: 12),
           Row(
             children: [
-              CircleAvatar(backgroundImage: NetworkImage(widget.postedByAvatar)),
+              CircleAvatar(backgroundImage: CachedNetworkImageProvider(widget.postedByAvatar)),
               const SizedBox(width: 8),
               Expanded(child: Text(widget.postedByName)),
               TextButton(onPressed: () {}, child: const Text("Connect")),

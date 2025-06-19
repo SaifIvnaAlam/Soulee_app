@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -176,7 +177,7 @@ class _CallScreenState extends State<CallScreen> {
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: NetworkImage(
+            image: CachedNetworkImageProvider(
               widget.imageUrl ??
                   'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
             ),
@@ -215,7 +216,7 @@ class _CallScreenState extends State<CallScreen> {
                             shape: BoxShape.circle,
                             border: Border.all(width: 2, color: AppColors.primaryColor),
                             image: DecorationImage(
-                              image: NetworkImage(
+                              image: CachedNetworkImageProvider(
                                 widget.imageUrl ??
                                     'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
                               ),
@@ -240,7 +241,7 @@ class _CallScreenState extends State<CallScreen> {
                         decoration: BoxDecoration(
                           color: Colors.grey,
                           image: DecorationImage(
-                            image: NetworkImage(
+                            image: CachedNetworkImageProvider(
                               user?.imageUrl ??
                                   'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
                             ),
@@ -260,7 +261,7 @@ class _CallScreenState extends State<CallScreen> {
                                       shape: BoxShape.circle,
                                       border: Border.all(width: 2, color: AppColors.primaryColor),
                                       image: DecorationImage(
-                                        image: NetworkImage(
+                                        image: CachedNetworkImageProvider(
                                           user?.imageUrl ??
                                               'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
                                         ),
@@ -281,7 +282,7 @@ class _CallScreenState extends State<CallScreen> {
                                 localRenderer != null
                                     ? null
                                     : DecorationImage(
-                                      image: NetworkImage(
+                                      image: CachedNetworkImageProvider(
                                         widget.imageUrl ??
                                             'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
                                       ),
@@ -301,7 +302,7 @@ class _CallScreenState extends State<CallScreen> {
                                         shape: BoxShape.circle,
                                         border: Border.all(width: 2, color: AppColors.primaryColor),
                                         image: DecorationImage(
-                                          image: NetworkImage(
+                                          image: CachedNetworkImageProvider(
                                             widget.imageUrl ??
                                                 'https://t3.ftcdn.net/jpg/09/48/09/30/360_F_948093078_6kRWXnAWFNEaakRMX5OM9CRNNj2gdIfw.jpg',
                                           ),

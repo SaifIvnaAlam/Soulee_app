@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -293,7 +294,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                     backgroundImage:
                         _imageFile != null
                             ? FileImage(_imageFile!) as ImageProvider
-                            : (_currenUserImage.isNotEmpty ? NetworkImage(_currenUserImage) : null),
+                            : (_currenUserImage.isNotEmpty ? CachedNetworkImageProvider(_currenUserImage) : null),
                     child:
                         (_imageFile == null && _currenUserImage.isEmpty)
                             ? ClipRRect(

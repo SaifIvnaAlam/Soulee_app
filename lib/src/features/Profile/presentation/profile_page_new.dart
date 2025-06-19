@@ -14,6 +14,9 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
+import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/components/profile-pic-blob.dart';
+import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -629,6 +632,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                     ),
                 ],
               ),
+              // child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
             ),
           ),
         ),
