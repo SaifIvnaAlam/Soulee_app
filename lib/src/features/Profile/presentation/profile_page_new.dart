@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -12,6 +11,7 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/components/profile-pic-blob.dart';
 import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
@@ -604,7 +604,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             tag: widget.user.uuid,
             child: Padding(
               padding: EdgeInsets.only(left: isIndividual ? 0 : 28.0),
-              child: CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+              child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
             ),
           ),
         ),
