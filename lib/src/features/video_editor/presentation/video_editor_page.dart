@@ -1,8 +1,10 @@
+import 'dart:developer';
 import 'dart:io';
-
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_flutter_new/return_code.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:video_editor/video_editor.dart';
 
 class VideoEditorPage extends StatefulWidget {
@@ -16,7 +18,6 @@ class VideoEditorPage extends StatefulWidget {
 }
 
 class _VideoEditorPageState extends State<VideoEditorPage> {
-  final _exportingProgress = ValueNotifier<double>(0.0);
   final _isExporting = ValueNotifier<bool>(false);
   final double height = 60;
 
@@ -25,70 +26,128 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoEditorController.file(widget.videoFile, maxDuration: Duration(minutes: 10));
+    _controller = VideoEditorController.file(widget.videoFile, maxDuration: const Duration(minutes: 10));
     _controller.initialize().then((_) => setState(() {}));
   }
 
   @override
   void dispose() {
-    _exportingProgress.dispose();
     _isExporting.dispose();
     _controller.dispose();
     super.dispose();
   }
 
-  Future<File?> exportTrimmedVideo(VideoEditorController controller, File originalFile) async {
-    final start = controller.startTrim.inSeconds;
-    final duration = controller.endTrim.inSeconds - start;
-
-    final outputPath = '${originalFile.parent.path}/output_trimmed.mp4';
-
-    final command = '-i "${originalFile.path}" -ss $start -t $duration -c copy "$outputPath"';
-
-    final session = await FFmpegKit.execute(command);
-
-    final returnCode = await session.getReturnCode();
-
-    if (ReturnCode.isSuccess(returnCode)) {
-      return File(outputPath);
-    } else {
-      debugPrint("FFmpeg failed with return code $returnCode");
-      return null;
-    }
-  }
-
-  Future<File?> extractVideoThumbnail(File videoFile) async {
-    final outputPath = '${videoFile.parent.path}/thumbnail.jpg';
-
-    final command = '-i "${videoFile.path}" -ss 00:00:01 -vframes 1 "$outputPath"';
-
-    final session = await FFmpegKit.execute(command);
-    final returnCode = await session.getReturnCode();
-
-    if (ReturnCode.isSuccess(returnCode)) {
-      return File(outputPath);
-    } else {
-      debugPrint("Failed to extract thumbnail: $returnCode");
-      return null;
-    }
-  }
-
-  void _exportVideo() async {
+  // Exports processed video -> FFmpeg command.
+  Future<Map<String, File>?> _exportVideoAndCover() async {
     _isExporting.value = true;
 
-    final editedVideo = await exportTrimmedVideo(_controller, widget.videoFile);
+    final start = _controller.startTrim.inMilliseconds / 1000;
+    final end = _controller.endTrim.inMilliseconds / 1000;
+    final duration = end - start;
+
+    if (duration <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invalid trim selection')));
+      _isExporting.value = false;
+      return null;
+    }
+
+    final coverData = _controller.selectedCoverVal;
+    final coverTimeOriginal = (coverData?.timeMs ?? _controller.startTrim.inMilliseconds) / 1000;
+    final coverTime = (coverTimeOriginal - start).clamp(0, duration); // relative to trimmed video
+
+    final tempDir = await getTemporaryDirectory();
+    final epoch = DateTime.now().millisecondsSinceEpoch;
+    final videoPath = '${tempDir.path}/${epoch}_trimmed.mp4';
+    final thumbPath = '${tempDir.path}/${epoch}_thumbnail.jpg';
+
+    // FFmpeg rotation filter
+    String rotationFilter = "";
+    final rotation = _controller.rotation;
+    if (rotation == 90) {
+      rotationFilter = "-vf transpose=1";
+    } else if (rotation == 180) {
+      rotationFilter = "-vf transpose=1,transpose=1";
+    } else if (rotation == 270) {
+      rotationFilter = "-vf transpose=2";
+    }
+
+    // Trim command: use input seeking (fastest)
+    final trimCommand = [
+      '-y',
+      '-ss',
+      '$start',
+      '-t',
+      '$duration',
+      '-i',
+      '"${widget.videoFile.path}"',
+      if (rotationFilter.isNotEmpty) rotationFilter,
+      '-c:v',
+      'libx264',
+      '-preset',
+      'ultrafast',
+      '-c:a',
+      'aac',
+      '"$videoPath"',
+    ].join(' ');
+
+    log("Running FFmpeg trim command: $trimCommand");
+    final trimSession = await FFmpegKit.execute(trimCommand);
+    final trimCode = await trimSession.getReturnCode();
+
+    if (!ReturnCode.isSuccess(trimCode)) {
+      final logs = await trimSession.getAllLogsAsString();
+      debugPrint("Video trim failed. Logs: $logs");
+      _isExporting.value = false;
+      return null;
+    }
+
+    // Thumbnail command (from trimmed video)
+    final thumbCommand = [
+      '-y',
+      '-ss',
+      '$coverTime',
+      '-i',
+      '"$videoPath"',
+      if (rotationFilter.isNotEmpty) rotationFilter,
+      '-vframes',
+      '1',
+      '"$thumbPath"',
+    ].join(' ');
+
+    log("Running FFmpeg thumbnail command: $thumbCommand");
+    final thumbSession = await FFmpegKit.execute(thumbCommand);
+    final thumbCode = await thumbSession.getReturnCode();
+
+    _isExporting.value = false;
+
+    if (ReturnCode.isSuccess(thumbCode)) {
+      final videoFile = File(videoPath);
+      final thumbFile = File(thumbPath);
+
+      if (await videoFile.exists() && await thumbFile.exists()) {
+        return {'video': videoFile, 'thumbnail': thumbFile};
+      } else {
+        debugPrint("Success code, but output files missing.");
+      }
+    } else {
+      final logs = await thumbSession.getAllLogsAsString();
+      debugPrint("Thumbnail extraction failed. Logs: $logs");
+    }
+
+    return null;
+  }
+
+  void _processExport() async {
+    final result = await _exportVideoAndCover();
 
     if (!mounted) return;
 
-    if (editedVideo != null) {
-      final thumbnail = await extractVideoThumbnail(editedVideo);
-
-      if (!mounted) return;
-
-      Navigator.pop(context, {'video': editedVideo, 'thumbnail': thumbnail});
+    if (result != null) {
+      // export succeed
+      context.pop(result);
     } else {
-      _isExporting.value = false;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to export video')));
+      // Export failed
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to export. Please try again.')));
     }
   }
 
@@ -190,17 +249,20 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
                       builder:
                           (_, bool exporting, __) =>
                               exporting
-                                  ? Center(
-                                    child: Card(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(20.0),
-                                        child: ValueListenableBuilder(
-                                          valueListenable: _exportingProgress,
-                                          builder:
-                                              (_, double value, __) => Text(
-                                                "Exporting video ${(value * 100).ceil()}%",
-                                                style: const TextStyle(fontSize: 16),
-                                              ),
+                                  ? Container(
+                                    color: Colors.black.withOpacity(0.5),
+                                    child: const Center(
+                                      child: Card(
+                                        child: Padding(
+                                          padding: EdgeInsets.all(20.0),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              CircularProgressIndicator(),
+                                              SizedBox(width: 20),
+                                              Text("Exporting video...", style: TextStyle(fontSize: 16)),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -244,11 +306,7 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
             ),
             const VerticalDivider(endIndent: 22, indent: 22),
             Expanded(
-              child: IconButton(
-                onPressed: _exportVideo, // Call our export function
-                icon: const Icon(Icons.check),
-                tooltip: 'Export video',
-              ),
+              child: IconButton(onPressed: _processExport, icon: const Icon(Icons.check), tooltip: 'Export video'),
             ),
           ],
         ),
