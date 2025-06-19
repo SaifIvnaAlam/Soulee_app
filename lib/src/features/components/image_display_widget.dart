@@ -131,12 +131,8 @@
 //   }
 // }
 
-
-
-
 // --------------------- IMAGE DISPLAY ---------------------
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'dart:io';
 import '../models/media_model.dart';
 
@@ -149,18 +145,14 @@ class ImageDisplayWidget extends StatefulWidget {
   State<ImageDisplayWidget> createState() => _ImageDisplayWidgetState();
 }
 
-class _ImageDisplayWidgetState extends State<ImageDisplayWidget>
-    with SingleTickerProviderStateMixin {
+class _ImageDisplayWidgetState extends State<ImageDisplayWidget> with SingleTickerProviderStateMixin {
   late AnimationController _likeAnimationController;
   bool _showLikeOverlay = false;
 
   @override
   void initState() {
     super.initState();
-    _likeAnimationController = AnimationController(
-      duration: const Duration(milliseconds: 800),
-      vsync: this,
-    );
+    _likeAnimationController = AnimationController(duration: const Duration(milliseconds: 800), vsync: this);
     _likeAnimationController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         setState(() => _showLikeOverlay = false);
@@ -251,6 +243,5 @@ class _ImageDisplayWidgetState extends State<ImageDisplayWidget>
         ),
       ),
     );
-    
   }
 }

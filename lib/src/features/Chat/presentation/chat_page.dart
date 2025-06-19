@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -626,7 +627,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(width: 2, color: AppColors.primaryColor),
-                image: DecorationImage(image: NetworkImage(profileImageUrl), fit: BoxFit.cover),
+                image: DecorationImage(image: CachedNetworkImageProvider(profileImageUrl), fit: BoxFit.cover),
               ),
             ),
             const SizedBox(width: 12),

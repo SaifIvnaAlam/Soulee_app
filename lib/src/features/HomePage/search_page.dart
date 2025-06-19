@@ -1,4 +1,4 @@
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -113,7 +113,7 @@ class _SearchPageState extends State<SearchPage> {
                         final photoUrl = user['imageUrl'] ?? '';
                         return ListTile(
                           leading: CircleAvatar(
-                            backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
+                            backgroundImage: photoUrl.isNotEmpty ? CachedNetworkImageProvider(photoUrl) : null,
                             child: photoUrl.isEmpty ? const Icon(Icons.person) : null,
                           ),
                           title: Text(name),

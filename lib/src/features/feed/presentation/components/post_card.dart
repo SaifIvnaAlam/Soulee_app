@@ -1,14 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
-import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 import 'package:soulee/src/features/models/media_model.dart';
-import 'package:video_player/video_player.dart';
-
 
 class PostCard extends StatelessWidget {
   const PostCard({super.key, required this.mediaItems, required this.post});
@@ -76,9 +71,3 @@ Widget _buildTag(String text) {
     child: Text(text, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500, letterSpacing: 1.1)),
   );
 }
-
-
-
-
-
-

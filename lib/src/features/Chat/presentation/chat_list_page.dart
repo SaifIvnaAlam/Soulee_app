@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
@@ -5,7 +6,6 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 class ChatListPage extends StatelessWidget {
   const ChatListPage({super.key});
@@ -72,7 +72,7 @@ class ChatListPage extends StatelessWidget {
                                     shape: BoxShape.circle,
                                     border: Border.all(width: 2, color: AppColors.primaryColor),
                                     image: DecorationImage(
-                                      image: NetworkImage(value.chats[index].otherUserImage!),
+                                      image: CachedNetworkImageProvider(value.chats[index].otherUserImage!),
                                       fit: BoxFit.cover,
                                     ),
                                   ),
