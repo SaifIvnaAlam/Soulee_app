@@ -6,14 +6,12 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
-import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
-import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
-import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
-import 'package:soulee/src/features/Profile/presentation/components/life_mirror_tab.dart';
-import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
-import 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/component/editable_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/editable_info_item.dart';
+import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
@@ -49,9 +47,6 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
-
-  
- 
 
   File? _imageFile;
   File? _selectedProfilePicture;

@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/features/Profile/application/cubit/profile_cubit.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 
 class MyStatusSection extends StatelessWidget {
   const MyStatusSection({super.key});
 
-  static const List<UserStatus> userStatusList = [
-    UserStatus.away,
-    UserStatus.work,
-    UserStatus.game,
-    UserStatus.busy,
-  ];
+  static const List<UserStatus> userStatusList = [UserStatus.away, UserStatus.work, UserStatus.game, UserStatus.busy];
 
   @override
   Widget build(BuildContext context) {
@@ -34,8 +29,7 @@ class MyStatusSection extends StatelessWidget {
         BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             return state.map(
-              loading:
-                  (_) => Center(child: CircularProgressIndicator.adaptive()),
+              loading: (_) => Center(child: CircularProgressIndicator.adaptive()),
               loaded:
                   (value) => Wrap(
                     spacing: 8,
@@ -57,18 +51,12 @@ class MyStatusSection extends StatelessWidget {
     );
   }
 
-  Widget _statusChip(
-    String label,
-    VoidCallback onTap, {
-    bool isSelected = false,
-  }) {
+  Widget _statusChip(String label, VoidCallback onTap, {bool isSelected = false}) {
     return GestureDetector(
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppColors.primaryColor.withValues(
-            alpha: isSelected ? 0.85 : 0.2,
-          ),
+          color: AppColors.primaryColor.withValues(alpha: isSelected ? 0.85 : 0.2),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(

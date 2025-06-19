@@ -9,9 +9,9 @@ import 'package:intl/intl.dart';
 
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
-import 'package:soulee/src/features/Profile/presentation/components/build_dob_field.dart';
-import 'package:soulee/src/features/Profile/presentation/components/build_gender_dropdown.dart';
-import 'package:soulee/src/features/Profile/presentation/components/build_text_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_dob_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 
 import '../../auth/domain/models/user.dart';
