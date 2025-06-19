@@ -34,13 +34,13 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     switch (userType) {
       case UserType.individual:
-        indiProf = await _authRepository.getIndividualUserData(refId: user.uuid);
+        indiProf = await _authRepository.getIndividualUserData(refId: user.refid);
       case UserType.business:
-        busiProf = await _authRepository.getBusinessUserData(refId: user.uuid);
+        busiProf = await _authRepository.getBusinessUserData(refId: user.refid);
       case UserType.contentCreator:
-        ccProf = await _authRepository.getContentCreatorUserData(refId: user.uuid);
+        ccProf = await _authRepository.getContentCreatorUserData(refId: user.refid);
       case UserType.professional:
-        proProf = await _authRepository.getProfessionalUserData(refId: user.uuid);
+        proProf = await _authRepository.getProfessionalUserData(refId: user.refid);
     }
 
     emit(

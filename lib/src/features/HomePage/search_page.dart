@@ -39,6 +39,11 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   bool isLoading = false;
+  setIsLoading(bool val) {
+    setState(() {
+      isLoading = val;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,11 +63,8 @@ class _SearchPageState extends State<SearchPage> {
         child: BlocListener<ProfileSearchCubit, ProfileSearchState>(
           listener: (context, state) {
             state.map(
-              loading: (_) {
-                setState(() {
-                  isLoading = true;
-                });
-              },
+              loading: (_) => setIsLoading(true),
+              error: (_) => setIsLoading(true),
               loaded: (value) {
                 context.pushNamed(
                   ProfilePageNew.route,
@@ -74,11 +76,8 @@ class _SearchPageState extends State<SearchPage> {
                     contentCreator: value.contentCreatorProfile,
                   ),
                 );
-                setState(() {
-                  isLoading = false;
-                });
+                setIsLoading(false);
               },
-              error: (_) {},
             );
           },
           child: Stack(
@@ -153,7 +152,7 @@ class _SearchPageState extends State<SearchPage> {
                                 backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
                                 child: photoUrl.isEmpty ? const Icon(Icons.person) : null,
                               ),
-                              title: Row(children: [Text(name), Text('(Own)')]),
+                              title: Text(name),
                               onTap: () async {
                                 var currentUser = await Userx.getCurrentUserx();
 
