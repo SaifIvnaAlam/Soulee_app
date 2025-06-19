@@ -1,9 +1,10 @@
 import 'dart:developer';
-
+import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -73,7 +74,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
         child: Column(
           spacing: 12,
           children: [
-            _coverAndProfileImage(isIndividual: isIndividual),
+            _coverAndProfileImage(isIndividual: isIndividual, isCurrentUser: isCurentUser),
             Visibility(visible: isIndividual, child: _individualUserOverview(), replacement: _otherUsersOverview()),
             if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
             _userProfileSection(),
@@ -593,7 +594,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     );
   }
 
-  Stack _coverAndProfileImage({required bool isIndividual}) {
+  Widget _coverAndProfileImage({required bool isIndividual, required bool isCurrentUser}) {
     return Stack(
       alignment: isIndividual ? Alignment.bottomCenter : Alignment.bottomLeft,
       clipBehavior: Clip.none,
@@ -605,7 +606,29 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             tag: widget.user.uuid,
             child: Padding(
               padding: EdgeInsets.only(left: isIndividual ? 0 : 28.0),
-              child: CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+              child: Stack(
+                alignment: Alignment.bottomRight,
+                clipBehavior: Clip.none,
+                children: [
+                  CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+                  if (isCurrentUser)
+                    Material(
+                      color: Colors.white.withValues(alpha: 0.33),
+                      shape: const CircleBorder(),
+                      elevation: 2,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          //TODO image picker and update to firestore
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
