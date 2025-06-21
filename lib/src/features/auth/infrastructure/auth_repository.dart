@@ -7,7 +7,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
-import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
@@ -147,28 +146,6 @@ class AuthRepository implements IAuthRepository {
         phoneNumber: dto.phoneNumber,
       );
       await FirebaseHelper.users.doc(uid).set(user.toMap());
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  Future<bool> updateUserProfile(ProfileUpdateDto dto) async {
-    try {
-      final user = Userx(
-        uuid: dto.uuid,
-        refid: dto.refid,
-        deviceId: dto.deviceId,
-        name: dto.name,
-        email: dto.email,
-        imageUrl: dto.imageUrl ?? '',
-        coverImageUrl: dto.coverImageUrl,
-        userType: dto.userType,
-        isProfileCompleted: false,
-        isVerifed: false,
-        phoneNumber: dto.phoneNumber,
-      );
-      await FirebaseHelper.users.doc(dto.uuid).update(user.toMap());
       return true;
     } catch (e) {
       return false;

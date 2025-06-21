@@ -3,20 +3,18 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
-import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 
 part 'profile_update_state.dart';
 part 'profile_update_cubit.freezed.dart';
 
 class ProfileUpdateCubit extends Cubit<ProfileUpdateState> {
-  final AuthRepository _authRepository;
-
-  ProfileUpdateCubit(this._authRepository) : super(const ProfileUpdateState.initial());
+  ProfileUpdateCubit() : super(const ProfileUpdateState.initial());
 
   Future<void> updateUserProfile({required ProfileUpdateDto dto}) async {
     emit(const ProfileUpdateState.loading());
     try {
-      final bool success = await _authRepository.updateUserProfile(dto);
+      final bool success = await ProfileRepository().updateUserProfile(dto);
 
       if (success) {
         emit(const ProfileUpdateState.success());

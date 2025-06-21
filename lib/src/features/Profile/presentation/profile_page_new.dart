@@ -9,10 +9,10 @@ import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
-import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
@@ -337,8 +337,8 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             ProfilePage.increaseCompatibility,
             isActive: ProfilePage.canIncreaseCompatibility,
             onTap: () async {
-              log("tapeed");
-              await ProfileRepository().updateInsight('');
+              // log("tapeed");
+              // await ProfileRepository().updateInsight('');
             },
           ),
           tabButton(ProfilePage.sendCustomKnotRequest, isActive: ProfilePage.canSendCustomKnotRequest, onTap: () {}),
@@ -368,7 +368,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              ProfilePage.insight,
+              widget.individual?.bio ?? '',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
             ),
@@ -403,8 +403,6 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
               if (isCurentUser)
                 TextButton(
                   onPressed: () {
-                    //TODO profile edit
-                    // context.pushNamed(UpdateProfilePage.route);
                     context.pushNamed(
                       ProfileUpdatePage.route,
                       extra: (
@@ -455,6 +453,27 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                     InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
                     const SizedBox(height: 16),
                     InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? 'N/A'}'),
+                  ],
+                ),
+
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    tabButton(
+                      "POST",
+                      isActive: true,
+                      onTap: () {
+                        context.pushNamed(CreatePostPage.route);
+                      },
+                    ),
+                    const SizedBox(height: 6),
+                    tabButton(
+                      "Moment",
+                      isActive: false,
+                      onTap: () {
+                        AppSnackbar.show(context, message: 'Comming soon!', backgroundColor: Colors.amber);
+                      },
+                    ),
                   ],
                 ),
               ],

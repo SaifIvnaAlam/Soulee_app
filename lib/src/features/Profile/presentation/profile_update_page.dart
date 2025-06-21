@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_update_cubit/profile_update_cubit.dart';
 import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
@@ -11,7 +13,6 @@ import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
-import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class ProfileUpdatePage extends StatefulWidget {
@@ -84,16 +85,27 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           children: [
             _buildPersonalInformation(context),
             if (widget.user.userType == UserType.individual) _buildWordAndEducation(context),
+            //update btn
             SizedBox(
               width: double.infinity,
               height: 60,
               child: BlocProvider(
-                create: (context) => ProfileUpdateCubit(AuthRepository()),
+                create: (context) => ProfileUpdateCubit(),
                 child: BlocConsumer<ProfileUpdateCubit, ProfileUpdateState>(
                   listener: (context, state) {
                     state.mapOrNull(
                       loading: (_) => _toggleIsLoading(value: true),
-                      success: (_) => _toggleIsLoading(value: false),
+                      success: (_) {
+                        context.read<ProfileCubit>().getUserInfo();
+                        context.pop();
+                        context.pop();
+                        AppSnackbar.show(
+                          context,
+                          message: 'Profile updated sucessfully',
+                          backgroundColor: Colors.lightGreen,
+                        );
+                        _toggleIsLoading(value: false);
+                      },
                       error: (_) => _toggleIsLoading(value: false),
                     );
                   },
@@ -145,6 +157,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
                 ),
               ),
             ),
+            SizedBox(height: 16),
           ],
         ),
       ),
