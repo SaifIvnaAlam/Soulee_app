@@ -147,7 +147,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             currentStatus: fields[6].status,
                           );
 
-                          await ProfileRepository().updateUserProfile(changedFields);
+                          // await ProfileRepository().updateUserProfile(changedFields);
                           context.read<ProfileCubit>().markAsEdited(false);
                           setState(() {
                             _fieldsInitialized = false;

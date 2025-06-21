@@ -4,7 +4,7 @@ Widget tabButton(String label, {required bool isActive, required VoidCallback on
   return GestureDetector(
     onTap: onTap,
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: isActive ? const Color(0xFFFF675C) : Colors.white,
         borderRadius: BorderRadius.circular(10),

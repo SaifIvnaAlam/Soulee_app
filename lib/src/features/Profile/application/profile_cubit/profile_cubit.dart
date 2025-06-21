@@ -1,15 +1,14 @@
 import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
-
 part 'profile_state.dart';
 part 'profile_cubit.freezed.dart';
 
@@ -52,6 +51,19 @@ class ProfileCubit extends Cubit<ProfileState> {
         contentCreatorProfile: ccProf,
       ),
     );
+  }
+
+  Future<void> updateUserImage(String imagePath, {bool isCoverImage = false}) async {
+    var currentUserId = await HiveHelper.getCurrentUserId();
+    if (currentUserId == null || imagePath == '') {
+      log('Image update failed: userId:$currentUserId, imagePath:$imagePath');
+      return;
+    }
+    await AuthRepository().updateUserImage(uid: currentUserId, imagePath: imagePath, isCoverImage: isCoverImage);
+    log('Image updated successfully');
+
+    //TODO update locally instead of calling api
+    getUserInfo();
   }
 
   Future<void> updateUserStatus(UserStatus newStatus) async {

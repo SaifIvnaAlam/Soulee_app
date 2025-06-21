@@ -2,12 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
 class BuildTextField extends StatelessWidget {
-  const BuildTextField({super.key, required this.label, required this.controller, this.icon, this.readOnly = true});
+  const BuildTextField({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.icon,
+    this.readOnly = false,
+    this.onTap,
+  });
 
   final String label;
   final TextEditingController controller;
   final IconData? icon;
   final bool readOnly;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -17,17 +25,19 @@ class BuildTextField extends StatelessWidget {
         Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
         const SizedBox(height: 6),
         TextField(
+          onTap: onTap,
           controller: controller,
           readOnly: readOnly,
+          enabled: !readOnly,
           decoration: InputDecoration(
             prefixIcon: icon != null ? Icon(icon) : null,
             hintText: label,
-            filled: true,
-            fillColor: AppColors.gray200,
+            // filled: true,
+            // fillColor: AppColors.gray200,
             contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: AppColors.black),
+              borderSide: BorderSide(color: Colors.grey.shade50),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
@@ -35,7 +45,6 @@ class BuildTextField extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 20),
       ],
     );
   }

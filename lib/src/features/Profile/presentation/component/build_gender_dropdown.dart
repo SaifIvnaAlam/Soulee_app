@@ -19,9 +19,10 @@ class BuildGenderDropdown extends StatelessWidget {
     return InputDecorator(
       decoration: InputDecoration(
         labelText: "Gender",
-        prefixIcon: Icon(Icons.person_outline, color: AppColors.primaryColor),
-        border: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
-        enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.gray.withOpacity(0.5))),
+        labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        // prefixIcon: Icon(Icons.person_outline, color: AppColors.primaryColor),
+        border: UnderlineInputBorder(borderSide: BorderSide(color: Colors.grey)),
+        enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Colors.grey)),
         focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primaryColor)),
       ),
       child: DropdownButtonHideUnderline(

@@ -45,7 +45,7 @@ class _ReactButtonState extends State<ReactButton> {
             GestureDetector(onTap: _removeOverlay, child: Container(color: Colors.transparent)),
             Positioned(
               top: offset.dy - 60,
-              left: offset.dx,
+              left: offset.dx + MediaQuery.sizeOf(context).width * .125,
               child: Material(
                 color: Colors.transparent,
                 child: AnimatedContainer(
