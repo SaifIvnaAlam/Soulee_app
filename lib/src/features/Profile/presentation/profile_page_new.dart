@@ -117,7 +117,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
                     SizedBox(height: 8),
-                    _bottomTabSection(),
+                    // _bottomTabSection(),
                   ],
                   // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
                   SizedBox(height: 16),
