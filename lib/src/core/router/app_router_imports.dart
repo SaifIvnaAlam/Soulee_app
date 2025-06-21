@@ -9,7 +9,7 @@ export 'package:soulee/src/features/Chat/presentation/chat_list_page.dart';
 export 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 
 // Home/Search
-export 'package:soulee/src/features/HomePage/search_page.dart';
+export 'package:soulee/src/features/search/presentation/search_page.dart';
 
 // Profile
 export 'package:soulee/src/features/Profile/presentation/profile_page.dart';

@@ -9,6 +9,7 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.firebase.crashlytics")
 }
 
 val keystoreProperties = Properties()
@@ -54,14 +55,14 @@ android {
     }
 
 
-    //signingConfigs {
-    //    create("release") {
-    //        keyAlias = keystoreProperties["keyAlias"] as String
-    //        keyPassword = keystoreProperties["keyPassword"] as String
-    //        storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-    //        storePassword = keystoreProperties["storePassword"] as String
-    //    }
-    // }
+    signingConfigs {
+       create("release") {
+           keyAlias = keystoreProperties["keyAlias"] as String
+           keyPassword = keystoreProperties["keyPassword"] as String
+           storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+           storePassword = keystoreProperties["storePassword"] as String
+       }
+    }
 
     buildTypes {
         release {
@@ -70,7 +71,7 @@ android {
             // so `flutter run --release` works.
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
               proguardFiles(
             getDefaultProguardFile("proguard-android-optimize.txt"),
             file("proguard-rules.pro")
@@ -91,3 +92,12 @@ flutter {
 //         vendor.set(JvmVendorSpec.ADOPTOPENJDK) // or JvmVendorSpec.AZUL, JvmVendorSpec.GRAAL_VM if you want to try others
 //     }
 // }
+dependencies {
+    // Import the BoM for the Firebase platform
+    implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
+
+    // Add the dependencies for the Crashlytics and Analytics libraries
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
+}
