@@ -1,14 +1,17 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
@@ -18,7 +21,6 @@ import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
-import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 
@@ -56,6 +58,29 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     setState(() {});
   }
 
+  File? _mediaFile, _mediaFileCover;
+  Future<void> _pickMedia({required bool isCoverImage}) async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    log('pickedFile: ${pickedFile}');
+
+    if (pickedFile != null) {
+      setState(() {
+        if (isCoverImage)
+          _mediaFileCover = File(pickedFile.path);
+        else
+          _mediaFile = File(pickedFile.path);
+      });
+      context.read<ProfileCubit>().updateUserImage(
+        isCoverImage ? (_mediaFileCover?.path ?? '') : (_mediaFile?.path ?? ''),
+        isCoverImage: isCoverImage,
+      );
+    }
+
+    log('profile image: ${_mediaFile?.path}, cover image: ${_mediaFileCover?.path}');
+  }
+
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
@@ -70,24 +95,35 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
         child: Column(
-          spacing: 12,
           children: [
             _coverAndProfileImage(isIndividual: isIndividual, isCurrentUser: isCurentUser),
-            Visibility(visible: isIndividual, child: _individualUserOverview(), replacement: _otherUsersOverview()),
-            if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
-            _userProfileSection(),
-            //usertypes profile section
-            if (isIndividual) ...[
-              if (isCurentUser) _compatibilitySection(),
-              _insightSection(),
-              SizedBox(height: 8),
-              Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
-              SizedBox(height: 8),
-              _bottomTabSection(),
-            ],
-            // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-            SizedBox(height: 16),
-            _buildFeedPosts(),
+            Transform.translate(
+              offset: Offset(0, isIndividual ? -50 : -110),
+              child: Column(
+                spacing: 12,
+                children: [
+                  Visibility(
+                    visible: isIndividual,
+                    child: _individualUserOverview(),
+                    replacement: _otherUsersOverview(isCurentUser),
+                  ),
+                  if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
+                  _userProfileSection(),
+                  //usertypes profile section
+                  if (isIndividual) ...[
+                    if (isCurentUser) _compatibilitySection(),
+                    _insightSection(),
+                    SizedBox(height: 8),
+                    Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
+                    SizedBox(height: 8),
+                    _bottomTabSection(),
+                  ],
+                  // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
+                  SizedBox(height: 16),
+                  _buildFeedPosts(),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -95,12 +131,10 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
   }
 
   Widget _individualUserOverview() {
-    return Column(
-      children: [SizedBox(height: 50), Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)],
-    );
+    return Column(children: [Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)]);
   }
 
-  Widget _otherUsersOverview() {
+  Widget _otherUsersOverview(bool isCurrentUser) {
     return Padding(
       padding: EdgeInsets.only(left: MediaQuery.sizeOf(context).width * 0.4, right: 8),
       child: Column(
@@ -112,18 +146,19 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
             spacing: 4,
             children: [
               Expanded(child: Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)),
-              OutlinedButton(
-                onPressed: () {
-                  // Follow logic
-                },
-                style: OutlinedButton.styleFrom(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                  side: BorderSide(color: AppColors.primaryColor),
-                  backgroundColor: AppColors.primaryColor.withAlpha(50),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              if (!isCurrentUser)
+                OutlinedButton(
+                  onPressed: () {
+                    // Follow logic
+                  },
+                  style: OutlinedButton.styleFrom(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                    side: BorderSide(color: AppColors.primaryColor),
+                    backgroundColor: AppColors.primaryColor.withAlpha(50),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  ),
+                  child: Text('Follow', style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w500)),
                 ),
-                child: Text('Follow', style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w500)),
-              ),
             ],
           ),
           Text(
@@ -593,13 +628,57 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
   }
 
   Widget _coverAndProfileImage({required bool isIndividual, required bool isCurrentUser}) {
-    return Stack(
-      alignment: isIndividual ? Alignment.bottomCenter : Alignment.bottomLeft,
-      clipBehavior: Clip.none,
+    ImageProvider profileImageProvider;
+    if (_mediaFile != null) {
+      profileImageProvider = FileImage(_mediaFile!);
+    } else if (widget.user.imageUrl.isNotEmpty) {
+      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
+    } else {
+      profileImageProvider = const AssetImage('assets/images/default_avatar.png');
+    }
+
+    ImageProvider coverImageProvider;
+    if (_mediaFileCover != null) {
+      coverImageProvider = FileImage(_mediaFileCover!);
+    } else if (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty) {
+      coverImageProvider = CachedNetworkImageProvider(widget.user.coverImageUrl ?? '');
+    } else {
+      coverImageProvider = const AssetImage('assets/images/mediacontrol.png');
+    }
+
+    return Column(
       children: [
-        AppImageViewer('imageUrl', height: 225, width: double.infinity),
-        Positioned(
-          bottom: -50,
+        Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            Container(
+              height: 225,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: AppColors.primaryColor.withValues(alpha: 0.33),
+                image: DecorationImage(image: coverImageProvider, fit: BoxFit.cover),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Material(
+                color: Colors.white.withValues(alpha: 0.33),
+                shape: const CircleBorder(),
+                elevation: 2,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => _pickMedia(isCoverImage: true),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        Transform.translate(
+          offset: Offset(isIndividual ? 0 : -125, -65),
           child: Hero(
             tag: widget.user.uuid,
             child: Padding(
@@ -608,7 +687,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                 alignment: Alignment.bottomRight,
                 clipBehavior: Clip.none,
                 children: [
-                  CircleAvatar(radius: 65, backgroundImage: CachedNetworkImageProvider(widget.user.imageUrl)),
+                  CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
                   if (isCurrentUser)
                     Material(
                       color: Colors.white.withValues(alpha: 0.33),
@@ -616,9 +695,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                       elevation: 2,
                       child: InkWell(
                         customBorder: const CircleBorder(),
-                        onTap: () {
-                          //TODO image picker and update to firestore
-                        },
+                        onTap: () => _pickMedia(isCoverImage: false),
                         child: Padding(
                           padding: const EdgeInsets.all(8),
                           child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
