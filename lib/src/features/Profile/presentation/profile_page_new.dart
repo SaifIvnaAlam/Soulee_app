@@ -220,60 +220,70 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
       case UserType.individual:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
+          spacing: 12,
           children: [
             Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Nickname', text: widget.individual?.nickname ?? ''),
-            _labelText(label: 'Bio', text: widget.individual?.bio ?? ''),
-            _labelText(label: 'Gender', text: widget.individual?.gender ?? ''),
-            _labelText(label: 'College', text: widget.individual?.collegeName ?? ''),
-            _labelText(label: 'Subject', text: widget.individual?.subject ?? ''),
-            _labelText(label: 'Current Address', text: widget.individual?.currentAddress ?? ''),
-            _labelText(label: 'Hometown', text: widget.individual?.hometown ?? ''),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? ''),
+                _iconText(label: Assets.genderSvg, text: ''),
+                _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? ''),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? ''),
+                _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? ''),
+              ],
+            ),
           ],
         );
       case UserType.business:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
-            _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
-            _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
-          ],
-        );
+        return SizedBox();
+      // return Column(
+      //   crossAxisAlignment: CrossAxisAlignment.start,
+      //   spacing: 4,
+      //   children: [
+      //     Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+      //     const SizedBox(height: 4),
+      //     _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
+      //     _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
+      //     _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
+      //   ],
+      // );
       case UserType.professional:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
-            _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
-            _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
-            _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
-            _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
-          ],
-        );
+        return SizedBox();
+      // return Column(
+      //   crossAxisAlignment: CrossAxisAlignment.start,
+      //   spacing: 4,
+      //   children: [
+      //     Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+      //     const SizedBox(height: 4),
+      //     _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
+      //     _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
+      //     _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
+      //     _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
+      //     _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
+      //   ],
+      // );
       case UserType.contentCreator:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
-            _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
-            _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
-            _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
-            _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
-            _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
-          ],
-        );
+        return SizedBox();
+      // return Column(
+      //   crossAxisAlignment: CrossAxisAlignment.start,
+      //   spacing: 4,
+      //   children: [
+      //     Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+      //     const SizedBox(height: 4),
+      //     _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
+      //     _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
+      //     _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
+      //     _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
+      //     _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
+      //     _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
+      //   ],
+      // );
     }
   }
 
@@ -292,6 +302,10 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
 
   Row _labelText({required String label, required String text}) {
     return Row(children: [Text('$label: ', style: TextStyle(color: Colors.black54)), Text(text)]);
+  }
+
+  Row _iconText({required String label, required String text}) {
+    return Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [SvgPicture.asset(label), Text(text)]);
   }
 
   Padding _bottomTabSection() {
