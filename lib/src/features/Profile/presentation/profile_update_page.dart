@@ -1,0 +1,257 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/Profile/application/profile_update_cubit/profile_update_cubit.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
+
+class ProfileUpdatePage extends StatefulWidget {
+  static const String route = 'profile_update_page';
+  const ProfileUpdatePage({
+    super.key,
+    required this.user,
+    this.individual,
+    this.business,
+    this.professinal,
+    this.contentCreator,
+  });
+
+  final Userx user;
+  final IndividualProfile? individual;
+  final BusinessProfile? business;
+  final ProfessionalProfile? professinal;
+  final ContentCreatorProfile? contentCreator;
+
+  @override
+  State<ProfileUpdatePage> createState() => _ProfileUpdatePageState();
+}
+
+class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
+  final nameTEC = TextEditingController();
+  final phoneTEC = TextEditingController();
+  final emailTEC = TextEditingController();
+  final bioTEC = TextEditingController();
+  final dobTEC = TextEditingController();
+  final List<String> genderOptions = ['Male', 'Female', 'Other', 'Prefer not to say'];
+  String _selectedGender = 'Male';
+
+  final collegeTEC = TextEditingController();
+  final subjectTEC = TextEditingController();
+  final currentAddressTEC = TextEditingController();
+  final homeTownTEC = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    nameTEC.text = widget.user.name;
+    phoneTEC.text = widget.user.phoneNumber ?? '';
+    emailTEC.text = widget.user.email;
+    if (widget.user.userType == UserType.individual) {
+      bioTEC.text = widget.individual?.bio ?? '';
+      dobTEC.text = widget.individual?.dob ?? '';
+      _selectedGender = widget.individual?.gender ?? 'Male';
+      currentAddressTEC.text = widget.individual?.currentAddress ?? '';
+      collegeTEC.text = widget.individual?.collegeName ?? '';
+      subjectTEC.text = widget.individual?.subject ?? '';
+      homeTownTEC.text = widget.individual?.hometown ?? '';
+    }
+  }
+
+  bool isLoading = false;
+  _toggleIsLoading({bool? value}) {
+    setState(() {
+      isLoading = value ?? !isLoading;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppAppBar(title: 'Update Profile'),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          spacing: 14,
+          children: [
+            _buildPersonalInformation(context),
+            if (widget.user.userType == UserType.individual) _buildWordAndEducation(context),
+            SizedBox(
+              width: double.infinity,
+              height: 60,
+              child: BlocConsumer<ProfileUpdateCubit, ProfileUpdateState>(
+                listener: (context, state) {
+                  state.mapOrNull(
+                    loading: (_) => _toggleIsLoading(value: true),
+                    success: (_) => _toggleIsLoading(value: false),
+                    error: (_) => _toggleIsLoading(value: false),
+                  );
+                },
+                builder: (context, state) {
+                  return ElevatedButton(
+                    onPressed:
+                        isLoading
+                            ? null
+                            : () {
+                              // context.read<ProfileUpdateCubit>().updateUserProfile(
+                              //   dto: SignupDto(
+                              //     password: '',
+                              //     uuid: '',
+                              //     refid: '',
+                              //     name: nameTEC.text.trim(),
+                              //     email: emailTEC.text.trim().toLowerCase(),
+                              //     userType: nameTEC.text.trim(),
+                              //     deviceId: deviceId,
+                              //     isVerifed: isVerifed,
+                              //     isProfileCompleted: isProfileCompleted,
+                              //     dob: dob,
+                              //     gender: gender,
+                              //   ),
+                              // );
+                            },
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: const Color(0xFFFF675C),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                    ),
+                    child:
+                        isLoading
+                            ? const SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                            : Text('Update', style: AppTextStyles.buttonText),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Container _buildWordAndEducation(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        spacing: 6,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('Work and Education', style: TextStyle(fontSize: 16))),
+              Icon(Icons.edit_outlined, color: Colors.grey),
+            ],
+          ),
+          SizedBox(height: 16),
+          _textField(controller: collegeTEC, label: 'College Name'),
+          _textField(controller: subjectTEC, label: 'Subject'),
+          _textField(controller: currentAddressTEC, label: 'Current Address'),
+          _textField(controller: homeTownTEC, label: 'Home Town'),
+        ],
+      ),
+    );
+  }
+
+  Container _buildPersonalInformation(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        spacing: 6,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('Personal Information', style: TextStyle(fontSize: 16))),
+              Icon(Icons.edit_outlined, color: Colors.grey),
+            ],
+          ),
+          SizedBox(height: 16),
+          _textField(controller: nameTEC, label: 'Name'),
+          _textField(controller: bioTEC, label: 'Bio'),
+          _textField(
+            controller: dobTEC,
+            label: 'Date of Birth',
+            onTap: () {
+              FocusScope.of(context).requestFocus(FocusNode());
+
+              DateTime pastYears({required int year}) => DateTime.now().subtract(Duration(days: year * 365));
+
+              showDatePicker(
+                context: context,
+                firstDate: pastYears(year: 110),
+                initialDate: pastYears(year: 12),
+                lastDate: pastYears(year: 12),
+              ).then((date) {
+                if (date != null) {
+                  setState(() {
+                    dobTEC.text = date.toString().split(' ').first;
+                  });
+                }
+              });
+            },
+          ),
+          _genderDropdown(),
+          _textField(controller: phoneTEC, label: 'Phone'),
+          _textField(controller: emailTEC, label: 'Email', readOnly: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _genderDropdown() {
+    return Card(
+      elevation: 2,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: BuildGenderDropdown(
+            isEditingPersonal: true,
+            selectedGender: _selectedGender,
+            onGenderChanged: (value) {
+              if (value != null) {
+                setState(() => _selectedGender = value);
+              }
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _textField({
+    required String label,
+    required TextEditingController controller,
+    bool readOnly = false,
+    VoidCallback? onTap,
+  }) {
+    return Card(
+      elevation: 2,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: BuildTextField(label: label, controller: controller, readOnly: readOnly, onTap: onTap),
+        ),
+      ),
+    );
+  }
+}

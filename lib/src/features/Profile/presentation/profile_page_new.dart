@@ -15,6 +15,7 @@ import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cu
 import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -402,7 +403,18 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
               if (isCurentUser)
                 TextButton(
                   onPressed: () {
-                    context.pushNamed(UpdateProfilePage.route);
+                    //TODO profile edit
+                    // context.pushNamed(UpdateProfilePage.route);
+                    context.pushNamed(
+                      ProfileUpdatePage.route,
+                      extra: (
+                        user: widget.user,
+                        individual: widget.individual,
+                        business: widget.business,
+                        professional: widget.professinal,
+                        contentCreator: widget.contentCreator,
+                      ),
+                    );
                   },
                   child: Row(
                     spacing: 8,
@@ -631,8 +643,8 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     ImageProvider profileImageProvider;
     if (_mediaFile != null) {
       profileImageProvider = FileImage(_mediaFile!);
-    } else if (widget.user.imageUrl.isNotEmpty) {
-      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
+    } else if (widget.user.imageUrl != null && widget.user.imageUrl!.isNotEmpty) {
+      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl ?? '');
     } else {
       profileImageProvider = const AssetImage('assets/images/default_avatar.png');
     }
@@ -656,7 +668,14 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: AppColors.primaryColor.withValues(alpha: 0.33),
-                image: DecorationImage(image: coverImageProvider, fit: BoxFit.cover),
+                image: DecorationImage(
+                  image: coverImageProvider,
+                  fit:
+                      (_mediaFileCover != null ||
+                              (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty))
+                          ? BoxFit.cover
+                          : null,
+                ),
               ),
             ),
             Padding(

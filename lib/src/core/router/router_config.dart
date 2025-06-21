@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -168,6 +169,29 @@ final router = GoRouter(
                 });
 
         return ProfilePageNew(
+          user: record.user,
+          individual: record.individual,
+          business: record.business,
+          professinal: record.professional,
+          contentCreator: record.contentCreator,
+        );
+      },
+    ),
+    GoRoute(
+      name: ProfileUpdatePage.route,
+      path: '/${ProfileUpdatePage.route}',
+      builder: (context, state) {
+        final record =
+            state.extra
+                as ({
+                  Userx user,
+                  IndividualProfile? individual,
+                  BusinessProfile? business,
+                  ProfessionalProfile? professional,
+                  ContentCreatorProfile? contentCreator,
+                });
+
+        return ProfileUpdatePage(
           user: record.user,
           individual: record.individual,
           business: record.business,
