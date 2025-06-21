@@ -81,7 +81,7 @@ class _FeedPageState extends State<FeedPage> {
                                   onTap: () {
                                     context.pushNamed(PostDetailsPage.route, extra: data[index]);
                                   },
-                                  child: PostCard(post: data[index], mediaItems: []),
+                                  child: PostCard(post: data[index], mediaItems: [], key: ValueKey(data[index].id)),
                                 ),
                                 PostActions(postId: data[index].id),
                               ],

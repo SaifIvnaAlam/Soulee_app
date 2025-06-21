@@ -143,7 +143,7 @@ class FeedRepository implements IFeedRepository {
           videoUrl: attachmentUrls[0],
           thumbnailUrl: '',
           postedBy: postedByInfo,
-          uploadedAt: DateTime.now(),
+          uploadedAt: DateTime.now(), 
           viewCount: 0,
           tags: [],
         );
