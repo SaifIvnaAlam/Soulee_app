@@ -38,7 +38,7 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
   Stream<QuerySnapshot> _searchUsers() {
     if (_searchTerm.trim().isEmpty) return const Stream.empty();
     return FirebaseHelper.users
-        .where('name', isGreaterThanOrEqualTo: _searchTerm.toLowerCase())
+        .where('name', arrayContains: _searchTerm.toLowerCase())
         .where('name', isLessThan: '${_searchTerm.toLowerCase()}\uf8ff')
         .snapshots();
   }
