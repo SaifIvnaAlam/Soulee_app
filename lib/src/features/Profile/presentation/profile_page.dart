@@ -13,10 +13,6 @@ import 'package:soulee/src/features/Profile/presentation/component/editable_fiel
 import 'package:soulee/src/features/Profile/presentation/component/editable_info_item.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
-import 'package:soulee/src/features/Profile/presentation/components/editable_field.dart';
-import 'package:soulee/src/features/Profile/presentation/components/editable_info_item.dart';
-import 'package:soulee/src/features/Profile/presentation/components/info_icon_text.dart';
-import 'package:soulee/src/features/Profile/presentation/components/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_dto.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
