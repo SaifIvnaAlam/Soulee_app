@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -101,6 +102,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    log(widget.gender);
     return BlocListener<SignUpCubit, SignUpState>(
       listener: (context, state) {
         state.map(
@@ -138,7 +140,11 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       _imageFile == null
                           ? ClipRRect(
                             borderRadius: BorderRadius.circular(75), // same as radius
-                            child: Image.asset('assets/icons/default_user.png'),
+                            child: Image.asset(
+                              widget.gender == 'Male'
+                                  ? 'assets/icons/boy_placeholder.png'
+                                  : "assets/icons/female_placeholder.png",
+                            ),
                           )
                           : null,
                 ),

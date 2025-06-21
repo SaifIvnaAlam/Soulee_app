@@ -1,9 +1,10 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 
 import 'dart:developer';
-import 'package:firebase_app_check/firebase_app_check.dart';
+import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_callkit_incoming/entities/android_params.dart';
@@ -20,6 +21,10 @@ import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/sandbox/webroomrtc.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -29,6 +34,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> bootStrap() async {
   // log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
+ 
 
   //app rotation, only portrait
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
@@ -39,6 +45,7 @@ Future<void> bootStrap() async {
   final isFirstTime = await HiveHelper.isFirstTimeUser();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await configureCrashlytics();
 
   // await FirebaseAppCheck.instance.activate(
   //   androidProvider: AndroidProvider.playIntegrity,
@@ -49,6 +56,7 @@ Future<void> bootStrap() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   setupCallkitListeners();
+
 }
 
 void navigateToCallScreen({
@@ -193,5 +201,65 @@ Future<void> requestNotificationPermission() async {
 
   if (await Permission.notification.isDenied) {
     await Permission.notification.request();
+  }
+}
+
+
+
+
+
+
+
+
+Future<void> configureCrashlytics() async {
+  final crashlytics = FirebaseCrashlytics.instance;
+
+  final bool fatalInThisBuild = kReleaseMode; // true for main_prod.dart
+
+  await _addGlobalKeys(crashlytics);
+
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.dumpErrorToConsole(details);
+
+    if (fatalInThisBuild) {
+      crashlytics.recordFlutterFatalError(details);
+    } else {
+      crashlytics.recordFlutterError(details);
+    }
+  };
+
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    if (fatalInThisBuild) {
+      crashlytics.recordError(error, stack, fatal: true);
+    } else {
+      crashlytics.recordError(error, stack, fatal: false);
+    }
+    return true;
+  };
+}
+
+Future<void> _addGlobalKeys(FirebaseCrashlytics crashlytics) async {
+  final info = await PackageInfo.fromPlatform();
+  await crashlytics.setCustomKey('appName', info.appName);
+  await crashlytics.setCustomKey('packageName', info.packageName);
+  await crashlytics.setCustomKey('version', info.version);
+  await crashlytics.setCustomKey('buildNumber', info.buildNumber);
+
+  final deviceInfo = DeviceInfoPlugin();
+  if (Platform.isAndroid) {
+    final android = await deviceInfo.androidInfo;
+    await crashlytics.setCustomKey('androidModel', android.model);
+    await crashlytics.setCustomKey('androidVersion', android.version.release);
+  } else if (Platform.isIOS) {
+    final ios = await deviceInfo.iosInfo;
+    await crashlytics.setCustomKey('iosModel', ios.utsname.machine);
+    await crashlytics.setCustomKey('iosVersion', ios.systemVersion);
+  }
+
+  final user = await AuthRepository().getCurrentUserData();
+  if (user != null) {
+    await crashlytics.setUserIdentifier(user.uuid);
+    await crashlytics.setCustomKey('userEmail', user.email ?? '');
+    await crashlytics.setCustomKey('userName', user.name ?? '');
   }
 }

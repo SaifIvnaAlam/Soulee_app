@@ -21,7 +21,8 @@ class PostedByInfo extends StatelessWidget {
             post.postedBy.imageUrl,
             height: size,
             width: size,
-            placeholderWidget: Image.asset('assets/images/user.png'),
+            placeholderWidget: Image.asset('assets/icons/boy_placeholder.png'),
+            errorWidget: Image.asset('assets/icons/boy_placeholder.png'),
           ),
         ),
         // ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
