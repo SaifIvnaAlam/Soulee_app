@@ -16,7 +16,6 @@ class ProfileUpdateCubit extends Cubit<ProfileUpdateState> {
   Future<void> updateUserProfile({required ProfileUpdateDto dto}) async {
     emit(const ProfileUpdateState.loading());
     try {
-      //TODO add uid, refid
       final bool success = await _authRepository.updateUserProfile(dto);
 
       if (success) {

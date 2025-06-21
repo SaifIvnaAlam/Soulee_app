@@ -4,12 +4,14 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/Profile/application/profile_update_cubit/profile_update_cubit.dart';
+import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class ProfileUpdatePage extends StatefulWidget {
@@ -85,54 +87,62 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
             SizedBox(
               width: double.infinity,
               height: 60,
-              child: BlocConsumer<ProfileUpdateCubit, ProfileUpdateState>(
-                listener: (context, state) {
-                  state.mapOrNull(
-                    loading: (_) => _toggleIsLoading(value: true),
-                    success: (_) => _toggleIsLoading(value: false),
-                    error: (_) => _toggleIsLoading(value: false),
-                  );
-                },
-                builder: (context, state) {
-                  return ElevatedButton(
-                    onPressed:
-                        isLoading
-                            ? null
-                            : () {
-                              // context.read<ProfileUpdateCubit>().updateUserProfile(
-                              //   dto: SignupDto(
-                              //     password: '',
-                              //     uuid: '',
-                              //     refid: '',
-                              //     name: nameTEC.text.trim(),
-                              //     email: emailTEC.text.trim().toLowerCase(),
-                              //     userType: nameTEC.text.trim(),
-                              //     deviceId: deviceId,
-                              //     isVerifed: isVerifed,
-                              //     isProfileCompleted: isProfileCompleted,
-                              //     dob: dob,
-                              //     gender: gender,
-                              //   ),
-                              // );
-                            },
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: const Color(0xFFFF675C),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-                    ),
-                    child:
-                        isLoading
-                            ? const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                              ),
-                            )
-                            : Text('Update', style: AppTextStyles.buttonText),
-                  );
-                },
+              child: BlocProvider(
+                create: (context) => ProfileUpdateCubit(AuthRepository()),
+                child: BlocConsumer<ProfileUpdateCubit, ProfileUpdateState>(
+                  listener: (context, state) {
+                    state.mapOrNull(
+                      loading: (_) => _toggleIsLoading(value: true),
+                      success: (_) => _toggleIsLoading(value: false),
+                      error: (_) => _toggleIsLoading(value: false),
+                    );
+                  },
+                  builder: (context, state) {
+                    return ElevatedButton(
+                      onPressed:
+                          isLoading
+                              ? null
+                              : () {
+                                context.read<ProfileUpdateCubit>().updateUserProfile(
+                                  dto: ProfileUpdateDto(
+                                    uuid: widget.user.uuid,
+                                    refid: widget.user.refid,
+                                    deviceId: widget.user.deviceId,
+                                    userType: widget.user.userType,
+                                    imageUrl: widget.user.imageUrl,
+                                    coverImageUrl: widget.user.coverImageUrl,
+                                    name: nameTEC.text.trim(),
+                                    email: widget.user.email,
+                                    phoneNumber: phoneTEC.text.trim(),
+                                    dob: dobTEC.text,
+                                    gender: _selectedGender,
+                                    bio: bioTEC.text.trim(),
+                                    collegeName: collegeTEC.text.trim(),
+                                    subject: subjectTEC.text.trim(),
+                                    currentAddress: currentAddressTEC.text.trim(),
+                                    hometown: homeTownTEC.text.trim(),
+                                  ),
+                                );
+                              },
+                      style: ElevatedButton.styleFrom(
+                        elevation: 0,
+                        backgroundColor: const Color(0xFFFF675C),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                      ),
+                      child:
+                          isLoading
+                              ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                ),
+                              )
+                              : Text('Update', style: AppTextStyles.buttonText),
+                    );
+                  },
+                ),
               ),
             ),
           ],

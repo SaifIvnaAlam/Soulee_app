@@ -158,9 +158,11 @@ class AuthRepository implements IAuthRepository {
       final user = Userx(
         uuid: dto.uuid,
         refid: dto.refid,
+        deviceId: dto.deviceId,
         name: dto.name,
         email: dto.email,
         imageUrl: dto.imageUrl ?? '',
+        coverImageUrl: dto.coverImageUrl,
         userType: dto.userType,
         isProfileCompleted: false,
         isVerifed: false,

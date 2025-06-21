@@ -9,7 +9,7 @@ class Userx {
   final String name;
   final String email;
   final UserType userType;
-  final String? deviceId;
+  final String deviceId;
   final bool isVerifed;
   final bool isProfileCompleted;
   final String imageUrl;
@@ -24,7 +24,7 @@ class Userx {
     required this.name,
     required this.email,
     required this.userType,
-    this.deviceId,
+    required this.deviceId,
     required this.isVerifed,
     required this.isProfileCompleted,
     required this.imageUrl,

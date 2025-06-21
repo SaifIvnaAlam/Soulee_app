@@ -643,10 +643,10 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     ImageProvider profileImageProvider;
     if (_mediaFile != null) {
       profileImageProvider = FileImage(_mediaFile!);
-    } else if (widget.user.imageUrl != null && widget.user.imageUrl!.isNotEmpty) {
-      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl ?? '');
+    } else if (widget.user.imageUrl.isNotEmpty) {
+      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
     } else {
-      profileImageProvider = const AssetImage('assets/images/default_avatar.png');
+      profileImageProvider = const AssetImage('assets/images/user.png');
     }
 
     ImageProvider coverImageProvider;
