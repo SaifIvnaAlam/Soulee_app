@@ -3,11 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
-import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/content_creator_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/professional_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -305,13 +300,6 @@ final router = GoRouter(
     //     return WebRTCTestPage();
     //   },
     // ),
-    GoRoute(
-      name: UpdateProfilePage.route,
-      path: '/${UpdateProfilePage.route}',
-      builder: (context, state) {
-        return UpdateProfilePage();
-      },
-    ),
     GoRoute(
       name: AboutProfile.route,
       path: '/${AboutProfile.route}',
