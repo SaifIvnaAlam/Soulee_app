@@ -3,18 +3,15 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
-import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
 import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
@@ -188,18 +185,21 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              // TextButton(
-              //   onPressed: () {
-              //     context.pushNamed(UpdateProfilePage.route);
-              //   },
-              //   child: Row(
-              //     spacing: 8,
-              //     children: [
-              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
-              //       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
-              //     ],
-              //   ),
-              // ),
+              if (isCurentUser)
+                ProfileEditBtn(
+                  onTap: () {
+                    context.pushNamed(
+                      ProfileUpdatePage.route,
+                      extra: (
+                        user: widget.user,
+                        individual: null,
+                        business: widget.business,
+                        professional: null,
+                        contentCreator: null,
+                      ),
+                    );
+                  },
+                ),
             ],
           ),
           Container(

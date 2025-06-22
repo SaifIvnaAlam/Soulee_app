@@ -11,6 +11,8 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
+import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
@@ -194,18 +196,21 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              // TextButton(
-              //   onPressed: () {
-              //     context.pushNamed(UpdateProfilePage.route);
-              //   },
-              //   child: Row(
-              //     spacing: 8,
-              //     children: [
-              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
-              //       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
-              //     ],
-              //   ),
-              // ),
+              if (isCurentUser)
+                ProfileEditBtn(
+                  onTap: () {
+                    context.pushNamed(
+                      ProfileUpdatePage.route,
+                      extra: (
+                        user: widget.user,
+                        individual: null,
+                        business: null,
+                        professional: widget.professinal,
+                        contentCreator: null,
+                      ),
+                    );
+                  },
+                ),
             ],
           ),
           Container(
