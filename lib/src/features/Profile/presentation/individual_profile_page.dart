@@ -107,7 +107,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
+                  if (!isCurentUser && isIndividual) _knotRequest(),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
@@ -363,15 +363,36 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     );
   }
 
-  Padding _compatibilityAndKnotRequestBtn() {
+  Padding _knotRequest() {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: 10,
         children: [
-          tabButton('Increase Compatibility', isActive: true, onTap: () {}),
-          tabButton('Send Custom Knot Request', isActive: true, onTap: () {}),
+          // tabButton('Increase Compatibility', isActive: true, onTap: () {}),
+          ElevatedButton(
+            onPressed: () {
+              //TODO
+            },
+            style: ElevatedButton.styleFrom(
+              elevation: 0,
+              backgroundColor: const Color(0xFFFF675C),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+            ),
+            child:
+            // isLoading
+            //     ? const SizedBox(
+            //       width: 24,
+            //       height: 24,
+            //       child: CircularProgressIndicator(
+            //         strokeWidth: 2,
+            //         valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+            //       ),
+            //     )
+            //     :
+            Text('Send Custom Knot Request', style: AppTextStyles.buttonText),
+          ),
         ],
       ),
     );
