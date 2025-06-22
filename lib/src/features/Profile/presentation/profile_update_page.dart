@@ -208,7 +208,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           ),
           SizedBox(height: 16),
           _textField(controller: nameTEC, label: 'Name'),
-          _textField(controller: bioTEC, label: 'Bio'),
+          _textField(controller: bioTEC, label: 'Insight'),
           _textField(
             controller: dobTEC,
             label: 'Date of Birth',

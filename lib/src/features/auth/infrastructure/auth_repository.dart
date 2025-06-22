@@ -164,13 +164,13 @@ class AuthRepository implements IAuthRepository {
 
       await HiveHelper.setCurrentUserId(user.uid);
 
-      // if (!user.emailVerified) {
-      //   await _auth.signOut();
-      //   throw FirebaseAuthException(
-      //     code: 'EMAIL_NOT_VERIFIED',
-      //     message: 'Email is not verified. Please verify your email before signing in.',
-      //   );
-      // }
+      if (!user.emailVerified) {
+        await _auth.signOut();
+        throw FirebaseAuthException(
+          code: 'EMAIL_NOT_VERIFIED',
+          message: 'Email is not verified. Please verify your email before signing in.',
+        );
+      }
 
       checkAndUpdateDeviceId(user.uid);
 
