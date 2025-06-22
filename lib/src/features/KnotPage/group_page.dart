@@ -50,7 +50,7 @@ class _GroupContentState extends State<_GroupContent> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
@@ -82,8 +82,7 @@ class _GroupContentState extends State<_GroupContent> {
               ],
             ),
             const SizedBox(height: 16),
-            const CircleAvatar(radius: 40,
-              backgroundImage: AssetImage('assets/images/farhan.png')),
+            const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/images/farhan.png')),
             const SizedBox(height: 8),
             const Text('Farhan', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
@@ -116,7 +115,8 @@ class _GroupContentState extends State<_GroupContent> {
                 _iconLabel('assets/images/lifestyle.png', 'Life Style'),
               ],
             ),
-            const Spacer(),
+            // const Spacer(),
+            const SizedBox(height: 99),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -154,10 +154,7 @@ class _GroupContentState extends State<_GroupContent> {
             const SizedBox(width: 8),
             Text(
               label,
-              style: TextStyle(
-                color: isActive ? Colors.white : const Color(0xFFFF675C),
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(color: isActive ? Colors.white : const Color(0xFFFF675C), fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -168,10 +165,7 @@ class _GroupContentState extends State<_GroupContent> {
   Widget _sectionTitle(String title) {
     return Align(
       alignment: Alignment.centerLeft,
-      child: Text(
-        title,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      ),
+      child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -181,12 +175,8 @@ class _GroupContentState extends State<_GroupContent> {
         Container(
           height: 56,
           width: 56,
-          decoration: const BoxDecoration(color: Color(0xFFFFF5F4),
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Image.asset(assetPath, height: 32, width: 32),
-          ),
+          decoration: const BoxDecoration(color: Color(0xFFFFF5F4), shape: BoxShape.circle),
+          child: Center(child: Image.asset(assetPath, height: 32, width: 32)),
         ),
         const SizedBox(height: 6),
         Text(label, style: const TextStyle(fontSize: 12)),

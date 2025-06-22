@@ -12,8 +12,11 @@ export 'package:soulee/src/features/Chat/presentation/chat_page.dart';
 export 'package:soulee/src/features/search/presentation/search_page.dart';
 
 // Profile
-export 'package:soulee/src/features/Profile/presentation/profile_page.dart';
-export 'package:soulee/src/features/Profile/presentation/update_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/content_creator_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/professional_profile_page.dart';
+export 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 
 // Auth - Domain
 export 'package:soulee/src/features/auth/domain/models/user.dart';

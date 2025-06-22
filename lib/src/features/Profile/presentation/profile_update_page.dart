@@ -50,6 +50,18 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
   final currentAddressTEC = TextEditingController();
   final homeTownTEC = TextEditingController();
 
+  final ownerNameTEC = TextEditingController();
+  final registrationNoTEC = TextEditingController();
+
+  final categoryTEC = TextEditingController();
+  final foundingDateTEC = TextEditingController();
+  final teamCountTEC = TextEditingController();
+
+  final companyTEC = TextEditingController();
+  final designationTEC = TextEditingController();
+  final industryTEC = TextEditingController();
+  final professionalTEC = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -84,7 +96,10 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           spacing: 14,
           children: [
             _buildPersonalInformation(context),
-            if (widget.user.userType == UserType.individual) _buildWordAndEducation(context),
+            if (widget.user.userType == UserType.individual) _buildWorkAndEducation(context),
+            if (widget.user.userType == UserType.business) _buildBusinessInfo(context),
+            if (widget.user.userType == UserType.contentCreator) _buildContentCreatorInfo(context),
+            if (widget.user.userType == UserType.professional) _buildProfessionalInfo(context),
             //update btn
             SizedBox(
               width: double.infinity,
@@ -133,6 +148,15 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
                                     subject: subjectTEC.text.trim(),
                                     currentAddress: currentAddressTEC.text.trim(),
                                     hometown: homeTownTEC.text.trim(),
+                                    ownerName: ownerNameTEC.text.trim(),
+                                    regiNumber: registrationNoTEC.text.trim(),
+                                    category: categoryTEC.text.trim(),
+                                    foundingDate: foundingDateTEC.text.trim(),
+                                    teamCount: int.tryParse(teamCountTEC.text.trim()) ?? 0,
+                                    company: companyTEC.text.trim(),
+                                    designation: designationTEC.text.trim(),
+                                    industry: industryTEC.text.trim(),
+                                    professional: professionalTEC.text.trim(),
                                   ),
                                 );
                               },
@@ -164,7 +188,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
     );
   }
 
-  Container _buildWordAndEducation(BuildContext context) {
+  Container _buildWorkAndEducation(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.primaryColor.withValues(alpha: 0.15),
@@ -190,6 +214,106 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
     );
   }
 
+  Container _buildBusinessInfo(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        spacing: 6,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Icon(Icons.edit_outlined, color: Colors.grey),
+            ],
+          ),
+          SizedBox(height: 16),
+          _textField(controller: ownerNameTEC, label: 'Owner Name'),
+          _textField(controller: registrationNoTEC, label: 'Registration Number'),
+          _textField(controller: currentAddressTEC, label: 'Current Address'),
+        ],
+      ),
+    );
+  }
+
+  Container _buildContentCreatorInfo(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        spacing: 6,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Icon(Icons.edit_outlined, color: Colors.grey),
+            ],
+          ),
+          SizedBox(height: 16),
+          _textField(controller: ownerNameTEC, label: 'Owner Name'),
+          _genderDropdown(),
+          _textField(controller: categoryTEC, label: 'Category'),
+          _textField(
+            controller: foundingDateTEC,
+            label: 'Founding Date',
+            onTap: () {
+              FocusScope.of(context).requestFocus(FocusNode());
+
+              DateTime pastYears({required int year}) => DateTime.now().subtract(Duration(days: year * 365));
+
+              showDatePicker(
+                context: context,
+                firstDate: pastYears(year: 110),
+                initialDate: pastYears(year: 12),
+                lastDate: pastYears(year: 12),
+              ).then((date) {
+                if (date != null) {
+                  setState(() {
+                    dobTEC.text = date.toString().split(' ').first;
+                  });
+                }
+              });
+            },
+          ),
+          _textField(controller: teamCountTEC, label: 'Team Count'),
+          _textField(controller: currentAddressTEC, label: 'Current Address'),
+        ],
+      ),
+    );
+  }
+
+  Container _buildProfessionalInfo(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        spacing: 6,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Icon(Icons.edit_outlined, color: Colors.grey),
+            ],
+          ),
+          SizedBox(height: 16),
+          _textField(controller: companyTEC, label: 'Company'),
+          _textField(controller: designationTEC, label: 'Designation'),
+          _textField(controller: industryTEC, label: 'Industry'),
+          _textField(controller: professionalTEC, label: 'Professional'),
+        ],
+      ),
+    );
+  }
+
   Container _buildPersonalInformation(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
@@ -208,7 +332,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           ),
           SizedBox(height: 16),
           _textField(controller: nameTEC, label: 'Name'),
-          _textField(controller: bioTEC, label: 'Bio'),
+          _textField(controller: bioTEC, label: 'Insight'),
           _textField(
             controller: dobTEC,
             label: 'Date of Birth',

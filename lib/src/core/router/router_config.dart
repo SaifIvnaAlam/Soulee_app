@@ -3,8 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -155,8 +153,8 @@ final router = GoRouter(
     //   },
     // ),
     GoRoute(
-      name: ProfilePageNew.route,
-      path: '/${ProfilePageNew.route}',
+      name: IndividualProfilePage.route,
+      path: '/${IndividualProfilePage.route}',
       builder: (context, state) {
         final record =
             state.extra
@@ -168,13 +166,40 @@ final router = GoRouter(
                   ContentCreatorProfile? contentCreator,
                 });
 
-        return ProfilePageNew(
+        return IndividualProfilePage(
           user: record.user,
           individual: record.individual,
           business: record.business,
           professinal: record.professional,
           contentCreator: record.contentCreator,
         );
+      },
+    ),
+    GoRoute(
+      name: BusinessProfilePage.route,
+      path: '/${BusinessProfilePage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({Userx user, BusinessProfile? business});
+
+        return BusinessProfilePage(user: record.user, business: record.business);
+      },
+    ),
+    GoRoute(
+      name: ContentCreatorProfilePage.route,
+      path: '/${ContentCreatorProfilePage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({Userx user, ContentCreatorProfile? contentCreator});
+
+        return ContentCreatorProfilePage(user: record.user, contentCreator: record.contentCreator);
+      },
+    ),
+    GoRoute(
+      name: ProfessionalProfilePage.route,
+      path: '/${ProfessionalProfilePage.route}',
+      builder: (context, state) {
+        final record = state.extra as ({Userx user, ProfessionalProfile? professional});
+
+        return ProfessionalProfilePage(user: record.user, professinal: record.professional);
       },
     ),
     GoRoute(
@@ -275,13 +300,6 @@ final router = GoRouter(
     //     return WebRTCTestPage();
     //   },
     // ),
-    GoRoute(
-      name: UpdateProfilePage.route,
-      path: '/${UpdateProfilePage.route}',
-      builder: (context, state) {
-        return UpdateProfilePage();
-      },
-    ),
     GoRoute(
       name: AboutProfile.route,
       path: '/${AboutProfile.route}',

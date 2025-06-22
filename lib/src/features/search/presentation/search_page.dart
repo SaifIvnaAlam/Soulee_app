@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/search/presentation/components/people_tab.dart';
 
@@ -60,7 +60,7 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
             loaded: (value) {
               _setLoading(false);
               context.pushNamed(
-                ProfilePageNew.route,
+                IndividualProfilePage.route,
                 extra: (
                   user: value.user,
                   individual: value.individualProfile,
