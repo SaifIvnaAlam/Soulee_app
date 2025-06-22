@@ -6,7 +6,10 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/content_creator_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/professional_profile_page.dart';
 
 class MenuSection extends StatelessWidget {
   const MenuSection({super.key});
@@ -65,16 +68,34 @@ class MenuSection extends StatelessWidget {
               return Center(child: CircularProgressIndicator.adaptive());
             },
             loaded: (value) {
-              context.pushNamed(
-                ProfilePageNew.route,
-                extra: (
-                  user: value.user,
-                  individual: value.individualProfile,
-                  business: value.businessProfile,
-                  professional: value.professionalProfile,
-                  contentCreator: value.contentCreatorProfile,
-                ),
-              );
+              switch (value.user.userType) {
+                case UserType.individual:
+                  context.pushNamed(
+                    IndividualProfilePage.route,
+                    extra: (
+                      user: value.user,
+                      individual: value.individualProfile,
+                      business: value.businessProfile,
+                      professional: value.professionalProfile,
+                      contentCreator: value.contentCreatorProfile,
+                    ),
+                  );
+                case UserType.business:
+                  context.pushNamed(
+                    BusinessProfilePage.route,
+                    extra: (user: value.user, business: value.businessProfile),
+                  );
+                case UserType.contentCreator:
+                  context.pushNamed(
+                    ContentCreatorProfilePage.route,
+                    extra: (user: value.user, contentCreator: value.contentCreatorProfile),
+                  );
+                case UserType.professional:
+                  context.pushNamed(
+                    ProfessionalProfilePage.route,
+                    extra: (user: value.user, professional: value.professionalProfile),
+                  );
+              }
             },
             error: (e) {
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: ${e.e}')));

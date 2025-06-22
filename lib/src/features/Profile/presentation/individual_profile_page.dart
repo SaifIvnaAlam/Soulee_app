@@ -25,9 +25,9 @@ import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 
-class ProfilePageNew extends StatefulWidget {
-  static const String route = 'profile_page_new';
-  const ProfilePageNew({
+class IndividualProfilePage extends StatefulWidget {
+  static const String route = 'individual_profile_page';
+  const IndividualProfilePage({
     super.key,
     required this.user,
     this.individual,
@@ -43,10 +43,10 @@ class ProfilePageNew extends StatefulWidget {
   final ContentCreatorProfile? contentCreator;
 
   @override
-  State<ProfilePageNew> createState() => _ProfilePageNewState();
+  State<IndividualProfilePage> createState() => _IndividualProfilePageState();
 }
 
-class _ProfilePageNewState extends State<ProfilePageNew> {
+class _IndividualProfilePageState extends State<IndividualProfilePage> {
   final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
   int selectedCategory = 0;
   bool isCurentUser = false;
@@ -108,7 +108,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
+                  // if (!isCurentUser && isIndividual) _compatibilityAndKnotRequestBtn(),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
@@ -117,7 +117,7 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
                     SizedBox(height: 8),
-                    // _bottomTabSection(),
+                    _bottomTabSection(),
                   ],
                   // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
                   SizedBox(height: 16),
@@ -241,49 +241,46 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
           ],
         );
       case UserType.business:
-        return SizedBox();
-      // return Column(
-      //   crossAxisAlignment: CrossAxisAlignment.start,
-      //   spacing: 4,
-      //   children: [
-      //     Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-      //     const SizedBox(height: 4),
-      //     _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
-      //     _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
-      //     _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
-      //   ],
-      // );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            const SizedBox(height: 4),
+            _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
+            _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
+            _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
+          ],
+        );
       case UserType.professional:
-        return SizedBox();
-      // return Column(
-      //   crossAxisAlignment: CrossAxisAlignment.start,
-      //   spacing: 4,
-      //   children: [
-      //     Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-      //     const SizedBox(height: 4),
-      //     _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
-      //     _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
-      //     _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
-      //     _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
-      //     _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
-      //   ],
-      // );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            const SizedBox(height: 4),
+            _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
+            _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
+            _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
+            _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
+            _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
+          ],
+        );
       case UserType.contentCreator:
-        return SizedBox();
-      // return Column(
-      //   crossAxisAlignment: CrossAxisAlignment.start,
-      //   spacing: 4,
-      //   children: [
-      //     Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-      //     const SizedBox(height: 4),
-      //     _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
-      //     _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
-      //     _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
-      //     _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
-      //     _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
-      //     _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
-      //   ],
-      // );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            const SizedBox(height: 4),
+            _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
+            _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
+            _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
+            _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
+            _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
+            _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
+          ],
+        );
     }
   }
 
@@ -340,26 +337,26 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
     );
   }
 
-  Padding _compatibilityAndKnotRequestBtn() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 10,
-        children: [
-          tabButton(
-            ProfilePage.increaseCompatibility,
-            isActive: ProfilePage.canIncreaseCompatibility,
-            onTap: () async {
-              // log("tapeed");
-              // await ProfileRepository().updateInsight('');
-            },
-          ),
-          tabButton(ProfilePage.sendCustomKnotRequest, isActive: ProfilePage.canSendCustomKnotRequest, onTap: () {}),
-        ],
-      ),
-    );
-  }
+  // Padding _compatibilityAndKnotRequestBtn() {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(vertical: 16),
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //       spacing: 10,
+  //       children: [
+  //         tabButton(
+  //           ProfilePage.increaseCompatibility,
+  //           isActive: ProfilePage.canIncreaseCompatibility,
+  //           onTap: () async {
+  //             // log("tapeed");
+  //             // await ProfileRepository().updateInsight('');
+  //           },
+  //         ),
+  //         tabButton(ProfilePage.sendCustomKnotRequest, isActive: ProfilePage.canSendCustomKnotRequest, onTap: () {}),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Padding _insightSection() {
     return Padding(
@@ -711,22 +708,23 @@ class _ProfilePageNewState extends State<ProfilePageNew> {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Material(
-                color: Colors.white.withValues(alpha: 0.33),
-                shape: const CircleBorder(),
-                elevation: 2,
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () => _pickMedia(isCoverImage: true),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
+            if (isCurrentUser)
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Material(
+                  color: Colors.white.withValues(alpha: 0.33),
+                  shape: const CircleBorder(),
+                  elevation: 2,
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () => _pickMedia(isCoverImage: true),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ),
         Transform.translate(

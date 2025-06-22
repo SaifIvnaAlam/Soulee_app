@@ -7,7 +7,10 @@ import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cu
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_page_new.dart';
+import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/content_creator_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
+import 'package:soulee/src/features/Profile/presentation/professional_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
@@ -44,27 +47,41 @@ class MenuPage extends StatelessWidget {
             return InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: () {
-                context.pushNamed(
-                  ProfilePageNew.route,
-                  extra: (
-                    user: value.user,
-                    individual: value.individualProfile,
-                    business: value.businessProfile,
-                    professional: value.professionalProfile,
-                    contentCreator: value.contentCreatorProfile,
-                  ),
-                );
+                switch (value.user.userType) {
+                  case UserType.individual:
+                    context.pushNamed(
+                      IndividualProfilePage.route,
+                      extra: (
+                        user: value.user,
+                        individual: value.individualProfile,
+                        business: value.businessProfile,
+                        professional: value.professionalProfile,
+                        contentCreator: value.contentCreatorProfile,
+                      ),
+                    );
+                  case UserType.business:
+                    context.pushNamed(
+                      BusinessProfilePage.route,
+                      extra: (user: value.user, business: value.businessProfile),
+                    );
+                  case UserType.contentCreator:
+                    context.pushNamed(
+                      ContentCreatorProfilePage.route,
+                      extra: (user: value.user, contentCreator: value.contentCreatorProfile),
+                    );
+                  case UserType.professional:
+                    context.pushNamed(
+                      ProfessionalProfilePage.route,
+                      extra: (user: value.user, professional: value.professionalProfile),
+                    );
+                }
               },
-              // onTap: () => context.pushNamed(ProfilePage.route),
               child: Padding(
                 padding: const EdgeInsets.all(6.0),
                 child: Row(
                   spacing: 12,
                   children: [
-                    Hero(
-                      tag: value.user.uuid,
-                      child: CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
-                    ),
+                    CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
                     Expanded(
                       child: Text(
                         value.user.name,
