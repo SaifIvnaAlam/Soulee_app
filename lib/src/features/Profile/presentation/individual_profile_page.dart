@@ -111,7 +111,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
-                    if (isCurentUser) _compatibilitySection(),
+                    if (!isCurentUser) _compatibilitySection(),
                     _insightSection(),
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),

@@ -81,7 +81,7 @@ class MenuPage extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
+                    NetworkCircleAvatar(imageUrl: value.user.imageUrl),
                     Expanded(
                       child: Text(
                         value.user.name,
@@ -105,6 +105,43 @@ class MenuPage extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+
+
+
+
+class NetworkCircleAvatar extends StatelessWidget {
+  final String imageUrl;
+  final double radius;
+  static const _placeholderPath = 'assets/icons/boy_placeholder.png';
+
+  const NetworkCircleAvatar({Key? key, required this.imageUrl, this.radius = 30}) : super(key: key);
+
+  bool get _isValidUrl {
+    final trimmed = imageUrl.trim();
+    final uri = Uri.tryParse(trimmed);
+    return trimmed.isNotEmpty && uri != null && uri.hasScheme && (uri.host.isNotEmpty);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_isValidUrl) {
+      return CircleAvatar(radius: radius, backgroundImage: const AssetImage(_placeholderPath));
+    }
+
+    return ClipOval(
+      child: CachedNetworkImage(
+        imageUrl: imageUrl,
+        width: radius * 2,
+        height: radius * 2,
+        fit: BoxFit.cover,
+        placeholder: (_, __) => Image.asset(_placeholderPath, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
+        errorWidget:
+            (_, __, ___) => Image.asset(_placeholderPath, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
+      ),
     );
   }
 }
