@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/components/app_locales.dart';
+import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
+import 'package:soulee/src/features/Locale/application/locale_state.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 
 class GetStarted extends StatelessWidget {
   const GetStarted({super.key});
@@ -16,6 +22,7 @@ class GetStarted extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    final appLocalizations = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -41,18 +48,36 @@ class GetStarted extends StatelessWidget {
           SafeArea(
             child: Stack(
               children: [
-                // Back arrow icon
-                // Positioned(
-                //   left: 16,
-                //   top: 16,
-                //   child: IconButton(
-                //     icon: const Icon(
-                //       Icons.navigate_before,
-                //       color: Colors.white,
-                //     ),
-                //     onPressed: () => Navigator.pop(context),
-                //   ),
-                // ),
+                // Language Dropdown
+                Positioned(
+                  top: 16,
+                  right: 16,
+                  child: BlocBuilder<LocaleCubit, LocaleState>(
+                    builder: (context, state) {
+                      final currentCode = state is LocaleLoadSuccess ? state.locale.languageCode : 'en';
+                      return DropdownButton<String>(
+                        value: currentCode,
+                        icon: Icon(Icons.language, color: AppColors.black),
+                        underline: const SizedBox(),
+                        items:
+                            AppLocales.supportedLocales.map((locale) {
+                              return DropdownMenuItem<String>(
+                                value: locale.languageCode,
+                                child: Text(
+                                  AppLocales.getDisplayName(locale.languageCode),
+                                  style: TextStyle(color: AppColors.black),
+                                ),
+                              );
+                            }).toList(),
+                        onChanged: (code) {
+                          if (code == null) return;
+                          final newLocale = AppLocales.supportedLocales.firstWhere((e) => e.languageCode == code);
+                          context.read<LocaleCubit>().changeLocale(newLocale);
+                        },
+                      );
+                    },
+                  ),
+                ),
 
                 // Main content
                 Positioned(
@@ -66,10 +91,10 @@ class GetStarted extends StatelessWidget {
                       children: [
                         Image.asset('assets/images/soulee.png', height: 72, fit: BoxFit.contain),
                         const SizedBox(height: 32),
-                        const Text(
-                          'The best app for connects with your knots.',
+                        Text(
+                          appLocalizations.theBestAppForConnectsWithYourKnots,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: secondaryTextColor,
                             fontSize: 22,
                             fontFamily: 'Poppins',
@@ -92,9 +117,9 @@ class GetStarted extends StatelessWidget {
                               elevation: 2,
                               shadowColor: primaryColor.withOpacity(0.3),
                             ),
-                            child: const Text(
-                              'Sign in',
-                              style: TextStyle(
+                            child: Text(
+                              appLocalizations.signIn,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontFamily: 'Poppins',
@@ -108,9 +133,9 @@ class GetStarted extends StatelessWidget {
                           onTap: () {
                             context.pushNamed(AccountTypePage.route);
                           },
-                          child: const Text(
-                            'Create an account',
-                            style: TextStyle(
+                          child: Text(
+                            appLocalizations.createAnAccount,
+                            style: const TextStyle(
                               color: textColor,
                               fontSize: 15,
                               fontFamily: 'Poppins',

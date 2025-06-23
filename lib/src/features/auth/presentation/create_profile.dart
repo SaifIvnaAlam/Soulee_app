@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
@@ -102,6 +103,10 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) {
+      return const Scaffold(body: Center(child: Text('Localization not available')));
+    }
     log(widget.gender);
     return BlocListener<SignUpCubit, SignUpState>(
       listener: (context, state) {
@@ -120,12 +125,12 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
           error: (_) {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(const SnackBar(content: Text("Something went wrong"), backgroundColor: Colors.red));
+            ).showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong), backgroundColor: Colors.red));
           },
         );
       },
       child: PrimaryScaffold(
-        appBarTitle: 'Create Profile',
+        appBarTitle: l10n.createAnAccount,
         body: Column(
           children: [
             SizedBox(height: 20),
@@ -135,7 +140,6 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   radius: 150 / 2,
                   backgroundColor: Colors.grey.shade100,
                   backgroundImage: _imageFile != null ? FileImage(_imageFile!) : null,
-
                   child:
                       _imageFile == null
                           ? ClipRRect(
@@ -179,21 +183,21 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       if (widget.userType == UserType.individual)
                         TopLabelTextField(
                           controller: _homeController,
-                          hintText: 'Enter your home town',
-                          label: 'Home town',
+                          hintText: l10n.enterYourHomeTown,
+                          label: l10n.homeTown,
                         ),
                       if (widget.userType == UserType.business)
                         TopLabelTextField(
                           controller: _regiNumberController,
-                          hintText: 'Enter your registration number',
-                          label: 'Registration Numer',
+                          hintText: l10n.enterYourRegistrationNumber,
+                          label: l10n.registrationNumber,
                         ),
                       if (widget.userType == UserType.contentCreator)
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Date of Birth',
+                              l10n.dateOfBirth,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'Poppins',
@@ -221,8 +225,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                     Text(
                                       selectedDate != null
                                           ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
-                                          : 'Select your birth date',
-
+                                          : l10n.selectYourBirthDate,
                                       style: TextStyle(
                                         color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
                                         fontSize: 14,
@@ -241,25 +244,25 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       if (widget.userType != UserType.professional)
                         TopLabelTextField(
                           controller: _currentAddressController,
-                          hintText: 'Enter your Current Address...',
-                          label: 'Current Address',
+                          hintText: l10n.enterYourCurrentAddress,
+                          label: l10n.currentAddress,
                         ),
                       if (widget.userType == UserType.contentCreator) ...[
                         TopLabelTextField(
                           controller: _categoryController,
-                          hintText: 'Enter category',
-                          label: 'Category',
+                          hintText: l10n.enterCategory,
+                          label: l10n.category,
                         ),
                         TopLabelTextField(
                           controller: _teamCountController,
-                          hintText: 'Enter teams size',
-                          label: 'Team Count',
+                          hintText: l10n.enterTeamSize,
+                          label: l10n.teamCount,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Gender',
+                              l10n.gender,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'Poppins',
@@ -271,11 +274,11 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                             const SizedBox(height: 5),
                             DropdownButtonFormField(
                               value: _selectedCreatorGender,
-                              hint: Text('Select Gender'),
-                              items:
-                                  ['Male', 'Female'].map((String items) {
-                                    return DropdownMenuItem(value: items, child: Text(items));
-                                  }).toList(),
+                              hint: Text(l10n.selectGender),
+                              items: [
+                                DropdownMenuItem(value: 'Male', child: Text(l10n.male)),
+                                DropdownMenuItem(value: 'Female', child: Text(l10n.female)),
+                              ],
                               onChanged: (val) {
                                 setState(() {
                                   _selectedCreatorGender = val;
@@ -299,25 +302,25 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       if (widget.userType == UserType.professional) ...[
                         TopLabelTextField(
                           controller: _companyController,
-                          hintText: 'Enter your company',
-                          label: 'Company',
+                          hintText: l10n.enterYourCompany,
+                          label: l10n.company,
                         ),
                         TopLabelTextField(
                           controller: _industryController,
-                          hintText: 'Enter your industry',
-                          label: 'Industry',
+                          hintText: l10n.enterYourIndustry,
+                          label: l10n.industry,
                         ),
                       ],
                       TopLabelTextField(
                         controller: _setPasswordController,
                         hintText: '******',
-                        label: 'Set Password',
+                        label: l10n.password,
                         obscureText: true,
                       ),
                       TopLabelTextField(
                         controller: _rePasswordController,
                         hintText: '******',
-                        label: 'Re Password',
+                        label: l10n.rePassword,
                         obscureText: true,
                       ),
                     ],
@@ -352,10 +355,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
 
                 if (isInvalidForm()) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Please fill in all required fields.'),
-                      behavior: SnackBarBehavior.floating,
-                    ),
+                    SnackBar(content: Text(l10n.fillAllRequiredFields), behavior: SnackBarBehavior.floating),
                   );
                 }
 
@@ -363,21 +363,17 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 final confirmPassword = _rePasswordController.text.trim();
 
                 if (password.isEmpty || confirmPassword.isEmpty) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('Password fields cannot be empty')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.passwordCannotBeEmpty)));
                   return;
                 }
 
                 if (password.length < 6) {
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('Password must be at least 6 characters long')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.passwordTooShort)));
                   return;
                 }
 
                 if (password != confirmPassword) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.passwordsDoNotMatch)));
                   return;
                 }
 
@@ -414,7 +410,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   ),
                 );
               },
-              text: "Sign up",
+              text: l10n.signUp,
             ),
             SizedBox(height: 20),
           ],

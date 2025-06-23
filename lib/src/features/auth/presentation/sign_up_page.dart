@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -44,8 +45,13 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) {
+      return const Scaffold(body: Center(child: Text('Localization not available')));
+    }
+
     return PrimaryScaffold(
-      appBarTitle: widget.userType.displayName,
+      appBarTitle: widget.userType.localizedName(l10n),
       body: SafeArea(
         child: Column(
           children: [
@@ -62,52 +68,48 @@ class _SignUpPageState extends State<SignUpPage> {
                         controller: _nameController,
                         label:
                             widget.userType == UserType.business
-                                ? 'Business Name'
+                                ? l10n.businessName
                                 : widget.userType == UserType.contentCreator
-                                ? 'OTT Name'
-                                : 'Name',
-                        hintText: 'Enter your full name',
+                                ? l10n.ottName
+                                : l10n.name,
+                        hintText: l10n.enterYourFullName,
                       ),
                       if (widget.userType == UserType.business || widget.userType == UserType.contentCreator)
                         TopLabelTextField(
                           controller: _ownerNameController,
-                          label: widget.userType == UserType.business ? 'Owner Name' : 'Founder Name',
-                          hintText: 'Owner Name',
+                          label: widget.userType == UserType.business ? l10n.ownerName : l10n.founderName,
+                          hintText: l10n.ownerName,
                           keyboardType: TextInputType.emailAddress,
                         ),
                       if (widget.userType == UserType.professional) ...[
                         TopLabelTextField(
                           controller: _professionalController,
-                          label: 'Professional',
-                          hintText: 'Enter your profession',
+                          label: l10n.profession,
+                          hintText: l10n.enterYourProfession,
                         ),
                         TopLabelTextField(
                           controller: _designationController,
-                          label: 'Designation',
-                          hintText: 'Enter your designation',
+                          label: l10n.designation,
+                          hintText: l10n.enterYourDesignation,
                         ),
                       ],
-
                       TopLabelTextField(
                         controller: _emailController,
-                        label: 'Email',
-                        hintText: 'Enter your email',
+                        label: l10n.email,
+                        hintText: l10n.enterYourEmail,
                         keyboardType: TextInputType.emailAddress,
                       ),
-
-                      // const SizedBox(height: 5),
                       PhoneNumberField(
                         phoneController: _phoneController,
-                        label: 'Phone Number',
-                        hintText: 'Enter your phone number',
+                        label: l10n.phoneNumber,
+                        hintText: l10n.enterYourPhoneNumber,
                       ),
-
                       if (widget.userType == UserType.individual) ...[
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Gender',
+                              l10n.gender,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'Poppins',
@@ -119,11 +121,11 @@ class _SignUpPageState extends State<SignUpPage> {
                             const SizedBox(height: 5),
                             DropdownButtonFormField(
                               value: _selectedGender,
-                              hint: Text('Select Gender'),
-                              items:
-                                  ['Male', 'Female'].map((String items) {
-                                    return DropdownMenuItem(value: items, child: Text(items));
-                                  }).toList(),
+                              hint: Text(l10n.selectGender),
+                              items: [
+                                DropdownMenuItem(value: 'Male', child: Text(l10n.male)),
+                                DropdownMenuItem(value: 'Female', child: Text(l10n.female)),
+                              ],
                               onChanged: (val) {
                                 setState(() {
                                   _selectedGender = val;
@@ -147,7 +149,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Date of Birth',
+                              l10n.dateOfBirth,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontFamily: 'Poppins',
@@ -175,8 +177,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                     Text(
                                       selectedDate != null
                                           ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
-                                          : 'Select your birth date',
-
+                                          : l10n.selectYourBirthDate,
                                       style: TextStyle(
                                         color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
                                         fontSize: 14,
@@ -198,7 +199,6 @@ class _SignUpPageState extends State<SignUpPage> {
                 ),
               ),
             ),
-            // Spacer(),
             SignInSignUpButton(
               onTap: () {
                 final email = _emailController.text.trim();
@@ -226,17 +226,11 @@ class _SignUpPageState extends State<SignUpPage> {
 
                 if (isInvalidForm()) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Please fill in all required fields.'),
-                      behavior: SnackBarBehavior.floating,
-                    ),
+                    SnackBar(content: Text(l10n.fillAllRequiredFields), behavior: SnackBarBehavior.floating),
                   );
                 } else if (!emailRegex.hasMatch(email)) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Please enter a valid email address.'),
-                      behavior: SnackBarBehavior.floating,
-                    ),
+                    SnackBar(content: Text(l10n.invalidEmailAddressError), behavior: SnackBarBehavior.floating),
                   );
                 } else {
                   context.pushNamed(
@@ -255,82 +249,36 @@ class _SignUpPageState extends State<SignUpPage> {
                   );
                 }
               },
-              text: "Next",
+              text: l10n.next,
             ),
             const SizedBox(height: 16),
-            _buildLoginRedirect(context),
+            _buildLoginRedirect(context, l10n),
           ],
         ),
       ),
     );
   }
 
-  // Widget _buildBackButton(BuildContext context) {
-  //   return Container(
-  //     width: 32,
-  //     height: 32,
-  //     decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
-  //     child: IconButton(
-  //       padding: EdgeInsets.zero,
-  //       icon: const Icon(Icons.navigate_before, color: Colors.white, size: 18),
-  //       onPressed: () => context.pop(),
-  //     ),
-  //   );
-  // }
-
-  // Widget _buildTitle() {
-  //   return const Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       Text(
-  //         'Sign up',
-  //         style: TextStyle(
-  //           color: Color(0xFF1A1C1E),
-  //           fontSize: 32,
-  //           fontFamily: 'Poppins',
-  //           fontWeight: FontWeight.w700,
-  //           height: 1.30,
-  //           letterSpacing: -0.64,
-  //         ),
-  //       ),
-  //       Text(
-  //         'Create an account to continue!',
-  //         style: TextStyle(
-  //           color: Color(0xFF6C7278),
-  //           fontSize: 12,
-  //           fontFamily: 'Poppins',
-  //           fontWeight: FontWeight.w500,
-  //           height: 1.40,
-  //           letterSpacing: -0.12,
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
-
-  // // Widget _buildDatePicker(BuildContext context, DateTime? selectedDate) {
-  // Widget _buildVisibilityToggle(bool obscure, bool isConfirm) {
-  //   return IconButton(
-  //     icon: Icon(obscure ? Icons.visibility_off : Icons.visibility, color: const Color(0xFF6C7278), size: 16),
-  //     onPressed: () {},
-  //   );
-  // }
-
-  Widget _buildLoginRedirect(BuildContext context) {
+  Widget _buildLoginRedirect(BuildContext context, AppLocalizations l10n) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'Already have an account? ',
-          style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins', fontWeight: FontWeight.w500),
+        Text(
+          l10n.alreadyHaveAnAccount,
+          style: const TextStyle(
+            color: Color(0xFF6C7278),
+            fontSize: 12,
+            fontFamily: 'Poppins',
+            fontWeight: FontWeight.w500,
+          ),
         ),
         GestureDetector(
           onTap: () {
             context.pushReplacementNamed(SigninPage.route);
           },
-          child: const Text(
-            'Login',
-            style: TextStyle(
+          child: Text(
+            l10n.login,
+            style: const TextStyle(
               color: Color(0xFFFF675C),
               fontSize: 12,
               fontFamily: 'Poppins',

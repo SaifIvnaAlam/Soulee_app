@@ -5,8 +5,10 @@ import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
 import 'package:soulee/src/features/Locale/application/locale_state.dart';
 import 'package:soulee/src/features/Locale/domain/models/locale_model.dart';
 
-class LocaleChangePage extends StatelessWidget {
-  const LocaleChangePage({super.key});
+class SettingsPage extends StatelessWidget {
+  static const String route = 'settings_page';
+
+  const SettingsPage({super.key});
 
   static final supportedLocales = [
     {'name': 'English', 'locale': LocaleModel(languageCode: 'en', countryCode: 'US')},
@@ -31,7 +33,7 @@ class LocaleChangePage extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text(appLocalizations.welcomeMessage, style: Theme.of(context).textTheme.headlineSmall),
+              Text(appLocalizations.changeLanguage, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 24),
               ...supportedLocales.map((localeData) {
                 final locale = localeData['locale'] as LocaleModel;
