@@ -62,10 +62,10 @@ Add this to your `.vscode/launch.json`:
 ```
 # Build Runner
 
-``
+```
 flutter packages pub run build_runner watch --delete-conflicting-outputs
 
-````
+```
 
 # Build for playstore
 
