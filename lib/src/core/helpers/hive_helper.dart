@@ -70,4 +70,26 @@ class HiveHelper {
   static getSpotifyToken() {}
 
   static saveSpotifyToken(accessToken, DateTime expiry) {}
+
+  // Locale
+
+  static const String _languageCodeKey = 'languageCode';
+
+  // Save language code
+  static Future<void> saveLanguageCode(String languageCode) async {
+    final box = await Hive.openBox(_boxName);
+    await box.put(_languageCodeKey, languageCode);
+  }
+
+  // Get saved language code. Returns null if not set.
+  static Future<String?> getLanguageCode() async {
+    final box = await Hive.openBox(_boxName);
+    return box.get(_languageCodeKey) as String?;
+  }
+
+  // Clear saved language code
+  static Future<void> clearLanguageCode() async {
+    final box = await Hive.openBox(_boxName);
+    await box.delete(_languageCodeKey);
+  }
 }

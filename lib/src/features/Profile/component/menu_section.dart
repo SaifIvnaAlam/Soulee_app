@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
+import 'package:soulee/src/features/Locale/presentation/locale_change_page.dart';
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
@@ -105,6 +106,7 @@ class MenuSection extends StatelessWidget {
         }
 
         if (label == 'Settings') {
+          Navigator.push(context, MaterialPageRoute(builder: (context) => const LocaleChangePage()));
           // Get.to(() => const SettingsPage());
           // Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationPage()));
         }

@@ -9,6 +9,6 @@ translator:
   service: Google
 
   targets:
-    - es
-    - fr
-    - ja
+    - bn
+    - hi
+    - de

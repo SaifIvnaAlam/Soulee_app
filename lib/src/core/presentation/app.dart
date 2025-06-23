@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
@@ -11,6 +12,9 @@ import 'package:soulee/src/core/utility/connectivity_cubit.dart';
 import 'package:soulee/src/core/utility/secrets.dart';
 import 'package:soulee/src/features/Chat/application/call_cubit.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
+import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
+import 'package:soulee/src/features/Locale/application/locale_state.dart';
+import 'package:soulee/src/features/Locale/infrastructure/locale_repository.dart';
 import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
@@ -85,28 +89,40 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
         // notification
         BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
+        // Locale
+        BlocProvider(create: (context) => LocaleCubit(LocaleRepository())),
       ],
-      child: MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        title: AppConfig.instance.appName,
+      child: BlocBuilder<LocaleCubit, LocaleState>(
+        builder: (context, state) {
+          Locale? appLocale;
 
-        theme: ThemeData(
-          scaffoldBackgroundColor: Colors.white,
-          appBarTheme: const AppBarTheme(
-            backgroundColor: Colors.white,
-            elevation: 0,
-            iconTheme: IconThemeData(color: Colors.black),
-            titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
-          ),
-          textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
-          progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
-        ),
+          if (state is LocaleLoadSuccess) {
+            appLocale = Locale(state.locale.languageCode, state.locale.countryCode);
+          }
 
-        routerConfig: router,
-
-        builder: (context, child) {
-          return _networkListener(
-            UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            title: AppConfig.instance.appName,
+            locale: appLocale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: ThemeData(
+              scaffoldBackgroundColor: Colors.white,
+              appBarTheme: const AppBarTheme(
+                backgroundColor: Colors.white,
+                elevation: 0,
+                iconTheme: IconThemeData(color: Colors.black),
+                titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+              textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
+              progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
+            ),
+            routerConfig: router,
+            builder: (context, child) {
+              return _networkListener(
+                UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+              );
+            },
           );
         },
       ),
