@@ -2,6 +2,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 
 class Userx {
   final String uuid;
@@ -107,7 +108,25 @@ class Userx {
   }
 }
 
-enum UserType { individual, business, contentCreator, professional }
+enum UserType {
+  individual,
+  business,
+  contentCreator,
+  professional;
+
+  String localizedName(AppLocalizations localizations) {
+    switch (this) {
+      case UserType.individual:
+        return localizations.individual;
+      case UserType.business:
+        return localizations.business;
+      case UserType.contentCreator:
+        return localizations.contentCreator;
+      case UserType.professional:
+        return localizations.professional;
+    }
+  }
+}
 
 extension UserTypeExtension on UserType {
   String get displayName {

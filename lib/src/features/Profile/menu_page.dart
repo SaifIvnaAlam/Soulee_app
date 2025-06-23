@@ -7,10 +7,6 @@ import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cu
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
-import 'package:soulee/src/features/Profile/presentation/business_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/content_creator_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
-import 'package:soulee/src/features/Profile/presentation/professional_profile_page.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
@@ -108,10 +104,6 @@ class MenuPage extends StatelessWidget {
     );
   }
 }
-
-
-
-
 
 class NetworkCircleAvatar extends StatelessWidget {
   final String imageUrl;
