@@ -13,4 +13,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get welcomeMessage => 'হ্যালো, পৃথিবী!';
+
+  @override
+  String get profile => 'প্রোফাইল';
+
+  @override
+  String get settings => 'সেটিংস';
+
+  @override
+  String get privacy => 'গোপনীয়তা';
+
+  @override
+  String get support => 'সমর্থন';
+
+  @override
+  String get logout => 'লগআউট';
 }

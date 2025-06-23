@@ -13,4 +13,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get welcomeMessage => 'हैलो वर्ल्ड!';
+
+  @override
+  String get profile => 'प्रोफ़ाइल';
+
+  @override
+  String get settings => 'सेटिंग्स';
+
+  @override
+  String get privacy => 'गोपनीयता';
+
+  @override
+  String get support => 'सहायता';
+
+  @override
+  String get logout => 'लॉग आउट';
 }

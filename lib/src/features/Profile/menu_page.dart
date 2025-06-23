@@ -81,7 +81,13 @@ class MenuPage extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl)),
+                    (value.user.imageUrl.isNotEmpty)
+                        ? CircleAvatar(radius: 30, backgroundImage: CachedNetworkImageProvider(value.user.imageUrl))
+                        : CircleAvatar(
+                          radius: 30,
+                          backgroundColor: Colors.grey.shade300,
+                          child: const Icon(Icons.person, size: 30, color: Colors.white),
+                        ),
                     Expanded(
                       child: Text(
                         value.user.name,

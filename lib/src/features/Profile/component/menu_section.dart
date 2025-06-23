@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
@@ -17,6 +18,8 @@ class MenuSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
     return BlocListener<LogoutCubit, LogoutState>(
       listener: (context, state) {
         if (state is LogoutLoading) {
@@ -38,11 +41,11 @@ class MenuSection extends StatelessWidget {
       },
       child: Column(
         children: [
-          _menuTile(context, label: 'Profile', svg: 'assets/icons/profile.svg'),
-          _menuTile(context, label: 'Settings', svg: 'assets/icons/settings.svg'),
-          _menuTile(context, label: 'Privacy', svg: 'assets/icons/privacy.svg'),
-          _menuTile(context, label: 'Support', svg: 'assets/icons/support.svg'),
-          _menuTile(context, label: 'Logout', svg: 'assets/icons/logout.svg', isLogout: true),
+          _menuTile(context, label: appLocalizations.profile, svg: 'assets/icons/profile.svg'),
+          _menuTile(context, label: appLocalizations.settings, svg: 'assets/icons/settings.svg'),
+          _menuTile(context, label: appLocalizations.privacy, svg: 'assets/icons/privacy.svg'),
+          _menuTile(context, label: appLocalizations.support, svg: 'assets/icons/support.svg'),
+          _menuTile(context, label: appLocalizations.logout, svg: 'assets/icons/logout.svg', isLogout: true),
         ],
       ),
     );
@@ -62,7 +65,9 @@ class MenuSection extends StatelessWidget {
         ),
       ),
       onTap: () {
-        if (label == 'Profile') {
+        final appLocalizations = AppLocalizations.of(context)!;
+
+        if (label == appLocalizations.profile) {
           final state = context.read<ProfileCubit>().state;
           state.mapOrNull(
             loading: (_) {
@@ -105,21 +110,21 @@ class MenuSection extends StatelessWidget {
           return;
         }
 
-        if (label == 'Settings') {
+        if (label == appLocalizations.settings) {
           Navigator.push(context, MaterialPageRoute(builder: (context) => const LocaleChangePage()));
           // Get.to(() => const SettingsPage());
           // Navigator.push(context, MaterialPageRoute(builder: (context) => NotificationPage()));
         }
 
-        if (label == 'Privacy') {
+        if (label == appLocalizations.privacy) {
           // Get.to(() => const PrivacySettingsPage());
         }
 
-        if (label == 'Support') {
+        if (label == appLocalizations.support) {
           // Get.to(() => const SupportPage());
         }
 
-        if (label == 'Logout') {
+        if (label == appLocalizations.logout) {
           context.read<LogoutCubit>().signOut();
         }
       },

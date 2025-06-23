@@ -1,5 +1,10 @@
 {
     "@@locale": "bn",
     "title": "স্বাগতম",
-    "welcomeMessage": "হ্যালো, পৃথিবী!"
+    "welcomeMessage": "হ্যালো, পৃথিবী!",
+    "profile": "প্রোফাইল",
+    "settings": "সেটিংস",
+    "privacy": "গোপনীয়তা",
+    "support": "সমর্থন",
+    "logout": "লগআউট"
 }

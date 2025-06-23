@@ -1,5 +1,10 @@
 {
     "@@locale": "de",
     "title": "Willkommen",
-    "welcomeMessage": "Hallo Welt!"
+    "welcomeMessage": "Hallo Welt!",
+    "profile": "Profil",
+    "settings": "Einstellungen",
+    "privacy": "Datenschutz",
+    "support": "Unterstützung",
+    "logout": "Ausloggen"
 }

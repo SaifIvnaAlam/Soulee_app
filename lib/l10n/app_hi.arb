@@ -1,5 +1,10 @@
 {
     "@@locale": "hi",
     "title": "स्वागत",
-    "welcomeMessage": "हैलो वर्ल्ड!"
+    "welcomeMessage": "हैलो वर्ल्ड!",
+    "profile": "प्रोफ़ाइल",
+    "settings": "सेटिंग्स",
+    "privacy": "गोपनीयता",
+    "support": "सहायता",
+    "logout": "लॉग आउट"
 }

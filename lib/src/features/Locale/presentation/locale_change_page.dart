@@ -23,7 +23,7 @@ class LocaleChangePage extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(appLocalizations.title)),
+      appBar: AppBar(title: Text(appLocalizations.settings)),
       body: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {
           final currentLocale = state is LocaleLoadSuccess ? state.locale : null;

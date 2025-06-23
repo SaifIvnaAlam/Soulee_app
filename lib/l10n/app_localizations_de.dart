@@ -13,4 +13,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get welcomeMessage => 'Hallo Welt!';
+
+  @override
+  String get profile => 'Profil';
+
+  @override
+  String get settings => 'Einstellungen';
+
+  @override
+  String get privacy => 'Datenschutz';
+
+  @override
+  String get support => 'Unterstützung';
+
+  @override
+  String get logout => 'Ausloggen';
 }
