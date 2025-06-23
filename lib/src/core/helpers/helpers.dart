@@ -80,7 +80,7 @@ class Helpers {
       return age;
     } catch (e) {
       print('Error parsing date string for age calculation: $e');
-      return -1;
+      return 0;
     }
   }
 
