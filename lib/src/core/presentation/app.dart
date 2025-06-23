@@ -48,6 +48,7 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   // late BuildContext _appContext;
+
   @override
   Widget build(BuildContext context) {
     final FirebaseFirestore firestore = FirebaseFirestore.instance;
@@ -88,6 +89,7 @@ class _AppState extends State<App> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         title: AppConfig.instance.appName,
+
         theme: ThemeData(
           scaffoldBackgroundColor: Colors.white,
           appBarTheme: const AppBarTheme(
@@ -99,7 +101,9 @@ class _AppState extends State<App> {
           textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
           progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
         ),
+
         routerConfig: router,
+
         builder: (context, child) {
           return _networkListener(
             UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
