@@ -65,17 +65,112 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
   @override
   void initState() {
     super.initState();
+    _initializeValues();
+    _addListenersToControllers();
+  }
+
+  void _initializeValues() {
     nameTEC.text = widget.user.name;
     phoneTEC.text = widget.user.phoneNumber ?? '';
     emailTEC.text = widget.user.email;
-    if (widget.user.userType == UserType.individual) {
-      bioTEC.text = widget.individual?.bio ?? '';
-      dobTEC.text = widget.individual?.dob ?? '';
-      _selectedGender = widget.individual?.gender ?? 'Male';
-      currentAddressTEC.text = widget.individual?.currentAddress ?? '';
-      collegeTEC.text = widget.individual?.collegeName ?? '';
-      subjectTEC.text = widget.individual?.subject ?? '';
-      homeTownTEC.text = widget.individual?.hometown ?? '';
+
+    switch (widget.user.userType) {
+      case UserType.individual:
+        bioTEC.text = widget.individual?.bio ?? '';
+        dobTEC.text = widget.individual?.dob ?? '';
+        _selectedGender = widget.individual?.gender ?? 'Male';
+        currentAddressTEC.text = widget.individual?.currentAddress ?? '';
+        collegeTEC.text = widget.individual?.collegeName ?? '';
+        subjectTEC.text = widget.individual?.subject ?? '';
+        homeTownTEC.text = widget.individual?.hometown ?? '';
+        break;
+      case UserType.business:
+        ownerNameTEC.text = widget.business?.ownerName ?? '';
+        registrationNoTEC.text = widget.business?.regiNumber ?? '';
+        currentAddressTEC.text = widget.business?.currentAddress ?? '';
+        break;
+      case UserType.contentCreator:
+        ownerNameTEC.text = widget.contentCreator?.ownerName ?? '';
+        _selectedGender = widget.contentCreator?.gender ?? 'Male';
+        categoryTEC.text = widget.contentCreator?.category ?? '';
+        foundingDateTEC.text = widget.contentCreator?.foundingDate ?? '';
+        teamCountTEC.text = '${widget.contentCreator?.teamCount}';
+        currentAddressTEC.text = widget.contentCreator?.currentAddress ?? '';
+        break;
+      case UserType.professional:
+        companyTEC.text = widget.professinal?.company ?? '';
+        designationTEC.text = widget.professinal?.designation ?? '';
+        industryTEC.text = widget.professinal?.industry ?? '';
+        professionalTEC.text = widget.professinal?.professional ?? '';
+        break;
+    }
+  }
+
+  void _addListenersToControllers() {
+    nameTEC.addListener(_checkChanges);
+    phoneTEC.addListener(_checkChanges);
+    bioTEC.addListener(_checkChanges);
+    dobTEC.addListener(_checkChanges);
+    collegeTEC.addListener(_checkChanges);
+    subjectTEC.addListener(_checkChanges);
+    currentAddressTEC.addListener(_checkChanges);
+    homeTownTEC.addListener(_checkChanges);
+    ownerNameTEC.addListener(_checkChanges);
+    registrationNoTEC.addListener(_checkChanges);
+    categoryTEC.addListener(_checkChanges);
+    foundingDateTEC.addListener(_checkChanges);
+    teamCountTEC.addListener(_checkChanges);
+    companyTEC.addListener(_checkChanges);
+    designationTEC.addListener(_checkChanges);
+    industryTEC.addListener(_checkChanges);
+    professionalTEC.addListener(_checkChanges);
+  }
+
+  bool _hasChanges = false;
+  void _checkChanges() {
+    bool hasChanged = false;
+
+    if (nameTEC.text != widget.user.name) hasChanged = true;
+    if (phoneTEC.text != (widget.user.phoneNumber ?? '')) hasChanged = true;
+
+    switch (widget.user.userType) {
+      case UserType.individual:
+        if (bioTEC.text != (widget.individual?.bio ?? '')) hasChanged = true;
+        if (dobTEC.text != (widget.individual?.dob ?? '')) hasChanged = true;
+        if (_selectedGender != (widget.individual?.gender ?? 'Male')) hasChanged = true;
+        if (currentAddressTEC.text != (widget.individual?.currentAddress ?? '')) hasChanged = true;
+        if (collegeTEC.text != (widget.individual?.collegeName ?? '')) hasChanged = true;
+        if (subjectTEC.text != (widget.individual?.subject ?? '')) hasChanged = true;
+        if (homeTownTEC.text != (widget.individual?.hometown ?? '')) hasChanged = true;
+        break;
+      case UserType.business:
+        if (ownerNameTEC.text != (widget.business?.ownerName ?? '')) hasChanged = true;
+        if (registrationNoTEC.text != (widget.business?.regiNumber ?? '')) hasChanged = true;
+        if (currentAddressTEC.text != (widget.business?.currentAddress ?? '')) hasChanged = true;
+        break;
+      case UserType.contentCreator:
+        if (ownerNameTEC.text != (widget.contentCreator?.ownerName ?? '')) hasChanged = true;
+        if (_selectedGender != (widget.contentCreator?.gender ?? 'Male')) hasChanged = true;
+        if (dobTEC.text != (widget.individual?.dob ?? '')) hasChanged = true;
+        if (categoryTEC.text != (widget.contentCreator?.category ?? '')) hasChanged = true;
+        if (foundingDateTEC.text != (widget.contentCreator?.foundingDate ?? '')) hasChanged = true;
+        if (teamCountTEC.text != (widget.contentCreator?.teamCount ?? '')) hasChanged = true;
+        if (currentAddressTEC.text != (widget.contentCreator?.currentAddress ?? '')) hasChanged = true;
+        break;
+      case UserType.professional:
+        if (companyTEC.text != (widget.professinal?.company ?? '')) hasChanged = true;
+        if (designationTEC.text != (widget.professinal?.designation ?? '')) hasChanged = true;
+        if (industryTEC.text != (widget.professinal?.industry ?? '')) hasChanged = true;
+        if (professionalTEC.text != (widget.professinal?.professional ?? '')) hasChanged = true;
+        break;
+    }
+
+    if (currentAddressTEC.text != (widget.business?.currentAddress ?? '')) hasChanged = true;
+
+    if (hasChanged != _hasChanges) {
+      setState(() {
+        _hasChanges = hasChanged;
+      });
     }
   }
 
@@ -84,6 +179,48 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
     setState(() {
       isLoading = value ?? !isLoading;
     });
+  }
+
+  @override
+  void dispose() {
+    nameTEC.removeListener(_checkChanges);
+    phoneTEC.removeListener(_checkChanges);
+    emailTEC.removeListener(_checkChanges);
+    bioTEC.removeListener(_checkChanges);
+    dobTEC.removeListener(_checkChanges);
+    collegeTEC.removeListener(_checkChanges);
+    subjectTEC.removeListener(_checkChanges);
+    currentAddressTEC.removeListener(_checkChanges);
+    homeTownTEC.removeListener(_checkChanges);
+    ownerNameTEC.removeListener(_checkChanges);
+    registrationNoTEC.removeListener(_checkChanges);
+    categoryTEC.removeListener(_checkChanges);
+    foundingDateTEC.removeListener(_checkChanges);
+    teamCountTEC.removeListener(_checkChanges);
+    companyTEC.removeListener(_checkChanges);
+    designationTEC.removeListener(_checkChanges);
+    industryTEC.removeListener(_checkChanges);
+    professionalTEC.removeListener(_checkChanges);
+
+    nameTEC.dispose();
+    phoneTEC.dispose();
+    emailTEC.dispose();
+    bioTEC.dispose();
+    dobTEC.dispose();
+    collegeTEC.dispose();
+    subjectTEC.dispose();
+    currentAddressTEC.dispose();
+    homeTownTEC.dispose();
+    ownerNameTEC.dispose();
+    registrationNoTEC.dispose();
+    categoryTEC.dispose();
+    foundingDateTEC.dispose();
+    teamCountTEC.dispose();
+    companyTEC.dispose();
+    designationTEC.dispose();
+    industryTEC.dispose();
+    professionalTEC.dispose();
+    super.dispose();
   }
 
   @override
@@ -121,13 +258,16 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
                         );
                         _toggleIsLoading(value: false);
                       },
-                      error: (_) => _toggleIsLoading(value: false),
+                      error: (value) {
+                        _toggleIsLoading(value: false);
+                        AppSnackbar.show(context, message: value.message);
+                      },
                     );
                   },
                   builder: (context, state) {
                     return ElevatedButton(
                       onPressed:
-                          isLoading
+                          (isLoading || !_hasChanges)
                               ? null
                               : () {
                                 context.read<ProfileUpdateCubit>().updateUserProfile(
@@ -332,30 +472,32 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           ),
           SizedBox(height: 16),
           _textField(controller: nameTEC, label: 'Name'),
-          _textField(controller: bioTEC, label: 'Insight'),
-          _textField(
-            controller: dobTEC,
-            label: 'Date of Birth',
-            onTap: () {
-              FocusScope.of(context).requestFocus(FocusNode());
+          if (widget.user.userType == UserType.individual) _textField(controller: bioTEC, label: 'Insight'),
+          if (widget.user.userType == UserType.individual || widget.user.userType == UserType.contentCreator) ...[
+            _textField(
+              controller: dobTEC,
+              label: 'Date of Birth',
+              onTap: () {
+                FocusScope.of(context).requestFocus(FocusNode());
 
-              DateTime pastYears({required int year}) => DateTime.now().subtract(Duration(days: year * 365));
+                DateTime pastYears({required int year}) => DateTime.now().subtract(Duration(days: year * 365));
 
-              showDatePicker(
-                context: context,
-                firstDate: pastYears(year: 110),
-                initialDate: pastYears(year: 12),
-                lastDate: pastYears(year: 12),
-              ).then((date) {
-                if (date != null) {
-                  setState(() {
-                    dobTEC.text = date.toString().split(' ').first;
-                  });
-                }
-              });
-            },
-          ),
-          _genderDropdown(),
+                showDatePicker(
+                  context: context,
+                  firstDate: pastYears(year: 110),
+                  initialDate: pastYears(year: 12),
+                  lastDate: pastYears(year: 12),
+                ).then((date) {
+                  if (date != null) {
+                    setState(() {
+                      dobTEC.text = date.toString().split(' ').first;
+                    });
+                  }
+                });
+              },
+            ),
+            _genderDropdown(),
+          ],
           _textField(controller: phoneTEC, label: 'Phone'),
           _textField(controller: emailTEC, label: 'Email', readOnly: true),
         ],
@@ -376,6 +518,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
             onGenderChanged: (value) {
               if (value != null) {
                 setState(() => _selectedGender = value);
+                _checkChanges();
               }
             },
           ),
