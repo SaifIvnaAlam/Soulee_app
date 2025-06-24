@@ -437,16 +437,15 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   hintText: '******',
                                   label: l10n.password,
                                   obscureText: true,
+                                  showSuffixIcon: true,
                                 ),
                               ),
-                              BlocProvider(
-                                create: (context) => ObscureTextCubit(),
-                                child: TopLabelTextField(
-                                  controller: _rePasswordController,
-                                  hintText: '******',
-                                  label: l10n.rePassword,
-                                  obscureText: true,
-                                ),
+                              TopLabelTextField(
+                                controller: _rePasswordController,
+                                hintText: '******',
+                                label: l10n.rePassword,
+                                obscureText: true,
+                                showSuffixIcon: false,
                               ),
                             ].map((e) => Padding(padding: const EdgeInsets.only(bottom: 16), child: e)).toList(),
                       ),

@@ -9,6 +9,7 @@ class TopLabelTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool obscureText;
   final bool readOnly;
+  final bool showSuffixIcon;
   final VoidCallback? onTap;
 
   const TopLabelTextField({
@@ -19,17 +20,17 @@ class TopLabelTextField extends StatelessWidget {
     this.keyboardType,
     this.obscureText = false,
     this.readOnly = false,
+    this.showSuffixIcon = true,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    // If this is not a password field, we don't need the cubit or icon.
     if (!obscureText) {
       return _buildTextField(context, isObscured: false);
     }
 
-    // If it is a password field, wrap it with BlocBuilder.
+    // If it's a password field
     return BlocBuilder<ObscureTextCubit, bool>(
       builder: (context, isObscured) {
         return _buildTextField(context, isObscured: isObscured);
@@ -56,7 +57,8 @@ class TopLabelTextField extends StatelessWidget {
           controller: controller,
           readOnly: readOnly,
           onTap: onTap,
-          obscureText: isObscured, // State is controlled by the cubit
+          obscureText: isObscured,
+          keyboardType: keyboardType,
           decoration: InputDecoration(
             hintText: hintText,
             hintStyle: const TextStyle(
@@ -81,11 +83,9 @@ class TopLabelTextField extends StatelessWidget {
             ),
             contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             suffixIcon:
-                obscureText
+                (obscureText && showSuffixIcon)
                     ? GestureDetector(
-                      // On tap down, call the cubit to show the password
                       onTapDown: (_) => context.read<ObscureTextCubit>().makePasswordVisible(),
-                      // On tap up/cancel, call the cubit to hide it again
                       onTapUp: (_) => context.read<ObscureTextCubit>().makePasswordObscured(),
                       onTapCancel: () => context.read<ObscureTextCubit>().makePasswordObscured(),
                       child: Icon(
