@@ -74,6 +74,13 @@ flutter build appbundle --release
 
 ```
 
+# Make Locale Translation Files
+
+```
+dart run auto_translator
+flutter gen-l10n
+```
+
 
 ## 🐞 Debug Build for Testers
 
