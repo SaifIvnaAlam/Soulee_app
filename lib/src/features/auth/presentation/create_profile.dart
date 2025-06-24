@@ -14,6 +14,7 @@ import 'package:soulee/src/features/Profile/application/location_cubit/location_
 import 'package:soulee/src/features/Profile/application/location_cubit/location_state.dart';
 import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 import 'package:soulee/src/features/Profile/presentation/component/location_picker_field.dart';
+import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -170,7 +171,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               children: [
                 Expanded(
                   child: Text(
-                    "${selectedLocation?.name}, ${selectedLocation?.address}",
+                    selectedLocation != null ? "${selectedLocation.name}, ${selectedLocation.address}" : hint,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: selectedLocation != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
@@ -431,17 +432,23 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   label: l10n.industry,
                                 ),
                               ],
-                              TopLabelTextField(
-                                controller: _setPasswordController,
-                                hintText: '******',
-                                label: l10n.password,
-                                obscureText: true,
+                              BlocProvider(
+                                create: (context) => ObscureTextCubit(),
+                                child: TopLabelTextField(
+                                  controller: _setPasswordController,
+                                  hintText: '******',
+                                  label: l10n.password,
+                                  obscureText: true,
+                                ),
                               ),
-                              TopLabelTextField(
-                                controller: _rePasswordController,
-                                hintText: '******',
-                                label: l10n.rePassword,
-                                obscureText: true,
+                              BlocProvider(
+                                create: (context) => ObscureTextCubit(),
+                                child: TopLabelTextField(
+                                  controller: _rePasswordController,
+                                  hintText: '******',
+                                  label: l10n.rePassword,
+                                  obscureText: true,
+                                ),
                               ),
                             ].map((e) => Padding(padding: const EdgeInsets.only(bottom: 16), child: e)).toList(),
                       ),
