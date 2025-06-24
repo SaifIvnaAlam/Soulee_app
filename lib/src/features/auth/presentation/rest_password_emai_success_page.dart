@@ -81,7 +81,7 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
               child: SignInSignUpButton(
                 onTap: () {
-                  context.pushReplacement(SigninPage.route);
+                  context.pushReplacementNamed(SigninPage.route);
                 },
                 text: 'Sign in',
               ),
