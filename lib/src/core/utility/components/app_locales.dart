@@ -7,6 +7,7 @@ class AppLocales {
     LocaleModel(languageCode: 'en', countryCode: 'US'),
     LocaleModel(languageCode: 'bn', countryCode: 'BN'),
     LocaleModel(languageCode: 'hi', countryCode: 'IN'),
+    LocaleModel(languageCode: 'ne', countryCode: 'NE'),
     LocaleModel(languageCode: 'de', countryCode: 'DE'),
   ];
 
@@ -18,6 +19,8 @@ class AppLocales {
         return 'বাংলা';
       case 'hi':
         return 'हिंदी';
+      case 'ne':
+        return 'नेपाली';
       case 'de':
         return 'Deutsch';
       default:
