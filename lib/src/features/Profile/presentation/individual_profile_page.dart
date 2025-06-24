@@ -194,9 +194,9 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   bool _hasPersonalInformation() {
-    if (isCurentUser) {
-      return true;
-    }
+    // if (isCurentUser) {
+    //   return true;
+    // }
 
     return (widget.individual?.nickname?.isNotEmpty ?? false) ||
         (widget.individual?.collegeName?.isNotEmpty ?? false) ||
