@@ -223,4 +223,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get login => 'লগইন';
+
+  @override
+  String get comingSoon => 'শীঘ্রই আসছে!';
 }

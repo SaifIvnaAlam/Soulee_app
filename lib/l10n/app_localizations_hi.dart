@@ -223,4 +223,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get login => 'लॉग इन करें';
+
+  @override
+  String get comingSoon => 'जल्द आ रहा है!';
 }

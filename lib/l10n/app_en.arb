@@ -62,7 +62,7 @@
   "enterYourCompany": "Enter your company",
   "industry": "Industry",
   "enterYourIndustry": "Enter your industry",
-  "rePassword": "Re Password",
+  "rePassword": "Re-Enter Password",
   "fillAllRequiredFields": "Please fill in all required fields.",
   "passwordCannotBeEmpty": "Password fields cannot be empty",
   "passwordTooShort": "Password must be at least 6 characters long",
@@ -71,5 +71,6 @@
   "enterYourEmail": "Enter your email",
   "next": "Next",
   "alreadyHaveAnAccount": "Already have an account? ",
-  "login": "Login"
+  "login": "Login",
+  "comingSoon": "Coming Soon!"
 }
