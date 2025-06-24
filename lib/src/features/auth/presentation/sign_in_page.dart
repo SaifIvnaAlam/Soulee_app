@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
@@ -32,19 +33,28 @@ class _SigninPageState extends State<SigninPage> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context);
+    if (appLocalizations == null) {
+      return const Scaffold(body: Center(child: Text('Localization not available')));
+    }
+
     return Scaffold(
       backgroundColor: AppColors.primaryColor,
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(top: 60),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [_buildHeader(context), const SizedBox(height: 40), _buildFormSection(context)],
+          children: [
+            _buildHeader(context, appLocalizations),
+            const SizedBox(height: 40),
+            _buildFormSection(context, appLocalizations),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(BuildContext context, AppLocalizations appLocalizations) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
@@ -53,11 +63,11 @@ class _SigninPageState extends State<SigninPage> {
           AppBackButton(isSwapColor: true),
           SizedBox(height: 20),
           Text(
-            'Welcome Back 👋',
+            '${appLocalizations.welcomeBack} 👋',
             style: TextStyle(color: Colors.white, fontSize: 24, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
           ),
           Text(
-            'Hello again, you\'ve been missed!',
+            appLocalizations.helloAgainYouveBeenMissed,
             style: TextStyle(color: Colors.white, fontSize: 14, fontFamily: 'Poppins'),
           ),
         ],
@@ -65,7 +75,7 @@ class _SigninPageState extends State<SigninPage> {
     );
   }
 
-  Widget _buildFormSection(BuildContext context) {
+  Widget _buildFormSection(BuildContext context, AppLocalizations appLocalizations) {
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -76,9 +86,9 @@ class _SigninPageState extends State<SigninPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildToggleBar(context),
+          _buildToggleBar(context, appLocalizations),
           const SizedBox(height: 24),
-          _buildLabel('Email'),
+          _buildLabel(appLocalizations.email),
           Container(
             height: 46,
             decoration: BoxDecoration(
@@ -90,14 +100,14 @@ class _SigninPageState extends State<SigninPage> {
             child: TextField(
               controller: emailController,
               decoration: InputDecoration(
-                hintText: 'Enter your E-Mail',
+                hintText: appLocalizations.emailPlaceholder,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 border: InputBorder.none,
               ),
             ),
           ),
           const SizedBox(height: 16),
-          _buildLabel('Password'),
+          _buildLabel(appLocalizations.password),
           Container(
             height: 46,
             decoration: BoxDecoration(
@@ -110,8 +120,7 @@ class _SigninPageState extends State<SigninPage> {
               controller: passwordController,
               obscureText: _obscurePassword,
               decoration: InputDecoration(
-                hintText: 'Enter your password',
-
+                hintText: appLocalizations.passwordPlaceholder,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14),
                 border: InputBorder.none,
                 suffixIcon: IconButton(
@@ -123,7 +132,7 @@ class _SigninPageState extends State<SigninPage> {
             ),
           ),
           const SizedBox(height: 16),
-          _buildOptionsRow(context),
+          _buildOptionsRow(context, appLocalizations),
           const SizedBox(height: 24),
           BlocListener<SignInCubit, SignInState>(
             listener: (context, state) {
@@ -144,7 +153,7 @@ class _SigninPageState extends State<SigninPage> {
                 final isLoading = state.maybeWhen(loading: () => true, orElse: () => false);
 
                 return SignInSignUpButton(
-                  text: 'Sign in',
+                  text: appLocalizations.signIn,
                   isLoading: isLoading,
                   onTap: () {
                     final email = emailController.text.trim();
@@ -156,16 +165,16 @@ class _SigninPageState extends State<SigninPage> {
                         context.read<SignInCubit>().signIn(email: email, password: password);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Please enter a valid email address'),
+                          SnackBar(
+                            content: Text(appLocalizations.invalidEmailAddressError),
                             behavior: SnackBarBehavior.floating,
                           ),
                         );
                       }
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please fill in both email and password'),
+                        SnackBar(
+                          content: Text(appLocalizations.fillAllFieldsError),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
@@ -175,19 +184,22 @@ class _SigninPageState extends State<SigninPage> {
               },
             ),
           ),
-
           const SizedBox(height: 24),
-          _buildDivider(),
+          _buildDivider(appLocalizations),
           const SizedBox(height: 24),
-          _buildSocialButton('assets/images/google.png', 'Continue with Google'),
+          _buildSocialButton('assets/images/google.png', appLocalizations.continueWithGoogle),
           const SizedBox(height: 16),
-          _buildSocialButton(null, 'Continue with Apple', icon: const Icon(Icons.apple, size: 24)),
+          _buildSocialButton(
+            null,
+            appLocalizations.continueWithApple,
+            icon: const Icon(Icons.apple, size: 24),
+          ), // Modified
         ],
       ),
     );
   }
 
-  Widget _buildToggleBar(BuildContext context) {
+  Widget _buildToggleBar(BuildContext context, AppLocalizations appLocalizations) {
     return Container(
       height: 36,
       decoration: BoxDecoration(color: const Color(0xFFF5F6F9), borderRadius: BorderRadius.circular(7)),
@@ -201,10 +213,10 @@ class _SigninPageState extends State<SigninPage> {
                 border: Border.all(color: const Color(0x7FEFF0F6)),
                 boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
-                  'Log In',
-                  style: TextStyle(
+                  appLocalizations.logIn,
+                  style: const TextStyle(
                     color: Color(0xFF232447),
                     fontSize: 14,
                     fontFamily: 'Poppins',
@@ -221,9 +233,9 @@ class _SigninPageState extends State<SigninPage> {
               },
               child: Center(
                 child: Text(
-                  'Sign Up',
-                  style: TextStyle(
-                    color: const Color(0xFF7D7D91),
+                  appLocalizations.signUp,
+                  style: const TextStyle(
+                    color: Color(0xFF7D7D91),
                     fontSize: 14,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w500,
@@ -249,37 +261,43 @@ class _SigninPageState extends State<SigninPage> {
     );
   }
 
-  Widget _buildOptionsRow(BuildContext context) {
+  Widget _buildOptionsRow(BuildContext context, AppLocalizations appLocalizations) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            const Text('Remember me', style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins')),
+            Text(
+              appLocalizations.rememberMe,
+              style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+            ),
           ],
         ),
         TextButton(
           onPressed: () {
             context.pushNamed(ResetPasswordPage.route);
           },
-          child: const Text(
-            'ForgotPassword?',
-            style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+          child: Text(
+            '${appLocalizations.forgotPassword}?',
+            style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildDivider() {
-    return const Row(
+  Widget _buildDivider(AppLocalizations appLocalizations) {
+    return Row(
       children: [
-        Expanded(child: Divider()),
+        const Expanded(child: Divider()),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Text('Or', style: TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins')),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            appLocalizations.or,
+            style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+          ), // Modified
         ),
-        Expanded(child: Divider()),
+        const Expanded(child: Divider()),
       ],
     );
   }

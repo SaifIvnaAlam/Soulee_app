@@ -55,14 +55,14 @@ android {
     }
 
 
-    signingConfigs {
-       create("release") {
-           keyAlias = keystoreProperties["keyAlias"] as String
-           keyPassword = keystoreProperties["keyPassword"] as String
-           storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-           storePassword = keystoreProperties["storePassword"] as String
-       }
-    }
+    //signingConfigs {
+    //   create("release") {
+     //      keyAlias = keystoreProperties["keyAlias"] as String
+      //     keyPassword = keystoreProperties["keyPassword"] as String
+      //     storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+      //     storePassword = keystoreProperties["storePassword"] as String
+      // }
+    //}
 
     buildTypes {
         release {
@@ -71,7 +71,7 @@ android {
             // so `flutter run --release` works.
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName("debug")
               proguardFiles(
             getDefaultProguardFile("proguard-android-optimize.txt"),
             file("proguard-rules.pro")
