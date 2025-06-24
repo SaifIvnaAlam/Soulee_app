@@ -4,11 +4,14 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_update_cubit/profile_update_cubit.dart';
+import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
 import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
+import 'package:soulee/src/features/Profile/presentation/component/location_picker_field.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
@@ -347,10 +350,58 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
           SizedBox(height: 16),
           _textField(controller: collegeTEC, label: 'College Name'),
           _textField(controller: subjectTEC, label: 'Subject'),
-          _textField(controller: currentAddressTEC, label: 'Current Address'),
-          _textField(controller: homeTownTEC, label: 'Home Town'),
+          _textField(
+            controller: currentAddressTEC,
+            label: 'Current Address',
+            onTap: () {
+              FocusScope.of(context).requestFocus(FocusNode());
+              _showLocationBottomSheet(
+                context: context,
+                label: 'Current Address',
+                onSelected: (location) {
+                  // Update local variable
+                  currentAddressTEC.text = location.address;
+                  // Update cubit to trigger rebuild
+                  context.read<LocationCubit>().select(location);
+                },
+              );
+            },
+          ),
+          _textField(
+            controller: homeTownTEC,
+            label: 'Home Town',
+            onTap: () {
+              FocusScope.of(context).requestFocus(FocusNode());
+              _showLocationBottomSheet(
+                context: context,
+                label: 'Home Town',
+                onSelected: (location) {
+                  // Update local variable
+                  homeTownTEC.text = location.address;
+                  // Update cubit to trigger rebuild
+                  context.read<LocationCubit>().select(location);
+                },
+              );
+            },
+          ),
         ],
       ),
+    );
+  }
+
+  void _showLocationBottomSheet({
+    required BuildContext context,
+    required String label,
+    required Function(Location) onSelected,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder:
+          (_) => BlocProvider.value(
+            value: context.read<LocationCubit>(),
+            child: LocationPickerField(label: label, onSelected: onSelected),
+          ),
     );
   }
 
