@@ -18,50 +18,50 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$SignUpState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() intial,
+    required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() sucess,
-    required TResult Function() error,
+    required TResult Function(String message) success,
+    required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? intial,
+    TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? sucess,
-    TResult? Function()? error,
+    TResult? Function(String message)? success,
+    TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? intial,
+    TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? sucess,
-    TResult Function()? error,
+    TResult Function(String message)? success,
+    TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) intial,
+    required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Sucess value) sucess,
+    required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? intial,
+    TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Sucess value)? sucess,
+    TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? intial,
+    TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Sucess value)? sucess,
+    TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) =>
@@ -115,7 +115,7 @@ class _$InitialImpl implements _Initial {
 
   @override
   String toString() {
-    return 'SignUpState.intial()';
+    return 'SignUpState.initial()';
   }
 
   @override
@@ -130,36 +130,36 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() intial,
+    required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() sucess,
-    required TResult Function() error,
+    required TResult Function(String message) success,
+    required TResult Function(String message) error,
   }) {
-    return intial();
+    return initial();
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? intial,
+    TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? sucess,
-    TResult? Function()? error,
+    TResult? Function(String message)? success,
+    TResult? Function(String message)? error,
   }) {
-    return intial?.call();
+    return initial?.call();
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? intial,
+    TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? sucess,
-    TResult Function()? error,
+    TResult Function(String message)? success,
+    TResult Function(String message)? error,
     required TResult orElse(),
   }) {
-    if (intial != null) {
-      return intial();
+    if (initial != null) {
+      return initial();
     }
     return orElse();
   }
@@ -167,36 +167,36 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) intial,
+    required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Sucess value) sucess,
+    required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
-    return intial(this);
+    return initial(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? intial,
+    TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Sucess value)? sucess,
+    TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
-    return intial?.call(this);
+    return initial?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? intial,
+    TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Sucess value)? sucess,
+    TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
-    if (intial != null) {
-      return intial(this);
+    if (initial != null) {
+      return initial(this);
     }
     return orElse();
   }
@@ -247,10 +247,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() intial,
+    required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() sucess,
-    required TResult Function() error,
+    required TResult Function(String message) success,
+    required TResult Function(String message) error,
   }) {
     return loading();
   }
@@ -258,10 +258,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? intial,
+    TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? sucess,
-    TResult? Function()? error,
+    TResult? Function(String message)? success,
+    TResult? Function(String message)? error,
   }) {
     return loading?.call();
   }
@@ -269,10 +269,10 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? intial,
+    TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? sucess,
-    TResult Function()? error,
+    TResult Function(String message)? success,
+    TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -284,9 +284,9 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) intial,
+    required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Sucess value) sucess,
+    required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
     return loading(this);
@@ -295,9 +295,9 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? intial,
+    TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Sucess value)? sucess,
+    TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
     return loading?.call(this);
@@ -306,9 +306,9 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? intial,
+    TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Sucess value)? sucess,
+    TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -324,76 +324,103 @@ abstract class _Loading implements SignUpState {
 }
 
 /// @nodoc
-abstract class _$$SucessImplCopyWith<$Res> {
-  factory _$$SucessImplCopyWith(
-          _$SucessImpl value, $Res Function(_$SucessImpl) then) =
-      __$$SucessImplCopyWithImpl<$Res>;
+abstract class _$$SuccessImplCopyWith<$Res> {
+  factory _$$SuccessImplCopyWith(
+          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
+      __$$SuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
 }
 
 /// @nodoc
-class __$$SucessImplCopyWithImpl<$Res>
-    extends _$SignUpStateCopyWithImpl<$Res, _$SucessImpl>
-    implements _$$SucessImplCopyWith<$Res> {
-  __$$SucessImplCopyWithImpl(
-      _$SucessImpl _value, $Res Function(_$SucessImpl) _then)
+class __$$SuccessImplCopyWithImpl<$Res>
+    extends _$SignUpStateCopyWithImpl<$Res, _$SuccessImpl>
+    implements _$$SuccessImplCopyWith<$Res> {
+  __$$SuccessImplCopyWithImpl(
+      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$SuccessImpl(
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
 }
 
 /// @nodoc
 
-class _$SucessImpl implements _Sucess {
-  const _$SucessImpl();
+class _$SuccessImpl implements _Success {
+  const _$SuccessImpl(this.message);
+
+  @override
+  final String message;
 
   @override
   String toString() {
-    return 'SignUpState.sucess()';
+    return 'SignUpState.success(message: $message)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SucessImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$SuccessImpl &&
+            (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message);
+
+  /// Create a copy of SignUpState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      __$$SuccessImplCopyWithImpl<_$SuccessImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() intial,
+    required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() sucess,
-    required TResult Function() error,
+    required TResult Function(String message) success,
+    required TResult Function(String message) error,
   }) {
-    return sucess();
+    return success(message);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? intial,
+    TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? sucess,
-    TResult? Function()? error,
+    TResult? Function(String message)? success,
+    TResult? Function(String message)? error,
   }) {
-    return sucess?.call();
+    return success?.call(message);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? intial,
+    TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? sucess,
-    TResult Function()? error,
+    TResult Function(String message)? success,
+    TResult Function(String message)? error,
     required TResult orElse(),
   }) {
-    if (sucess != null) {
-      return sucess();
+    if (success != null) {
+      return success(message);
     }
     return orElse();
   }
@@ -401,43 +428,51 @@ class _$SucessImpl implements _Sucess {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) intial,
+    required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Sucess value) sucess,
+    required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
-    return sucess(this);
+    return success(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? intial,
+    TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Sucess value)? sucess,
+    TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
-    return sucess?.call(this);
+    return success?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? intial,
+    TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Sucess value)? sucess,
+    TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
-    if (sucess != null) {
-      return sucess(this);
+    if (success != null) {
+      return success(this);
     }
     return orElse();
   }
 }
 
-abstract class _Sucess implements SignUpState {
-  const factory _Sucess() = _$SucessImpl;
+abstract class _Success implements SignUpState {
+  const factory _Success(final String message) = _$SuccessImpl;
+
+  String get message;
+
+  /// Create a copy of SignUpState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -445,6 +480,8 @@ abstract class _$$ErrorImplCopyWith<$Res> {
   factory _$$ErrorImplCopyWith(
           _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
       __$$ErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
 }
 
 /// @nodoc
@@ -457,60 +494,85 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$ErrorImpl(
+      null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$ErrorImpl implements _Error {
-  const _$ErrorImpl();
+  const _$ErrorImpl(this.message);
+
+  @override
+  final String message;
 
   @override
   String toString() {
-    return 'SignUpState.error()';
+    return 'SignUpState.error(message: $message)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$ErrorImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$ErrorImpl &&
+            (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message);
+
+  /// Create a copy of SignUpState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+      __$$ErrorImplCopyWithImpl<_$ErrorImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() intial,
+    required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() sucess,
-    required TResult Function() error,
+    required TResult Function(String message) success,
+    required TResult Function(String message) error,
   }) {
-    return error();
+    return error(message);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? intial,
+    TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? sucess,
-    TResult? Function()? error,
+    TResult? Function(String message)? success,
+    TResult? Function(String message)? error,
   }) {
-    return error?.call();
+    return error?.call(message);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? intial,
+    TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? sucess,
-    TResult Function()? error,
+    TResult Function(String message)? success,
+    TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (error != null) {
-      return error();
+      return error(message);
     }
     return orElse();
   }
@@ -518,9 +580,9 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) intial,
+    required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Sucess value) sucess,
+    required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
     return error(this);
@@ -529,9 +591,9 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? intial,
+    TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Sucess value)? sucess,
+    TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
     return error?.call(this);
@@ -540,9 +602,9 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? intial,
+    TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Sucess value)? sucess,
+    TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -554,5 +616,13 @@ class _$ErrorImpl implements _Error {
 }
 
 abstract class _Error implements SignUpState {
-  const factory _Error() = _$ErrorImpl;
+  const factory _Error(final String message) = _$ErrorImpl;
+
+  String get message;
+
+  /// Create a copy of SignUpState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

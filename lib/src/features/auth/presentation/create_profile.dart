@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/l10n/app_localizations.dart';
-import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
@@ -200,7 +199,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
     return BlocListener<SignUpCubit, SignUpState>(
       listener: (context, state) {
         state.map(
-          intial: (_) {},
+          initial: (_) {},
           loading: (_) {
             showDialog(
               context: context,
@@ -208,17 +207,16 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               builder: (_) => const Center(child: CircularProgressIndicator()),
             );
           },
-          sucess: (_) {
+          success: (_) {
             context.pushReplacementNamed(EmailVerificationPage.route);
           },
-          error: (_) {
+          error: (e) {
             Navigator.of(context).pop(); // Dismiss loading dialog
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong), backgroundColor: AppColors.primaryColor));
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
           },
         );
       },
+
       child: PrimaryScaffold(
         appBarTitle: l10n.createAnAccount,
         body: Column(

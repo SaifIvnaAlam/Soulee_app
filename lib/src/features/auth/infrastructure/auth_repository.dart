@@ -45,6 +45,14 @@ class AuthRepository implements IAuthRepository {
       log("Uid: $uid");
 
       return true;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'email-already-in-use') {
+        throw FirebaseAuthException(
+          code: 'EMAIL_ALREADY_IN_USE',
+          message: 'Email already exists. Please use a different one.',
+        );
+      }
+      rethrow;
     } catch (e) {
       log('Signup failed: $e');
       return false;
