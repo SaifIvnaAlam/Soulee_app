@@ -223,4 +223,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get login => 'लगइन';
+
+  @override
+  String get comingSoon => 'चाँडै आउँदैछ!';
 }
