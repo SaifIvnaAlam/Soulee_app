@@ -1,10 +1,7 @@
 import 'dart:developer';
-import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -12,8 +9,8 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
@@ -58,29 +55,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     setState(() {});
   }
 
-  File? _mediaFile, _mediaFileCover;
-  Future<void> _pickMedia({required bool isCoverImage}) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    log('pickedFile: ${pickedFile}');
-
-    if (pickedFile != null) {
-      setState(() {
-        if (isCoverImage)
-          _mediaFileCover = File(pickedFile.path);
-        else
-          _mediaFile = File(pickedFile.path);
-      });
-      context.read<ProfileCubit>().updateUserImage(
-        isCoverImage ? (_mediaFileCover?.path ?? '') : (_mediaFile?.path ?? ''),
-        isCoverImage: isCoverImage,
-      );
-    }
-
-    log('profile image: ${_mediaFile?.path}, cover image: ${_mediaFileCover?.path}');
-  }
-
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
@@ -96,7 +70,12 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            _coverAndProfileImage(isIndividual: isIndividual, isCurrentUser: isCurentUser),
+            ProfileAndCoverImage(
+              profileImage: widget.user.imageUrl,
+              coverImage: widget.user.coverImageUrl ?? '',
+              isCurrentUser: isCurentUser,
+              isCenterImage: true,
+            ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
               child: Column(
@@ -765,99 +744,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _coverAndProfileImage({required bool isIndividual, required bool isCurrentUser}) {
-    ImageProvider profileImageProvider;
-    if (_mediaFile != null) {
-      profileImageProvider = FileImage(_mediaFile!);
-    } else if (widget.user.imageUrl.isNotEmpty) {
-      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
-    } else {
-      profileImageProvider = const AssetImage('assets/images/user.png');
-    }
-
-    ImageProvider coverImageProvider;
-    if (_mediaFileCover != null) {
-      coverImageProvider = FileImage(_mediaFileCover!);
-    } else if (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty) {
-      coverImageProvider = CachedNetworkImageProvider(widget.user.coverImageUrl ?? '');
-    } else {
-      coverImageProvider = const AssetImage('assets/images/mediacontrol.png');
-    }
-
-    return Column(
-      children: [
-        Stack(
-          alignment: Alignment.bottomRight,
-          children: [
-            Container(
-              height: 225,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor.withValues(alpha: 0.33),
-                image: DecorationImage(
-                  image: coverImageProvider,
-                  fit:
-                      (_mediaFileCover != null ||
-                              (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty))
-                          ? BoxFit.cover
-                          : null,
-                ),
-              ),
-            ),
-            if (isCurrentUser)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Material(
-                  color: Colors.white.withValues(alpha: 0.33),
-                  shape: const CircleBorder(),
-                  elevation: 2,
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () => _pickMedia(isCoverImage: true),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-        Transform.translate(
-          offset: Offset(isIndividual ? 0 : -125, -65),
-          child: Hero(
-            tag: widget.user.uuid,
-            child: Padding(
-              padding: EdgeInsets.only(left: isIndividual ? 0 : 28.0),
-              child: Stack(
-                alignment: Alignment.bottomRight,
-                clipBehavior: Clip.none,
-                children: [
-                  CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                  if (isCurrentUser)
-                    Material(
-                      color: Colors.white.withValues(alpha: 0.33),
-                      shape: const CircleBorder(),
-                      elevation: 2,
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () => _pickMedia(isCoverImage: false),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              // child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
