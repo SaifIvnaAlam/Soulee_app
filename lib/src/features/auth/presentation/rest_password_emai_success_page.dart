@@ -9,7 +9,6 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryColor = Color(0xFFFF675C);
     const TextStyle titleStyle = TextStyle(
       color: Color(0xFF131313),
       fontSize: 18,
@@ -22,35 +21,12 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
     );
-    const TextStyle buttonTextStyle = TextStyle(
-      color: Colors.white,
-      fontSize: 16,
-      fontFamily: 'Poppins',
-      fontWeight: FontWeight.w600,
-    );
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
-            // Back button
-            Padding(
-              padding: const EdgeInsets.only(left: 24, top: 16),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),
-                    child: const Icon(Icons.navigate_before, color: Colors.white, size: 20),
-                  ),
-                ),
-              ),
-            ),
-
             // Main success content
             Expanded(
               child: Column(
@@ -81,7 +57,7 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
               child: SignInSignUpButton(
                 onTap: () {
-                  context.pushReplacement(SigninPage.route);
+                  context.goNamed(SigninPage.route);
                 },
                 text: 'Sign in',
               ),

@@ -23,6 +23,7 @@ import 'package:soulee/src/features/Profile/domain/interface/i_location_reposito
 import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/user_repository.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
+import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -91,6 +92,8 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
         // Locale
         BlocProvider(create: (context) => LocaleCubit(LocaleRepository())),
+        // Obscure Password
+        BlocProvider(create: (context) => ObscureTextCubit()),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {
