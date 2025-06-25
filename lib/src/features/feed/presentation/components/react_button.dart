@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
@@ -63,6 +64,7 @@ class _ReactButtonState extends State<ReactButton> {
                         _reactions.map((reaction) {
                           return GestureDetector(
                             onTap: () {
+                              HapticFeedback.lightImpact();
                               _handleReaction(blocContext, reaction.id);
                               _removeOverlay();
                             },
@@ -92,6 +94,7 @@ class _ReactButtonState extends State<ReactButton> {
   }
 
   void _removeOverlay() {
+    HapticFeedback.lightImpact();
     _overlayEntry?.remove();
     _overlayEntry = null;
   }
