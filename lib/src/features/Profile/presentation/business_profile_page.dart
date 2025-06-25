@@ -9,7 +9,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -20,7 +20,7 @@ class BusinessProfilePage extends StatefulWidget {
   const BusinessProfilePage({super.key, required this.user, this.business});
 
   final Userx user;
-  final BusinessProfile? business;
+  final BusinessProfileModel? business;
 
   @override
   State<BusinessProfilePage> createState() => _BusinessProfilePageState();

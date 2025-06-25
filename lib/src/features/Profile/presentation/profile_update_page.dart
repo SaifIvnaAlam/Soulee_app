@@ -12,10 +12,10 @@ import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dar
 import 'package:soulee/src/features/Profile/presentation/component/build_gender_dropdown.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/Profile/presentation/component/location_picker_field.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class ProfileUpdatePage extends StatefulWidget {
@@ -30,10 +30,10 @@ class ProfileUpdatePage extends StatefulWidget {
   });
 
   final Userx user;
-  final IndividualProfile? individual;
-  final BusinessProfile? business;
-  final ProfessionalProfile? professinal;
-  final ContentCreatorProfile? contentCreator;
+  final IndividualProfileModel? individual;
+  final BusinessProfileModel? business;
+  final ProfessionalProfileModel? professinal;
+  final ContentCreatorProfileModel? contentCreator;
 
   @override
   State<ProfileUpdatePage> createState() => _ProfileUpdatePageState();

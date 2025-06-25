@@ -10,7 +10,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -21,7 +21,7 @@ class ContentCreatorProfilePage extends StatefulWidget {
   const ContentCreatorProfilePage({super.key, required this.user, this.contentCreator});
 
   final Userx user;
-  final ContentCreatorProfile? contentCreator;
+  final ContentCreatorProfileModel? contentCreator;
 
   @override
   State<ContentCreatorProfilePage> createState() => _ContentCreatorProfilePageState();

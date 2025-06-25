@@ -1,4 +1,4 @@
-class ContentCreatorProfile {
+class ContentCreatorProfileModel {
   final String refId;
   final String ownerName;
   final String foundingDate;
@@ -7,7 +7,7 @@ class ContentCreatorProfile {
   final int teamCount;
   final String gender;
 
-  ContentCreatorProfile({
+  ContentCreatorProfileModel({
     required this.refId,
     required this.ownerName,
     required this.foundingDate,
@@ -30,8 +30,8 @@ class ContentCreatorProfile {
     };
   }
 
-  factory ContentCreatorProfile.fromMap(Map<String, dynamic> map) {
-    return ContentCreatorProfile(
+  factory ContentCreatorProfileModel.fromMap(Map<String, dynamic> map) {
+    return ContentCreatorProfileModel(
       refId: map['refId'] ?? '',
       ownerName: map['ownerName'] ?? '',
       foundingDate: map['foundingDate'] ?? '',

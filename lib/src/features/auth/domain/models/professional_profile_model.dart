@@ -1,4 +1,4 @@
-class ProfessionalProfile {
+class ProfessionalProfileModel {
   final String refId;
   final String professional;
   final String designation;
@@ -6,7 +6,7 @@ class ProfessionalProfile {
   final String industry;
   final String availability;
 
-  ProfessionalProfile({
+  ProfessionalProfileModel({
     required this.refId,
     required this.professional,
     required this.designation,
@@ -26,8 +26,8 @@ class ProfessionalProfile {
     };
   }
 
-  factory ProfessionalProfile.fromMap(Map<String, dynamic> map) {
-    return ProfessionalProfile(
+  factory ProfessionalProfileModel.fromMap(Map<String, dynamic> map) {
+    return ProfessionalProfileModel(
       refId: map['refId'] ?? '',
       professional: map['professional'] ?? '',
       designation: map['designation'] ?? '',

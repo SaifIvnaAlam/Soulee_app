@@ -12,10 +12,10 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -33,10 +33,10 @@ class IndividualProfilePage extends StatefulWidget {
   });
 
   final Userx user;
-  final IndividualProfile? individual;
-  final BusinessProfile? business;
-  final ProfessionalProfile? professinal;
-  final ContentCreatorProfile? contentCreator;
+  final IndividualProfileModel? individual;
+  final BusinessProfileModel? business;
+  final ProfessionalProfileModel? professinal;
+  final ContentCreatorProfileModel? contentCreator;
 
   @override
   State<IndividualProfilePage> createState() => _IndividualProfilePageState();
