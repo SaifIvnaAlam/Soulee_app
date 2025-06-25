@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/l10n/app_localizations.dart';
@@ -185,13 +187,16 @@ class _SigninPageState extends State<SigninPage> {
           const SizedBox(height: 24),
           _buildDivider(appLocalizations),
           const SizedBox(height: 24),
+          
           _buildSocialButton('assets/images/google.png', appLocalizations.continueWithGoogle),
           const SizedBox(height: 16),
-          _buildSocialButton(
+          Platform.isIOS
+              ? _buildSocialButton(
             null,
             appLocalizations.continueWithApple,
             icon: const Icon(Icons.apple, size: 24),
-          ), // Modified
+          )
+              : SizedBox.shrink()
         ],
       ),
     );

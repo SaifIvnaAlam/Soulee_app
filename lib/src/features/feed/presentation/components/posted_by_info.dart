@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
+import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 class PostedByInfo extends StatefulWidget {
@@ -24,6 +26,16 @@ class _PostedByInfoState extends State<PostedByInfo> {
     _setLoadingUser(true);
     await context.read<ProfileSearchCubit>().getSearchUserInfo(widget.post.postedBy.id);
     _setLoadingUser(false);
+  }
+
+  _updatePostedByInfo({required String name, required String imageUrl}) {
+    final postedByInfo = widget.post.postedBy;
+    if (name != postedByInfo.name || imageUrl != postedByInfo.imageUrl) {
+      FeedRepository().updatePostedByInfo(postId: widget.post.id, newName: name, newImageUrl: imageUrl);
+    }
+    context.read<PostsCubit>().updatePost(
+      widget.post.copyWith(postedBy: widget.post.postedBy.copyWith(name: name, imageUrl: imageUrl)),
+    );
   }
 
   @override
@@ -73,6 +85,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
                 );
                 break;
             }
+            _updatePostedByInfo(name: value.user.name, imageUrl: value.user.imageUrl);
           },
         );
       },

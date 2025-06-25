@@ -73,6 +73,20 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
+  Future<void> updatePostedByInfo({
+    required String postId,
+    required String newName,
+    required String newImageUrl,
+  }) async {
+    try {
+      final postRef = FirebaseHelper.posts.doc(postId);
+      await postRef.update({'postedBy.name': newName, 'postedBy.imageUrl': newImageUrl});
+      log('Updated postedBy info for post: $postId');
+    } catch (e) {
+      log('Error updating postedBy info: $e');
+    }
+  }
+
   Future<List<Post>> _processPostSnapshot(QuerySnapshot postSnapshot) async {
     final postList = <Post>[];
     final currentUser = await AuthRepository().getCurrentUserData();
@@ -143,7 +157,7 @@ class FeedRepository implements IFeedRepository {
           videoUrl: attachmentUrls[0],
           thumbnailUrl: '',
           postedBy: postedByInfo,
-          uploadedAt: DateTime.now(), 
+          uploadedAt: DateTime.now(),
           viewCount: 0,
           tags: [],
         );
