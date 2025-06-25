@@ -18,6 +18,10 @@ class KnotCubit extends Cubit<KnotState> {
       emit(KnotState.error('Failed to send knot request.'));
     }
   }
+
+  checkKnotRequest(String userId) async {
+    final isSuccess = await KnotRepository().hasRequestedKnots(userId);
+  }
 }
 
 //tZx9qoLHengdJXehqzzP8gljtm62 alam

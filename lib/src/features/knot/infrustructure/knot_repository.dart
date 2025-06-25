@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -45,6 +46,49 @@ class KnotRepository {
       return true;
     } catch (e, stack) {
       log('Error sending knot request: $e', stackTrace: stack);
+      return false;
+    }
+  }
+
+  Future<bool> hasRequestedKnots(String otherUserId) async {
+    try {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        log('Error: No user is currently signed in.');
+        return false;
+      }
+
+      final requestKnotDocRef = FirebaseHelper.users.doc(currentUser.uid).collection('requestedKnots').doc(otherUserId);
+
+      final docSnapshot = await requestKnotDocRef.get();
+
+      log('hasRequestedKnots(otherUserId $otherUserId) called');
+      return docSnapshot.exists;
+    } catch (e) {
+      log('Error checking friend request status: $e');
+      return false;
+    }
+  }
+
+  Future<bool> hasIncomingKnots(String otherUserId) async {
+    try {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        log('Error: No user is currently signed in.');
+        return false;
+      }
+
+      final incomingKnotDocRef = FirebaseHelper.users
+          .doc(currentUser.uid)
+          .collection('incomingKnotRequests')
+          .doc(otherUserId);
+
+      final docSnapshot = await incomingKnotDocRef.get();
+
+      log('hasIncomingKnots(otherUserId $otherUserId) called');
+      return docSnapshot.exists;
+    } catch (e) {
+      log('Error checking friend request status: $e');
       return false;
     }
   }

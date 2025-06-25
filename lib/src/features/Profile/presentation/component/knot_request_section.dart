@@ -4,6 +4,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
+import 'package:soulee/src/features/knot/infrustructure/knot_repository.dart';
 
 class KnotRequestSection extends StatefulWidget {
   const KnotRequestSection({super.key, required this.requestedUser});
@@ -20,6 +21,24 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
 
   bool _isSentKnot = false;
   _setIsSentKnot(bool val) => setState(() => _isSentKnot = val);
+
+  bool _isRequested = false;
+  bool _isIncoming = false;
+
+  bool isLoadingKnot = true;
+
+  _checkPendingKnotRequest() async {
+    _isRequested = await KnotRepository().hasRequestedKnots(widget.requestedUser.uuid);
+    _isIncoming = await KnotRepository().hasIncomingKnots(widget.requestedUser.uuid);
+    isLoadingKnot = false;
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    _checkPendingKnotRequest();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +71,17 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
                 SizedBox(
                   width: 280,
                   child:
-                      _isSentKnot
+                      isLoadingKnot
+                          ? ElevatedButton(
+                            onPressed: null,
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              backgroundColor: const Color(0xFFFF675C),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                            ),
+                            child: _buildLoader(),
+                          )
+                          : (_isSentKnot || _isRequested || _isIncoming)
                           ? _buildKnotAlreadySent()
                           : ElevatedButton(
                             onPressed:
