@@ -5,11 +5,19 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
 import 'app_localizations_bn.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_mr.dart';
+import 'app_localizations_ms.dart';
 import 'app_localizations_ne.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_te.dart';
+import 'app_localizations_th.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,11 +102,19 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
     Locale('bn'),
     Locale('de'),
     Locale('en'),
+    Locale('gu'),
     Locale('hi'),
-    Locale('ne')
+    Locale('ja'),
+    Locale('mr'),
+    Locale('ms'),
+    Locale('ne'),
+    Locale('ta'),
+    Locale('te'),
+    Locale('th')
   ];
 
   /// No description provided for @accountTypes.
@@ -549,7 +565,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['bn', 'de', 'en', 'hi', 'ne'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'bn', 'de', 'en', 'gu', 'hi', 'ja', 'mr', 'ms', 'ne', 'ta', 'te', 'th'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -560,11 +576,19 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar': return AppLocalizationsAr();
     case 'bn': return AppLocalizationsBn();
     case 'de': return AppLocalizationsDe();
     case 'en': return AppLocalizationsEn();
+    case 'gu': return AppLocalizationsGu();
     case 'hi': return AppLocalizationsHi();
+    case 'ja': return AppLocalizationsJa();
+    case 'mr': return AppLocalizationsMr();
+    case 'ms': return AppLocalizationsMs();
     case 'ne': return AppLocalizationsNe();
+    case 'ta': return AppLocalizationsTa();
+    case 'te': return AppLocalizationsTe();
+    case 'th': return AppLocalizationsTh();
   }
 
   throw FlutterError(
