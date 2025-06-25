@@ -476,7 +476,7 @@ abstract class AppLocalizations {
   /// No description provided for @rePassword.
   ///
   /// In en, this message translates to:
-  /// **'Re Password'**
+  /// **'Re-Enter Password'**
   String get rePassword;
 
   /// No description provided for @fillAllRequiredFields.
@@ -532,6 +532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login'**
   String get login;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon!'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
