@@ -10,6 +10,7 @@ import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
@@ -53,13 +54,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     isIndividual = widget.user.userType == UserType.individual;
     log(currentUserId.toString());
     setState(() {});
+    if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
   }
 
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
     _checkCurentUser();
-    if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
     super.initState();
   }
 
@@ -87,7 +88,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) _knotRequest(),
+                  if (!isCurentUser && isIndividual) KnotRequestSection(requestedUser: widget.user),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
@@ -96,7 +97,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
                     SizedBox(height: 8),
-                    _bottomTabSection(),
+                    // _bottomTabSection(),
                   ],
                   // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
                   SizedBox(height: 16),
@@ -304,72 +305,37 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     return Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [SvgPicture.asset(label), Text(text)]);
   }
 
-  Padding _bottomTabSection() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: List.generate(categories.length, (index) {
-            final isSelected = selectedCategory == index;
-            return Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedCategory = index;
-                  });
-                },
-                child: Text(
-                  categories[index],
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: isSelected ? Colors.red : Colors.grey,
-                  ),
-                ),
-              ),
-            );
-          }),
-        ),
-      ),
-    );
-  }
-
-  Padding _knotRequest() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 10,
-        children: [
-          // tabButton('Increase Compatibility', isActive: true, onTap: () {}),
-          ElevatedButton(
-            onPressed: () {
-              //TODO
-            },
-            style: ElevatedButton.styleFrom(
-              elevation: 0,
-              backgroundColor: const Color(0xFFFF675C),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-            ),
-            child:
-            // isLoading
-            //     ? const SizedBox(
-            //       width: 24,
-            //       height: 24,
-            //       child: CircularProgressIndicator(
-            //         strokeWidth: 2,
-            //         valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-            //       ),
-            //     )
-            //     :
-            Text('Send Custom Knot Request', style: AppTextStyles.buttonText),
-          ),
-        ],
-      ),
-    );
-  }
+  // Padding _bottomTabSection() {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16),
+  //     child: SingleChildScrollView(
+  //       scrollDirection: Axis.horizontal,
+  //       child: Row(
+  //         children: List.generate(categories.length, (index) {
+  //           final isSelected = selectedCategory == index;
+  //           return Padding(
+  //             padding: const EdgeInsets.only(right: 12),
+  //             child: GestureDetector(
+  //               onTap: () {
+  //                 setState(() {
+  //                   selectedCategory = index;
+  //                 });
+  //               },
+  //               child: Text(
+  //                 categories[index],
+  //                 style: TextStyle(
+  //                   fontSize: 16,
+  //                   fontWeight: FontWeight.w600,
+  //                   color: isSelected ? Colors.red : Colors.grey,
+  //                 ),
+  //               ),
+  //             ),
+  //           );
+  //         }),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _insightSection() {
     final bool hasInsight = widget.individual?.bio?.isNotEmpty ?? false;
