@@ -5,10 +5,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
@@ -96,7 +96,7 @@ class ProfileRepository {
 
       switch (dto.userType) {
         case UserType.individual:
-          final IndividualProfile individual = IndividualProfile(
+          final IndividualProfileModel individual = IndividualProfileModel(
             refId: dto.refid,
             dob: dto.dob ?? '',
             gender: dto.gender ?? '',
@@ -108,7 +108,7 @@ class ProfileRepository {
           );
           await FirebaseHelper.individualProfile.doc(dto.refid).update(individual.toMap());
         case UserType.business:
-          final BusinessProfile businessProfile = BusinessProfile(
+          final BusinessProfileModel businessProfile = BusinessProfileModel(
             refId: dto.refid,
             currentAddress: dto.currentAddress ?? '',
             ownerName: dto.ownerName ?? '',
@@ -116,7 +116,7 @@ class ProfileRepository {
           );
           await FirebaseHelper.businessProfile.doc(dto.refid).update(businessProfile.toMap());
         case UserType.contentCreator:
-          final ContentCreatorProfile contentCreatorProfile = ContentCreatorProfile(
+          final ContentCreatorProfileModel contentCreatorProfile = ContentCreatorProfileModel(
             refId: dto.refid,
             category: dto.category ?? '',
             currentAddress: dto.currentAddress ?? '',
@@ -127,7 +127,7 @@ class ProfileRepository {
           );
           await FirebaseHelper.businessProfile.doc(dto.refid).update(contentCreatorProfile.toMap());
         case UserType.professional:
-          final ProfessionalProfile professionalProfile = ProfessionalProfile(
+          final ProfessionalProfileModel professionalProfile = ProfessionalProfileModel(
             refId: dto.refid,
             availability: dto.availability ?? '',
             company: dto.company ?? '',

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_image_cubit/profile_image_cubit.dart';
 
@@ -13,6 +14,7 @@ class ProfileAndCoverImage extends StatefulWidget {
   final String profileImage, coverImage;
   final bool isCurrentUser;
   final bool isCenterImage;
+  final bool isFemale;
 
   const ProfileAndCoverImage({
     super.key,
@@ -20,6 +22,7 @@ class ProfileAndCoverImage extends StatefulWidget {
     required this.coverImage,
     required this.isCurrentUser,
     required this.isCenterImage,
+    required this.isFemale,
   });
 
   @override
@@ -76,7 +79,7 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
     } else if (widget.profileImage.isNotEmpty) {
       profileImageProvider = CachedNetworkImageProvider(widget.profileImage);
     } else {
-      profileImageProvider = const AssetImage('assets/images/user.png');
+      profileImageProvider = AssetImage(widget.isFemale ? Assets.femalePng : Assets.malePng);
     }
 
     ImageProvider coverImageProvider;
