@@ -8,10 +8,10 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:uuid/uuid.dart';
@@ -45,6 +45,14 @@ class AuthRepository implements IAuthRepository {
       log("Uid: $uid");
 
       return true;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'email-already-in-use') {
+        throw FirebaseAuthException(
+          code: 'EMAIL_ALREADY_IN_USE',
+          message: 'Email already exists. Please use a different one.',
+        );
+      }
+      rethrow;
     } catch (e) {
       log('Signup failed: $e');
       return false;
@@ -53,7 +61,7 @@ class AuthRepository implements IAuthRepository {
 
   Future<void> _createProfile(SignupDto signupDto, String refId) async {
     if (signupDto.userType == UserType.individual) {
-      final businessUser = IndividualProfile(
+      final businessUser = IndividualProfileModel(
         refId: refId,
         currentAddress: signupDto.currentAddress ?? '',
         dob: signupDto.dob,
@@ -62,7 +70,7 @@ class AuthRepository implements IAuthRepository {
 
       await FirebaseHelper.individualProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.business) {
-      final businessUser = BusinessProfile(
+      final businessUser = BusinessProfileModel(
         refId: refId,
         ownerName: signupDto.ownerName ?? '',
         regiNumber: signupDto.regiNumber ?? '',
@@ -71,7 +79,7 @@ class AuthRepository implements IAuthRepository {
 
       await FirebaseHelper.businessProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.contentCreator) {
-      final businessUser = ContentCreatorProfile(
+      final businessUser = ContentCreatorProfileModel(
         refId: refId,
         ownerName: signupDto.ownerName ?? '',
         currentAddress: signupDto.currentAddress ?? '',
@@ -83,7 +91,7 @@ class AuthRepository implements IAuthRepository {
 
       await FirebaseHelper.contentCreatorProfile.doc(refId).set(businessUser.toMap());
     } else if (signupDto.userType == UserType.professional) {
-      final businessUser = ProfessionalProfile(
+      final businessUser = ProfessionalProfileModel(
         refId: refId,
         availability: signupDto.availability ?? '',
         company: signupDto.company ?? '',
@@ -281,20 +289,20 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
-  Future<IndividualProfile?> getIndividualUserData({required String? refId}) async {
-    return _getUserDataByTypes<IndividualProfile>(refId: refId, userType: UserType.individual);
+  Future<IndividualProfileModel?> getIndividualUserData({required String? refId}) async {
+    return _getUserDataByTypes<IndividualProfileModel>(refId: refId, userType: UserType.individual);
   }
 
-  Future<BusinessProfile?> getBusinessUserData({required String? refId}) async {
-    return _getUserDataByTypes<BusinessProfile>(refId: refId, userType: UserType.business);
+  Future<BusinessProfileModel?> getBusinessUserData({required String? refId}) async {
+    return _getUserDataByTypes<BusinessProfileModel>(refId: refId, userType: UserType.business);
   }
 
-  Future<ProfessionalProfile?> getProfessionalUserData({required String? refId}) async {
-    return _getUserDataByTypes<ProfessionalProfile>(refId: refId, userType: UserType.professional);
+  Future<ProfessionalProfileModel?> getProfessionalUserData({required String? refId}) async {
+    return _getUserDataByTypes<ProfessionalProfileModel>(refId: refId, userType: UserType.professional);
   }
 
-  Future<ContentCreatorProfile?> getContentCreatorUserData({required String? refId}) async {
-    return _getUserDataByTypes<ContentCreatorProfile>(refId: refId, userType: UserType.contentCreator);
+  Future<ContentCreatorProfileModel?> getContentCreatorUserData({required String? refId}) async {
+    return _getUserDataByTypes<ContentCreatorProfileModel>(refId: refId, userType: UserType.contentCreator);
   }
 
   Future<T?> _getUserDataByTypes<T>({required String? refId, required UserType userType}) async {
@@ -335,13 +343,13 @@ class AuthRepository implements IAuthRepository {
 
       switch (userType) {
         case UserType.individual:
-          return IndividualProfile.fromMap(data) as T;
+          return IndividualProfileModel.fromMap(data) as T;
         case UserType.business:
-          return BusinessProfile.fromMap(data) as T;
+          return BusinessProfileModel.fromMap(data) as T;
         case UserType.contentCreator:
-          return ContentCreatorProfile.fromMap(data) as T;
+          return ContentCreatorProfileModel.fromMap(data) as T;
         case UserType.professional:
-          return ProfessionalProfile.fromMap(data) as T;
+          return ProfessionalProfileModel.fromMap(data) as T;
       }
     } catch (e) {
       log('Failed to fetch user data for ${userType.name}: $e');

@@ -1,19 +1,15 @@
 import 'dart:developer';
-import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
-import 'package:soulee/src/features/Profile/presentation/profile_update_page.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -24,7 +20,7 @@ class BusinessProfilePage extends StatefulWidget {
   const BusinessProfilePage({super.key, required this.user, this.business});
 
   final Userx user;
-  final BusinessProfile? business;
+  final BusinessProfileModel? business;
 
   @override
   State<BusinessProfilePage> createState() => _BusinessProfilePageState();
@@ -39,29 +35,6 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
     setState(() {});
   }
 
-  File? _mediaFile, _mediaFileCover;
-  Future<void> _pickMedia({required bool isCoverImage}) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    log('pickedFile: ${pickedFile}');
-
-    if (pickedFile != null) {
-      setState(() {
-        if (isCoverImage)
-          _mediaFileCover = File(pickedFile.path);
-        else
-          _mediaFile = File(pickedFile.path);
-      });
-      context.read<ProfileCubit>().updateUserImage(
-        isCoverImage ? (_mediaFileCover?.path ?? '') : (_mediaFile?.path ?? ''),
-        isCoverImage: isCoverImage,
-      );
-    }
-
-    log('profile image: ${_mediaFile?.path}, cover image: ${_mediaFileCover?.path}');
-  }
-
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
@@ -72,19 +45,31 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isAllFieldsNotEmpty =
+        ((widget.business?.ownerName.isNotEmpty ?? false) ||
+            (widget.business?.currentAddress.isNotEmpty ?? false) ||
+            (widget.business?.regiNumber.isNotEmpty ?? false) ||
+            (widget.user.email.isNotEmpty));
+
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            _coverAndProfileImage(isCurrentUser: isCurentUser),
+            ProfileAndCoverImage(
+              profileImage: widget.user.imageUrl,
+              coverImage: widget.user.coverImageUrl ?? '',
+              isCurrentUser: isCurentUser,
+              isCenterImage: false,
+              isFemale: false,
+            ),
             Transform.translate(
               offset: Offset(0, -115),
               child: Column(
                 spacing: 12,
                 children: [
                   _otherUsersOverview(isCurentUser),
-                  _businessProfileSection(),
+                  if (isAllFieldsNotEmpty) _businessProfileSection(),
                   SizedBox(height: 16),
                   _buildFeedPosts(),
                 ],
@@ -208,120 +193,23 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              spacing: 50,
+              runSpacing: 16,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
-                  ],
-                ),
+                if (widget.business?.ownerName.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
+                if (widget.business?.currentAddress.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
+                if (widget.business?.regiNumber.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
+                if (widget.user.email.isNotEmpty)
+                  InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
               ],
             ),
           ),
         ],
       ),
-    );
-  }
-
-  Widget _coverAndProfileImage({required bool isCurrentUser}) {
-    ImageProvider profileImageProvider;
-    if (_mediaFile != null) {
-      profileImageProvider = FileImage(_mediaFile!);
-    } else if (widget.user.imageUrl.isNotEmpty) {
-      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
-    } else {
-      profileImageProvider = const AssetImage('assets/images/user.png');
-    }
-
-    ImageProvider coverImageProvider;
-    if (_mediaFileCover != null) {
-      coverImageProvider = FileImage(_mediaFileCover!);
-    } else if (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty) {
-      coverImageProvider = CachedNetworkImageProvider(widget.user.coverImageUrl ?? '');
-    } else {
-      coverImageProvider = const AssetImage('assets/images/mediacontrol.png');
-    }
-
-    return Column(
-      children: [
-        Stack(
-          alignment: Alignment.bottomRight,
-          children: [
-            Container(
-              height: 225,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor.withValues(alpha: 0.33),
-                image: DecorationImage(
-                  image: coverImageProvider,
-                  fit:
-                      (_mediaFileCover != null ||
-                              (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty))
-                          ? BoxFit.cover
-                          : null,
-                ),
-              ),
-            ),
-            if (isCurrentUser)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Material(
-                  color: Colors.white.withValues(alpha: 0.33),
-                  shape: const CircleBorder(),
-                  elevation: 2,
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () => _pickMedia(isCoverImage: true),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-        Transform.translate(
-          offset: Offset(-135, -65),
-          child: Padding(
-            padding: EdgeInsets.only(left: 28.0),
-            child: Stack(
-              alignment: Alignment.bottomRight,
-              clipBehavior: Clip.none,
-              children: [
-                CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                if (isCurrentUser)
-                  Material(
-                    color: Colors.white.withValues(alpha: 0.33),
-                    shape: const CircleBorder(),
-                    elevation: 2,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => _pickMedia(isCoverImage: false),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            // child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
-          ),
-        ),
-      ],
     );
   }
 }

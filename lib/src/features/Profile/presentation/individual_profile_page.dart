@@ -1,10 +1,7 @@
 import 'dart:developer';
-import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -12,13 +9,13 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -36,10 +33,10 @@ class IndividualProfilePage extends StatefulWidget {
   });
 
   final Userx user;
-  final IndividualProfile? individual;
-  final BusinessProfile? business;
-  final ProfessionalProfile? professinal;
-  final ContentCreatorProfile? contentCreator;
+  final IndividualProfileModel? individual;
+  final BusinessProfileModel? business;
+  final ProfessionalProfileModel? professinal;
+  final ContentCreatorProfileModel? contentCreator;
 
   @override
   State<IndividualProfilePage> createState() => _IndividualProfilePageState();
@@ -58,29 +55,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     setState(() {});
   }
 
-  File? _mediaFile, _mediaFileCover;
-  Future<void> _pickMedia({required bool isCoverImage}) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    log('pickedFile: ${pickedFile}');
-
-    if (pickedFile != null) {
-      setState(() {
-        if (isCoverImage)
-          _mediaFileCover = File(pickedFile.path);
-        else
-          _mediaFile = File(pickedFile.path);
-      });
-      context.read<ProfileCubit>().updateUserImage(
-        isCoverImage ? (_mediaFileCover?.path ?? '') : (_mediaFile?.path ?? ''),
-        isCoverImage: isCoverImage,
-      );
-    }
-
-    log('profile image: ${_mediaFile?.path}, cover image: ${_mediaFileCover?.path}');
-  }
-
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
@@ -96,7 +70,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            _coverAndProfileImage(isIndividual: isIndividual, isCurrentUser: isCurentUser),
+            ProfileAndCoverImage(
+              profileImage: widget.user.imageUrl,
+              coverImage: widget.user.coverImageUrl ?? '',
+              isCurrentUser: isCurentUser,
+              isCenterImage: true,
+              isFemale: widget.individual?.gender == 'Female',
+            ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
               child: Column(
@@ -215,9 +195,9 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   bool _hasPersonalInformation() {
-    if (isCurentUser) {
-      return true;
-    }
+    // if (isCurentUser) {
+    //   return true;
+    // }
 
     return (widget.individual?.nickname?.isNotEmpty ?? false) ||
         (widget.individual?.collegeName?.isNotEmpty ?? false) ||
@@ -241,27 +221,16 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     alignment: WrapAlignment.spaceEvenly,
                     spacing: 45,
                     runSpacing: 12,
-                    children:
-                        isCurentUser
-                            ? [
-                              _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ]
-                            : [
-                              if (widget.individual?.nickname?.isNotEmpty ?? false)
-                                _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // if (widget.individual?.nickname?.isNotEmpty ?? false)
-                              //   _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              if (widget.individual?.collegeName?.isNotEmpty ?? false)
-                                _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              if (widget.individual?.currentAddress?.isNotEmpty ?? false)
-                                _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              if (widget.individual?.subject?.isNotEmpty ?? false)
-                                _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ],
+                    children: [
+                      if (widget.individual?.nickname?.isNotEmpty ?? false)
+                        _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
+                      if (widget.individual?.collegeName?.isNotEmpty ?? false)
+                        _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
+                      if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+                        _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
+                      if (widget.individual?.subject?.isNotEmpty ?? false)
+                        _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
+                    ],
                   ),
                 ),
               ],
@@ -311,9 +280,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   Widget _userProfileSection() {
+    bool isIndividualAllFieldsNotEmpty =
+        ((widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.gender.isNotEmpty ?? false));
     switch (widget.user.userType) {
       case UserType.individual:
-        return _individualProfileSection(context);
+        return isIndividualAllFieldsNotEmpty ? _individualProfileSection(context) : SizedBox();
       case UserType.business:
         return _businessProfileSection();
       case UserType.professional:
@@ -540,30 +513,26 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(
-                      iconPath: Assets.ageSvg,
-                      label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
-                    ),
-                    const SizedBox(height: 16),
-                    InfoIconText(
-                      iconPath: Assets.dateOfBirthSvg,
-                      label:
-                          (widget.individual?.dob.isNotEmpty ?? false)
-                              ? Helpers().formatDate(widget.individual?.dob ?? '')
-                              : 'N/A',
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? 'N/A'}'),
-                  ],
+                Expanded(
+                  child: Wrap(
+                    spacing: 50,
+                    runSpacing: 16,
+                    children: [
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.ageSvg,
+                          label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
+                        ),
+                      // InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.dateOfBirthSvg,
+                          label: Helpers().formatDate(widget.individual?.dob ?? ''),
+                        ),
+                      if (widget.individual?.gender.isNotEmpty ?? false)
+                        InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
+                    ],
+                  ),
                 ),
                 if (isCurentUser)
                   Column(
@@ -765,99 +734,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _coverAndProfileImage({required bool isIndividual, required bool isCurrentUser}) {
-    ImageProvider profileImageProvider;
-    if (_mediaFile != null) {
-      profileImageProvider = FileImage(_mediaFile!);
-    } else if (widget.user.imageUrl.isNotEmpty) {
-      profileImageProvider = CachedNetworkImageProvider(widget.user.imageUrl);
-    } else {
-      profileImageProvider = const AssetImage('assets/images/user.png');
-    }
-
-    ImageProvider coverImageProvider;
-    if (_mediaFileCover != null) {
-      coverImageProvider = FileImage(_mediaFileCover!);
-    } else if (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty) {
-      coverImageProvider = CachedNetworkImageProvider(widget.user.coverImageUrl ?? '');
-    } else {
-      coverImageProvider = const AssetImage('assets/images/mediacontrol.png');
-    }
-
-    return Column(
-      children: [
-        Stack(
-          alignment: Alignment.bottomRight,
-          children: [
-            Container(
-              height: 225,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor.withValues(alpha: 0.33),
-                image: DecorationImage(
-                  image: coverImageProvider,
-                  fit:
-                      (_mediaFileCover != null ||
-                              (widget.user.coverImageUrl != null && widget.user.coverImageUrl!.isNotEmpty))
-                          ? BoxFit.cover
-                          : null,
-                ),
-              ),
-            ),
-            if (isCurrentUser)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Material(
-                  color: Colors.white.withValues(alpha: 0.33),
-                  shape: const CircleBorder(),
-                  elevation: 2,
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () => _pickMedia(isCoverImage: true),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-        Transform.translate(
-          offset: Offset(isIndividual ? 0 : -125, -65),
-          child: Hero(
-            tag: widget.user.uuid,
-            child: Padding(
-              padding: EdgeInsets.only(left: isIndividual ? 0 : 28.0),
-              child: Stack(
-                alignment: Alignment.bottomRight,
-                clipBehavior: Clip.none,
-                children: [
-                  CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                  if (isCurrentUser)
-                    Material(
-                      color: Colors.white.withValues(alpha: 0.33),
-                      shape: const CircleBorder(),
-                      elevation: 2,
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () => _pickMedia(isCoverImage: false),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              // child: ProfilePicBlob(profilePicUrl: widget.user.imageUrl),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

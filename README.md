@@ -74,4 +74,25 @@ flutter build appbundle --release
 
 ```
 
+# Make Locale Translation Files
 
+```
+dart run auto_translator
+flutter gen-l10n
+```
+
+
+## 🐞 Debug Build for Testers
+
+This section explains how to generate and share a **debug APK** for internal testing or development use.
+
+---
+
+### ✅ 1. Build a Debug APK
+
+Run the following command in your Flutter project root:
+
+```bash
+flutter build apk --debug
+
+```

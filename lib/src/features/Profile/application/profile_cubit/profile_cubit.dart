@@ -3,10 +3,10 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 part 'profile_state.dart';
@@ -26,10 +26,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
 
     UserType userType = user.userType;
-    IndividualProfile? indiProf;
-    BusinessProfile? busiProf;
-    ProfessionalProfile? proProf;
-    ContentCreatorProfile? ccProf;
+    IndividualProfileModel? indiProf;
+    BusinessProfileModel? busiProf;
+    ProfessionalProfileModel? proProf;
+    ContentCreatorProfileModel? ccProf;
 
     switch (userType) {
       case UserType.individual:

@@ -195,7 +195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourIndustry => 'Enter your industry';
 
   @override
-  String get rePassword => 'Re Password';
+  String get rePassword => 'Re-Enter Password';
 
   @override
   String get fillAllRequiredFields => 'Please fill in all required fields.';
@@ -223,4 +223,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get login => 'Login';
+
+  @override
+  String get comingSoon => 'Coming Soon!';
 }

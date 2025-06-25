@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/individual_profile_page.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/search/presentation/components/people_tab.dart';
 
@@ -35,12 +34,11 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
     super.dispose();
   }
 
-Stream<QuerySnapshot> _searchUsers() {
+  Stream<QuerySnapshot> _searchUsers() {
     final query = _searchTerm.trim();
     if (query.isEmpty) return const Stream.empty();
 
-    return FirebaseHelper.users
-      .orderBy('name').startAt([query]).endAt([query + '\uf8ff']).snapshots();
+    return FirebaseHelper.users.orderBy('name').startAt([query]).endAt([query + '\uf8ff']).snapshots();
   }
 
   void _setLoading(bool val) => setState(() => _isLoading = val);
@@ -59,16 +57,34 @@ Stream<QuerySnapshot> _searchUsers() {
             error: (_) => _setLoading(false),
             loaded: (value) {
               _setLoading(false);
-              context.pushNamed(
-                IndividualProfilePage.route,
-                extra: (
-                  user: value.user,
-                  individual: value.individualProfile,
-                  business: value.businessProfile,
-                  professional: value.professionalProfile,
-                  contentCreator: value.contentCreatorProfile,
-                ),
-              );
+              switch (value.user.userType) {
+                case UserType.individual:
+                  context.pushNamed(
+                    IndividualProfilePage.route,
+                    extra: (
+                      user: value.user,
+                      individual: value.individualProfile,
+                      business: value.businessProfile,
+                      professional: value.professionalProfile,
+                      contentCreator: value.contentCreatorProfile,
+                    ),
+                  );
+                case UserType.business:
+                  context.pushNamed(
+                    BusinessProfilePage.route,
+                    extra: (user: value.user, business: value.businessProfile),
+                  );
+                case UserType.contentCreator:
+                  context.pushNamed(
+                    ContentCreatorProfilePage.route,
+                    extra: (user: value.user, contentCreator: value.contentCreatorProfile),
+                  );
+                case UserType.professional:
+                  context.pushNamed(
+                    ProfessionalProfilePage.route,
+                    extra: (user: value.user, professional: value.professionalProfile),
+                  );
+              }
             },
           );
         },

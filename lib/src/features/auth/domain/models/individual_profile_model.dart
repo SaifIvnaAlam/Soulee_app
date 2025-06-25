@@ -1,4 +1,4 @@
-class IndividualProfile {
+class IndividualProfileModel {
   final String refId;
   final String? bio;
   final String dob;
@@ -11,7 +11,7 @@ class IndividualProfile {
   final String? subject;
   final String? currentStatus;
 
-  IndividualProfile({
+  IndividualProfileModel({
     required this.refId,
     this.bio,
     required this.dob,
@@ -41,8 +41,8 @@ class IndividualProfile {
     };
   }
 
-  factory IndividualProfile.fromMap(Map<String, dynamic> map) {
-    return IndividualProfile(
+  factory IndividualProfileModel.fromMap(Map<String, dynamic> map) {
+    return IndividualProfileModel(
       refId: map['refId'],
       bio: map['bio'],
       dob: map['dob'],

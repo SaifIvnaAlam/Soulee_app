@@ -4,7 +4,6 @@ import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
-import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 
@@ -60,7 +59,6 @@ class _SigninPageState extends State<SigninPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppBackButton(isSwapColor: true),
           SizedBox(height: 20),
           Text(
             '${appLocalizations.welcomeBack} 👋',
@@ -305,10 +303,9 @@ class _SigninPageState extends State<SigninPage> {
   Widget _buildSocialButton(String? imagePath, String text, {Icon? icon}) {
     return OutlinedButton(
       onPressed: () {
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(builder: (context) => HomePage()),
-        // );
+        final appLocalizations = AppLocalizations.of(context);
+
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(appLocalizations!.comingSoon)));
       },
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(double.infinity, 48),

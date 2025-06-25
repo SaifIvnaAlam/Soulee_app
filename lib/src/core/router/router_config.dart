@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -161,10 +161,10 @@ final router = GoRouter(
             state.extra
                 as ({
                   Userx user,
-                  IndividualProfile? individual,
-                  BusinessProfile? business,
-                  ProfessionalProfile? professional,
-                  ContentCreatorProfile? contentCreator,
+                  IndividualProfileModel? individual,
+                  BusinessProfileModel? business,
+                  ProfessionalProfileModel? professional,
+                  ContentCreatorProfileModel? contentCreator,
                 });
 
         return IndividualProfilePage(
@@ -180,7 +180,7 @@ final router = GoRouter(
       name: BusinessProfilePage.route,
       path: '/${BusinessProfilePage.route}',
       builder: (context, state) {
-        final record = state.extra as ({Userx user, BusinessProfile? business});
+        final record = state.extra as ({Userx user, BusinessProfileModel? business});
 
         return BusinessProfilePage(user: record.user, business: record.business);
       },
@@ -189,7 +189,7 @@ final router = GoRouter(
       name: ContentCreatorProfilePage.route,
       path: '/${ContentCreatorProfilePage.route}',
       builder: (context, state) {
-        final record = state.extra as ({Userx user, ContentCreatorProfile? contentCreator});
+        final record = state.extra as ({Userx user, ContentCreatorProfileModel? contentCreator});
 
         return ContentCreatorProfilePage(user: record.user, contentCreator: record.contentCreator);
       },
@@ -198,7 +198,7 @@ final router = GoRouter(
       name: ProfessionalProfilePage.route,
       path: '/${ProfessionalProfilePage.route}',
       builder: (context, state) {
-        final record = state.extra as ({Userx user, ProfessionalProfile? professional});
+        final record = state.extra as ({Userx user, ProfessionalProfileModel? professional});
 
         return ProfessionalProfilePage(user: record.user, professinal: record.professional);
       },
@@ -211,10 +211,10 @@ final router = GoRouter(
             state.extra
                 as ({
                   Userx user,
-                  IndividualProfile? individual,
-                  BusinessProfile? business,
-                  ProfessionalProfile? professional,
-                  ContentCreatorProfile? contentCreator,
+                  IndividualProfileModel? individual,
+                  BusinessProfileModel? business,
+                  ProfessionalProfileModel? professional,
+                  ContentCreatorProfileModel? contentCreator,
                 });
 
         return ProfileUpdatePage(

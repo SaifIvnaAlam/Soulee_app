@@ -9,6 +9,11 @@ import 'package:image_picker/image_picker.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
+import 'package:soulee/src/features/Profile/application/location_cubit/location_state.dart';
+import 'package:soulee/src/features/Profile/domain/models/location_model.dart';
+import 'package:soulee/src/features/Profile/presentation/component/location_picker_field.dart';
+import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -47,8 +52,9 @@ class CreateProfilePage extends StatefulWidget {
 class _CreateProfilePageState extends State<CreateProfilePage> {
   final _formKey = GlobalKey<FormState>();
 
-  final _homeController = TextEditingController();
-  final _currentAddressController = TextEditingController();
+  Location? _homeTownLocation;
+  Location? _currentLocation;
+
   final _setPasswordController = TextEditingController();
   final _rePasswordController = TextEditingController();
 
@@ -101,6 +107,88 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
     return token;
   }
 
+  void _showLocationPicker({
+    required BuildContext context,
+    required String label,
+    required Function(Location) onSelected,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder:
+          (_) => BlocProvider.value(
+            value: context.read<LocationCubit>(),
+            child: LocationPickerField(label: label, onSelected: onSelected),
+          ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _setPasswordController.dispose();
+    _rePasswordController.dispose();
+    _regiNumberController.dispose();
+    _categoryController.dispose();
+    _teamCountController.dispose();
+    _companyController.dispose();
+    _industryController.dispose();
+    super.dispose();
+  }
+
+  Widget _locationPicker({
+    required String label,
+    required String hint,
+    required Location? selectedLocation,
+    required VoidCallback onTap,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontFamily: 'Poppins',
+            fontWeight: FontWeight.w500,
+            height: 1.60,
+            letterSpacing: -0.24,
+          ),
+        ),
+        const SizedBox(height: 5),
+        InkWell(
+          onTap: onTap,
+          child: Container(
+            height: 46,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFFEDF1F3)),
+              boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    selectedLocation != null ? "${selectedLocation.name}, ${selectedLocation.address}" : hint,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: selectedLocation != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
+                      fontSize: 14,
+                      fontFamily: 'Poppins',
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+                const Icon(Icons.location_on_outlined, color: Color(0xFF6C7278), size: 16),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -111,7 +199,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
     return BlocListener<SignUpCubit, SignUpState>(
       listener: (context, state) {
         state.map(
-          intial: (_) {},
+          initial: (_) {},
           loading: (_) {
             showDialog(
               context: context,
@@ -119,21 +207,21 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               builder: (_) => const Center(child: CircularProgressIndicator()),
             );
           },
-          sucess: (_) {
+          success: (_) {
             context.pushReplacementNamed(EmailVerificationPage.route);
           },
-          error: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong), backgroundColor: Colors.red));
+          error: (e) {
+            Navigator.of(context).pop(); // Dismiss loading dialog
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
           },
         );
       },
+
       child: PrimaryScaffold(
         appBarTitle: l10n.createAnAccount,
         body: Column(
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Stack(
               children: [
                 CircleAvatar(
@@ -172,167 +260,204 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               ],
             ),
             // Center(child: ProfileAvatarWithAddButton()),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Expanded(
-              child: SingleChildScrollView(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    spacing: 16,
-                    children: [
-                      if (widget.userType == UserType.individual)
-                        TopLabelTextField(
-                          controller: _homeController,
-                          hintText: l10n.enterYourHomeTown,
-                          label: l10n.homeTown,
-                        ),
-                      if (widget.userType == UserType.business)
-                        TopLabelTextField(
-                          controller: _regiNumberController,
-                          hintText: l10n.enterYourRegistrationNumber,
-                          label: l10n.registrationNumber,
-                        ),
-                      if (widget.userType == UserType.contentCreator)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.dateOfBirth,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontFamily: 'Poppins',
-                                fontWeight: FontWeight.w500,
-                                height: 1.60,
-                                letterSpacing: -0.24,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            InkWell(
-                              onTap: () => _selectDate(context),
-                              child: Container(
-                                height: 46,
-                                padding: const EdgeInsets.symmetric(horizontal: 14),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: const Color(0xFFEDF1F3)),
-                                  boxShadow: const [
-                                    BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
-                                  ],
+              child: BlocBuilder<LocationCubit, LocationState>(
+                builder: (context, locationState) {
+                  return SingleChildScrollView(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        children:
+                            [
+                              if (widget.userType == UserType.individual)
+                                _locationPicker(
+                                  label: l10n.homeTown,
+                                  hint: l10n.enterYourHomeTown,
+                                  selectedLocation: _homeTownLocation,
+                                  onTap:
+                                      () => _showLocationPicker(
+                                        context: context,
+                                        label: l10n.homeTown,
+                                        onSelected: (location) {
+                                          // Update local variable
+                                          _homeTownLocation = location;
+                                          // Update cubit to trigger rebuild
+                                          context.read<LocationCubit>().select(location);
+                                        },
+                                      ),
                                 ),
-                                child: Row(
+                              if (widget.userType == UserType.business)
+                                TopLabelTextField(
+                                  controller: _regiNumberController,
+                                  hintText: l10n.enterYourRegistrationNumber,
+                                  label: l10n.registrationNumber,
+                                ),
+                              if (widget.userType == UserType.contentCreator)
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      selectedDate != null
-                                          ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
-                                          : l10n.selectYourBirthDate,
-                                      style: TextStyle(
-                                        color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
+                                      l10n.dateOfBirth,
+                                      style: const TextStyle(
                                         fontSize: 14,
                                         fontFamily: 'Poppins',
-                                        fontWeight: FontWeight.w400,
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.60,
+                                        letterSpacing: -0.24,
                                       ),
                                     ),
-                                    const Spacer(),
-                                    const Icon(Icons.calendar_today_outlined, color: Color(0xFF6C7278), size: 16),
+                                    const SizedBox(height: 5),
+                                    InkWell(
+                                      onTap: () => _selectDate(context),
+                                      child: Container(
+                                        height: 46,
+                                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(10),
+                                          border: Border.all(color: const Color(0xFFEDF1F3)),
+                                          boxShadow: const [
+                                            BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1)),
+                                          ],
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              selectedDate != null
+                                                  ? '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}'
+                                                  : l10n.selectYourBirthDate,
+                                              style: TextStyle(
+                                                color:
+                                                    selectedDate != null
+                                                        ? const Color(0xFF1A1C1E)
+                                                        : const Color(0xFF6C7278),
+                                                fontSize: 14,
+                                                fontFamily: 'Poppins',
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
+                                            const Spacer(),
+                                            const Icon(
+                                              Icons.calendar_today_outlined,
+                                              color: Color(0xFF6C7278),
+                                              size: 16,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      if (widget.userType != UserType.professional)
-                        TopLabelTextField(
-                          controller: _currentAddressController,
-                          hintText: l10n.enterYourCurrentAddress,
-                          label: l10n.currentAddress,
-                        ),
-                      if (widget.userType == UserType.contentCreator) ...[
-                        TopLabelTextField(
-                          controller: _categoryController,
-                          hintText: l10n.enterCategory,
-                          label: l10n.category,
-                        ),
-                        TopLabelTextField(
-                          controller: _teamCountController,
-                          hintText: l10n.enterTeamSize,
-                          label: l10n.teamCount,
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.gender,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontFamily: 'Poppins',
-                                fontWeight: FontWeight.w500,
-                                height: 1.60,
-                                letterSpacing: -0.24,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            DropdownButtonFormField(
-                              value: _selectedCreatorGender,
-                              hint: Text(l10n.selectGender),
-                              items: [
-                                DropdownMenuItem(value: 'Male', child: Text(l10n.male)),
-                                DropdownMenuItem(value: 'Female', child: Text(l10n.female)),
+                              if (widget.userType != UserType.professional)
+                                _locationPicker(
+                                  label: l10n.currentAddress,
+                                  hint: l10n.enterYourCurrentAddress,
+                                  selectedLocation: _currentLocation,
+                                  onTap:
+                                      () => _showLocationPicker(
+                                        context: context,
+                                        label: l10n.currentAddress,
+                                        onSelected: (location) {
+                                          // Update local variable
+                                          _currentLocation = location;
+                                          // Update cubit to trigger rebuild
+                                          context.read<LocationCubit>().select(location);
+                                        },
+                                      ),
+                                ),
+                              if (widget.userType == UserType.contentCreator) ...[
+                                TopLabelTextField(
+                                  controller: _categoryController,
+                                  hintText: l10n.enterCategory,
+                                  label: l10n.category,
+                                ),
+                                TopLabelTextField(
+                                  controller: _teamCountController,
+                                  hintText: l10n.enterTeamSize,
+                                  label: l10n.teamCount,
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.gender,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: 'Poppins',
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.60,
+                                        letterSpacing: -0.24,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 5),
+                                    DropdownButtonFormField(
+                                      value: _selectedCreatorGender,
+                                      hint: Text(l10n.selectGender),
+                                      items: [
+                                        DropdownMenuItem(value: 'Male', child: Text(l10n.male)),
+                                        DropdownMenuItem(value: 'Female', child: Text(l10n.female)),
+                                      ],
+                                      onChanged: (val) {
+                                        setState(() {
+                                          _selectedCreatorGender = val;
+                                        });
+                                      },
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                          borderSide: const BorderSide(color: Color(0xFFEDF1F3)),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                          borderSide: const BorderSide(color: Color(0xFFEDF1F3)),
+                                        ),
+                                        contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
-                              onChanged: (val) {
-                                setState(() {
-                                  _selectedCreatorGender = val;
-                                });
-                              },
-                              decoration: InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
+                              if (widget.userType == UserType.professional) ...[
+                                TopLabelTextField(
+                                  controller: _companyController,
+                                  hintText: l10n.enterYourCompany,
+                                  label: l10n.company,
                                 ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide(color: Color(0xFFEDF1F3)),
+                                TopLabelTextField(
+                                  controller: _industryController,
+                                  hintText: l10n.enterYourIndustry,
+                                  label: l10n.industry,
                                 ),
-                                contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                              ],
+                              BlocProvider(
+                                create: (context) => ObscureTextCubit(),
+                                child: TopLabelTextField(
+                                  controller: _setPasswordController,
+                                  hintText: '******',
+                                  label: l10n.password,
+                                  obscureText: true,
+                                  showSuffixIcon: true,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
-                      if (widget.userType == UserType.professional) ...[
-                        TopLabelTextField(
-                          controller: _companyController,
-                          hintText: l10n.enterYourCompany,
-                          label: l10n.company,
-                        ),
-                        TopLabelTextField(
-                          controller: _industryController,
-                          hintText: l10n.enterYourIndustry,
-                          label: l10n.industry,
-                        ),
-                      ],
-                      TopLabelTextField(
-                        controller: _setPasswordController,
-                        hintText: '******',
-                        label: l10n.password,
-                        obscureText: true,
+                              TopLabelTextField(
+                                controller: _rePasswordController,
+                                hintText: '******',
+                                label: l10n.rePassword,
+                                obscureText: true,
+                                showSuffixIcon: false,
+                              ),
+                            ].map((e) => Padding(padding: const EdgeInsets.only(bottom: 16), child: e)).toList(),
                       ),
-                      TopLabelTextField(
-                        controller: _rePasswordController,
-                        hintText: '******',
-                        label: l10n.rePassword,
-                        obscureText: true,
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
+                  );
+                },
               ),
             ),
-            // Spacer(),
             SignInSignUpButton(
               onTap: () async {
-                final hometownAddress = _homeController.text.trim();
-                final currentAddress = _currentAddressController.text.trim();
+                final hometownAddress = "${_homeTownLocation?.name}, ${_homeTownLocation?.address}";
+                final currentAddress = "${_currentLocation?.name}, ${_currentLocation?.address}";
                 final regiNumber = _regiNumberController.text.trim();
                 final category = _categoryController.text.trim();
                 final foundingDate = selectedDate.toString();
@@ -343,11 +468,11 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 bool isInvalidForm() {
                   switch (widget.userType) {
                     case UserType.individual:
-                      return hometownAddress.isEmpty || currentAddress.isEmpty;
+                      return _homeTownLocation == null || _currentLocation == null;
                     case UserType.business:
-                      return regiNumber.isEmpty || currentAddress.isEmpty;
+                      return regiNumber.isEmpty || _currentLocation == null;
                     case UserType.contentCreator:
-                      return selectedDate == null || currentAddress.isEmpty || category.isEmpty || teamCount == null;
+                      return selectedDate == null || _currentLocation == null || category.isEmpty || teamCount == null;
                     case UserType.professional:
                       return company.isEmpty || industry.isEmpty;
                   }
@@ -357,6 +482,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(l10n.fillAllRequiredFields), behavior: SnackBarBehavior.floating),
                   );
+                  return;
                 }
 
                 final password = _setPasswordController.text.trim();
@@ -412,7 +538,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
               },
               text: l10n.signUp,
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
           ],
         ),
       ),
