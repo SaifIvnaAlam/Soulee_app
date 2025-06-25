@@ -45,6 +45,12 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isAllFieldsNotEmpty =
+        ((widget.business?.ownerName.isNotEmpty ?? false) ||
+            (widget.business?.currentAddress.isNotEmpty ?? false) ||
+            (widget.business?.regiNumber.isNotEmpty ?? false) ||
+            (widget.user.email.isNotEmpty));
+
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
@@ -55,6 +61,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: false,
+              isFemale: false,
             ),
             Transform.translate(
               offset: Offset(0, -115),
@@ -62,7 +69,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
                 spacing: 12,
                 children: [
                   _otherUsersOverview(isCurentUser),
-                  _businessProfileSection(),
+                  if (isAllFieldsNotEmpty) _businessProfileSection(),
                   SizedBox(height: 16),
                   _buildFeedPosts(),
                 ],
@@ -186,25 +193,18 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              spacing: 50,
+              runSpacing: 16,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
-                  ],
-                ),
+                if (widget.business?.ownerName.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
+                if (widget.business?.currentAddress.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
+                if (widget.business?.regiNumber.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
+                if (widget.user.email.isNotEmpty)
+                  InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
               ],
             ),
           ),

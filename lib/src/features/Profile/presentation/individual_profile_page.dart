@@ -75,6 +75,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: true,
+              isFemale: widget.individual?.gender == 'Female',
             ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
@@ -220,27 +221,16 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     alignment: WrapAlignment.spaceEvenly,
                     spacing: 45,
                     runSpacing: 12,
-                    children:
-                        isCurentUser
-                            ? [
-                              _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ]
-                            : [
-                              if (widget.individual?.nickname?.isNotEmpty ?? false)
-                                _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // if (widget.individual?.nickname?.isNotEmpty ?? false)
-                              //   _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              if (widget.individual?.collegeName?.isNotEmpty ?? false)
-                                _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              if (widget.individual?.currentAddress?.isNotEmpty ?? false)
-                                _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              if (widget.individual?.subject?.isNotEmpty ?? false)
-                                _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ],
+                    children: [
+                      if (widget.individual?.nickname?.isNotEmpty ?? false)
+                        _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
+                      if (widget.individual?.collegeName?.isNotEmpty ?? false)
+                        _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
+                      if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+                        _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
+                      if (widget.individual?.subject?.isNotEmpty ?? false)
+                        _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
+                    ],
                   ),
                 ),
               ],
@@ -290,9 +280,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   Widget _userProfileSection() {
+    bool isIndividualAllFieldsNotEmpty =
+        ((widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.gender.isNotEmpty ?? false));
     switch (widget.user.userType) {
       case UserType.individual:
-        return _individualProfileSection(context);
+        return isIndividualAllFieldsNotEmpty ? _individualProfileSection(context) : SizedBox();
       case UserType.business:
         return _businessProfileSection();
       case UserType.professional:
@@ -519,30 +513,26 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(
-                      iconPath: Assets.ageSvg,
-                      label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
-                    ),
-                    const SizedBox(height: 16),
-                    InfoIconText(
-                      iconPath: Assets.dateOfBirthSvg,
-                      label:
-                          (widget.individual?.dob.isNotEmpty ?? false)
-                              ? Helpers().formatDate(widget.individual?.dob ?? '')
-                              : 'N/A',
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? 'N/A'}'),
-                  ],
+                Expanded(
+                  child: Wrap(
+                    spacing: 50,
+                    runSpacing: 16,
+                    children: [
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.ageSvg,
+                          label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
+                        ),
+                      // InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.dateOfBirthSvg,
+                          label: Helpers().formatDate(widget.individual?.dob ?? ''),
+                        ),
+                      if (widget.individual?.gender.isNotEmpty ?? false)
+                        InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
+                    ],
+                  ),
                 ),
                 if (isCurentUser)
                   Column(

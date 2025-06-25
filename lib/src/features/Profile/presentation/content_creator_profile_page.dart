@@ -46,6 +46,12 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isAllFieldsNotEmpty =
+        ((widget.contentCreator?.category.isNotEmpty ?? false) ||
+            (widget.contentCreator?.currentAddress.isNotEmpty ?? false) ||
+            (widget.contentCreator?.foundingDate.isNotEmpty ?? false) ||
+            (widget.contentCreator?.gender.isNotEmpty ?? false));
+
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
@@ -59,6 +65,7 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
                   coverImage: widget.user.coverImageUrl ?? '',
                   isCurrentUser: isCurentUser,
                   isCenterImage: true,
+                  isFemale: widget.contentCreator?.gender == 'Female',
                 ),
                 Positioned(
                   bottom: 75,
@@ -87,7 +94,7 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
                 spacing: 12,
                 children: [
                   _otherUsersOverview(isCurentUser),
-                  _contentCreatorProfileSection(),
+                  if (isAllFieldsNotEmpty) _contentCreatorProfileSection(),
                   SizedBox(height: 16),
                   _buildFeedPosts(),
                 ],
@@ -198,28 +205,21 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              spacing: 50,
+              runSpacing: 16,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.personSvg, label: widget.contentCreator?.category ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.locationSvg, label: widget.contentCreator?.currentAddress ?? 'N/A'),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(
-                      iconPath: Assets.dateOfBirthSvg,
-                      label: Helpers().formatDate(widget.contentCreator?.foundingDate ?? ''),
-                    ),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.genderSvg, label: '${widget.contentCreator?.gender ?? 'N/A'}'),
-                  ],
-                ),
+                if (widget.contentCreator?.category.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.personSvg, label: widget.contentCreator?.category ?? 'N/A'),
+                if (widget.contentCreator?.currentAddress.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.locationSvg, label: widget.contentCreator?.currentAddress ?? 'N/A'),
+                if (widget.contentCreator?.foundingDate.isNotEmpty ?? false)
+                  InfoIconText(
+                    iconPath: Assets.dateOfBirthSvg,
+                    label: Helpers().formatDate(widget.contentCreator?.foundingDate ?? ''),
+                  ),
+                if (widget.contentCreator?.gender.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.genderSvg, label: '${widget.contentCreator?.gender ?? 'N/A'}'),
               ],
             ),
           ),

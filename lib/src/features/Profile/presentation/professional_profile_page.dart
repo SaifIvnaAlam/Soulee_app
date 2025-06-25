@@ -45,6 +45,12 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isAllFieldsNotEmpty =
+        ((widget.professinal?.professional.isNotEmpty ?? false) ||
+            (widget.professinal?.industry.isNotEmpty ?? false) ||
+            (widget.professinal?.designation.isNotEmpty ?? false) ||
+            (widget.user.email.isNotEmpty));
+
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
@@ -58,6 +64,7 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
                   coverImage: widget.user.coverImageUrl ?? '',
                   isCurrentUser: isCurentUser,
                   isCenterImage: true,
+                  isFemale: false,
                 ),
                 Positioned(
                   bottom: 75,
@@ -86,7 +93,7 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
                 spacing: 12,
                 children: [
                   _otherUsersOverview(isCurentUser),
-                  _professionalProfileSection(),
+                  if (isAllFieldsNotEmpty) _professionalProfileSection(),
                   SizedBox(height: 16),
                   _buildFeedPosts(),
                 ],
@@ -197,25 +204,18 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              spacing: 50,
+              runSpacing: 16,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.personSvg, label: widget.professinal?.professional ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.locationSvg, label: widget.professinal?.industry ?? 'N/A'),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.businessIdSvg, label: widget.professinal?.designation ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
-                  ],
-                ),
+                if (widget.professinal?.professional.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.personSvg, label: widget.professinal?.professional ?? 'N/A'),
+                if (widget.professinal?.industry.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.locationSvg, label: widget.professinal?.industry ?? 'N/A'),
+                if (widget.professinal?.designation.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.businessIdSvg, label: widget.professinal?.designation ?? 'N/A'),
+                if (widget.user.email.isNotEmpty)
+                  InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
               ],
             ),
           ),
