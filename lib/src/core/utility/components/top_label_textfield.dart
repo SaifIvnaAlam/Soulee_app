@@ -1,25 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 
 class TopLabelTextField extends StatelessWidget {
   final TextEditingController controller;
   final String label;
   final String hintText;
-  final bool obscureText;
   final TextInputType? keyboardType;
-  final Widget? suffixIcon;
+  final bool obscureText;
+  final bool readOnly;
+  final bool showSuffixIcon;
+  final VoidCallback? onTap;
 
   const TopLabelTextField({
     super.key,
     required this.controller,
     required this.label,
     required this.hintText,
-    this.obscureText = false,
     this.keyboardType,
-    this.suffixIcon,
+    this.obscureText = false,
+    this.readOnly = false,
+    this.showSuffixIcon = true,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (!obscureText) {
+      return _buildTextField(context, isObscured: false);
+    }
+
+    // If it's a password field
+    return BlocBuilder<ObscureTextCubit, bool>(
+      builder: (context, isObscured) {
+        return _buildTextField(context, isObscured: isObscured);
+      },
+    );
+  }
+
+  Widget _buildTextField(BuildContext context, {required bool isObscured}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -34,39 +53,47 @@ class TopLabelTextField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 5),
-        Container(
-          height: 55,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Color(0xFFEDF1F3)),
-            boxShadow: const [BoxShadow(color: Color(0x3DE4E5E7), blurRadius: 2, offset: Offset(0, 1))],
-          ),
-          child: TextFormField(
-            controller: controller,
-            obscureText: obscureText,
-            keyboardType: keyboardType,
-            style: const TextStyle(
-              color: Color(0xFF1A1C1E),
+        TextFormField(
+          controller: controller,
+          readOnly: readOnly,
+          onTap: onTap,
+          obscureText: isObscured,
+          keyboardType: keyboardType,
+          decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: const TextStyle(
+              color: Color(0xFF6C7278),
               fontSize: 14,
               fontFamily: 'Poppins',
               fontWeight: FontWeight.w400,
-              height: 1.40,
-              letterSpacing: -0.14,
             ),
-            decoration: InputDecoration(
-              hintText: hintText,
-              hintStyle: const TextStyle(
-                color: Color(0xFF6C7278),
-                fontSize: 14,
-                fontFamily: 'Poppins',
-                fontWeight: FontWeight.w400,
-              ),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14),
-              border: InputBorder.none,
-              suffixIcon: suffixIcon,
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(color: Color(0xFFEDF1F3)),
             ),
-            validator: (value) => value == null || value.isEmpty ? 'This field is required' : null,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: const BorderSide(color: Color(0xFFEDF1F3)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 1.5),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            suffixIcon:
+                (obscureText && showSuffixIcon)
+                    ? GestureDetector(
+                      onTapDown: (_) => context.read<ObscureTextCubit>().makePasswordVisible(),
+                      onTapUp: (_) => context.read<ObscureTextCubit>().makePasswordObscured(),
+                      onTapCancel: () => context.read<ObscureTextCubit>().makePasswordObscured(),
+                      child: Icon(
+                        isObscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        color: Colors.grey,
+                      ),
+                    )
+                    : null,
           ),
         ),
       ],

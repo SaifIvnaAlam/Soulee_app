@@ -9,6 +9,7 @@ import 'app_localizations_bn.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_ne.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,7 +97,8 @@ abstract class AppLocalizations {
     Locale('bn'),
     Locale('de'),
     Locale('en'),
-    Locale('hi')
+    Locale('hi'),
+    Locale('ne')
   ];
 
   /// No description provided for @accountTypes.
@@ -474,7 +476,7 @@ abstract class AppLocalizations {
   /// No description provided for @rePassword.
   ///
   /// In en, this message translates to:
-  /// **'Re Password'**
+  /// **'Re-Enter Password'**
   String get rePassword;
 
   /// No description provided for @fillAllRequiredFields.
@@ -530,6 +532,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login'**
   String get login;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon!'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -541,7 +549,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['bn', 'de', 'en', 'hi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['bn', 'de', 'en', 'hi', 'ne'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -556,6 +564,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     case 'de': return AppLocalizationsDe();
     case 'en': return AppLocalizationsEn();
     case 'hi': return AppLocalizationsHi();
+    case 'ne': return AppLocalizationsNe();
   }
 
   throw FlutterError(
