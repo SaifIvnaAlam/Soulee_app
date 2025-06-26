@@ -21,6 +21,9 @@ mixin _$KnotState {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -29,6 +32,9 @@ mixin _$KnotState {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -37,6 +43,9 @@ mixin _$KnotState {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -46,6 +55,9 @@ mixin _$KnotState {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
     required TResult Function(_Error value) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -54,6 +66,9 @@ mixin _$KnotState {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult? Function(_Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -62,6 +77,9 @@ mixin _$KnotState {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) =>
@@ -132,6 +150,9 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -143,6 +164,9 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -154,6 +178,9 @@ class _$InitialImpl implements _Initial {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -169,6 +196,9 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
     required TResult Function(_Error value) error,
   }) {
     return initial(this);
@@ -180,6 +210,9 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult? Function(_Error value)? error,
   }) {
     return initial?.call(this);
@@ -191,6 +224,9 @@ class _$InitialImpl implements _Initial {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -249,6 +285,9 @@ class _$LoadingImpl implements _Loading {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -260,6 +299,9 @@ class _$LoadingImpl implements _Loading {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -271,6 +313,9 @@ class _$LoadingImpl implements _Loading {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -286,6 +331,9 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
     required TResult Function(_Error value) error,
   }) {
     return loading(this);
@@ -297,6 +345,9 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult? Function(_Error value)? error,
   }) {
     return loading?.call(this);
@@ -308,6 +359,9 @@ class _$LoadingImpl implements _Loading {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -366,6 +420,9 @@ class _$SuccessImpl implements _Success {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
     required TResult Function(String message) error,
   }) {
     return success();
@@ -377,6 +434,9 @@ class _$SuccessImpl implements _Success {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
     TResult? Function(String message)? error,
   }) {
     return success?.call();
@@ -388,6 +448,9 @@ class _$SuccessImpl implements _Success {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -403,6 +466,9 @@ class _$SuccessImpl implements _Success {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
     required TResult Function(_Error value) error,
   }) {
     return success(this);
@@ -414,6 +480,9 @@ class _$SuccessImpl implements _Success {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult? Function(_Error value)? error,
   }) {
     return success?.call(this);
@@ -425,6 +494,9 @@ class _$SuccessImpl implements _Success {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -437,6 +509,411 @@ class _$SuccessImpl implements _Success {
 
 abstract class _Success implements KnotState {
   const factory _Success() = _$SuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$CheckingKnotsImplCopyWith<$Res> {
+  factory _$$CheckingKnotsImplCopyWith(
+          _$CheckingKnotsImpl value, $Res Function(_$CheckingKnotsImpl) then) =
+      __$$CheckingKnotsImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$CheckingKnotsImplCopyWithImpl<$Res>
+    extends _$KnotStateCopyWithImpl<$Res, _$CheckingKnotsImpl>
+    implements _$$CheckingKnotsImplCopyWith<$Res> {
+  __$$CheckingKnotsImplCopyWithImpl(
+      _$CheckingKnotsImpl _value, $Res Function(_$CheckingKnotsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of KnotState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$CheckingKnotsImpl implements _CheckingKnots {
+  const _$CheckingKnotsImpl();
+
+  @override
+  String toString() {
+    return 'KnotState.checkingKnot()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$CheckingKnotsImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
+    required TResult Function(String message) error,
+  }) {
+    return checkingKnot();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
+    TResult? Function(String message)? error,
+  }) {
+    return checkingKnot?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (checkingKnot != null) {
+      return checkingKnot();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
+    required TResult Function(_Error value) error,
+  }) {
+    return checkingKnot(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult? Function(_Error value)? error,
+  }) {
+    return checkingKnot?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (checkingKnot != null) {
+      return checkingKnot(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _CheckingKnots implements KnotState {
+  const factory _CheckingKnots() = _$CheckingKnotsImpl;
+}
+
+/// @nodoc
+abstract class _$$HasRequestedKnotsImplCopyWith<$Res> {
+  factory _$$HasRequestedKnotsImplCopyWith(_$HasRequestedKnotsImpl value,
+          $Res Function(_$HasRequestedKnotsImpl) then) =
+      __$$HasRequestedKnotsImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$HasRequestedKnotsImplCopyWithImpl<$Res>
+    extends _$KnotStateCopyWithImpl<$Res, _$HasRequestedKnotsImpl>
+    implements _$$HasRequestedKnotsImplCopyWith<$Res> {
+  __$$HasRequestedKnotsImplCopyWithImpl(_$HasRequestedKnotsImpl _value,
+      $Res Function(_$HasRequestedKnotsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of KnotState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
+  const _$HasRequestedKnotsImpl();
+
+  @override
+  String toString() {
+    return 'KnotState.hasRequestedKnot()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$HasRequestedKnotsImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
+    required TResult Function(String message) error,
+  }) {
+    return hasRequestedKnot();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
+    TResult? Function(String message)? error,
+  }) {
+    return hasRequestedKnot?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (hasRequestedKnot != null) {
+      return hasRequestedKnot();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
+    required TResult Function(_Error value) error,
+  }) {
+    return hasRequestedKnot(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult? Function(_Error value)? error,
+  }) {
+    return hasRequestedKnot?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (hasRequestedKnot != null) {
+      return hasRequestedKnot(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _HasRequestedKnots implements KnotState {
+  const factory _HasRequestedKnots() = _$HasRequestedKnotsImpl;
+}
+
+/// @nodoc
+abstract class _$$HasIncomingKnotsImplCopyWith<$Res> {
+  factory _$$HasIncomingKnotsImplCopyWith(_$HasIncomingKnotsImpl value,
+          $Res Function(_$HasIncomingKnotsImpl) then) =
+      __$$HasIncomingKnotsImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$HasIncomingKnotsImplCopyWithImpl<$Res>
+    extends _$KnotStateCopyWithImpl<$Res, _$HasIncomingKnotsImpl>
+    implements _$$HasIncomingKnotsImplCopyWith<$Res> {
+  __$$HasIncomingKnotsImplCopyWithImpl(_$HasIncomingKnotsImpl _value,
+      $Res Function(_$HasIncomingKnotsImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of KnotState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
+  const _$HasIncomingKnotsImpl();
+
+  @override
+  String toString() {
+    return 'KnotState.hasIncomingKnot()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$HasIncomingKnotsImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
+    required TResult Function(String message) error,
+  }) {
+    return hasIncomingKnot();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
+    TResult? Function(String message)? error,
+  }) {
+    return hasIncomingKnot?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (hasIncomingKnot != null) {
+      return hasIncomingKnot();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
+    required TResult Function(_Error value) error,
+  }) {
+    return hasIncomingKnot(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult? Function(_Error value)? error,
+  }) {
+    return hasIncomingKnot?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (hasIncomingKnot != null) {
+      return hasIncomingKnot(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _HasIncomingKnots implements KnotState {
+  const factory _HasIncomingKnots() = _$HasIncomingKnotsImpl;
 }
 
 /// @nodoc
@@ -510,6 +987,9 @@ class _$ErrorImpl implements _Error {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -521,6 +1001,9 @@ class _$ErrorImpl implements _Error {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -532,6 +1015,9 @@ class _$ErrorImpl implements _Error {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -547,6 +1033,9 @@ class _$ErrorImpl implements _Error {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
     required TResult Function(_Error value) error,
   }) {
     return error(this);
@@ -558,6 +1047,9 @@ class _$ErrorImpl implements _Error {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult? Function(_Error value)? error,
   }) {
     return error?.call(this);
@@ -569,6 +1061,9 @@ class _$ErrorImpl implements _Error {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
