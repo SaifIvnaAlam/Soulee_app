@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -22,35 +24,25 @@ class KnotCubit extends Cubit<KnotState> {
   checkKnotRequest(String userId) async {
     emit(const KnotState.checkingKnot());
     try {
-      // Prioritize checking for an incoming request.
       final hasIncoming = await KnotRepository().hasIncomingKnots(userId);
       if (hasIncoming) {
         emit(const KnotState.hasIncomingKnot());
-        return; // IMPORTANT: Stop here if found.
+        log('hasIncomingKnot()');
+        return;
       }
 
-      // If no incoming, check for an outgoing request.
       final hasRequested = await KnotRepository().hasRequestedKnots(userId);
       if (hasRequested) {
         emit(const KnotState.hasRequestedKnot());
-        return; // IMPORTANT: Stop here if found.
+        log('hasRequestedKnot()');
+        return;
       }
 
-      // If neither condition is met, the state is simply initial (ready to send).
       emit(const KnotState.initial());
     } catch (e) {
       emit(KnotState.error('Failed to check knot status: $e'));
     }
   }
-
-  // checkKnotRequest(String userId) async {
-  //   emit(KnotState.checkingKnot());
-  //   final hasRequestedKnots = await KnotRepository().hasRequestedKnots(userId);
-  //   if (hasRequestedKnots) emit(KnotState.hasRequestedKnot());
-
-  //   final hasIncomingKnots = await KnotRepository().hasIncomingKnots(userId);
-  //   if (hasIncomingKnots) emit(KnotState.hasIncomingKnot());
-  // }
 }
 
 //tZx9qoLHengdJXehqzzP8gljtm62 alam

@@ -62,7 +62,6 @@ class KnotRepository {
 
       final docSnapshot = await requestKnotDocRef.get();
 
-      log('hasRequestedKnots(otherUserId $otherUserId) called');
       return docSnapshot.exists;
     } catch (e) {
       log('Error checking friend request status: $e');
@@ -85,7 +84,6 @@ class KnotRepository {
 
       final docSnapshot = await incomingKnotDocRef.get();
 
-      log('hasIncomingKnots(otherUserId $otherUserId) called');
       return docSnapshot.exists;
     } catch (e) {
       log('Error checking friend request status: $e');

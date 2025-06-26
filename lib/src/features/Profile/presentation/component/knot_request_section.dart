@@ -24,41 +24,59 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<KnotCubit, KnotState>(
-      builder: (context, ss) {
+      builder: (context, state) {
         return AnimatedSwitcher(
           duration: Durations.long1,
           transitionBuilder: (Widget child, Animation<double> animation) {
             return FadeTransition(opacity: animation, child: child);
           },
-          child: ss.when(
-            initial: () => _knotBtn(context),
+          child: state.when(
+            initial:
+                () => _knotBtn(
+                  onTap: () {
+                    context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
+                  },
+                ),
             loading: () => _buildLoader(),
-            success: () => _buildKnotAlreadySent('Knot request sent already'),
+            success: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
             checkingKnot: () => SizedBox(),
-            hasRequestedKnot: () => _buildKnotAlreadySent('Knot request sent already'),
-            hasIncomingKnot: () => _buildKnotAlreadySent('Incoming knot request'),
-            error: (_) => _knotBtn(context),
+            hasRequestedKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
+            hasIncomingKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: true),
+            error:
+                (_) => _knotBtn(
+                  onTap: () {
+                    context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
+                  },
+                ),
           ),
         );
       },
     );
   }
 
-  ElevatedButton _knotBtn(BuildContext context) {
+  ElevatedButton _knotBtn({
+    required VoidCallback onTap,
+    String label = 'Send Custom Knot Request',
+    bool isOutlined = false,
+  }) {
     return ElevatedButton(
-      onPressed: () {
-        context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
-      },
+      onPressed: onTap,
       style: ElevatedButton.styleFrom(
         elevation: 0,
-        backgroundColor: AppColors.primaryColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+        backgroundColor: isOutlined ? Colors.white : AppColors.primaryColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(100),
+          side: BorderSide(color: AppColors.primaryColor, width: 2),
+        ),
       ),
-      child: Text('Send Custom Knot Request', style: AppTextStyles.buttonText),
+      child: Text(
+        label,
+        style: AppTextStyles.buttonText.copyWith(color: isOutlined ? AppColors.primaryColor : Colors.white),
+      ),
     );
   }
 
-  Widget _buildKnotAlreadySent(String text) {
+  Widget _buildKnotAlreadySent({required bool isIncomingKnotRequest}) {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -66,10 +84,23 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        child: Text(
-          text,
-          style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16),
-          textAlign: TextAlign.center,
+        child: Column(
+          spacing: 8,
+          children: [
+            Text(
+              isIncomingKnotRequest ? 'Incoming knot request' : 'Knot request sent already',
+              style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+            Row(
+              spacing: 12,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _knotBtn(onTap: () {}, label: isIncomingKnotRequest ? 'Reject' : 'Cancel', isOutlined: true),
+                if (isIncomingKnotRequest) _knotBtn(onTap: () {}, label: 'Accept'),
+              ],
+            ),
+          ],
         ),
       ),
     );
