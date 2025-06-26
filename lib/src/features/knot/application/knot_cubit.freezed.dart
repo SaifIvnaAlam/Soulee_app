@@ -21,6 +21,8 @@ mixin _$KnotState {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -32,6 +34,8 @@ mixin _$KnotState {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -43,6 +47,8 @@ mixin _$KnotState {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -55,6 +61,8 @@ mixin _$KnotState {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -66,6 +74,8 @@ mixin _$KnotState {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -77,6 +87,8 @@ mixin _$KnotState {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -150,6 +162,8 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -164,6 +178,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -178,6 +194,8 @@ class _$InitialImpl implements _Initial {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -196,6 +214,8 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -210,6 +230,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -224,6 +246,8 @@ class _$InitialImpl implements _Initial {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -285,6 +309,8 @@ class _$LoadingImpl implements _Loading {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -299,6 +325,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -313,6 +341,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -331,6 +361,8 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -345,6 +377,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -359,6 +393,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -420,6 +456,8 @@ class _$SuccessImpl implements _Success {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -434,6 +472,8 @@ class _$SuccessImpl implements _Success {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -448,6 +488,8 @@ class _$SuccessImpl implements _Success {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -466,6 +508,8 @@ class _$SuccessImpl implements _Success {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -480,6 +524,8 @@ class _$SuccessImpl implements _Success {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -494,6 +540,8 @@ class _$SuccessImpl implements _Success {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -509,6 +557,300 @@ class _$SuccessImpl implements _Success {
 
 abstract class _Success implements KnotState {
   const factory _Success() = _$SuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$RejectedImplCopyWith<$Res> {
+  factory _$$RejectedImplCopyWith(
+          _$RejectedImpl value, $Res Function(_$RejectedImpl) then) =
+      __$$RejectedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$RejectedImplCopyWithImpl<$Res>
+    extends _$KnotStateCopyWithImpl<$Res, _$RejectedImpl>
+    implements _$$RejectedImplCopyWith<$Res> {
+  __$$RejectedImplCopyWithImpl(
+      _$RejectedImpl _value, $Res Function(_$RejectedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of KnotState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$RejectedImpl implements _Rejected {
+  const _$RejectedImpl();
+
+  @override
+  String toString() {
+    return 'KnotState.rejected()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$RejectedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
+    required TResult Function(String message) error,
+  }) {
+    return rejected();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
+    TResult? Function(String message)? error,
+  }) {
+    return rejected?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (rejected != null) {
+      return rejected();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
+    required TResult Function(_Error value) error,
+  }) {
+    return rejected(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult? Function(_Error value)? error,
+  }) {
+    return rejected?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (rejected != null) {
+      return rejected(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Rejected implements KnotState {
+  const factory _Rejected() = _$RejectedImpl;
+}
+
+/// @nodoc
+abstract class _$$AccepetedImplCopyWith<$Res> {
+  factory _$$AccepetedImplCopyWith(
+          _$AccepetedImpl value, $Res Function(_$AccepetedImpl) then) =
+      __$$AccepetedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AccepetedImplCopyWithImpl<$Res>
+    extends _$KnotStateCopyWithImpl<$Res, _$AccepetedImpl>
+    implements _$$AccepetedImplCopyWith<$Res> {
+  __$$AccepetedImplCopyWithImpl(
+      _$AccepetedImpl _value, $Res Function(_$AccepetedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of KnotState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AccepetedImpl implements _Accepeted {
+  const _$AccepetedImpl();
+
+  @override
+  String toString() {
+    return 'KnotState.accepeted()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AccepetedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
+    required TResult Function() checkingKnot,
+    required TResult Function() hasRequestedKnot,
+    required TResult Function() hasIncomingKnot,
+    required TResult Function(String message) error,
+  }) {
+    return accepeted();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
+    TResult? Function()? checkingKnot,
+    TResult? Function()? hasRequestedKnot,
+    TResult? Function()? hasIncomingKnot,
+    TResult? Function(String message)? error,
+  }) {
+    return accepeted?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
+    TResult Function()? checkingKnot,
+    TResult Function()? hasRequestedKnot,
+    TResult Function()? hasIncomingKnot,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (accepeted != null) {
+      return accepeted();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
+    required TResult Function(_CheckingKnots value) checkingKnot,
+    required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
+    required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
+    required TResult Function(_Error value) error,
+  }) {
+    return accepeted(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
+    TResult? Function(_CheckingKnots value)? checkingKnot,
+    TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult? Function(_Error value)? error,
+  }) {
+    return accepeted?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
+    TResult Function(_CheckingKnots value)? checkingKnot,
+    TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
+    TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (accepeted != null) {
+      return accepeted(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Accepeted implements KnotState {
+  const factory _Accepeted() = _$AccepetedImpl;
 }
 
 /// @nodoc
@@ -555,6 +897,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -569,6 +913,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -583,6 +929,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -601,6 +949,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -615,6 +965,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -629,6 +981,8 @@ class _$CheckingKnotsImpl implements _CheckingKnots {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -690,6 +1044,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -704,6 +1060,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -718,6 +1076,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -736,6 +1096,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -750,6 +1112,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -764,6 +1128,8 @@ class _$HasRequestedKnotsImpl implements _HasRequestedKnots {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -825,6 +1191,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -839,6 +1207,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -853,6 +1223,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -871,6 +1243,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -885,6 +1259,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -899,6 +1275,8 @@ class _$HasIncomingKnotsImpl implements _HasIncomingKnots {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -987,6 +1365,8 @@ class _$ErrorImpl implements _Error {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function() success,
+    required TResult Function() rejected,
+    required TResult Function() accepeted,
     required TResult Function() checkingKnot,
     required TResult Function() hasRequestedKnot,
     required TResult Function() hasIncomingKnot,
@@ -1001,6 +1381,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function()? success,
+    TResult? Function()? rejected,
+    TResult? Function()? accepeted,
     TResult? Function()? checkingKnot,
     TResult? Function()? hasRequestedKnot,
     TResult? Function()? hasIncomingKnot,
@@ -1015,6 +1397,8 @@ class _$ErrorImpl implements _Error {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function()? success,
+    TResult Function()? rejected,
+    TResult Function()? accepeted,
     TResult Function()? checkingKnot,
     TResult Function()? hasRequestedKnot,
     TResult Function()? hasIncomingKnot,
@@ -1033,6 +1417,8 @@ class _$ErrorImpl implements _Error {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Success value) success,
+    required TResult Function(_Rejected value) rejected,
+    required TResult Function(_Accepeted value) accepeted,
     required TResult Function(_CheckingKnots value) checkingKnot,
     required TResult Function(_HasRequestedKnots value) hasRequestedKnot,
     required TResult Function(_HasIncomingKnots value) hasIncomingKnot,
@@ -1047,6 +1433,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Success value)? success,
+    TResult? Function(_Rejected value)? rejected,
+    TResult? Function(_Accepeted value)? accepeted,
     TResult? Function(_CheckingKnots value)? checkingKnot,
     TResult? Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult? Function(_HasIncomingKnots value)? hasIncomingKnot,
@@ -1061,6 +1449,8 @@ class _$ErrorImpl implements _Error {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Success value)? success,
+    TResult Function(_Rejected value)? rejected,
+    TResult Function(_Accepeted value)? accepeted,
     TResult Function(_CheckingKnots value)? checkingKnot,
     TResult Function(_HasRequestedKnots value)? hasRequestedKnot,
     TResult Function(_HasIncomingKnots value)? hasIncomingKnot,

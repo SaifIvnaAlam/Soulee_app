@@ -90,4 +90,32 @@ class KnotRepository {
       return false;
     }
   }
+
+  Future<bool> cancelKnotRequest(Userx requestedUser) async {
+    try {
+      final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) return false;
+
+      //requesting knot
+      final currentUserRef = FirebaseHelper.users
+          .doc(currentUser.uuid)
+          .collection('requestedKnots')
+          .doc(requestedUser.uuid);
+
+      await currentUserRef.delete();
+
+      //incoming knot
+      final requestedUserRef = FirebaseHelper.users
+          .doc(requestedUser.uuid)
+          .collection('incomingKnotRequests')
+          .doc(currentUser.uuid);
+
+      await requestedUserRef.delete();
+      log('Canceled knot request');
+      return true;
+    } catch (e, stack) {
+      log('Error canceling knot request: $e', stackTrace: stack);
+      return false;
+    }
+  }
 }

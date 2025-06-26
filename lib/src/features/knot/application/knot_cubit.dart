@@ -43,6 +43,16 @@ class KnotCubit extends Cubit<KnotState> {
       emit(KnotState.error('Failed to check knot status: $e'));
     }
   }
+
+  cancelKnotRequest(Userx requestedUser) async {
+    emit(KnotState.loading());
+    final isSuccess = await KnotRepository().cancelKnotRequest(requestedUser);
+    if (isSuccess) {
+      emit(KnotState.rejected());
+    } else {
+      emit(KnotState.error('Failed to send knot request.'));
+    }
+  }
 }
 
 //tZx9qoLHengdJXehqzzP8gljtm62 alam

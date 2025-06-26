@@ -31,25 +31,25 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
             return FadeTransition(opacity: animation, child: child);
           },
           child: state.when(
-            initial:
-                () => _knotBtn(
-                  onTap: () {
-                    context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
-                  },
-                ),
+            initial: () => _sendCustomKnotBtn(),
             loading: () => _buildLoader(),
             success: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
             checkingKnot: () => SizedBox(),
             hasRequestedKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
             hasIncomingKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: true),
-            error:
-                (_) => _knotBtn(
-                  onTap: () {
-                    context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
-                  },
-                ),
+            accepeted: () => SizedBox(),
+            rejected: () => _sendCustomKnotBtn(),
+            error: (_) => _sendCustomKnotBtn(),
           ),
         );
+      },
+    );
+  }
+
+  Widget _sendCustomKnotBtn() {
+    return _knotBtn(
+      onTap: () {
+        context.read<KnotCubit>().sendKnotRequest(widget.requestedUser);
       },
     );
   }
@@ -96,7 +96,16 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
               spacing: 12,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _knotBtn(onTap: () {}, label: isIncomingKnotRequest ? 'Reject' : 'Cancel', isOutlined: true),
+                _knotBtn(
+                  onTap: () {
+                    if (isIncomingKnotRequest) {
+                    } else {
+                      context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser);
+                    }
+                  },
+                  label: isIncomingKnotRequest ? 'Reject' : 'Cancel',
+                  isOutlined: true,
+                ),
                 if (isIncomingKnotRequest) _knotBtn(onTap: () {}, label: 'Accept'),
               ],
             ),
