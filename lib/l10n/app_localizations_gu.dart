@@ -226,4 +226,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get comingSoon => 'જલ્દી આવે છે!';
+
+  @override
+  String get letsConnect => 'ચાલો કનેક્ટ થઈએ';
 }

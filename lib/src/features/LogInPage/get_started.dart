@@ -92,7 +92,7 @@ class GetStarted extends StatelessWidget {
                         Image.asset('assets/images/soulee.png', height: 72, fit: BoxFit.contain),
                         const SizedBox(height: 32),
                         Text(
-                          appLocalizations.theBestAppForConnectsWithYourKnots,
+                          appLocalizations.letsConnect,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: secondaryTextColor,

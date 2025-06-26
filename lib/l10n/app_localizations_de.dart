@@ -226,4 +226,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get comingSoon => 'Demnächst verfügbar!';
+
+  @override
+  String get letsConnect => 'Verbinden wir uns';
 }

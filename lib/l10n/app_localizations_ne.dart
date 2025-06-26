@@ -226,4 +226,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get comingSoon => 'चाँडै आउँदैछ!';
+
+  @override
+  String get letsConnect => 'जडान गरौं';
 }
