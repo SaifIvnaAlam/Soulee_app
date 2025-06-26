@@ -38,6 +38,13 @@ class KnotCubit extends Cubit<KnotState> {
         return;
       }
 
+      final isAlreadyKnotted = await KnotRepository().isAlreadyKnotted(userId);
+      if (isAlreadyKnotted) {
+        emit(const KnotState.isKnotted());
+        log('isAlreadyKnotted()');
+        return;
+      }
+
       emit(const KnotState.initial());
     } catch (e) {
       emit(KnotState.error('Failed to check knot status: $e'));
@@ -48,9 +55,29 @@ class KnotCubit extends Cubit<KnotState> {
     emit(KnotState.loading());
     final isSuccess = await KnotRepository().cancelKnotRequest(requestedUser);
     if (isSuccess) {
-      emit(KnotState.rejected());
+      emit(KnotState.cancaledRequest());
     } else {
-      emit(KnotState.error('Failed to send knot request.'));
+      emit(KnotState.error('Failed to cancel knot request.'));
+    }
+  }
+
+  rejectKnotRequest(Userx requestedUser) async {
+    emit(KnotState.loading());
+    final isSuccess = await KnotRepository().rejectKnotRequest(requestedUser);
+    if (isSuccess) {
+      emit(KnotState.rejectedRequest());
+    } else {
+      emit(KnotState.error('Failed to reject knot request.'));
+    }
+  }
+
+  acceptKnotRequest(Userx requestedUser) async {
+    emit(KnotState.loading());
+    final isSuccess = await KnotRepository().acceptKnotRequest(requestedUser);
+    if (isSuccess) {
+      emit(KnotState.accepetedRequest());
+    } else {
+      emit(KnotState.error('Failed to accept knot request.'));
     }
   }
 }

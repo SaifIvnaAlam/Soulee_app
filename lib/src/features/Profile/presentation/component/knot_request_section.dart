@@ -37,8 +37,10 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
             checkingKnot: () => SizedBox(),
             hasRequestedKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
             hasIncomingKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: true),
-            accepeted: () => SizedBox(),
-            rejected: () => _sendCustomKnotBtn(),
+            isKnotted: () => _buildAlreadyKnotted(),
+            cancaledRequest: () => _sendCustomKnotBtn(),
+            rejectedRequest: () => _sendCustomKnotBtn(),
+            accepetedRequest: () => _buildAlreadyKnotted(),
             error: (_) => _sendCustomKnotBtn(),
           ),
         );
@@ -98,15 +100,50 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
               children: [
                 _knotBtn(
                   onTap: () {
-                    if (isIncomingKnotRequest) {
-                    } else {
+                    if (isIncomingKnotRequest)
+                      context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser);
+                    else
                       context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser);
-                    }
                   },
                   label: isIncomingKnotRequest ? 'Reject' : 'Cancel',
                   isOutlined: true,
                 ),
-                if (isIncomingKnotRequest) _knotBtn(onTap: () {}, label: 'Accept'),
+                if (isIncomingKnotRequest)
+                  _knotBtn(
+                    onTap: () {
+                      context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser);
+                    },
+                    label: 'Accept',
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAlreadyKnotted() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Column(
+          spacing: 8,
+          children: [
+            Row(
+              spacing: 12,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.diversity_1_outlined, color: AppColors.primaryColor, size: 26),
+                Text(
+                  'Knotted',
+                  style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ],

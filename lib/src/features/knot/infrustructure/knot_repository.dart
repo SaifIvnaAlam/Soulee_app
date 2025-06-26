@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
@@ -64,7 +65,7 @@ class KnotRepository {
 
       return docSnapshot.exists;
     } catch (e) {
-      log('Error checking friend request status: $e');
+      log('Error checking knot request status: $e');
       return false;
     }
   }
@@ -86,7 +87,26 @@ class KnotRepository {
 
       return docSnapshot.exists;
     } catch (e) {
-      log('Error checking friend request status: $e');
+      log('Error checking knot request status: $e');
+      return false;
+    }
+  }
+
+  Future<bool> isAlreadyKnotted(String otherUserId) async {
+    try {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        log('Error: No user is currently signed in.');
+        return false;
+      }
+
+      final knotDocRef = FirebaseHelper.users.doc(currentUser.uid).collection('knots').doc(otherUserId);
+
+      final docSnapshot = await knotDocRef.get();
+
+      return docSnapshot.exists;
+    } catch (e) {
+      log('Error checking knot: $e');
       return false;
     }
   }
@@ -115,6 +135,71 @@ class KnotRepository {
       return true;
     } catch (e, stack) {
       log('Error canceling knot request: $e', stackTrace: stack);
+      return false;
+    }
+  }
+
+  Future<bool> rejectKnotRequest(Userx requestedUser) async {
+    try {
+      final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) return false;
+
+      //requesting knot
+      final currentUserRef = FirebaseHelper.users
+          .doc(currentUser.uuid)
+          .collection('incomingKnotRequests')
+          .doc(requestedUser.uuid);
+
+      await currentUserRef.delete();
+
+      //incoming knot
+      final requestedUserRef = FirebaseHelper.users
+          .doc(requestedUser.uuid)
+          .collection('requestedKnots')
+          .doc(currentUser.uuid);
+
+      await requestedUserRef.delete();
+      log('Rejected knot request');
+      return true;
+    } catch (e, stack) {
+      log('Error rejecting knot request: $e', stackTrace: stack);
+      return false;
+    }
+  }
+
+  Future<bool> acceptKnotRequest(Userx requestedUser) async {
+    try {
+      final currentUser = await AuthRepository().getCurrentUserData();
+      if (currentUser == null) return false;
+
+      //incoming knot
+      final requestedUserRef = FirebaseHelper.users.doc(requestedUser.uuid);
+      final requestedKnotRef = requestedUserRef.collection('requestedKnots').doc(currentUser.uuid);
+
+      var requestedKnotSnapshot = await requestedKnotRef.get();
+      var requestedKnotData = requestedKnotSnapshot.data();
+
+      if (requestedKnotData != null)
+        await requestedUserRef.collection('knots').doc(currentUser.uuid).set(requestedKnotData).whenComplete(() {
+          requestedKnotRef.delete();
+        });
+
+      //requested knot
+      final currentUserRef = FirebaseHelper.users.doc(currentUser.uuid);
+      final incomingKnotRef = currentUserRef.collection('incomingKnotRequests').doc(requestedUser.uuid);
+
+      var incomingKnotSnapshot = await incomingKnotRef.get();
+      var incomingKnotData = incomingKnotSnapshot.data();
+
+      if (incomingKnotData != null)
+        await currentUserRef.collection('knots').doc(requestedUser.uuid).set(incomingKnotData).whenComplete(() {
+          incomingKnotRef.delete();
+        });
+
+      log('Knot request accepted');
+      return true;
+    } catch (e, stack) {
+      log('Error accepting knot request: $e', stackTrace: stack);
       return false;
     }
   }
