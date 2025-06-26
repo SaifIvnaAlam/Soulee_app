@@ -19,6 +19,7 @@ class NotificationPayload {
   final String? postId;
   final String? chatId;
   final String? commentId;
+  final String? userId;
 
   const NotificationPayload({
     required this.title,
@@ -27,10 +28,19 @@ class NotificationPayload {
     this.postId,
     this.chatId,
     this.commentId,
+    this.userId,
   });
 
   Map<String, dynamic> toMap() {
-    return {'title': title, 'body': body, 'image': image, 'postId': postId, 'chatId': chatId, 'commentId': commentId};
+    return {
+      'title': title,
+      'body': body,
+      'image': image,
+      'postId': postId,
+      'chatId': chatId,
+      'commentId': commentId,
+      'userId': userId,
+    };
   }
 
   factory NotificationPayload.fromMap(Map<String, dynamic> map) {
@@ -41,6 +51,7 @@ class NotificationPayload {
       postId: map['postId'] as String?,
       chatId: map['chatId'] as String?,
       commentId: map['commentId'] as String?,
+      userId: map['userId'] as String?,
     );
   }
 }

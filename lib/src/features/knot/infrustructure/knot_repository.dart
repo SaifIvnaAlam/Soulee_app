@@ -1,8 +1,9 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/knot/domain/knot_model.dart';
 import 'package:uuid/uuid.dart';
@@ -44,6 +45,19 @@ class KnotRepository {
 
       await requestedUserRef.set(incomingKnot.toMap());
       log('${currentUser.name} sent knot request to ${requestedUser.name}.');
+
+      //Notification
+      await NotificationServices().sendNotification(
+        receiverUid: requestedUser.uuid,
+        type: NotificationType.knotRequest,
+        payload: NotificationPayload(
+          title: '${currentUser.name} sent you knot request.',
+          body: '',
+          image: currentUser.imageUrl,
+          userId: currentUser.uuid,
+        ),
+      );
+
       return true;
     } catch (e, stack) {
       log('Error sending knot request: $e', stackTrace: stack);
@@ -197,6 +211,18 @@ class KnotRepository {
         });
 
       log('Knot request accepted');
+
+      //Notification
+      await NotificationServices().sendNotification(
+        receiverUid: requestedUser.uuid,
+        type: NotificationType.knotRequest,
+        payload: NotificationPayload(
+          title: '${currentUser.name} has accepted your knot requested.',
+          body: '',
+          image: currentUser.imageUrl,
+          userId: currentUser.uuid,
+        ),
+      );
       return true;
     } catch (e, stack) {
       log('Error accepting knot request: $e', stackTrace: stack);
