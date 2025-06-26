@@ -226,4 +226,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get comingSoon => 'लवकरच येत आहे!';
+
+  @override
+  String get letsConnect => 'चला कनेक्ट होऊया';
 }

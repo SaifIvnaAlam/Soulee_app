@@ -226,4 +226,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get comingSoon => 'Akan Datang!';
+
+  @override
+  String get letsConnect => 'Mari Berhubung';
 }

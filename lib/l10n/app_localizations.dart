@@ -554,6 +554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming Soon!'**
   String get comingSoon;
+
+  /// No description provided for @letsConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s Connect'**
+  String get letsConnect;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

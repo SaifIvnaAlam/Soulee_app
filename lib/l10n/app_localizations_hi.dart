@@ -226,4 +226,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get comingSoon => 'जल्द आ रहा है!';
+
+  @override
+  String get letsConnect => 'आइए जुड़ें';
 }
