@@ -46,7 +46,7 @@ class PostCard extends StatelessWidget {
 
           SizedBox(height: 20),
           post.caption!.isNotEmpty
-              ? Text(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
+              ? SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
               : SizedBox.shrink(),
           SizedBox(height: 10),
           Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),

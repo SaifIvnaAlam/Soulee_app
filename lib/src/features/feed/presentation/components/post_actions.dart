@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
@@ -31,6 +32,7 @@ class PostActions extends StatelessWidget {
             SizedBox(width: 10),
             GestureDetector(
               onTap: () {
+                HapticFeedback.lightImpact();
                 context.pushNamed(PostDetailsPage.route, extra: post);
               },
               child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),

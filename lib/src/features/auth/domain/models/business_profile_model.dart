@@ -1,10 +1,10 @@
-class BusinessProfile {
+class BusinessProfileModel {
   final String refId;
   final String ownerName;
   final String regiNumber;
   final String currentAddress;
 
-  BusinessProfile({
+  BusinessProfileModel({
     required this.refId,
     required this.ownerName,
     required this.regiNumber,
@@ -15,8 +15,8 @@ class BusinessProfile {
     return {'refId': refId, 'ownerName': ownerName, 'regiNumber': regiNumber, 'currentAddress': currentAddress};
   }
 
-  factory BusinessProfile.fromMap(Map<String, dynamic> map) {
-    return BusinessProfile(
+  factory BusinessProfileModel.fromMap(Map<String, dynamic> map) {
+    return BusinessProfileModel(
       refId: map['refId'] ?? '',
       ownerName: map['ownerName'] ?? '',
       regiNumber: map['regiNumber'] ?? '',

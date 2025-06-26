@@ -10,12 +10,13 @@ import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
+import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/content_creator_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/individual_profile.dart';
-import 'package:soulee/src/features/auth/domain/models/professional_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
+import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -33,10 +34,10 @@ class IndividualProfilePage extends StatefulWidget {
   });
 
   final Userx user;
-  final IndividualProfile? individual;
-  final BusinessProfile? business;
-  final ProfessionalProfile? professinal;
-  final ContentCreatorProfile? contentCreator;
+  final IndividualProfileModel? individual;
+  final BusinessProfileModel? business;
+  final ProfessionalProfileModel? professinal;
+  final ContentCreatorProfileModel? contentCreator;
 
   @override
   State<IndividualProfilePage> createState() => _IndividualProfilePageState();
@@ -53,13 +54,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     isIndividual = widget.user.userType == UserType.individual;
     log(currentUserId.toString());
     setState(() {});
+    if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
   }
 
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
     _checkCurentUser();
-    if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
     super.initState();
   }
 
@@ -75,6 +76,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: true,
+              isFemale: widget.individual?.gender == 'Female',
             ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
@@ -86,7 +88,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) _knotRequest(),
+                  if (!isCurentUser && isIndividual) KnotRequestSection(requestedUser: widget.user),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
@@ -95,7 +97,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
                     SizedBox(height: 8),
-                    _bottomTabSection(),
+                    // _bottomTabSection(),
                   ],
                   // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
                   SizedBox(height: 16),
@@ -220,27 +222,16 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     alignment: WrapAlignment.spaceEvenly,
                     spacing: 45,
                     runSpacing: 12,
-                    children:
-                        isCurentUser
-                            ? [
-                              _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ]
-                            : [
-                              if (widget.individual?.nickname?.isNotEmpty ?? false)
-                                _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                              // if (widget.individual?.nickname?.isNotEmpty ?? false)
-                              //   _iconText(label: Assets.genderSvg, text: 'N/A'),
-                              if (widget.individual?.collegeName?.isNotEmpty ?? false)
-                                _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                              if (widget.individual?.currentAddress?.isNotEmpty ?? false)
-                                _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                              if (widget.individual?.subject?.isNotEmpty ?? false)
-                                _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                            ],
+                    children: [
+                      if (widget.individual?.nickname?.isNotEmpty ?? false)
+                        _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
+                      if (widget.individual?.collegeName?.isNotEmpty ?? false)
+                        _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
+                      if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+                        _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
+                      if (widget.individual?.subject?.isNotEmpty ?? false)
+                        _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
+                    ],
                   ),
                 ),
               ],
@@ -290,9 +281,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   Widget _userProfileSection() {
+    bool isIndividualAllFieldsNotEmpty =
+        ((widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.dob.isNotEmpty ?? false) ||
+            (widget.individual?.gender.isNotEmpty ?? false));
     switch (widget.user.userType) {
       case UserType.individual:
-        return _individualProfileSection(context);
+        return isIndividualAllFieldsNotEmpty ? _individualProfileSection(context) : SizedBox();
       case UserType.business:
         return _businessProfileSection();
       case UserType.professional:
@@ -310,72 +305,37 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     return Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [SvgPicture.asset(label), Text(text)]);
   }
 
-  Padding _bottomTabSection() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: List.generate(categories.length, (index) {
-            final isSelected = selectedCategory == index;
-            return Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedCategory = index;
-                  });
-                },
-                child: Text(
-                  categories[index],
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: isSelected ? Colors.red : Colors.grey,
-                  ),
-                ),
-              ),
-            );
-          }),
-        ),
-      ),
-    );
-  }
-
-  Padding _knotRequest() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        spacing: 10,
-        children: [
-          // tabButton('Increase Compatibility', isActive: true, onTap: () {}),
-          ElevatedButton(
-            onPressed: () {
-              //TODO
-            },
-            style: ElevatedButton.styleFrom(
-              elevation: 0,
-              backgroundColor: const Color(0xFFFF675C),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-            ),
-            child:
-            // isLoading
-            //     ? const SizedBox(
-            //       width: 24,
-            //       height: 24,
-            //       child: CircularProgressIndicator(
-            //         strokeWidth: 2,
-            //         valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-            //       ),
-            //     )
-            //     :
-            Text('Send Custom Knot Request', style: AppTextStyles.buttonText),
-          ),
-        ],
-      ),
-    );
-  }
+  // Padding _bottomTabSection() {
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16),
+  //     child: SingleChildScrollView(
+  //       scrollDirection: Axis.horizontal,
+  //       child: Row(
+  //         children: List.generate(categories.length, (index) {
+  //           final isSelected = selectedCategory == index;
+  //           return Padding(
+  //             padding: const EdgeInsets.only(right: 12),
+  //             child: GestureDetector(
+  //               onTap: () {
+  //                 setState(() {
+  //                   selectedCategory = index;
+  //                 });
+  //               },
+  //               child: Text(
+  //                 categories[index],
+  //                 style: TextStyle(
+  //                   fontSize: 16,
+  //                   fontWeight: FontWeight.w600,
+  //                   color: isSelected ? Colors.red : Colors.grey,
+  //                 ),
+  //               ),
+  //             ),
+  //           );
+  //         }),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _insightSection() {
     final bool hasInsight = widget.individual?.bio?.isNotEmpty ?? false;
@@ -519,30 +479,26 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(
-                      iconPath: Assets.ageSvg,
-                      label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
-                    ),
-                    const SizedBox(height: 16),
-                    InfoIconText(
-                      iconPath: Assets.dateOfBirthSvg,
-                      label:
-                          (widget.individual?.dob.isNotEmpty ?? false)
-                              ? Helpers().formatDate(widget.individual?.dob ?? '')
-                              : 'N/A',
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? 'N/A'}'),
-                  ],
+                Expanded(
+                  child: Wrap(
+                    spacing: 50,
+                    runSpacing: 16,
+                    children: [
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.ageSvg,
+                          label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
+                        ),
+                      // InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
+                      if (widget.individual?.dob.isNotEmpty ?? false)
+                        InfoIconText(
+                          iconPath: Assets.dateOfBirthSvg,
+                          label: Helpers().formatDate(widget.individual?.dob ?? ''),
+                        ),
+                      if (widget.individual?.gender.isNotEmpty ?? false)
+                        InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
+                    ],
+                  ),
                 ),
                 if (isCurentUser)
                   Column(

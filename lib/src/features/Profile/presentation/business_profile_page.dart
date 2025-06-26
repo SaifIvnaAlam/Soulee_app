@@ -9,7 +9,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_edit_btn.dart';
-import 'package:soulee/src/features/auth/domain/models/business_profile.dart';
+import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -20,7 +20,7 @@ class BusinessProfilePage extends StatefulWidget {
   const BusinessProfilePage({super.key, required this.user, this.business});
 
   final Userx user;
-  final BusinessProfile? business;
+  final BusinessProfileModel? business;
 
   @override
   State<BusinessProfilePage> createState() => _BusinessProfilePageState();
@@ -45,6 +45,12 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isAllFieldsNotEmpty =
+        ((widget.business?.ownerName.isNotEmpty ?? false) ||
+            (widget.business?.currentAddress.isNotEmpty ?? false) ||
+            (widget.business?.regiNumber.isNotEmpty ?? false) ||
+            (widget.user.email.isNotEmpty));
+
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
       body: SingleChildScrollView(
@@ -55,6 +61,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: false,
+              isFemale: false,
             ),
             Transform.translate(
               offset: Offset(0, -115),
@@ -62,7 +69,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
                 spacing: 12,
                 children: [
                   _otherUsersOverview(isCurentUser),
-                  _businessProfileSection(),
+                  if (isAllFieldsNotEmpty) _businessProfileSection(),
                   SizedBox(height: 16),
                   _buildFeedPosts(),
                 ],
@@ -186,25 +193,18 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              spacing: 50,
+              runSpacing: 16,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
-                    const SizedBox(height: 16),
-                    InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
-                  ],
-                ),
+                if (widget.business?.ownerName.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.personSvg, label: widget.business?.ownerName ?? 'N/A'),
+                if (widget.business?.currentAddress.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.locationSvg, label: widget.business?.currentAddress ?? 'N/A'),
+                if (widget.business?.regiNumber.isNotEmpty ?? false)
+                  InfoIconText(iconPath: Assets.businessIdSvg, label: widget.business?.regiNumber ?? 'N/A'),
+                if (widget.user.email.isNotEmpty)
+                  InfoIconText(iconPath: Assets.emailEnvelopeSvg, label: widget.user.email),
               ],
             ),
           ),
