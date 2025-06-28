@@ -94,7 +94,7 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
           },
         );
       },
-      // Tab Navigation reaction on back button press based on history
+      // Tab Navigation on back button press based on history
       child: PopScope<Object?>(
         canPop: false,
         onPopInvokedWithResult: (bool didPop, Object? result) async {
@@ -104,7 +104,7 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
             _tabNavigationHistory.removeLast();
             context.read<NavigationCubit>().navigateTo(_tabNavigationHistory.last);
           } else {
-            // Exit confirmation if in the 0th position of stack
+            // Exit confirmation if no history is left in stack
             final shouldExit = await showDialog<bool>(
               context: context,
               builder:
