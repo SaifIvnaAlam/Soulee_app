@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -48,6 +49,9 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
     super.initState();
   }
 
+  // History for tab navigation to react on back button press
+  final List<int> _tabNavigationHistory = [0];
+
   final List<String> selectedItem = const [
     'assets/icons/home_selected.png',
     'assets/icons/run_fast_selected.png',
@@ -90,78 +94,118 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
           },
         );
       },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          title: Container(
-            margin: const EdgeInsets.only(left: 16),
-            height: 40,
-            width: 100,
-            decoration: const BoxDecoration(
-              image: DecorationImage(image: AssetImage('assets/images/soulee.png'), fit: BoxFit.cover),
+      // Tab Navigation reaction on back button press based on history
+      child: PopScope<Object?>(
+        canPop: false,
+        onPopInvokedWithResult: (bool didPop, Object? result) async {
+          if (didPop) return;
+
+          if (_tabNavigationHistory.length > 1) {
+            _tabNavigationHistory.removeLast();
+            context.read<NavigationCubit>().navigateTo(_tabNavigationHistory.last);
+          } else {
+            // Exit confirmation if in the 0th position of stack
+            final shouldExit = await showDialog<bool>(
+              context: context,
+              builder:
+                  (_) => AlertDialog.adaptive(
+                    title: const Text('Exit App'),
+                    content: const Text('Are you sure you want to exit?'),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+                      TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Exit')),
+                    ],
+                  ),
+            );
+
+            // Close the app, if true
+            if (shouldExit ?? false) {
+              SystemNavigator.pop();
+            }
+          }
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            title: Container(
+              margin: const EdgeInsets.only(left: 16),
+              height: 40,
+              width: 100,
+              decoration: const BoxDecoration(
+                image: DecorationImage(image: AssetImage('assets/images/soulee.png'), fit: BoxFit.cover),
+              ),
             ),
+            actions: [
+              IconButton(
+                onPressed: () => context.pushNamed(SearchPage.route),
+                icon: const Icon(Icons.search, size: 30),
+              ),
+              IconButton(
+                onPressed: () => context.pushNamed(ChatListPage.route),
+                icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30),
+              ),
+            ],
           ),
-          actions: [
-            IconButton(onPressed: () => context.pushNamed(SearchPage.route), icon: const Icon(Icons.search, size: 30)),
-            IconButton(
-              onPressed: () => context.pushNamed(ChatListPage.route),
-              icon: Image.asset('assets/icons/chat_unselect.png', width: 30, height: 30),
-            ),
-          ],
-        ),
-        body: Column(
-          children: [
-            Container(
-              color: Colors.white,
-              height: 52,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: List.generate(pageList.length, (index) {
-                  final isNotificationIcon = index == 4;
+          body: Column(
+            children: [
+              Container(
+                color: Colors.white,
+                height: 52,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: List.generate(pageList.length, (index) {
+                    final isNotificationIcon = index == 4;
 
-                  return GestureDetector(
-                    onTap: () {
-                      context.read<NavigationCubit>().navigateTo(index);
-
-                      // if (isNotificationIcon) {
-                      //   context.read<NotificationCubit>().markAllAsRead();
-                      // }
-                    },
-                    child: BlocBuilder<NavigationCubit, int>(
-                      builder: (context, currentPageIndex) {
-                        final iconPath = currentPageIndex == index ? selectedItem[index] : unselectedItem[index];
-                        final iconWidget = Image.asset(iconPath, height: 32, width: 32);
-
-                        if (isNotificationIcon) {
-                          return BlocBuilder<NotificationCubit, NotificationState>(
-                            builder: (context, notifState) {
-                              final unreadCount = notifState.mapOrNull(loaded: (state) => state.unreadCount) ?? 0;
-
-                              return Badge(
-                                label: Text('$unreadCount'),
-                                isLabelVisible: unreadCount > 0,
-                                backgroundColor: AppColors.primaryColor,
-                                child: iconWidget,
-                              );
-                            },
-                          );
+                    return GestureDetector(
+                      onTap: () {
+                        // Store navigation history
+                        if (_tabNavigationHistory.isEmpty || _tabNavigationHistory.last != index) {
+                          _tabNavigationHistory.add(index);
                         }
 
-                        return iconWidget;
+                        // Navigate to the selected tab
+                        context.read<NavigationCubit>().navigateTo(index);
+
+                        // if (isNotificationIcon) {
+                        //   context.read<NotificationCubit>().markAllAsRead();
+                        // }
                       },
-                    ),
-                  );
-                }),
+                      child: BlocBuilder<NavigationCubit, int>(
+                        builder: (context, currentPageIndex) {
+                          final iconPath = currentPageIndex == index ? selectedItem[index] : unselectedItem[index];
+                          final iconWidget = Image.asset(iconPath, height: 32, width: 32);
+
+                          if (isNotificationIcon) {
+                            return BlocBuilder<NotificationCubit, NotificationState>(
+                              builder: (context, notifState) {
+                                final unreadCount = notifState.mapOrNull(loaded: (state) => state.unreadCount) ?? 0;
+
+                                return Badge(
+                                  label: Text('$unreadCount'),
+                                  isLabelVisible: unreadCount > 0,
+                                  backgroundColor: AppColors.primaryColor,
+                                  child: iconWidget,
+                                );
+                              },
+                            );
+                          }
+
+                          return iconWidget;
+                        },
+                      ),
+                    );
+                  }),
+                ),
               ),
-            ),
-            Expanded(
-              child: BlocBuilder<NavigationCubit, int>(
-                builder: (context, pageIndex) {
-                  return IndexedStack(index: pageIndex, children: pageList);
-                },
+              Expanded(
+                child: BlocBuilder<NavigationCubit, int>(
+                  builder: (context, pageIndex) {
+                    return IndexedStack(index: pageIndex, children: pageList);
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
