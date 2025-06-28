@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -7,6 +6,7 @@ import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cu
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
@@ -77,7 +77,7 @@ class MenuPage extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    NetworkCircleAvatar(imageUrl: value.user.imageUrl),
+                    ProfilePicBlob(profilePicUrl: value.user.imageUrl),
                     Expanded(
                       child: Text(
                         value.user.name,
@@ -101,39 +101,6 @@ class MenuPage extends StatelessWidget {
           },
         );
       },
-    );
-  }
-}
-
-class NetworkCircleAvatar extends StatelessWidget {
-  final String imageUrl;
-  final double radius;
-  static const _placeholderPath = 'assets/icons/boy_placeholder.png';
-
-  const NetworkCircleAvatar({Key? key, required this.imageUrl, this.radius = 30}) : super(key: key);
-
-  bool get _isValidUrl {
-    final trimmed = imageUrl.trim();
-    final uri = Uri.tryParse(trimmed);
-    return trimmed.isNotEmpty && uri != null && uri.hasScheme && (uri.host.isNotEmpty);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!_isValidUrl) {
-      return CircleAvatar(radius: radius, backgroundImage: const AssetImage(_placeholderPath));
-    }
-
-    return ClipOval(
-      child: CachedNetworkImage(
-        imageUrl: imageUrl,
-        width: radius * 2,
-        height: radius * 2,
-        fit: BoxFit.cover,
-        placeholder: (_, __) => Image.asset(_placeholderPath, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
-        errorWidget:
-            (_, __, ___) => Image.asset(_placeholderPath, width: radius * 2, height: radius * 2, fit: BoxFit.cover),
-      ),
     );
   }
 }

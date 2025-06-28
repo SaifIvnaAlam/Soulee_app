@@ -1,11 +1,10 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
 
 class PeopleTab extends StatelessWidget {
   const PeopleTab({required this.stream, required this.term});
@@ -39,10 +38,7 @@ class PeopleTab extends StatelessWidget {
             final uuid = user['uuid'];
 
             return ListTile(
-              leading: CircleAvatar(
-                backgroundImage: photoUrl.isNotEmpty ? NetworkImage(photoUrl) : null,
-                child: photoUrl.isEmpty ? const Icon(Icons.person) : null,
-              ),
+              leading: ProfilePicBlob(profilePicUrl: photoUrl, size: 40),
               title: Text(name),
               trailing: TextButton(
                 onPressed: () async {
@@ -51,7 +47,7 @@ class PeopleTab extends StatelessWidget {
                 },
                 child: const Text('Chat'),
               ),
-            onTap: () => context.read<ProfileSearchCubit>().getSearchUserInfo(uuid), // open profile
+              onTap: () => context.read<ProfileSearchCubit>().getSearchUserInfo(uuid), // open profile
             );
           },
         );

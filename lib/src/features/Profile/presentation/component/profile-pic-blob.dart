@@ -26,7 +26,7 @@ class ProfilePicBlob extends StatelessWidget {
       child: WidgetMask(
         blendMode: BlendMode.srcATop,
         childSaveLayer: true,
-        mask: SizedBox(width: size, height: size, child: AppImageViewer(displayUrl, fit: BoxFit.cover)),
+        mask: SizedBox(width: size, height: size, child: AppImageViewer(displayUrl, fit: BoxFit.contain)),
         child: Image.asset(Assets.ProfilePicBlobPng, width: size, height: size, fit: BoxFit.cover),
       ),
     );
