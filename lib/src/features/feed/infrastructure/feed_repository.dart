@@ -394,4 +394,43 @@ class FeedRepository implements IFeedRepository {
       return null;
     }
   }
+
+  Future<List<AudioModel>> fetchAudios() async {
+    try {
+      final audioSnapshot = await FirebaseHelper.audios.orderBy('uploadedAt', descending: true).get();
+
+      final currentUser = await AuthRepository().getCurrentUserData();
+      final audioList = <AudioModel>[];
+
+      for (var doc in audioSnapshot.docs) {
+        final postData = doc.data() as Map<String, dynamic>;
+        final audio = AudioModel.fromMap(postData);
+
+        final reactionsSnapshot =
+            await FirebaseHelper.posts
+                .doc(doc.id)
+                .collection('reactions')
+                .where('reactedBy', isEqualTo: currentUser!.uuid)
+                .get();
+
+        if (reactionsSnapshot.docs.isNotEmpty) {
+          final reactionReactId = reactionsSnapshot.docs.first.data()['react'];
+
+          final userReaction = reactions.firstWhere(
+            (r) => r.id == reactionReactId,
+            orElse: () => Reaction(id: 'react-0', icon: '', name: ''),
+          );
+
+          audio.currentUserReaction = userReaction;
+        }
+
+        audioList.add(audio);
+      }
+      inspect(audioList);
+      return audioList;
+    } catch (e) {
+      log('Error fetching audios: $e');
+      return [];
+    }
+  }
 }
