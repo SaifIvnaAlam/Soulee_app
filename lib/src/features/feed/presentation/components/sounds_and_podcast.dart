@@ -14,12 +14,10 @@ class SoundsAndPodcast extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FetchAudiosCubit, FetchAudiosState>(
       builder: (context, state) {
-        // Use .when() to cleanly handle every possible state.
         return state.when(
           initial: () => const SizedBox.shrink(),
           loading: () => const Center(child: CircularProgressIndicator()),
           loaded: (audios) {
-            // If loaded, display the list of audio items.
             return ListView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
@@ -62,9 +60,9 @@ class SoundsAndPodcast extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('audio.title', style: AppTextStyles.appBarTitle.copyWith(fontSize: 14)),
+                        Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14)),
                         Text(
-                          'audio.title',
+                          audio.description,
                           style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                         ),
                         SizedBox(height: 6),

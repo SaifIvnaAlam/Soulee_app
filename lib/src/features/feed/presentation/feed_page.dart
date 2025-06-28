@@ -9,6 +9,7 @@ import 'package:soulee/src/features/feed/presentation/components/post_actions.da
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
+import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -57,26 +58,7 @@ class _FeedPageState extends State<FeedPage> {
             child: Column(
               spacing: 14,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
-                          TextButton(
-                            onPressed: () {
-                              //TODO sounds route
-                            },
-                            child: Text('See More'),
-                          ),
-                        ],
-                      ),
-                      SoundsAndPodcast(),
-                    ],
-                  ),
-                ),
+                _soundsAndPodcast(),
                 BlocConsumer<FetchPostCubit, FetchPostState>(
                   listener: (context, state) {
                     state.map(
@@ -130,6 +112,29 @@ class _FeedPageState extends State<FeedPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Padding _soundsAndPodcast() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+              TextButton(
+                onPressed: () {
+                  context.pushNamed(SoundsAndPodcastPage.route);
+                },
+                child: Text('See More'),
+              ),
+            ],
+          ),
+          SoundsAndPodcast(),
+        ],
       ),
     );
   }
