@@ -6,7 +6,9 @@ import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/helpers/media_picker_helper.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_local_audio_player.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
@@ -27,6 +29,18 @@ class _CreatePostPageState extends State<CreatePostPage> {
   File? _mediaFile;
   String? _mediaType; // 'image' or 'video'
   VideoPlayerController? _videoController;
+
+  final MediaPickerHelper _mediaPicker = MediaPickerHelper();
+
+  void _handlePickAudio() async {
+    final file = await _mediaPicker.pickAudio();
+    if (file != null) {
+      setState(() {
+        _mediaFile = file;
+        _mediaType = 'audio';
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -124,6 +138,11 @@ class _CreatePostPageState extends State<CreatePostPage> {
           ),
         ),
       );
+    }
+
+    // Audio preview
+    if (_mediaType == 'audio') {
+      return AppLocalAudioPlayer(file: _mediaFile);
     }
 
     // Fallback widget
@@ -343,18 +362,10 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           color: AppColors.primaryColor,
                         ),
                       ),
-
                       SpeedDialChild(
                         onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: const Text('Voice feature is coming soon!'),
-                              behavior: SnackBarBehavior.floating,
-                              backgroundColor: Colors.black87,
-                              duration: const Duration(seconds: 2),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                            ),
-                          );
+                          //TODO audio picker
+                          _handlePickAudio();
                         },
                         shape: CircleBorder(),
                         child: SvgPicture.asset(Assets.speedDialMicIconSvg, height: 30, color: AppColors.primaryColor),
