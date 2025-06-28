@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';

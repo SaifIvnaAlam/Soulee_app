@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/l10n/app_localizations.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
 import 'package:soulee/src/core/utility/components/top_label_textfield.dart';
 import 'package:soulee/src/features/Profile/application/location_cubit/location_cubit.dart';
@@ -232,11 +233,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       _imageFile == null
                           ? ClipRRect(
                             borderRadius: BorderRadius.circular(75), // same as radius
-                            child: Image.asset(
-                              widget.gender == 'Male'
-                                  ? 'assets/icons/boy_placeholder.png'
-                                  : "assets/icons/female_placeholder.png",
-                            ),
+                            child: Image.asset(widget.gender == 'Male' ? Assets.malePng : Assets.femalePng),
                           )
                           : null,
                 ),

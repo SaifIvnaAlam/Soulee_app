@@ -4,7 +4,7 @@ import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class ChatListPage extends StatelessWidget {
@@ -65,11 +65,7 @@ class ChatListPage extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                ProfilePicBlob(
-                                  profilePicUrl:
-                                      value.chats[index].otherUserImage ?? 'assets/icons/boy_placeholder.png',
-                                  size: 50,
-                                ),
+                                ProfilePicBlob(profilePicUrl: value.chats[index].otherUserImage, size: 50),
 
                                 // value.chats[index].otherUserImage != null &&
                                 //         value.chats[index].otherUserImage!.isNotEmpty

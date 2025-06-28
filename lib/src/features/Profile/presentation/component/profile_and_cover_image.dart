@@ -9,7 +9,7 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_image_cubit/profile_image_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 
 class ProfileAndCoverImage extends StatefulWidget {
   final String profileImage, coverImage;

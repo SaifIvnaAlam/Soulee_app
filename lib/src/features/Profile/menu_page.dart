@@ -6,7 +6,7 @@ import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cu
 import 'package:soulee/src/features/Profile/application/logout_cubit.dart';
 import 'package:soulee/src/features/Profile/component/menu_section.dart';
 import 'package:soulee/src/features/Profile/component/my_status_section.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile-pic-blob.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 
 class MenuPage extends StatelessWidget {
