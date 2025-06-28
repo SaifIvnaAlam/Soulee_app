@@ -13,7 +13,13 @@ class CreatePostCubit extends Cubit<CreatePostState> {
   CreatePostCubit(this._iFeedRepository) : super(CreatePostState.initial());
   final IFeedRepository _iFeedRepository;
 
-  Future<void> createPost({required String caption, List<File>? attachments, List<String>? tags, bool? isVideo}) async {
+  Future<void> createPost({
+    required String caption,
+    List<File>? attachments,
+    List<String>? tags,
+    bool isVideo = false,
+    bool isAudio = false,
+  }) async {
     emit(CreatePostState.loadding());
     var result = await AuthRepository().getCurrentUserData();
     if (result != null) {
@@ -22,7 +28,8 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         postedBy: postedby,
         attachments: attachments,
         caption: caption,
-        isVideo: isVideo
+        isVideo: isVideo,
+        isAudio: isAudio,
       );
       if (create) {
         emit(CreatePostState.success());

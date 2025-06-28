@@ -11,6 +11,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
+import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
@@ -124,7 +125,8 @@ class FeedRepository implements IFeedRepository {
     String? caption,
     List<File>? attachments,
     List<String>? tags,
-    bool? isVideo,
+    bool isVideo = false,
+    bool isAudio = false,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -138,6 +140,7 @@ class FeedRepository implements IFeedRepository {
       final post = Post(
         refId: refId,
         isVideo: isVideo,
+        isAudio: isAudio,
         id: postId,
         postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),
@@ -149,7 +152,8 @@ class FeedRepository implements IFeedRepository {
       );
       await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
-      if (attachmentUrls.isNotEmpty && isVideo == true) {
+      // VIDEO
+      if (attachmentUrls.isNotEmpty && isVideo) {
         final video = VideoModel(
           id: refId,
           title: '',
@@ -162,6 +166,23 @@ class FeedRepository implements IFeedRepository {
           tags: [],
         );
         await FirebaseHelper.videos.doc(refId).set(video.toMap());
+        log('Video uploaded');
+      }
+      // AUDIO
+      if (attachmentUrls.isNotEmpty && isAudio) {
+        final audio = AudioModel(
+          id: refId,
+          title: '',
+          description: caption ?? "",
+          audioUrl: attachmentUrls[0],
+          coverImageUrl: '',
+          postedBy: postedByInfo,
+          uploadedAt: DateTime.now(),
+          playCount: 0,
+          tags: [],
+        );
+        await FirebaseHelper.audios.doc(refId).set(audio.toMap());
+        log('Audio uploaded');
       }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 

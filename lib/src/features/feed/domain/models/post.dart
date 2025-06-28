@@ -5,6 +5,7 @@ import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 class Post extends Equatable {
   final bool? isVideo;
+  final bool? isAudio;
   final String? privacy;
   final String id;
   final PostedBy postedBy;
@@ -19,6 +20,7 @@ class Post extends Equatable {
 
   Post({
     this.isVideo,
+    this.isAudio,
     this.refId,
     this.privacy,
     required this.id,
@@ -35,6 +37,7 @@ class Post extends Equatable {
   factory Post.fromJson(Map<String, dynamic> json) {
     return Post(
       isVideo: json['isVideo'],
+      isAudio: json['isAudio'],
       refId: json['refId'],
       privacy: json['privacy'],
       id: json['id'],
@@ -51,6 +54,7 @@ class Post extends Equatable {
   Map<String, dynamic> toJson() {
     return {
       'isVideo': isVideo,
+      'isAudio': isAudio,
       'refId': refId,
       'privacy': privacy,
       'id': id,
@@ -66,6 +70,7 @@ class Post extends Equatable {
 
   Post copyWith({
     bool? isVideo,
+    bool? isAudio,
     String? privacy,
     String? id,
     PostedBy? postedBy,
@@ -80,6 +85,7 @@ class Post extends Equatable {
   }) {
     return Post(
       isVideo: isVideo ?? this.isVideo,
+      isAudio: isAudio ?? this.isAudio,
       privacy: privacy ?? this.privacy,
       id: id ?? this.id,
       postedBy: postedBy ?? this.postedBy,
@@ -97,6 +103,7 @@ class Post extends Equatable {
   @override
   List<Object?> get props => [
     isVideo,
+    isAudio,
     privacy,
     id,
     postedBy,

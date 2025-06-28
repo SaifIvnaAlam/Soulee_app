@@ -27,7 +27,7 @@ class CreatePostPage extends StatefulWidget {
 class _CreatePostPageState extends State<CreatePostPage> {
   final TextEditingController _textController = TextEditingController();
   File? _mediaFile;
-  String? _mediaType; // 'image' or 'video'
+  String? _mediaType; // 'image' or 'video' or 'audio
   VideoPlayerController? _videoController;
 
   final MediaPickerHelper _mediaPicker = MediaPickerHelper();
@@ -40,6 +40,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
         _mediaType = 'audio';
       });
     }
+    _validatePostContent();
   }
 
   @override
@@ -172,26 +173,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
             ),
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
             GestureDetector(
-              onTap:
-                  _canPost
-                      ? () {
-                        context.read<CreatePostCubit>().createPost(
-                          caption: captionController.text,
-                          attachments: _mediaFile != null ? [_mediaFile!] : [],
-                          tags: [''],
-                          isVideo:
-                              _mediaFile != null
-                                  ? [
-                                    'mp4',
-                                    'mov',
-                                    'avi',
-                                    'mkv',
-                                    'webm',
-                                  ].contains(_mediaFile!.path.split('.').last.toLowerCase())
-                                  : false,
-                        );
-                      }
-                      : null, // disables tap if not valid
+              onTap: _canPost ? () => _publishPost(context) : null,
               child: Container(
                 decoration: BoxDecoration(
                   color: _canPost ? AppColors.primaryColor : Colors.grey.shade400,
@@ -364,7 +346,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
                       ),
                       SpeedDialChild(
                         onTap: () {
-                          //TODO audio picker
                           _handlePickAudio();
                         },
                         shape: CircleBorder(),
@@ -403,6 +384,28 @@ class _CreatePostPageState extends State<CreatePostPage> {
           ),
         ),
       ),
+    );
+  }
+
+  void _publishPost(BuildContext context) {
+    const videoExtensions = ['mp4', 'mov', 'avi', 'mkv', 'webm'];
+    const audioExtensions = ['mp3', 'wav', 'm4a', 'aac', 'ogg'];
+
+    bool isVideoFile = false;
+    bool isAudioFile = false;
+
+    if (_mediaFile != null) {
+      final fileExtension = _mediaFile!.path.split('.').last.toLowerCase();
+      isVideoFile = videoExtensions.contains(fileExtension);
+      isAudioFile = audioExtensions.contains(fileExtension);
+    }
+
+    context.read<CreatePostCubit>().createPost(
+      caption: captionController.text,
+      attachments: _mediaFile != null ? [_mediaFile!] : [],
+      tags: [''],
+      isVideo: _mediaFile != null ? isVideoFile : false,
+      isAudio: _mediaFile != null ? isAudioFile : false,
     );
   }
 

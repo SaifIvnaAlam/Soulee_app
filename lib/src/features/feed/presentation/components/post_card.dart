@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/src/features/components/app_audio_player.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
@@ -54,6 +55,8 @@ class PostCard extends StatelessWidget {
           (post.attachment != null && post.attachment!.isNotEmpty)
               ? (post.isVideo == true)
                   ? VideoPlayerWidget(videoUrl: post.attachment!.first)
+                  : (post.isAudio == true)
+                  ? AppAudioPlayer(sourceUrl: post.attachment!.first, isSender: false)
                   : AppCarouselSlider(items: post.attachment!)
               : const SizedBox.shrink(),
           // SizedBox(height: 10),
