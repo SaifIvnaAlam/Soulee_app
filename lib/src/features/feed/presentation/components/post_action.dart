@@ -28,13 +28,15 @@ class PostAction extends StatelessWidget {
         padding: EdgeInsets.symmetric(
           horizontal:
               count.isNotEmpty
-                  ? 20
+                  ? 6
                   : isSmall
                   ? 2
                   : 6,
           vertical: isSmall ? 2 : 5,
         ),
         child: Row(
+          spacing: 2,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
               svgIcon,
@@ -44,7 +46,6 @@ class PostAction extends StatelessWidget {
               fit: BoxFit.contain,
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
-            const SizedBox(width: 6),
             if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
           ],
         ),

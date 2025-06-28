@@ -147,7 +147,7 @@ class _ReactButtonState extends State<ReactButton> {
                   border: Border.all(color: Colors.grey, width: 2),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 5),
                   child: Row(
                     spacing: 4,
                     children: [
