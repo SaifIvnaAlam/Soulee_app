@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
+import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -51,51 +54,87 @@ class _FeedPageState extends State<FeedPage> {
         child: Scaffold(
           floatingActionButton: OptionsFAB(),
           backgroundColor: Colors.white,
-          body: BlocConsumer<FetchPostCubit, FetchPostState>(
-            listener: (context, state) {
-              state.map(
-                loading: (_) {},
-                loaded: (s) {
-                  context.read<PostsCubit>().setPosts(s.posts);
-                },
-                error: (_) {},
-              );
-            },
-            builder: (context, state) {
-              return state.map(
-                loading: (_) => const Center(child: CircularProgressIndicator()),
-                error: (_) => const Center(child: Text("Something went wrong")),
-                loaded: (_) {
-                  return BlocBuilder<PostsCubit, Map<String, Post>>(
-                    builder: (context, state) {
-                      var data = state.values.toList();
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: data.length,
-                          itemBuilder: (context, index) {
-                            return Column(
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    context.pushNamed(PostDetailsPage.route, extra: data[index]);
-                                  },
-                                  child: PostCard(post: data[index], mediaItems: [], key: ValueKey(data[index].id)),
-                                ),
-                                PostActions(postId: data[index].id),
-                              ],
+          body: SingleChildScrollView(
+            child: Column(
+              spacing: 14,
+              children: [
+                _soundsAndPodcast(),
+                BlocConsumer<FetchPostCubit, FetchPostState>(
+                  listener: (context, state) {
+                    state.map(
+                      loading: (_) {},
+                      loaded: (s) {
+                        context.read<PostsCubit>().setPosts(s.posts);
+                      },
+                      error: (_) {},
+                    );
+                  },
+                  builder: (context, state) {
+                    return state.map(
+                      loading: (_) => const Center(child: CircularProgressIndicator()),
+                      error: (_) => const Center(child: Text("Something went wrong")),
+                      loaded: (_) {
+                        return BlocBuilder<PostsCubit, Map<String, Post>>(
+                          builder: (context, state) {
+                            var data = state.values.toList();
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: data.length,
+                                itemBuilder: (context, index) {
+                                  return Column(
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () {
+                                          context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                        },
+                                        child: PostCard(
+                                          post: data[index],
+                                          mediaItems: [],
+                                          key: ValueKey(data[index].id),
+                                        ),
+                                      ),
+                                      PostActions(postId: data[index].id),
+                                    ],
+                                  );
+                                },
+                              ),
                             );
                           },
-                        ),
-                      );
-                    },
-                  );
-                },
-              );
-            },
+                        );
+                      },
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+
+  Padding _soundsAndPodcast() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+              TextButton(
+                onPressed: () {
+                  context.pushNamed(SoundsAndPodcastPage.route);
+                },
+                child: Text('See More'),
+              ),
+            ],
+          ),
+          SoundsAndPodcast(),
+        ],
       ),
     );
   }

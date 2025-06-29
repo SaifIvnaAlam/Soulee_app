@@ -7,6 +7,7 @@ import 'package:soulee/src/features/auth/domain/models/business_profile_model.da
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
+import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -323,6 +324,13 @@ final router = GoRouter(
       path: '/${SettingsPage.route}',
       builder: (context, state) {
         return SettingsPage();
+      },
+    ),
+    GoRoute(
+      name: SoundsAndPodcastPage.route,
+      path: '/${SoundsAndPodcastPage.route}',
+      builder: (context, state) {
+        return SoundsAndPodcastPage();
       },
     ),
   ],

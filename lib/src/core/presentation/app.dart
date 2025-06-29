@@ -28,6 +28,7 @@ import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_pa
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
@@ -72,6 +73,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LikeCubit()),
         BlocProvider(create: (context) => LikeCommentCubit()),
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
+        BlocProvider(create: (context) => FetchAudiosCubit(FeedRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => ProfileSearchCubit(AuthRepository())),
