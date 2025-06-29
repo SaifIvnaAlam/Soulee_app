@@ -27,7 +27,7 @@ class PostAction extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal:
-              count.isNotEmpty
+              count != '0'
                   ? 6
                   : isSmall
                   ? 2
@@ -46,7 +46,7 @@ class PostAction extends StatelessWidget {
               fit: BoxFit.contain,
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
-            if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
+            if (count != '0') Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
           ],
         ),
       ),

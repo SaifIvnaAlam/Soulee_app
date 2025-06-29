@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/assets.dart';
@@ -111,13 +110,10 @@ class _PostedByInfoState extends State<PostedByInfo> {
                 ],
               ),
               Row(
-                spacing: 4,
+                spacing: 6,
                 children: [
-                  SvgPicture.asset('assets/icons/clock.svg'),
-                  Text(Helpers.getTimeAgo(widget.post.postedAt)),
-                  SizedBox(width: 4),
-                  //TODO post audience dynamic
                   Icon(Icons.public, color: Colors.black54, size: 18),
+                  Text(Helpers.getTimeAgo(widget.post.postedAt)),
                 ],
               ),
             ],
