@@ -84,6 +84,7 @@ class ProfileRepository {
         refid: dto.refid,
         deviceId: dto.deviceId,
         name: dto.name,
+        name_lower: dto.name.toLowerCase(),
         username: dto.username,
         email: dto.email,
         imageUrl: dto.imageUrl ?? '',
