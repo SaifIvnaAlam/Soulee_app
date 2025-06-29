@@ -16,7 +16,7 @@ class SoundsAndPodcast extends StatelessWidget {
       builder: (context, state) {
         return state.when(
           initial: () => const SizedBox.shrink(),
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SizedBox.shrink(),
           loaded: (audios) {
             return ListView.builder(
               shrinkWrap: true,
@@ -28,8 +28,10 @@ class SoundsAndPodcast extends StatelessWidget {
               },
             );
           },
-          empty: () => const Center(child: Text("No audios have been posted yet.")),
-          error: (message) => Center(child: Text(message)),
+          empty: () => const SizedBox.shrink(),
+          error: (message) => const SizedBox.shrink(),
+          // empty: () => const Center(child: Text("No audios have been posted yet.")),
+          // error: (message) => Center(child: Text(message)),
         );
       },
     );
