@@ -65,6 +65,7 @@ class AuthRepository implements IAuthRepository {
       final businessUser = IndividualProfileModel(
         refId: refId,
         currentAddress: signupDto.currentAddress ?? '',
+        hometown: signupDto.homeAddress ?? '',
         dob: signupDto.dob,
         gender: signupDto.gender,
       );
