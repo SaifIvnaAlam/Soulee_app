@@ -21,6 +21,7 @@ import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dar
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
+import 'package:soulee/src/features/knot/application/knot_cubit.dart';
 
 class IndividualProfilePage extends StatefulWidget {
   static const String route = 'individual_profile_page';
@@ -88,7 +89,11 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) KnotRequestSection(requestedUser: widget.user),
+                  if (!isCurentUser && isIndividual)
+                    BlocProvider(
+                      create: (context) => KnotCubit(),
+                      child: KnotRequestSection(requestedUser: widget.user),
+                    ),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[

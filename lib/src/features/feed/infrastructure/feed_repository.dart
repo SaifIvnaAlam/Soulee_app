@@ -378,7 +378,7 @@ class FeedRepository implements IFeedRepository {
         //Notification
         await NotificationServices().sendNotification(
           receiverUid: notificationRecieverId,
-          type: NotificationType.knotRequest,
+          type: NotificationType.like,
           payload: NotificationPayload(
             title: 'New reaction',
             body: "${currentUser.name} reacted to your post",

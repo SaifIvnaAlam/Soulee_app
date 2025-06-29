@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
@@ -109,30 +110,56 @@ class NotificationPage extends StatelessWidget {
                   ),
                 ),
                 direction: DismissDirection.endToStart,
-                child: Stack(
-                  alignment: Alignment.topRight,
+                child: Column(
+                  // alignment: Alignment.topRight,
                   children: [
                     ListTile(
                       onTap: () {
                         //TODO route, read=true
+
+                        context.read<NotificationCubit>().markAsRead(notif.id);
                       },
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                      // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
                       leading: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
-                      title: Text(
-                        notif.payload.title,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                        maxLines: 3,
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              Helpers.getTimeAgo(notif.createdAt.toString()),
+                              style: TextStyle(color: Colors.grey),
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                          Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                        ],
                       ),
-                      subtitle: Text(
-                        notif.payload.body,
-                        style: const TextStyle(fontWeight: FontWeight.normal),
-                        maxLines: 5,
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Visibility(
+                            visible: notif.payload.body.isNotEmpty,
+                            child: Text(
+                              notif.payload.body,
+                              style: const TextStyle(fontWeight: FontWeight.normal),
+                              maxLines: 5,
+                            ),
+                          ),
+                          Visibility(
+                            visible: notif.type.name == NotificationType.knotRequest.name,
+                            child: Row(
+                              spacing: 8,
+                              children: [
+                                AppButton(onTap: () {}, label: 'Reject', isOutlined: true),
+                                AppButton(onTap: () {}, label: 'Accept', isOutlined: false),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Text(Helpers.getTimeAgo(notif.createdAt.toString()), style: TextStyle(color: Colors.grey)),
                     ),
                   ],
                 ),
