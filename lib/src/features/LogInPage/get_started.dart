@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
 import 'package:soulee/l10n/app_localizations.dart';
-import 'package:soulee/src/features/onboarding/components/language_dropdown_top_right_corner.dart';
+import 'package:soulee/src/features/onboarding/components/language_dropdown.dart';
 
 class GetStarted extends StatelessWidget {
   const GetStarted({super.key});
@@ -45,7 +45,7 @@ class GetStarted extends StatelessWidget {
             child: Stack(
               children: [
                 // Language selector dropdown
-                LanguageDropdownTopRightCorner(),
+                Positioned(top: 16, right: 16, child: SafeArea(child: LanguageDropdownTopRightCorner())),
 
                 // Main content
                 Positioned(

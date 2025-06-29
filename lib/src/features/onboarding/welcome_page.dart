@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:soulee/src/features/onboarding/components/language_dropdown_top_right_corner.dart';
+import 'package:soulee/src/features/onboarding/components/language_dropdown.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -80,7 +80,7 @@ class WelcomePage extends StatelessWidget {
           ),
 
           // Language selector dropdown
-          LanguageDropdownTopRightCorner(),
+          Positioned(top: 16, right: 16, child: SafeArea(child: LanguageDropdownTopRightCorner())),
         ],
       ),
     );
