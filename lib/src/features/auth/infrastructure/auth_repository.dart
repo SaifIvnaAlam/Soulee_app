@@ -178,6 +178,7 @@ class AuthRepository implements IAuthRepository {
         uuid: uid,
         refid: refId,
         name: dto.name,
+        name_lower: dto.name.toLowerCase(),
         username: finalUsername,
         email: dto.email,
         userType: dto.userType,

@@ -8,6 +8,7 @@ class Userx {
   final String uuid;
   final String refid;
   final String name;
+  final String name_lower;
   final String username;
   final String email;
   final UserType userType;
@@ -24,6 +25,7 @@ class Userx {
     required this.uuid,
     required this.refid,
     required this.name,
+    required this.name_lower,
     required this.username,
     required this.email,
     required this.userType,
@@ -42,6 +44,7 @@ class Userx {
       'uuid': uuid,
       'refid': refid,
       'name': name,
+      'name_lower': name_lower,
       'username': username,
       'email': email,
       'userType': userType.name,
@@ -64,6 +67,7 @@ class Userx {
       uuid: map['uuid'],
       refid: map['refid'] ?? '',
       name: map['name'],
+      name_lower: map['name_lower'],
       username: map['username'],
       email: map['email'],
       myStatus: map['myStatus'],
@@ -86,6 +90,7 @@ class Userx {
     String? uuid,
     String? refid,
     String? name,
+    String? name_lower,
     String? username,
     String? email,
     UserType? userType,
@@ -101,6 +106,7 @@ class Userx {
       uuid: uuid ?? this.uuid,
       refid: refid ?? this.refid,
       name: name ?? this.name,
+      name_lower: name_lower ?? this.name_lower,
       username: username ?? this.username,
       email: email ?? this.email,
       userType: userType ?? this.userType,
