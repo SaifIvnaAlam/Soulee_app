@@ -7,4 +7,5 @@ class AppColors {
   static Color gray200 = Color(0xFFEEEEEE);
   static Color white = Color(0xFFFFFFFF);
   static Color black = Color(0xFF000000);
+  static Color blue = Color(0xFF00ACFF);
 }

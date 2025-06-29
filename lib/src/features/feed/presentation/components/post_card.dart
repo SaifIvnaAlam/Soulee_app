@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
+import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 import 'package:soulee/src/features/models/media_model.dart';
@@ -54,11 +56,27 @@ class PostCard extends StatelessWidget {
           (post.attachment != null && post.attachment!.isNotEmpty)
               ? (post.isVideo == true)
                   ? VideoPlayerWidget(videoUrl: post.attachment!.first)
+                  : (post.isAudio == true)
+                  ? _buildAudioPlayer()
                   : AppCarouselSlider(items: post.attachment!)
               : const SizedBox.shrink(),
           // SizedBox(height: 10),
           // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
         ],
+      ),
+    );
+  }
+
+  DecoratedBox _buildAudioPlayer() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.blue.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(width: 1, color: Colors.grey),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: FeedAudioPlayer(url: post.attachment!.first),
       ),
     );
   }

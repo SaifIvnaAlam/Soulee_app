@@ -42,3 +42,9 @@ app.*.map.json
 pubspec.lock
 
 .vscode
+
+
+# Localization: ignore everything except app_en.arb
+/lib/l10n/*
+!/lib/l10n/
+!/lib/l10n/app_en.arb
