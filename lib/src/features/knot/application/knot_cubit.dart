@@ -51,9 +51,9 @@ class KnotCubit extends Cubit<KnotState> {
     }
   }
 
-  cancelKnotRequest(Userx requestedUser) async {
+  cancelKnotRequest(String requestedUserId) async {
     emit(KnotState.loading());
-    final isSuccess = await KnotRepository().cancelKnotRequest(requestedUser);
+    final isSuccess = await KnotRepository().cancelKnotRequest(requestedUserId);
     if (isSuccess) {
       emit(KnotState.cancaledRequest());
     } else {
@@ -61,9 +61,9 @@ class KnotCubit extends Cubit<KnotState> {
     }
   }
 
-  rejectKnotRequest(Userx requestedUser) async {
+  rejectKnotRequest(String requestedUserId) async {
     emit(KnotState.loading());
-    final isSuccess = await KnotRepository().rejectKnotRequest(requestedUser);
+    final isSuccess = await KnotRepository().rejectKnotRequest(requestedUserId);
     if (isSuccess) {
       emit(KnotState.rejectedRequest());
     } else {
@@ -71,9 +71,9 @@ class KnotCubit extends Cubit<KnotState> {
     }
   }
 
-  acceptKnotRequest(Userx requestedUser) async {
+  acceptKnotRequest(String requestedUserId) async {
     emit(KnotState.loading());
-    final isSuccess = await KnotRepository().acceptKnotRequest(requestedUser);
+    final isSuccess = await KnotRepository().acceptKnotRequest(requestedUserId);
     if (isSuccess) {
       emit(KnotState.accepetedRequest());
     } else {

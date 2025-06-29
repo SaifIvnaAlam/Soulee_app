@@ -84,9 +84,9 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
                 _knotBtn(
                   onTap: () {
                     if (isIncomingKnotRequest)
-                      context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser);
+                      context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser.uuid);
                     else
-                      context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser);
+                      context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser.uuid);
                   },
                   label: isIncomingKnotRequest ? 'Reject' : 'Cancel',
                   isOutlined: true,
@@ -94,7 +94,7 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
                 if (isIncomingKnotRequest)
                   _knotBtn(
                     onTap: () {
-                      context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser);
+                      context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser.uuid);
                     },
                     label: 'Accept',
                   ),

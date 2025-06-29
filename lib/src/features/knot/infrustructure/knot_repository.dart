@@ -125,7 +125,7 @@ class KnotRepository {
     }
   }
 
-  Future<bool> cancelKnotRequest(Userx requestedUser) async {
+  Future<bool> cancelKnotRequest(String requestedUserId) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return false;
@@ -134,13 +134,13 @@ class KnotRepository {
       final currentUserRef = FirebaseHelper.users
           .doc(currentUser.uuid)
           .collection('requestedKnots')
-          .doc(requestedUser.uuid);
+          .doc(requestedUserId);
 
       await currentUserRef.delete();
 
       //incoming knot
       final requestedUserRef = FirebaseHelper.users
-          .doc(requestedUser.uuid)
+          .doc(requestedUserId)
           .collection('incomingKnotRequests')
           .doc(currentUser.uuid);
 
@@ -153,7 +153,7 @@ class KnotRepository {
     }
   }
 
-  Future<bool> rejectKnotRequest(Userx requestedUser) async {
+  Future<bool> rejectKnotRequest(String requestedUserId) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return false;
@@ -162,13 +162,13 @@ class KnotRepository {
       final currentUserRef = FirebaseHelper.users
           .doc(currentUser.uuid)
           .collection('incomingKnotRequests')
-          .doc(requestedUser.uuid);
+          .doc(requestedUserId);
 
       await currentUserRef.delete();
 
       //incoming knot
       final requestedUserRef = FirebaseHelper.users
-          .doc(requestedUser.uuid)
+          .doc(requestedUserId)
           .collection('requestedKnots')
           .doc(currentUser.uuid);
 
@@ -181,13 +181,13 @@ class KnotRepository {
     }
   }
 
-  Future<bool> acceptKnotRequest(Userx requestedUser) async {
+  Future<bool> acceptKnotRequest(String requestedUserId) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return false;
 
       //incoming knot
-      final requestedUserRef = FirebaseHelper.users.doc(requestedUser.uuid);
+      final requestedUserRef = FirebaseHelper.users.doc(requestedUserId);
       final requestedKnotRef = requestedUserRef.collection('requestedKnots').doc(currentUser.uuid);
 
       var requestedKnotSnapshot = await requestedKnotRef.get();
@@ -200,13 +200,13 @@ class KnotRepository {
 
       //requested knot
       final currentUserRef = FirebaseHelper.users.doc(currentUser.uuid);
-      final incomingKnotRef = currentUserRef.collection('incomingKnotRequests').doc(requestedUser.uuid);
+      final incomingKnotRef = currentUserRef.collection('incomingKnotRequests').doc(requestedUserId);
 
       var incomingKnotSnapshot = await incomingKnotRef.get();
       var incomingKnotData = incomingKnotSnapshot.data();
 
       if (incomingKnotData != null)
-        await currentUserRef.collection('knots').doc(requestedUser.uuid).set(incomingKnotData).whenComplete(() {
+        await currentUserRef.collection('knots').doc(requestedUserId).set(incomingKnotData).whenComplete(() {
           incomingKnotRef.delete();
         });
 
@@ -214,7 +214,7 @@ class KnotRepository {
 
       //Notification
       await NotificationServices().sendNotification(
-        receiverUid: requestedUser.uuid,
+        receiverUid: requestedUserId,
         type: NotificationType.knotRequest,
         payload: NotificationPayload(
           title: '${currentUser.name} has accepted your knot requested.',
