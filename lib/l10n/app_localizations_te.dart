@@ -226,4 +226,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get comingSoon => 'త్వరలో!';
+
+  @override
+  String get letsConnect => 'కనెక్ట్ అవుదాం';
 }

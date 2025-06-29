@@ -226,4 +226,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get comingSoon => 'விரைவில்!';
+
+  @override
+  String get letsConnect => 'இணைவோம்';
 }

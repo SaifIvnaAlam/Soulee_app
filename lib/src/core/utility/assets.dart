@@ -27,7 +27,7 @@ class Assets {
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
   static const String ProfilePicBlobPng = "assets/images/profile_picture_blob.png";
-  static const String malePng = "assets/icons/boy_placeholder.png";
+  static const String malePng = "assets/icons/boy_placeholder.png"; // Profile Pic Placeholder
   static const String femalePng = "assets/icons/female_placeholder.png";
   //JSON
   static const String PhoneNumberCountryCodes = "assets/json/PhoneNumberCountryCodes.json";

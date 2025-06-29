@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
@@ -121,7 +121,8 @@ class NotificationPage extends StatelessWidget {
                       },
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
-                      leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                      // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                      leading: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
                       title: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

@@ -226,4 +226,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get comingSoon => '近日公開！';
+
+  @override
+  String get letsConnect => 'つながりましょう';
 }

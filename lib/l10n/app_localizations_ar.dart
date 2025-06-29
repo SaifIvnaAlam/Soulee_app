@@ -226,4 +226,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comingSoon => 'قريباً!';
+
+  @override
+  String get letsConnect => 'دعونا نتواصل';
 }
