@@ -21,7 +21,7 @@ class SoundsAndPodcast extends StatelessWidget {
             return ListView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
-              itemCount: audios.length,
+              itemCount: audios.length >= 2 ? 2 : audios.length,
               itemBuilder: (context, index) {
                 final audio = audios[index];
                 return _buildAudioTile(audio);
