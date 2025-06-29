@@ -141,11 +141,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
           Center(
             child: Padding(
               padding: const EdgeInsets.only(top: 2.0),
-              child: SizedBox(
-                height: 28,
-                width: 28,
-                child: Image.asset(assetPath, fit: BoxFit.contain),
-              ),
+              child: SizedBox(height: 28, width: 28, child: Image.asset(assetPath, fit: BoxFit.contain)),
             ),
           ),
           if (showNotification)
@@ -155,10 +151,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               child: Container(
                 width: 8,
                 height: 8,
-                decoration: const BoxDecoration(
-                  color: Colors.red,
-                  shape: BoxShape.circle,
-                ),
+                decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle),
               ),
             ),
         ],
@@ -196,17 +189,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   }
 }
 
-
-
 Widget _pageTemplate(String title) {
   return Scaffold(
     backgroundColor: Colors.white,
     body: Center(child: Text(title, style: const TextStyle(fontSize: 20))),
   );
 }
-
-
-
-
-
-

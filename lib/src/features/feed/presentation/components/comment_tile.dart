@@ -1,8 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_actions.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 
 class CommentTile extends StatefulWidget {
   const CommentTile({
@@ -44,10 +44,7 @@ class _CommentTileState extends State<CommentTile> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  backgroundImage: CachedNetworkImageProvider(widget.comment.userProfileUrl ?? ""),
-                  radius: 18,
-                ),
+                ProfilePicBlob(profilePicUrl: widget.comment.userProfileUrl, size: 40),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

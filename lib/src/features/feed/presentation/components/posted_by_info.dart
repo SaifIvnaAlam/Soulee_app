@@ -3,10 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
-import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 
 class PostedByInfo extends StatefulWidget {
   const PostedByInfo({super.key, required this.post, this.size = 44});
@@ -92,19 +93,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
       child: Row(
         spacing: 15,
         children: [
-          GestureDetector(
-            onTap: _getUser,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: AppImageViewer(
-                widget.post.postedBy.imageUrl,
-                height: widget.size,
-                width: widget.size,
-                placeholderWidget: Image.asset('assets/icons/boy_placeholder.png'),
-                errorWidget: Image.asset('assets/icons/boy_placeholder.png'),
-              ),
-            ),
-          ),
+          GestureDetector(onTap: _getUser, child: ProfilePicBlob(profilePicUrl: Assets.malePng, size: 50)),
           // ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
           // : CircleAvatar(minRadius: 30, child: Icon(Icons.person, size: 30)),
           Column(
