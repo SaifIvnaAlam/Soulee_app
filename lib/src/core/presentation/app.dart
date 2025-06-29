@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -105,27 +106,34 @@ class _AppState extends State<App> {
             appLocale = Locale(state.locale.languageCode, state.locale.countryCode);
           }
 
-          return MaterialApp.router(
-            debugShowCheckedModeBanner: false,
-            title: AppConfig.instance.appName,
-            locale: appLocale,
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            theme: ThemeData(
-              scaffoldBackgroundColor: Colors.white,
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Colors.white,
-                elevation: 0,
-                iconTheme: IconThemeData(color: Colors.black),
-                titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
-              ),
-              textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
-              progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
-            ),
-            routerConfig: router,
+          return ScreenUtilInit(
+            designSize: const Size(360, 690),
+            minTextAdapt: true,
+            splitScreenMode: true,
             builder: (context, child) {
-              return _networkListener(
-                UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+              return MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                title: AppConfig.instance.appName,
+                locale: appLocale,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                theme: ThemeData(
+                  scaffoldBackgroundColor: Colors.white,
+                  appBarTheme: AppBarTheme(
+                    backgroundColor: Colors.white,
+                    elevation: 0,
+                    iconTheme: IconThemeData(color: Colors.black),
+                    titleTextStyle: TextStyle(color: Colors.black, fontSize: 20.sp, fontWeight: FontWeight.w600),
+                  ),
+                  textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
+                  progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
+                ),
+                routerConfig: router,
+                builder: (context, child) {
+                  return _networkListener(
+                    UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+                  );
+                },
               );
             },
           );

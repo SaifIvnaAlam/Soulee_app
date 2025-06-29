@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/presentation/rest_password_emai_success_page.dart';
@@ -16,16 +17,16 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   final TextEditingController emailController = TextEditingController();
 
   // Common styles
-  final TextStyle titleStyle = const TextStyle(
+  final TextStyle titleStyle = TextStyle(
     color: Color(0xFF131313),
-    fontSize: 18,
+    fontSize: 18.sp,
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w600,
   );
 
-  final TextStyle subtitleStyle = const TextStyle(
+  final TextStyle subtitleStyle = TextStyle(
     color: Color(0xFF898989),
-    fontSize: 14,
+    fontSize: 14.sp,
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w400,
   );
@@ -122,11 +123,11 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           elevation: 4,
                           shadowColor: const Color(0x0C000000),
                         ),
-                        child: const Text(
+                        child: Text(
                           'Reset Password',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w600,
                           ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -64,11 +65,11 @@ class _SigninPageState extends State<SigninPage> {
           SizedBox(height: 20),
           Text(
             '${appLocalizations.welcomeBack} 👋',
-            style: TextStyle(color: Colors.white, fontSize: 24, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
+            style: TextStyle(color: Colors.white, fontSize: 24.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
           ),
           Text(
             appLocalizations.helloAgainYouveBeenMissed,
-            style: TextStyle(color: Colors.white, fontSize: 14, fontFamily: 'Poppins'),
+            style: TextStyle(color: Colors.white, fontSize: 14.sp, fontFamily: 'Poppins'),
           ),
         ],
       ),
@@ -187,16 +188,12 @@ class _SigninPageState extends State<SigninPage> {
           const SizedBox(height: 24),
           _buildDivider(appLocalizations),
           const SizedBox(height: 24),
-          
+
           _buildSocialButton('assets/images/google.png', appLocalizations.continueWithGoogle),
           const SizedBox(height: 16),
           Platform.isIOS
-              ? _buildSocialButton(
-            null,
-            appLocalizations.continueWithApple,
-            icon: const Icon(Icons.apple, size: 24),
-          )
-              : SizedBox.shrink()
+              ? _buildSocialButton(null, appLocalizations.continueWithApple, icon: const Icon(Icons.apple, size: 24))
+              : SizedBox.shrink(),
         ],
       ),
     );
@@ -219,9 +216,9 @@ class _SigninPageState extends State<SigninPage> {
               child: Center(
                 child: Text(
                   appLocalizations.logIn,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Color(0xFF232447),
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w500,
                   ),
@@ -237,9 +234,9 @@ class _SigninPageState extends State<SigninPage> {
               child: Center(
                 child: Text(
                   appLocalizations.signUp,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Color(0xFF7D7D91),
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w500,
                   ),
@@ -255,12 +252,7 @@ class _SigninPageState extends State<SigninPage> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: const TextStyle(
-        color: Color(0xFF6C7278),
-        fontSize: 12,
-        fontFamily: 'Poppins',
-        fontWeight: FontWeight.w500,
-      ),
+      style: TextStyle(color: Color(0xFF6C7278), fontSize: 12.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w500),
     );
   }
 
@@ -272,7 +264,7 @@ class _SigninPageState extends State<SigninPage> {
           children: [
             Text(
               appLocalizations.rememberMe,
-              style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+              style: TextStyle(color: Color(0xFF6C7278), fontSize: 12.sp, fontFamily: 'Poppins'),
             ),
           ],
         ),
@@ -282,7 +274,7 @@ class _SigninPageState extends State<SigninPage> {
           },
           child: Text(
             '${appLocalizations.forgotPassword}?',
-            style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+            style: TextStyle(color: Color(0xFF6C7278), fontSize: 12.sp, fontFamily: 'Poppins'),
           ),
         ),
       ],
@@ -297,7 +289,7 @@ class _SigninPageState extends State<SigninPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
             appLocalizations.or,
-            style: const TextStyle(color: Color(0xFF6C7278), fontSize: 12, fontFamily: 'Poppins'),
+            style: TextStyle(color: Color(0xFF6C7278), fontSize: 12.sp, fontFamily: 'Poppins'),
           ), // Modified
         ),
         const Expanded(child: Divider()),
@@ -324,9 +316,9 @@ class _SigninPageState extends State<SigninPage> {
           const SizedBox(width: 8),
           Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               color: Color(0xFF232447),
-              fontSize: 14,
+              fontSize: 14.sp,
               fontFamily: 'Poppins',
               fontWeight: FontWeight.w500,
             ),

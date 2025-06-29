@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
@@ -141,14 +142,14 @@ class _AppLocalAudioPlayerState extends State<AppLocalAudioPlayer> {
                         stream: _audioPlayer.positionStream,
                         builder: (context, snapshot) {
                           final position = snapshot.data ?? Duration.zero;
-                          return Text(_formatDuration(position), style: const TextStyle(fontSize: 12));
+                          return Text(_formatDuration(position), style: TextStyle(fontSize: 12.sp));
                         },
                       ),
                       StreamBuilder<Duration?>(
                         stream: _audioPlayer.durationStream,
                         builder: (context, snapshot) {
                           final duration = snapshot.data ?? Duration.zero;
-                          return Text(_formatDuration(duration), style: const TextStyle(fontSize: 12));
+                          return Text(_formatDuration(duration), style: TextStyle(fontSize: 12.sp));
                         },
                       ),
                     ],

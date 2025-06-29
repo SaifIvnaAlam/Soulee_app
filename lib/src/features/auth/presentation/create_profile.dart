@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/l10n/app_localizations.dart';
@@ -147,8 +148,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
+          style: TextStyle(
+            fontSize: 14.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w500,
             height: 1.60,
@@ -175,7 +176,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: selectedLocation != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w400,
                     ),
@@ -296,8 +297,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   children: [
                                     Text(
                                       l10n.dateOfBirth,
-                                      style: const TextStyle(
-                                        fontSize: 14,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w500,
                                         height: 1.60,
@@ -329,7 +330,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                                     selectedDate != null
                                                         ? const Color(0xFF1A1C1E)
                                                         : const Color(0xFF6C7278),
-                                                fontSize: 14,
+                                                fontSize: 14.sp,
                                                 fontFamily: 'Poppins',
                                                 fontWeight: FontWeight.w400,
                                               ),
@@ -379,8 +380,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   children: [
                                     Text(
                                       l10n.gender,
-                                      style: const TextStyle(
-                                        fontSize: 14,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w500,
                                         height: 1.60,
