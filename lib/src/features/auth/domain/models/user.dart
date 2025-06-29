@@ -8,6 +8,7 @@ class Userx {
   final String uuid;
   final String refid;
   final String name;
+  final String username;
   final String email;
   final UserType userType;
   final String deviceId;
@@ -23,6 +24,7 @@ class Userx {
     required this.uuid,
     required this.refid,
     required this.name,
+    required this.username,
     required this.email,
     required this.userType,
     required this.deviceId,
@@ -40,6 +42,7 @@ class Userx {
       'uuid': uuid,
       'refid': refid,
       'name': name,
+      'username': username,
       'email': email,
       'userType': userType.name,
       'deviceId': deviceId,
@@ -61,6 +64,7 @@ class Userx {
       uuid: map['uuid'],
       refid: map['refid'] ?? '',
       name: map['name'],
+      username: map['username'],
       email: map['email'],
       myStatus: map['myStatus'],
       userType: UserType.values.firstWhere((e) => e.name == map['userType'], orElse: () => UserType.individual),
@@ -82,6 +86,7 @@ class Userx {
     String? uuid,
     String? refid,
     String? name,
+    String? username,
     String? email,
     UserType? userType,
     String? deviceId,
@@ -96,6 +101,7 @@ class Userx {
       uuid: uuid ?? this.uuid,
       refid: refid ?? this.refid,
       name: name ?? this.name,
+      username: username ?? this.username,
       email: email ?? this.email,
       userType: userType ?? this.userType,
       deviceId: deviceId ?? this.deviceId,

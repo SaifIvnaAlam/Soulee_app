@@ -4,6 +4,7 @@ class ProfileUpdateDto {
   final String uuid;
   final String refid;
   final String name;
+  final String username;
   final String email;
   final UserType userType;
   final String? imageUrl, coverImageUrl;
@@ -33,6 +34,7 @@ class ProfileUpdateDto {
     required this.uuid,
     required this.refid,
     required this.name,
+    required this.username,
     required this.email,
     required this.userType,
     this.imageUrl,
@@ -65,6 +67,7 @@ class ProfileUpdateDto {
       'uuid': uuid,
       'refid': refid,
       'name': name,
+      'username': username,
       'email': email,
       'userType': userType.name,
       'imageUrl': imageUrl,
