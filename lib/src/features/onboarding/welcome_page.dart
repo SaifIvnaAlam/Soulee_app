@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:soulee/src/core/utility/components/app_locales.dart';
-import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
-import 'package:soulee/src/features/Locale/application/locale_state.dart';
+import 'package:soulee/src/features/onboarding/components/language_dropdown.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -81,37 +78,9 @@ class WelcomePage extends StatelessWidget {
               ),
             ],
           ),
-          Positioned(
-            top: 16,
-            right: 16,
-            child: SafeArea(
-              child: BlocBuilder<LocaleCubit, LocaleState>(
-                builder: (context, state) {
-                  final currentCode = state is LocaleLoadSuccess ? state.locale.languageCode : 'en';
-                  return DropdownButton<String>(
-                    value: currentCode,
-                    icon: Icon(Icons.language, color: Colors.black),
-                    underline: const SizedBox(),
-                    items:
-                        AppLocales.supportedLocales.map((locale) {
-                          return DropdownMenuItem<String>(
-                            value: locale.languageCode,
-                            child: Text(
-                              AppLocales.getDisplayName(locale.languageCode),
-                              style: TextStyle(color: Colors.black),
-                            ),
-                          );
-                        }).toList(),
-                    onChanged: (code) {
-                      if (code == null) return;
-                      final newLocale = AppLocales.supportedLocales.firstWhere((e) => e.languageCode == code);
-                      context.read<LocaleCubit>().changeLocale(newLocale);
-                    },
-                  );
-                },
-              ),
-            ),
-          ),
+
+          // Language selector dropdown
+          Positioned(top: 16, right: 16, child: SafeArea(child: LanguageDropdownTopRightCorner())),
         ],
       ),
     );
