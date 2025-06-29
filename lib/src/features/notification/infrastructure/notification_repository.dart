@@ -77,4 +77,19 @@ class NotificationRepository {
       rethrow;
     }
   }
+
+  Future<void> updateNotificationBody(String notificationId, String body) async {
+    final currentUserId = await HiveHelper.getCurrentUserId();
+    if (currentUserId == null) return;
+
+    try {
+      await FirebaseHelper.users.doc(currentUserId).collection('notifications').doc(notificationId).update({
+        'body': body,
+      });
+      log('Marked single notification as read: $notificationId');
+    } catch (e) {
+      log('Error marking single notification as read: $e');
+      rethrow;
+    }
+  }
 }

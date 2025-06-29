@@ -214,8 +214,11 @@ class _NotificationPageState extends State<NotificationPage> {
                           ),
                         ),
                         Visibility(
-                          visible: notif.type.name == NotificationType.knotRequest.name,
-                          child: KnotRequestActions(senderUserId: notif.payload.userId ?? notif.senderUid),
+                          visible: (notif.type.name == NotificationType.knotRequest.name) && notif.payload.body.isEmpty,
+                          child: KnotRequestActions(
+                            senderUserId: notif.payload.userId ?? notif.senderUid,
+                            notificationId: notif.id,
+                          ),
                         ),
                       ],
                     ),
@@ -232,8 +235,9 @@ class _NotificationPageState extends State<NotificationPage> {
 
 class KnotRequestActions extends StatelessWidget {
   final String senderUserId;
+  final String notificationId;
 
-  const KnotRequestActions({super.key, required this.senderUserId});
+  const KnotRequestActions({super.key, required this.senderUserId, required this.notificationId});
 
   @override
   Widget build(BuildContext context) {
@@ -268,6 +272,7 @@ class KnotRequestActions extends StatelessWidget {
           isOutlined: true,
           onTap: () {
             context.read<KnotCubit>().rejectKnotRequest(senderUserId);
+            context.read<NotificationCubit>().updateNotificationBody(notificationId, 'Request Rejected');
           },
         ),
         const SizedBox(width: 8),
@@ -275,6 +280,7 @@ class KnotRequestActions extends StatelessWidget {
           label: 'Accept',
           onTap: () {
             context.read<KnotCubit>().acceptKnotRequest(senderUserId);
+            context.read<NotificationCubit>().updateNotificationBody(notificationId, 'Request Accepted');
           },
         ),
       ],
