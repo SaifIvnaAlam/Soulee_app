@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
@@ -56,26 +57,8 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
     );
   }
 
-  ElevatedButton _knotBtn({
-    required VoidCallback onTap,
-    String label = 'Send Custom Knot Request',
-    bool isOutlined = false,
-  }) {
-    return ElevatedButton(
-      onPressed: onTap,
-      style: ElevatedButton.styleFrom(
-        elevation: 0,
-        backgroundColor: isOutlined ? Colors.white : AppColors.primaryColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(100),
-          side: BorderSide(color: AppColors.primaryColor, width: 2),
-        ),
-      ),
-      child: Text(
-        label,
-        style: AppTextStyles.buttonText.copyWith(color: isOutlined ? AppColors.primaryColor : Colors.white),
-      ),
-    );
+  Widget _knotBtn({required VoidCallback onTap, String label = 'Send Custom Knot Request', bool isOutlined = false}) {
+    return AppButton(onTap: onTap, label: label, isOutlined: isOutlined);
   }
 
   Widget _buildKnotAlreadySent({required bool isIncomingKnotRequest}) {
