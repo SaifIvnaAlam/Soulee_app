@@ -6,6 +6,8 @@ import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 
+import '../../domain/models/post.dart';
+
 part 'create_post_state.dart';
 part 'create_post_cubit.freezed.dart';
 
@@ -19,6 +21,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     List<String>? tags,
     bool isVideo = false,
     bool isAudio = false,
+    PostPrivacy privacy = PostPrivacy.global,
   }) async {
     emit(CreatePostState.loadding());
     var result = await AuthRepository().getCurrentUserData();
@@ -30,6 +33,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         caption: caption,
         isVideo: isVideo,
         isAudio: isAudio,
+        privacy: privacy,
       );
       if (create) {
         emit(CreatePostState.success());
