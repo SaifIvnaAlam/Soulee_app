@@ -1,24 +1,22 @@
-import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
-import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
+import 'package:soulee/src/features/feed/infrastructure/audio_repository.dart';
 
 part 'fetch_audios_state.dart';
 part 'fetch_audios_cubit.freezed.dart';
 
 class FetchAudiosCubit extends Cubit<FetchAudiosState> {
-  final FeedRepository _feedRepository;
+  final AudioRepository _audioRepository;
 
-  FetchAudiosCubit(this._feedRepository) : super(const FetchAudiosState.initial()) {
+  FetchAudiosCubit(this._audioRepository) : super(const FetchAudiosState.initial()) {
     fetchAudios();
   }
 
   Future<void> fetchAudios() async {
     emit(const FetchAudiosState.loading());
     try {
-      final audios = await _feedRepository.fetchAudios();
+      final audios = await _audioRepository.fetchAudios();
 
       if (audios.isNotEmpty) {
         emit(FetchAudiosState.loaded(audios));
@@ -26,7 +24,6 @@ class FetchAudiosCubit extends Cubit<FetchAudiosState> {
         emit(const FetchAudiosState.empty());
       }
     } catch (e) {
-      log('Error in FetchAudiosCubit: $e');
       emit(const FetchAudiosState.error('Failed to load audio feed.'));
     }
   }

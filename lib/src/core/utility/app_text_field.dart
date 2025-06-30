@@ -1,0 +1,32 @@
+import 'package:flutter/material.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
+
+class AppTextField extends StatelessWidget {
+  const AppTextField({super.key, required this.controller, required this.labelText, this.hintText, this.onTap});
+
+  final TextEditingController controller;
+  final String labelText;
+  final String? hintText;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      onTap: onTap,
+      decoration: InputDecoration(
+        hintText: hintText ?? labelText,
+        labelText: labelText,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.grey.shade50),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: AppColors.primaryColor),
+        ),
+      ),
+    );
+  }
+}
