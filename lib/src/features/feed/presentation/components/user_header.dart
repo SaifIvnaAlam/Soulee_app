@@ -5,10 +5,10 @@ import 'package:soulee/src/features/Profile/presentation/component/profile_pic_b
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/privacy_dropdown.dart';
 
-class PostAuthorHeader extends StatelessWidget {
+class UserHeader extends StatelessWidget {
   final PostPrivacy selectedPrivacy;
   final ValueChanged<PostPrivacy?> onPrivacyChanged;
-  const PostAuthorHeader({required this.selectedPrivacy, required this.onPrivacyChanged});
+  const UserHeader({required this.selectedPrivacy, required this.onPrivacyChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -29,12 +29,12 @@ class PostAuthorHeader extends StatelessWidget {
           loaded:
               (value) => Row(
                 children: [
-                  ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 50),
+                  ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 60),
                   const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                       const SizedBox(height: 4),
                       PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
                     ],

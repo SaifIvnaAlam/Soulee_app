@@ -24,7 +24,10 @@ class CreatePostAppBar extends StatelessWidget implements PreferredSizeWidget {
               style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: FontWeight.w500),
             ),
           ),
-          const Text("CREATE", style: TextStyle(letterSpacing: 1.5, fontWeight: FontWeight.bold, color: Colors.black)),
+          const Text(
+            "CREATE",
+            style: TextStyle(fontSize: 16, letterSpacing: 1.5, fontWeight: FontWeight.normal, color: Colors.black),
+          ),
           GestureDetector(
             onTap: canPost ? onPublish : null,
             child: AnimatedContainer(

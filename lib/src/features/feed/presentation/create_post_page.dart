@@ -12,7 +12,7 @@ import 'package:soulee/src/features/feed/presentation/components/attachment_butt
 import 'package:soulee/src/features/feed/presentation/components/caption_text_field.dart';
 import 'package:soulee/src/features/feed/presentation/components/create_post_app_bar.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_grid_preview.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_author_header.dart';
+import 'package:soulee/src/features/feed/presentation/components/user_header.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 
 import '../domain/models/post.dart';
@@ -158,7 +158,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PostAuthorHeader(
+                  UserHeader(
                     selectedPrivacy: _selectedPrivacy,
                     onPrivacyChanged: (newValue) {
                       if (newValue != null) {

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
@@ -37,14 +39,14 @@ class _PostedByInfoState extends State<PostedByInfo> {
     );
   }
 
-  IconData _getPrivacyIcon(PostPrivacy privacy) {
+  _getPrivacyIcon(PostPrivacy privacy) {
     switch (privacy) {
       case PostPrivacy.Global:
-        return Icons.public;
+        return Assets.globeSvg;
       case PostPrivacy.Knots:
-        return Icons.group;
+        return Assets.knotsSvg;
       case PostPrivacy.OnlyMe:
-        return Icons.lock;
+        return Assets.onlyMeSvg;
     }
   }
 
@@ -125,7 +127,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
               Row(
                 spacing: 6,
                 children: [
-                  Icon(_getPrivacyIcon(widget.post.privacy), color: Colors.black54, size: 18),
+                  SvgPicture.asset(_getPrivacyIcon(widget.post.privacy), width: 16, height: 16),
                   Text(Helpers.getTimeAgo(widget.post.postedAt)),
                 ],
               ),
