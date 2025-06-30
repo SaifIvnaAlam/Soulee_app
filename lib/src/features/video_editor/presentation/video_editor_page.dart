@@ -101,17 +101,8 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
       return null;
     }
 
-    // Thumbnail command (from the already-trimmed and rotated video)
-    final thumbCommand = [
-      '-y',
-      '-ss',
-      '$coverTime',
-      '-i',
-      '"$videoPath"', // This video is already rotated, so no filter is needed here.
-      '-vframes',
-      '1',
-      '"$thumbPath"',
-    ].join(' ');
+    // Thumbnail command
+    final thumbCommand = ['-y', '-ss', '$coverTime', '-i', '"$videoPath"', '-vframes', '1', '"$thumbPath"'].join(' ');
 
     log("Running FFmpeg thumbnail command: $thumbCommand");
     final thumbSession = await FFmpegKit.execute(thumbCommand);

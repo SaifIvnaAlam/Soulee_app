@@ -44,13 +44,12 @@ enum PostPrivacy {
     }
   }
 
-  /// A safe way to create a [PostPrivacy] from a string from the API.
   /// Defaults to [PostPrivacy.global] if the input is null or unknown.
   static PostPrivacy fromString(String? value) {
     switch (value?.toLowerCase()) {
       case 'knots':
         return PostPrivacy.knots;
-      case 'onlyme': // Handle potential variations from the API
+      case 'onlyme':
       case 'only_me':
         return PostPrivacy.onlyMe;
       case 'global':
@@ -59,9 +58,6 @@ enum PostPrivacy {
     }
   }
 }
-
-// Import or define your new PostPrivacy enum here
-// enum PostPrivacy { ... }
 
 class Post extends Equatable {
   final bool? isVideo;
