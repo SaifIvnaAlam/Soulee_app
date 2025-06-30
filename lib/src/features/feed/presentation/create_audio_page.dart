@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/core/helpers/media_picker_helper.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_extensions.dart';
 import 'package:soulee/src/core/utility/app_local_audio_player.dart';
@@ -12,6 +13,7 @@ import 'package:soulee/src/core/utility/app_text_field.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/app_drop_down.dart';
 import 'package:soulee/src/features/feed/application/create_audio_cubit/create_audio_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_appbar.dart';
 
@@ -104,59 +106,81 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
         onTap: _canPost ? () => _publishAudio(context) : null,
         publishColor: _canPost ? AppColors.primaryColor : Colors.grey.shade400,
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            spacing: 16,
-            children: [
-              InkWell(
-                onTap: _pickCoverImage,
-                child: Container(
-                  height: 225,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    border: Border.all(width: 1, color: Colors.grey),
-                    borderRadius: BorderRadius.circular(10),
+      body: BlocListener<CreateAudioCubit, CreateAudioState>(
+        listener: (context, state) {
+          state.map(
+            initial: (_) {},
+            loadding: (_) {
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (_) => const Center(child: CircularProgressIndicator()),
+              );
+            },
+            success: (_) {
+              context.pushReplacementNamed(NavWrapperPage.route);
+              context.read<FetchAudiosCubit>().fetchAudios();
+            },
+            error: (_) {},
+          );
+        },
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              spacing: 16,
+              children: [
+                InkWell(
+                  onTap: _pickCoverImage,
+                  child: Container(
+                    height: 225,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 1, color: Colors.grey),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child:
+                        _coverImage != null
+                            ? Image.file(_coverImage!, fit: BoxFit.cover)
+                            : Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              spacing: 14,
+                              children: [
+                                SvgPicture.asset(Assets.uploadImageSvg, height: 45),
+                                Text('Select cover picture'),
+                              ],
+                            ),
                   ),
-                  child:
-                      _coverImage != null
-                          ? Image.file(_coverImage!, fit: BoxFit.cover)
-                          : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: 14,
-                            children: [
-                              SvgPicture.asset(Assets.uploadImageSvg, height: 45),
-                              Text('Select cover picture'),
-                            ],
-                          ),
                 ),
-              ),
-              AppTextField(controller: titleTEC, labelText: 'Title'),
-              AppDropDown(
-                value: _selectedType,
-                hintText: 'Audio Type',
-                onChanged: (val) {
-                  setState(() {
-                    _selectedType = val;
-                  });
-                },
-                items:
-                    AudioType.values.map<DropdownMenuItem<String>>((value) {
-                      return DropdownMenuItem<String>(value: value.name, child: Text(value.name.capitalFirstLetter()));
-                    }).toList(),
-              ),
-              AppTextField(controller: artistTEC, labelText: 'Artist'),
-              AppTextField(
-                controller: audioNameTEC,
-                labelText: 'Audio',
-                onTap: () {
-                  FocusScope.of(context).requestFocus(FocusNode());
-                  _pickAudio();
-                },
-              ),
-              AppLocalAudioPlayer(file: _audioFile),
-            ],
+                AppTextField(controller: titleTEC, labelText: 'Title'),
+                AppDropDown(
+                  value: _selectedType,
+                  hintText: 'Audio Type',
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedType = val;
+                    });
+                  },
+                  items:
+                      AudioType.values.map<DropdownMenuItem<String>>((value) {
+                        return DropdownMenuItem<String>(
+                          value: value.name,
+                          child: Text(value.name.capitalFirstLetter()),
+                        );
+                      }).toList(),
+                ),
+                AppTextField(controller: artistTEC, labelText: 'Artist'),
+                AppTextField(
+                  controller: audioNameTEC,
+                  labelText: 'Audio',
+                  onTap: () {
+                    FocusScope.of(context).requestFocus(FocusNode());
+                    _pickAudio();
+                  },
+                ),
+                AppLocalAudioPlayer(file: _audioFile),
+              ],
+            ),
           ),
         ),
       ),
