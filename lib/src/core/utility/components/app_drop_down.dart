@@ -27,14 +27,14 @@ class AppDropDown extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: bgColor,
-        border: Border.all(color: Colors.grey.shade50, width: 1.25),
+        border: Border.all(color: Colors.grey.shade300, width: 1.25),
         borderRadius: BorderRadius.circular(10),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton(
           padding: padding ?? EdgeInsets.symmetric(horizontal: 4, vertical: 4),
           value: value,
-          hint: FittedBox(child: Text(hintText)),
+          hint: Text(hintText),
           dropdownColor: Colors.white,
           icon: Icon(Icons.keyboard_arrow_down, size: iconSize),
           isExpanded: true,

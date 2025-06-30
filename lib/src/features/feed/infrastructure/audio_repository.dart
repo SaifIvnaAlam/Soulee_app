@@ -1,30 +1,48 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
+import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class AudioRepository {
-  Future<bool> createAudio(AudioModel audio) async {
+  Future<bool> createAudio({
+    required String title,
+    required String artist,
+    required String audioType,
+    required File audioFile,
+    required File coverImageFile,
+    required PostedBy postedBy,
+  }) async {
     try {
+      // var result = await AuthRepository().getCurrentUserData();
+
       final audioId = const Uuid().v4();
       // String refId = await Uuid().v4();
 
-      // final post = Post(
-      //   refId: refId,
-      //   isVideo: isVideo,
-      //   isAudio: isAudio,
-      //   id: postId,
-      //   postedBy: postedByInfo,
-      //   postedAt: DateTime.now().toIso8601String(),
-      //   caption: caption,
-      //   attachment: attachmentUrls,
-      //   reactionCount: 0,
-      //   commentCount: 0,
-      //   tags: tags ?? [],
-      // );
+      List<String> audioUrl = await FeedRepository().uploadPostAttachments(attachments: [audioFile], postId: audioId);
+      List<String> coverImageUrl = await FeedRepository().uploadPostAttachments(
+        attachments: [coverImageFile],
+        postId: audioId,
+      );
+
+      final audio = AudioModel(
+        id: audioId,
+        title: title,
+        artist: artist,
+        type: audioType,
+        postedBy: postedBy,
+        audioUrl: audioUrl[0],
+        coverImageUrl: coverImageUrl[0],
+        tags: [],
+        playCount: 0,
+        uploadedAt: DateTime.now(),
+      );
+
       await FirebaseHelper.audios.doc(audioId).set(audio.toMap());
 
       await FirebaseHelper.currentUserDoc.collection("audios").doc(audioId).set(audio.toMap());

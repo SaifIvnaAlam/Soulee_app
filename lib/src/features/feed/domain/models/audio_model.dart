@@ -6,8 +6,8 @@ enum AudioType { song, voice, podcast }
 class AudioModel {
   final String id;
   final String title;
-  final String? description;
-  final AudioType type;
+  final String artist;
+  final String type;
   final String audioUrl;
   String coverImageUrl;
   PostedBy postedBy;
@@ -22,7 +22,7 @@ class AudioModel {
     required this.postedBy,
     required this.id,
     required this.title,
-    this.description,
+    required this.artist,
     required this.type,
     required this.audioUrl,
     required this.coverImageUrl,
@@ -40,7 +40,7 @@ class AudioModel {
       'commentCount': commentCount,
       'id': id,
       'title': title,
-      'description': description,
+      'artist': artist,
       'type': type,
       'audioUrl': audioUrl,
       'coverImageUrl': coverImageUrl,
@@ -55,7 +55,7 @@ class AudioModel {
     return AudioModel(
       id: map['id'],
       title: map['title'],
-      description: map['description'],
+      artist: map['artist'],
       type: map['type'],
       audioUrl: map['audioUrl'],
       coverImageUrl: map['coverImageUrl'],
