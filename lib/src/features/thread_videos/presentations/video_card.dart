@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -106,15 +107,15 @@ class VideoCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.white),
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      const Icon(Icons.access_time, color: Colors.white70, size: 16),
-                      const SizedBox(width: 4),
-                      Text(timeAgo, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                      Icon(Icons.access_time, color: Colors.white70, size: 16),
+                      SizedBox(width: 4),
+                      Text(timeAgo, style: TextStyle(color: Colors.white70, fontSize: 12.sp)),
                     ],
                   ),
                 ],
@@ -128,15 +129,15 @@ class VideoCard extends StatelessWidget {
             description,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
+            style: TextStyle(color: Colors.white, fontSize: 14.sp),
           ),
         const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            const Icon(Icons.remove_red_eye, color: Colors.white, size: 16),
-            const SizedBox(width: 4),
-            Text(views, style: const TextStyle(color: Colors.white)),
+            Icon(Icons.remove_red_eye, color: Colors.white, size: 16),
+            SizedBox(width: 4),
+            Text(views, style: TextStyle(color: Colors.white)),
           ],
         ),
       ],

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -73,7 +74,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
               duration: const Duration(milliseconds: 300),
               child: Container(
                 color: Colors.black45,
-                child: const Center(child: Icon(Icons.play_arrow, size: 64, color: Colors.white)),
+                child: Center(child: Icon(Icons.play_arrow, size: 64, color: Colors.white)),
               ),
             ),
           ),
@@ -82,7 +83,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           top: 40,
           left: 16,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: Colors.white),
             onPressed: () => Navigator.pop(context),
           ),
         ),
@@ -105,11 +106,11 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                 children: [
                   Text(
                     _formatDuration(_controller.value.position),
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: TextStyle(color: Colors.white, fontSize: 12.sp),
                   ),
                   Text(
                     _formatDuration(_controller.value.duration),
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                    style: TextStyle(color: Colors.white, fontSize: 12.sp),
                   ),
                 ],
               ),
@@ -126,7 +127,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(widget.title, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
           Text("${widget.views} views • ${widget.timeAgo}", style: const TextStyle(color: Colors.grey)),
           const SizedBox(height: 12),

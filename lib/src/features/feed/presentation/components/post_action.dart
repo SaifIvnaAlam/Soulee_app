@@ -46,7 +46,7 @@ class PostAction extends StatelessWidget {
               fit: BoxFit.contain,
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
-            if (count.isNotEmpty) Text(count, style: const TextStyle(fontWeight: FontWeight.w500)),
+            if (count.isNotEmpty) Text(count, style: TextStyle(fontWeight: FontWeight.w500)),
           ],
         ),
       ),

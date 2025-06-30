@@ -385,7 +385,7 @@ class _$LoadedImpl implements _Loaded {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_comments));
+      Object.hash(runtimeType, DeepCollectionEquality().hash(_comments));
 
   /// Create a copy of FetchPostCommentsState
   /// with the given fields replaced by the non-null parameter values.

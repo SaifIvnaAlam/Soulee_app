@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
@@ -124,7 +125,7 @@ class _FeedPageState extends State<FeedPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+              Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16.sp)),
               TextButton(
                 onPressed: () {
                   context.pushNamed(SoundsAndPodcastPage.route);

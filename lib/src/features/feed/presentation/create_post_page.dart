@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -168,7 +169,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               onTap: context.pop,
               child: Text(
                 "Discard",
-                style: TextStyle(color: AppColors.primaryColor, fontSize: 15, fontWeight: FontWeight.w500),
+                style: TextStyle(color: AppColors.primaryColor, fontSize: 15.sp, fontWeight: FontWeight.w500),
               ),
             ),
             const Text("CREATE", style: TextStyle(letterSpacing: 2)),
@@ -181,7 +182,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15)),
+                  child: Text("Publish", style: TextStyle(color: Colors.white, fontSize: 15.sp)),
                 ),
               ),
             ),
@@ -247,7 +248,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
                           keyboardType: TextInputType.multiline,
                           maxLines: null,
                           expands: false,
-                          style: const TextStyle(fontSize: 18),
+                          style: TextStyle(fontSize: 18.sp),
                           decoration: const InputDecoration(
                             border: InputBorder.none,
                             hintText: 'What\'s on your mind?',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/features/notification/domain/models/notification_model.dart';
 
 class NotificationCard extends StatelessWidget {
@@ -30,13 +31,13 @@ class NotificationCard extends StatelessWidget {
                   style: TextStyle(
                     color: isHighlighted ? Colors.white : Colors.black,
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
+                    fontSize: 14.sp,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   notification.time,
-                  style: TextStyle(color: isHighlighted ? Colors.white70 : Colors.grey, fontSize: 12),
+                  style: TextStyle(color: isHighlighted ? Colors.white70 : Colors.grey, fontSize: 12.sp),
                 ),
               ],
             ),

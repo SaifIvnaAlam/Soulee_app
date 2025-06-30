@@ -10,7 +10,6 @@ import 'package:soulee/src/core/presentation/bootstrap.dart';
 import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
 
 void main() async {
-
   AppConfig.initialize(environment: Environment.prod, baseUrl: 'https://dev.api.example.com', appName: 'Soulee (Dev)');
   WidgetsFlutterBinding.ensureInitialized();
   log("===[Prod]===");
@@ -20,7 +19,7 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(HivePostAdapter());
   await bootStrap();
-  
+
   setupCallkitListeners();
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
@@ -28,5 +27,4 @@ void main() async {
   });
 
   runApp(const App());
-  
 }

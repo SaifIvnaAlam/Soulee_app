@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
@@ -30,7 +31,7 @@ class _CommentActionsState extends State<CommentActions> {
       children: [
         Text(
           Helpers.getTimeAgo(widget.comment.createdAt.toString(), isShort: true),
-          style: TextStyle(fontSize: 12, fontFamily: 'Poppins', color: Colors.grey[700]),
+          style: TextStyle(fontSize: 12.sp, fontFamily: 'Poppins', color: Colors.grey[700]),
         ),
         Container(
           height: 6,

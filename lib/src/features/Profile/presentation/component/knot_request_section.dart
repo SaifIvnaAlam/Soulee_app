@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
@@ -7,7 +8,7 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
 
 class KnotRequestSection extends StatefulWidget {
-  const KnotRequestSection({super.key, required this.requestedUser});
+  KnotRequestSection({super.key, required this.requestedUser});
 
   final Userx requestedUser;
 
@@ -74,7 +75,7 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
           children: [
             Text(
               isIncomingKnotRequest ? 'Incoming knot request' : 'Knot request sent already',
-              style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16),
+              style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16.sp),
               textAlign: TextAlign.center,
             ),
             Row(
@@ -124,7 +125,7 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
                 Icon(Icons.diversity_1_outlined, color: AppColors.primaryColor, size: 26),
                 Text(
                   'Knotted',
-                  style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16),
+                  style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16.sp),
                   textAlign: TextAlign.center,
                 ),
               ],

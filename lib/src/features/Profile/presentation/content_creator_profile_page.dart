@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
@@ -121,7 +122,7 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
             padding: const EdgeInsets.all(10),
             child: Text(
               '5.9M likes • 17M followers',
-              style: TextStyle(fontSize: 14, color: AppColors.black),
+              style: TextStyle(fontSize: 14.sp, color: AppColors.black),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -181,7 +182,7 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               if (isCurentUser)
                 ProfileEditBtn(
                   onTap: () {

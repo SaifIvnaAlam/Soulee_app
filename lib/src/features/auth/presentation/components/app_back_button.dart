@@ -13,15 +13,8 @@ class AppBackButton extends StatelessWidget {
       onTap: context.pop,
       borderRadius: BorderRadius.circular(99),
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: !isSwapColor ? AppColors.primaryColor : Colors.white,
-        ),
-        child: Icon(
-          Icons.navigate_before,
-          color: !isSwapColor ? Colors.white : AppColors.primaryColor,
-          size: 28,
-        ),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: !isSwapColor ? AppColors.primaryColor : Colors.white),
+        child: Icon(Icons.navigate_before, color: !isSwapColor ? Colors.white : AppColors.primaryColor, size: 28),
       ),
     );
   }

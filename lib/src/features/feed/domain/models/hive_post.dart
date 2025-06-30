@@ -77,10 +77,6 @@ class HivePost extends HiveObject {
     reactionCount: reactionCount,
     commentCount: commentCount,
     tags: tags,
-    postedBy: PostedBy(
-      id: postedById,
-      name: postedByName,
-      imageUrl: postedByImageUrl,
-    ),
+    postedBy: PostedBy(id: postedById, name: postedByName, imageUrl: postedByImageUrl),
   );
 }

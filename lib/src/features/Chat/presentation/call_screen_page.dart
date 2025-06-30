@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -202,7 +203,7 @@ class _CallScreenState extends State<CallScreen> {
                 //   Positioned.fill(
                 //     child: RTCVideoView(_remoteRenderer, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover),
                 //   )
-                // if (!widget.isVideoCall) const Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
+                // if (!widget.isVideoCall) Center(child: Icon(Icons.mic, size: 100, color: Colors.white70)),
                 if (!widget.isVideoCall)
                   Center(
                     child: Column(
@@ -226,7 +227,7 @@ class _CallScreenState extends State<CallScreen> {
                         ),
                         Text(
                           widget.name.toString(),
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                       ],
                     ),
@@ -427,7 +428,7 @@ class _CallScreenState extends State<CallScreen> {
                     child: Text(
                       _formattedTime,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 16.sp,
                         fontWeight: FontWeight.normal,
                         color: Colors.white,
                         fontFamily: 'Poppins',

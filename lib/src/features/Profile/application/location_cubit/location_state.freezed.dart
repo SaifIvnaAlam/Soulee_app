@@ -160,7 +160,7 @@ class _$LocationStateImpl implements _LocationState {
 
   @override
   int get hashCode => Object.hash(runtimeType,
-      const DeepCollectionEquality().hash(_results), isLoading, selected);
+      DeepCollectionEquality().hash(_results), isLoading, selected);
 
   /// Create a copy of LocationState
   /// with the given fields replaced by the non-null parameter values.

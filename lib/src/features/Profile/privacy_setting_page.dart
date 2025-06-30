@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'change_password_page.dart';
 
@@ -8,30 +9,12 @@ class PrivacySettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> settingsOptions = [
-      {
-        'icon': Icons.groups_2_outlined,
-        'label': 'Default Audience',
-      },
-      {
-        'icon': Icons.person_outline,
-        'label': 'Profile Control',
-      },
-      {
-        'icon': Icons.devices_outlined,
-        'label': 'Devices',
-      },
-      {
-        'icon': Icons.lock_outline,
-        'label': 'Change Password',
-      },
-      {
-        'icon': Icons.verified_user_outlined,
-        'label': '2 Step Verification',
-      },
-      {
-        'icon': Icons.policy_outlined,
-        'label': 'Policy',
-      },
+      {'icon': Icons.groups_2_outlined, 'label': 'Default Audience'},
+      {'icon': Icons.person_outline, 'label': 'Profile Control'},
+      {'icon': Icons.devices_outlined, 'label': 'Devices'},
+      {'icon': Icons.lock_outline, 'label': 'Change Password'},
+      {'icon': Icons.verified_user_outlined, 'label': '2 Step Verification'},
+      {'icon': Icons.policy_outlined, 'label': 'Policy'},
     ];
 
     return Scaffold(
@@ -45,18 +28,11 @@ class PrivacySettingsPage extends StatelessWidget {
               // Top Row with back button
               Row(
                 children: [
-                  IconButton(
-                    onPressed: () => Get.back(),
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-                  ),
-                  const SizedBox(width: 8),
-                  const Text(
+                  IconButton(onPressed: () => Get.back(), icon: Icon(Icons.arrow_back_ios_new, color: Colors.red)),
+                  SizedBox(width: 8),
+                  Text(
                     "Privacy",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.black54,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 18.sp, color: Colors.black54, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -69,16 +45,10 @@ class PrivacySettingsPage extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = settingsOptions[index];
                     return Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(10)),
                       child: ListTile(
                         leading: Icon(item['icon'], color: Colors.black54),
-                        title: Text(
-                          item['label'],
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                        ),
+                        title: Text(item['label'], style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500)),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () {
                           if (item['icon'] == Icons.lock_outline) {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/features/HomePage/home_page.dart';
-
 
 class SplashScreen3 extends StatelessWidget {
   const SplashScreen3({super.key});
@@ -18,11 +18,7 @@ class SplashScreen3 extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            child: Image.asset(
-              'assets/images/wave.png',
-              fit: BoxFit.cover,
-              width: double.infinity,
-            ),
+            child: Image.asset('assets/images/wave.png', fit: BoxFit.cover, width: double.infinity),
           ),
 
           // Main content
@@ -31,21 +27,16 @@ class SplashScreen3 extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const SizedBox(height: 40), // Adds spacing below wave
-
                 // Illustration
-                Image.asset(
-                  'assets/images/connecthand1.png',
-                  height: 231.79,
-                  width: 236,
-                ),
+                Image.asset('assets/images/connecthand1.png', height: 231.79, width: 236),
 
                 // Tagline
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24.0),
                   child: Text(
                     "A Platform where people\nconnects each others.",
-                    style: const TextStyle(
-                      fontSize: 17,
+                    style: TextStyle(
+                      fontSize: 17.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF898989),
@@ -64,47 +55,35 @@ class SplashScreen3 extends StatelessWidget {
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), borderRadius: BorderRadius.circular(8)),
                     ),
                     Container(
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), borderRadius: BorderRadius.circular(8)),
                     ),
                     Container(
                       width: 20,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF675C),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFFF675C), borderRadius: BorderRadius.circular(8)),
                     ),
                   ],
                 ),
 
                 // Buttons row
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24.0,
-                    vertical: 24.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       TextButton(
                         onPressed: () {},
-                        child: const Text(
+                        child: Text(
                           "Back",
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontFamily: 'Poppins',
                             color: Color(0xFF898989),
                             fontWeight: FontWeight.w400,
@@ -113,31 +92,23 @@ class SplashScreen3 extends StatelessWidget {
                       ),
                       ElevatedButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => HomePage()),
-                          );
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
 
                           // Navigate to next screen
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFFFF675C),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 32,
-                            vertical: 14,
-                          ),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
                           elevation: 4,
                           shadowColor: Color(0xFFFF675C).withOpacity(0.4),
                         ),
-                        child: const Text(
+                        child: Text(
                           "Get Started",
                           style: TextStyle(
                             color: Color(0xFFFAFAFA),
                             fontFamily: 'Poppins',
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

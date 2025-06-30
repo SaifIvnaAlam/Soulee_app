@@ -54,7 +54,7 @@ class NotificationPage extends StatelessWidget {
               child: Text(
                 'Firestore error:\n${snapshot.error}',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.red),
+                style: TextStyle(color: Colors.red),
               ),
             );
           }
@@ -134,7 +134,7 @@ class NotificationPage extends StatelessWidget {
                               textAlign: TextAlign.end,
                             ),
                           ),
-                          Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                          Text(notif.payload.title, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
                         ],
                       ),
                       subtitle: Column(

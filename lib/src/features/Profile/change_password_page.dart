@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ChangePasswordPage extends StatefulWidget {
@@ -39,15 +40,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               // Back button and title
               Row(
                 children: [
-                  IconButton(
-                    onPressed: () => Get.back(),
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-                  ),
-                  const SizedBox(width: 8),
-                  const Text(
-                    "Change Password",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                  ),
+                  IconButton(onPressed: () => Get.back(), icon: Icon(Icons.arrow_back_ios_new, color: Colors.red)),
+                  SizedBox(width: 8),
+                  Text("Change Password", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600)),
                 ],
               ),
               const SizedBox(height: 20),
@@ -108,21 +103,19 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFF675C),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text(
+                  child: Text(
                     "Update",
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
-                      fontSize: 18,
+                      fontSize: 18.sp,
                       letterSpacing: 1,
                     ),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),

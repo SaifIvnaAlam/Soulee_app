@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -48,7 +49,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                   width: 32,
                   height: 32,
                   decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
-                  child: const Icon(Icons.navigate_before, color: Colors.white, size: 20),
+                  child: Icon(Icons.navigate_before, color: Colors.white, size: 20),
                 ),
               ),
             ),
@@ -82,7 +83,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           borderRadius: BorderRadius.circular(30),
                           borderSide: BorderSide.none,
                         ),
-                        contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+                        contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
                       ),
                     ),
                   ),

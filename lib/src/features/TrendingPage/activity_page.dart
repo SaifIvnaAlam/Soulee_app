@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ActivityPage extends StatefulWidget {
   const ActivityPage({super.key});
@@ -60,10 +61,10 @@ class _ActivityPageState extends State<ActivityPage> {
             child: ListView(
               children: [
                 _buildCategoryTabs(),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 Text(
                   "Top For You - $selectedCategoryName",
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
                 GridView.count(
@@ -90,15 +91,15 @@ class _ActivityPageState extends State<ActivityPage> {
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Icon(Icons.lock_clock, size: 64, color: Colors.grey),
                   SizedBox(height: 12),
                   Text(
                     "Coming Soon",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black54),
+                    style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold, color: Colors.black54),
                   ),
                   SizedBox(height: 8),
-                  Text("This feature is under development.", style: TextStyle(fontSize: 14, color: Colors.black45)),
+                  Text("This feature is under development.", style: TextStyle(fontSize: 14.sp, color: Colors.black45)),
                 ],
               ),
             ),
@@ -123,7 +124,7 @@ class _ActivityPageState extends State<ActivityPage> {
             child: Text(
               categories[index],
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w600,
                 color: isSelected ? Colors.red : Colors.grey,
               ),

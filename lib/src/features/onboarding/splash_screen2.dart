@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen2 extends StatelessWidget {
   @override
@@ -28,13 +29,8 @@ class SplashScreen2 extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(height: 100), // add spacing below wave image
-
                 // High five image
-                Image.asset(
-                  'assets/images/connecthand.png',
-                  height: 229.02,
-                  fit: BoxFit.cover,
-                ),
+                Image.asset('assets/images/connecthand.png', height: 229.02, fit: BoxFit.cover),
 
                 // Description text
                 Padding(
@@ -42,7 +38,7 @@ class SplashScreen2 extends StatelessWidget {
                   child: Text(
                     'A Platform where people \nconnects each others.',
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 17.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w500,
                       height: 1.29,
@@ -61,36 +57,26 @@ class SplashScreen2 extends StatelessWidget {
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), shape: BoxShape.circle),
                     ),
                     Container(
                       width: 20,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF675C),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFFF675C), borderRadius: BorderRadius.circular(8)),
                     ),
                     Container(
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), shape: BoxShape.circle),
                     ),
                   ],
                 ),
 
                 // Bottom buttons
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 24.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -102,7 +88,7 @@ class SplashScreen2 extends StatelessWidget {
                           "Skip",
                           style: TextStyle(
                             color: const Color(0xFF898989),
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w400,
                           ),
