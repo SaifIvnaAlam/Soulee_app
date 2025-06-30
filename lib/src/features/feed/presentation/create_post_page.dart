@@ -30,7 +30,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   List<XFile> _mediaFiles = [];
   final Map<String, Uint8List> _videoThumbnails = {};
-  PostPrivacy _selectedPrivacy = PostPrivacy.global;
+  PostPrivacy _selectedPrivacy = PostPrivacy.Global;
   bool _canPost = false;
   bool _isAttachmentDialOpen = false;
 
@@ -63,7 +63,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
   void _publishPost() {
     if (!_canPost) return;
 
-    debugPrint("Publishing with privacy: ${_selectedPrivacy.displayName}");
+    debugPrint("Publishing with privacy: ${_selectedPrivacy.name}");
 
     context.read<CreatePostCubit>().createPost(
       caption: _captionController.text,

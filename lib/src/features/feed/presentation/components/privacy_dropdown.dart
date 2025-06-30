@@ -8,6 +8,17 @@ class PrivacyDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    IconData _getPrivacyIcon(PostPrivacy privacy) {
+      switch (privacy) {
+        case PostPrivacy.Global:
+          return Icons.public;
+        case PostPrivacy.Knots:
+          return Icons.group;
+        case PostPrivacy.OnlyMe:
+          return Icons.lock;
+      }
+    }
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
       decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(20)),
@@ -21,12 +32,10 @@ class PrivacyDropdown extends StatelessWidget {
                   value: privacy,
                   child: Row(
                     children: [
-                      Icon(privacy.icon, size: 16, color: Colors.black54),
+                      Icon(_getPrivacyIcon(privacy), color: Colors.black54, size: 16),
+
                       const SizedBox(width: 6),
-                      Text(
-                        privacy.displayName,
-                        style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.black87),
-                      ),
+                      Text(privacy.name, style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.black87)),
                     ],
                   ),
                 );

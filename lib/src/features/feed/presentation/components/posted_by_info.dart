@@ -37,6 +37,17 @@ class _PostedByInfoState extends State<PostedByInfo> {
     );
   }
 
+  IconData _getPrivacyIcon(PostPrivacy privacy) {
+    switch (privacy) {
+      case PostPrivacy.Global:
+        return Icons.public;
+      case PostPrivacy.Knots:
+        return Icons.group;
+      case PostPrivacy.OnlyMe:
+        return Icons.lock;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<ProfileSearchCubit, ProfileSearchState>(
@@ -114,7 +125,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
               Row(
                 spacing: 6,
                 children: [
-                  Icon(widget.post.privacy.icon, color: Colors.black54, size: 18),
+                  Icon(_getPrivacyIcon(widget.post.privacy), color: Colors.black54, size: 18),
                   Text(Helpers.getTimeAgo(widget.post.postedAt)),
                 ],
               ),
