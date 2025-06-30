@@ -85,6 +85,14 @@ class NotificationCubit extends Cubit<NotificationState> {
     }
   }
 
+  Future<void> updateNotificationBody(String notificationId, String body) async {
+    try {
+      await _notificationRepository.updateNotificationBody(notificationId, body);
+    } catch (e) {
+      log('Failed to delete notification from cubit: $e');
+    }
+  }
+
   @override
   Future<void> close() {
     _notificationSubscription?.cancel();

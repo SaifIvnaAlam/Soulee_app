@@ -149,12 +149,13 @@ class _ReactButtonState extends State<ReactButton> {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 5),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 4,
                     children: [
                       reaction == null
                           ? Image.asset(Assets.noReactionIconPng)
                           : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
-                      Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
+                      if (count != 0) Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
                     ],
                   ),
                 ),
