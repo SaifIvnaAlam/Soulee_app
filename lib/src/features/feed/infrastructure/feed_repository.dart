@@ -127,7 +127,7 @@ class FeedRepository implements IFeedRepository {
     List<String>? tags,
     bool isVideo = false,
     bool isAudio = false,
-    PostPrivacy privacy = PostPrivacy.Global,
+    PostPrivacy privacy = PostPrivacy.GLOBAL,
   }) async {
     try {
       var postedByInfo = postedBy;

@@ -4,21 +4,21 @@ import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
 enum PostPrivacy {
-  Global,
-  Knots,
-  OnlyMe;
+  GLOBAL,
+  KNOTS,
+  ONLYME;
 
-  /// Defaults to [PostPrivacy.global] if the input is null or unknown.
+  /// Defaults to [PostPrivacy.GLOBAL] if the input is null or unknown.
   static PostPrivacy fromString(String? value) {
     switch (value?.toLowerCase()) {
       case 'knots':
-        return PostPrivacy.Knots;
+        return PostPrivacy.KNOTS;
       case 'onlyme':
       case 'only_me':
-        return PostPrivacy.OnlyMe;
+        return PostPrivacy.ONLYME;
       case 'global':
       default:
-        return PostPrivacy.Global;
+        return PostPrivacy.GLOBAL;
     }
   }
 }
@@ -42,7 +42,7 @@ class Post extends Equatable {
     this.isVideo,
     this.isAudio,
     this.refId,
-    this.privacy = PostPrivacy.Global,
+    this.privacy = PostPrivacy.GLOBAL,
     required this.id,
     required this.postedBy,
     required this.postedAt,

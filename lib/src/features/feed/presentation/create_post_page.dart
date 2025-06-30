@@ -30,7 +30,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
 
   List<XFile> _mediaFiles = [];
   final Map<String, Uint8List> _videoThumbnails = {};
-  PostPrivacy _selectedPrivacy = PostPrivacy.Global;
+  PostPrivacy _selectedPrivacy = PostPrivacy.GLOBAL;
   bool _canPost = false;
   bool _isAttachmentDialOpen = false;
 

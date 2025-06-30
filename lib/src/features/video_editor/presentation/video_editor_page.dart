@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_flutter_new/return_code.dart';
@@ -90,7 +89,6 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
       '"$videoPath"',
     ].join(' ');
 
-    log("Running FFmpeg trim command: $trimCommand");
     final trimSession = await FFmpegKit.execute(trimCommand);
     final trimCode = await trimSession.getReturnCode();
 
@@ -104,7 +102,6 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
     // Thumbnail command
     final thumbCommand = ['-y', '-ss', '$coverTime', '-i', '"$videoPath"', '-vframes', '1', '"$thumbPath"'].join(' ');
 
-    log("Running FFmpeg thumbnail command: $thumbCommand");
     final thumbSession = await FFmpegKit.execute(thumbCommand);
     final thumbCode = await thumbSession.getReturnCode();
 

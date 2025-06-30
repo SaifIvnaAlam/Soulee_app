@@ -21,7 +21,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     List<String>? tags,
     bool isVideo = false,
     bool isAudio = false,
-    PostPrivacy privacy = PostPrivacy.Global,
+    PostPrivacy privacy = PostPrivacy.GLOBAL,
   }) async {
     emit(CreatePostState.loadding());
     var result = await AuthRepository().getCurrentUserData();

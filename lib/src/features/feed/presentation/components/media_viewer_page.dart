@@ -6,7 +6,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaViewerPage extends StatefulWidget {
-  static const route = "media-viewer";
+  static const route = "media_viewer_page";
   final List<XFile> mediaFiles;
   final int initialIndex;
 

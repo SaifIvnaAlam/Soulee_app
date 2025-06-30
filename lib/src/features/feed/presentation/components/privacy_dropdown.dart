@@ -12,11 +12,11 @@ class PrivacyDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     _getPrivacyIcon(PostPrivacy privacy) {
       switch (privacy) {
-        case PostPrivacy.Global:
+        case PostPrivacy.GLOBAL:
           return Assets.globeSvg;
-        case PostPrivacy.Knots:
+        case PostPrivacy.KNOTS:
           return Assets.knotsSvg;
-        case PostPrivacy.OnlyMe:
+        case PostPrivacy.ONLYME:
           return Assets.onlyMeSvg;
       }
     }
