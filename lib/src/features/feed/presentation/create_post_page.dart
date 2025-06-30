@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
-import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/attachment_buttons.dart';
 import 'package:soulee/src/features/feed/presentation/components/caption_text_field.dart';
@@ -71,6 +70,14 @@ class _CreatePostPageState extends State<CreatePostPage> {
       isAudio: false,
       privacy: _selectedPrivacy,
     );
+
+    // Immediately navigate back to the feed.
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      // Fallback if it can't be popped (e.g., deep link)
+      context.goNamed(NavWrapperPage.route);
+    }
   }
 
   Future<void> _handlePickImages() async {
@@ -132,61 +139,43 @@ class _CreatePostPageState extends State<CreatePostPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CreatePostAppBar(canPost: _canPost, onPublish: _publishPost),
-      body: BlocListener<CreatePostCubit, CreatePostState>(
-        listener: (context, state) {
-          state.map(
-            initial: (_) {},
-            loadding:
-                (_) => showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => const Center(child: CircularProgressIndicator()),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                UserHeader(
+                  selectedPrivacy: _selectedPrivacy,
+                  onPrivacyChanged: (newValue) {
+                    if (newValue != null) {
+                      setState(() => _selectedPrivacy = newValue);
+                    }
+                  },
                 ),
-            success: (_) {
-              context.pushReplacementNamed(NavWrapperPage.route);
-              context.read<FetchPostCubit>().fetchPost();
-            },
-            error: (_) => context.pop(),
-          );
-        },
-        child: Stack(
-          children: [
-            SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  UserHeader(
-                    selectedPrivacy: _selectedPrivacy,
-                    onPrivacyChanged: (newValue) {
-                      if (newValue != null) {
-                        setState(() => _selectedPrivacy = newValue);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  CaptionTextField(controller: _captionController),
-                  const SizedBox(height: 20),
-                  MediaGridPreview(
-                    mediaFiles: _mediaFiles,
-                    videoThumbnails: _videoThumbnails,
-                    onRemove: _removeMediaFile,
-                  ),
-                ],
-              ),
+                const SizedBox(height: 16),
+                CaptionTextField(controller: _captionController),
+                const SizedBox(height: 20),
+                MediaGridPreview(
+                  mediaFiles: _mediaFiles,
+                  videoThumbnails: _videoThumbnails,
+                  onRemove: _removeMediaFile,
+                ),
+              ],
             ),
-            Positioned(
-              top: 16,
-              right: 16,
-              child: AttachmentButtons(
-                isOpen: _isAttachmentDialOpen,
-                onToggle: () => setState(() => _isAttachmentDialOpen = !_isAttachmentDialOpen),
-                onPickImages: _handlePickImages,
-                onPickVideo: _handlePickVideo,
-              ),
+          ),
+          Positioned(
+            top: 16,
+            right: 16,
+            child: AttachmentButtons(
+              isOpen: _isAttachmentDialOpen,
+              onToggle: () => setState(() => _isAttachmentDialOpen = !_isAttachmentDialOpen),
+              onPickImages: _handlePickImages,
+              onPickVideo: _handlePickVideo,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

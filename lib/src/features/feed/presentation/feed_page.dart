@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
@@ -51,64 +52,91 @@ class _FeedPageState extends State<FeedPage> {
         onRefresh: () async {
           context.read<FetchPostCubit>().fetchPost();
         },
-        child: Scaffold(
-          floatingActionButton: OptionsFAB(),
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            child: Column(
-              spacing: 14,
-              children: [
-                _soundsAndPodcast(),
-                BlocConsumer<FetchPostCubit, FetchPostState>(
-                  listener: (context, state) {
-                    state.map(
-                      loading: (_) {},
-                      loaded: (s) {
-                        context.read<PostsCubit>().setPosts(s.posts);
-                      },
-                      error: (_) {},
-                    );
-                  },
-                  builder: (context, state) {
-                    return state.map(
-                      loading: (_) => const Center(child: CircularProgressIndicator()),
-                      error: (_) => const Center(child: Text("Something went wrong")),
-                      loaded: (_) {
-                        return BlocBuilder<PostsCubit, Map<String, Post>>(
-                          builder: (context, state) {
-                            var data = state.values.toList();
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: data.length,
-                                itemBuilder: (context, index) {
-                                  return Column(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          context.pushNamed(PostDetailsPage.route, extra: data[index]);
-                                        },
-                                        child: PostCard(
-                                          post: data[index],
-                                          mediaItems: [],
-                                          key: ValueKey(data[index].id),
+        child: BlocListener<CreatePostCubit, CreatePostState>(
+          listener: (context, state) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+            state.mapOrNull(
+              uploading: (uploadingState) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(uploadingState.message), duration: const Duration(minutes: 5)));
+              },
+              success: (successState) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(successState.message), backgroundColor: Colors.green));
+                // Reset the cubit's state to be ready for the next post
+                context.read<CreatePostCubit>().clearState();
+              },
+              error: (errorState) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(errorState.message), backgroundColor: Theme.of(context).colorScheme.error),
+                );
+                // Also reset the state on error
+                context.read<CreatePostCubit>().clearState();
+              },
+            );
+          },
+          child: Scaffold(
+            floatingActionButton: OptionsFAB(),
+            backgroundColor: Colors.white,
+            body: SingleChildScrollView(
+              child: Column(
+                spacing: 14,
+                children: [
+                  _soundsAndPodcast(),
+                  BlocConsumer<FetchPostCubit, FetchPostState>(
+                    listener: (context, state) {
+                      state.map(
+                        loading: (_) {},
+                        loaded: (s) {
+                          context.read<PostsCubit>().setPosts(s.posts);
+                        },
+                        error: (_) {},
+                      );
+                    },
+                    builder: (context, state) {
+                      return state.map(
+                        loading: (_) => const Center(child: CircularProgressIndicator()),
+                        error: (_) => const Center(child: Text("Something went wrong")),
+                        loaded: (_) {
+                          return BlocBuilder<PostsCubit, Map<String, Post>>(
+                            builder: (context, state) {
+                              var data = state.values.toList();
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemCount: data.length,
+                                  itemBuilder: (context, index) {
+                                    return Column(
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                          },
+                                          child: PostCard(
+                                            post: data[index],
+                                            mediaItems: [],
+                                            key: ValueKey(data[index].id),
+                                          ),
                                         ),
-                                      ),
-                                      PostActions(postId: data[index].id),
-                                    ],
-                                  );
-                                },
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    );
-                  },
-                ),
-              ],
+                                        PostActions(postId: data[index].id),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

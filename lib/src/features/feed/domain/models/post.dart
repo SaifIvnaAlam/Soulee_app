@@ -76,7 +76,7 @@ class Post extends Equatable {
       'isVideo': isVideo,
       'isAudio': isAudio,
       'refId': refId,
-      'privacy': privacy,
+      'privacy': privacy.name,
       'id': id,
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,

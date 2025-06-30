@@ -23,11 +23,16 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
   }) async {
-    emit(CreatePostState.loadding());
+    emit(const CreatePostState.uploading(message: 'Publishing your post...'));
     var result = await AuthRepository().getCurrentUserData();
-    if (result != null) {
+    if (result == null) {
+      emit(const CreatePostState.error(message: 'User not found. Please log in again.'));
+      return;
+    }
+
+    try {
       var postedby = PostedBy(id: result.uuid, name: result.name, imageUrl: result.imageUrl);
-      var create = await _iFeedRepository.createPost(
+      var isSuccessful = await _iFeedRepository.createPost(
         postedBy: postedby,
         attachments: attachments,
         caption: caption,
@@ -35,11 +40,18 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         isAudio: isAudio,
         privacy: privacy,
       );
-      if (create) {
-        emit(CreatePostState.success());
+
+      if (isSuccessful) {
+        emit(const CreatePostState.success(message: 'Post published successfully!'));
       } else {
-        emit(CreatePostState.error());
+        emit(const CreatePostState.error(message: 'Failed to publish post. Please try again.'));
       }
+    } catch (e) {
+      emit(CreatePostState.error(message: 'An unexpected error occurred: $e'));
     }
+  }
+
+  void clearState() {
+    emit(const CreatePostState.initial());
   }
 }
