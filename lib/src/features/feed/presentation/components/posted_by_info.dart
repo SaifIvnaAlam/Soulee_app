@@ -93,7 +93,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
       child: Row(
         spacing: 15,
         children: [
-          GestureDetector(onTap: _getUser, child: ProfilePicBlob(profilePicUrl: Assets.malePng, size: 50)),
+          GestureDetector(onTap: _getUser, child: ProfilePicBlob(profilePicUrl: widget.post.postedBy.imageUrl, size: 50)),
           // ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
           // : CircleAvatar(minRadius: 30, child: Icon(Icons.person, size: 30)),
           Column(
