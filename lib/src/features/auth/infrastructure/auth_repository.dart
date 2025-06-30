@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -64,6 +65,7 @@ class AuthRepository implements IAuthRepository {
       final businessUser = IndividualProfileModel(
         refId: refId,
         currentAddress: signupDto.currentAddress ?? '',
+        hometown: signupDto.homeAddress ?? '',
         dob: signupDto.dob,
         gender: signupDto.gender,
       );
@@ -139,13 +141,45 @@ class AuthRepository implements IAuthRepository {
     }
   }
 
+  Future<bool> _usernameExists(String username) async {
+    final snapshot = await FirebaseHelper.users.where('username', isEqualTo: username).limit(1).get();
+    return snapshot.docs.isNotEmpty;
+  }
+
   Future<bool> _createUser(String imageUrl, String uid, String refId, SignupDto dto) async {
     try {
+      final usersCollection = FirebaseHelper.users;
+      final name = dto.name.trim();
+
+      if (name.isEmpty) {
+        throw Exception('Name is required to generate a username');
+      }
+
+      // Prepare base username
+      String baseUsername = name.toLowerCase().replaceAll(RegExp(r'\s+'), '_');
+      String finalUsername = baseUsername;
+      final random = math.Random();
+      int attempts = 0;
+
+      // Check if the username already exists or not
+      final existingUsernamesSnapshot = await usersCollection.where('username', isEqualTo: finalUsername).get();
+
+      // Loop to generate unique username
+      while (existingUsernamesSnapshot.docs.isNotEmpty || (await _usernameExists(finalUsername))) {
+        attempts++;
+        final randomNumber = random.nextInt(999) + 1; // 1 to 999
+        finalUsername = '${baseUsername}_$randomNumber';
+
+        if (attempts > 30) throw Exception('Too many username attempts');
+      }
+
       final user = Userx(
         imageUrl: imageUrl,
         uuid: uid,
         refid: refId,
         name: dto.name,
+        name_lower: dto.name.toLowerCase(),
+        username: finalUsername,
         email: dto.email,
         userType: dto.userType,
         deviceId: dto.deviceId,

@@ -282,6 +282,8 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
                                     imageUrl: widget.user.imageUrl,
                                     coverImageUrl: widget.user.coverImageUrl,
                                     name: nameTEC.text.trim(),
+                                    name_lower: nameTEC.text.trim().toLowerCase(),
+                                    username: widget.user.username,
                                     email: widget.user.email,
                                     phoneNumber: phoneTEC.text.trim(),
                                     dob: dobTEC.text,
