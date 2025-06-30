@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:soulee/src/features/feed/presentation/components/grid_item_thumbnail.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
@@ -35,9 +36,7 @@ class MediaGridPreview extends StatelessWidget {
           precomputedThumbnailData: precomputedThumbnail,
           onRemove: () => onRemove(index),
           onTap: () {
-            Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => MediaViewerPage(mediaFiles: mediaFiles, initialIndex: index)));
+            context.pushNamed(MediaViewerPage.route, queryParameters: {'index': index.toString()}, extra: mediaFiles);
           },
         );
       },

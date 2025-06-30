@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 
 class AttachmentButtons extends StatelessWidget {
   final bool isOpen;
@@ -57,9 +59,9 @@ class AttachmentButtons extends StatelessWidget {
               decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(22)),
               child: Column(
                 children: [
-                  _buildIconChild(icon: Icons.videocam_rounded, onTap: onPickVideo),
+                  _iconChild(icon: Assets.speedDialVideoIconSvg, onTap: onPickVideo),
                   const SizedBox(height: 8),
-                  _buildIconChild(icon: Icons.image_rounded, onTap: onPickImages),
+                  _iconChild(icon: Assets.speedDialImageIconSvg, onTap: onPickImages),
                 ],
               ),
             ),
@@ -69,13 +71,17 @@ class AttachmentButtons extends StatelessWidget {
     );
   }
 
-  Widget _buildIconChild({required IconData icon, required VoidCallback onTap}) {
+  Widget _iconChild({required String icon, required VoidCallback onTap}) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
-        child: SizedBox(width: 44, height: 44, child: Icon(icon, color: Colors.white, size: 24)),
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Padding(padding: const EdgeInsets.all(10.0), child: SvgPicture.asset(icon)),
+        ),
       ),
     );
   }

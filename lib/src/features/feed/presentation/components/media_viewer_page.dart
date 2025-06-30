@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaViewerPage extends StatefulWidget {
+  static const route = "media-viewer";
   final List<XFile> mediaFiles;
   final int initialIndex;
 
@@ -36,10 +38,7 @@ class _MediaViewerPageState extends State<MediaViewerPage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: IconButton(icon: const Icon(Icons.close, color: Colors.white), onPressed: () => context.pop()),
       ),
       body: PageView.builder(
         controller: _pageController,
