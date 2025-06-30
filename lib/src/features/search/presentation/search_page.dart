@@ -35,10 +35,11 @@ class _SearchPageState extends State<SearchPage> with SingleTickerProviderStateM
   }
 
   Stream<QuerySnapshot> _searchUsers() {
-    final query = _searchTerm.trim();
-    if (query.isEmpty) return const Stream.empty();
-
-    return FirebaseHelper.users.orderBy('name').startAt([query]).endAt([query + '\uf8ff']).snapshots();
+    if (_searchTerm.trim().isEmpty) return const Stream.empty();
+    return FirebaseHelper.users
+        .where('name_lower', isGreaterThanOrEqualTo: _searchTerm.toLowerCase())
+        .where('name_lower', isLessThan: '${_searchTerm.toLowerCase()}\uf8ff')
+        .snapshots();
   }
 
   void _setLoading(bool val) => setState(() => _isLoading = val);
