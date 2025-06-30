@@ -63,8 +63,6 @@ class _CreatePostPageState extends State<CreatePostPage> {
   void _publishPost() {
     if (!_canPost) return;
 
-    debugPrint("Publishing with privacy: ${_selectedPrivacy.name}");
-
     context.read<CreatePostCubit>().createPost(
       caption: _captionController.text,
       attachments: _mediaFiles.map((xfile) => File(xfile.path)).toList(),
