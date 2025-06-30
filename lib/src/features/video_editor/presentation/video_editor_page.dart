@@ -101,14 +101,13 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
       return null;
     }
 
-    // Thumbnail command (from trimmed video)
+    // Thumbnail command (from the already-trimmed and rotated video)
     final thumbCommand = [
       '-y',
       '-ss',
       '$coverTime',
       '-i',
-      '"$videoPath"',
-      if (rotationFilter.isNotEmpty) rotationFilter,
+      '"$videoPath"', // This video is already rotated, so no filter is needed here.
       '-vframes',
       '1',
       '"$thumbPath"',

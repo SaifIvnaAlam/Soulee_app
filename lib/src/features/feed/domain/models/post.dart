@@ -1,12 +1,72 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
+
+enum PostPrivacy {
+  global,
+  knots,
+  onlyMe;
+
+  /// The string value that is sent to/from the API.
+  String get apiValue {
+    switch (this) {
+      case PostPrivacy.global:
+        return 'global';
+      case PostPrivacy.knots:
+        return 'knots';
+      case PostPrivacy.onlyMe:
+        return 'onlyMe';
+    }
+  }
+
+  /// A user-friendly name for display in the UI.
+  String get displayName {
+    switch (this) {
+      case PostPrivacy.global:
+        return 'Global';
+      case PostPrivacy.knots:
+        return 'Knots';
+      case PostPrivacy.onlyMe:
+        return 'Only Me';
+    }
+  }
+
+  IconData get icon {
+    switch (this) {
+      case PostPrivacy.global:
+        return Icons.public;
+      case PostPrivacy.knots:
+        return Icons.group;
+      case PostPrivacy.onlyMe:
+        return Icons.lock;
+    }
+  }
+
+  /// A safe way to create a [PostPrivacy] from a string from the API.
+  /// Defaults to [PostPrivacy.global] if the input is null or unknown.
+  static PostPrivacy fromString(String? value) {
+    switch (value?.toLowerCase()) {
+      case 'knots':
+        return PostPrivacy.knots;
+      case 'onlyme': // Handle potential variations from the API
+      case 'only_me':
+        return PostPrivacy.onlyMe;
+      case 'global':
+      default:
+        return PostPrivacy.global;
+    }
+  }
+}
+
+// Import or define your new PostPrivacy enum here
+// enum PostPrivacy { ... }
 
 class Post extends Equatable {
   final bool? isVideo;
   final bool? isAudio;
-  final String? privacy;
+  final PostPrivacy privacy;
   final String id;
   final PostedBy postedBy;
   final String postedAt;
@@ -22,7 +82,7 @@ class Post extends Equatable {
     this.isVideo,
     this.isAudio,
     this.refId,
-    this.privacy,
+    this.privacy = PostPrivacy.global,
     required this.id,
     required this.postedBy,
     required this.postedAt,
@@ -39,7 +99,7 @@ class Post extends Equatable {
       isVideo: json['isVideo'],
       isAudio: json['isAudio'],
       refId: json['refId'],
-      privacy: json['privacy'],
+      privacy: PostPrivacy.fromString(json['privacy']),
       id: json['id'],
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
@@ -56,7 +116,7 @@ class Post extends Equatable {
       'isVideo': isVideo,
       'isAudio': isAudio,
       'refId': refId,
-      'privacy': privacy,
+      'privacy': privacy.apiValue,
       'id': id,
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,
@@ -71,7 +131,7 @@ class Post extends Equatable {
   Post copyWith({
     bool? isVideo,
     bool? isAudio,
-    String? privacy,
+    PostPrivacy? privacy,
     String? id,
     PostedBy? postedBy,
     String? postedAt,

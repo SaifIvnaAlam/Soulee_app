@@ -1,36 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/src/features/feed/domain/models/post.dart';
 
-class PrivacyDropdown extends StatefulWidget {
-  @override
-  _PrivacyDropdownState createState() => _PrivacyDropdownState();
-}
-
-class _PrivacyDropdownState extends State<PrivacyDropdown> {
-  String _selectedOption = 'Public';
-
-  final Map<String, IconData> _privacyIcons = {'Public': Icons.public, 'Friends': Icons.group, 'Private': Icons.lock};
+class PrivacyDropdown extends StatelessWidget {
+  final PostPrivacy value;
+  final ValueChanged<PostPrivacy?> onChanged;
+  const PrivacyDropdown({required this.value, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(12)),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+      decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(20)),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: _selectedOption,
-          icon: const Icon(Icons.arrow_drop_down), // Suffix icon
+        child: DropdownButton<PostPrivacy>(
+          value: value,
+          icon: const Icon(Icons.arrow_drop_down, size: 20, color: Colors.black54),
           items:
-              _privacyIcons.keys.map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Row(children: [Icon(_privacyIcons[value], size: 20), const SizedBox(width: 8), Text(value)]),
+              PostPrivacy.values.map((PostPrivacy privacy) {
+                return DropdownMenuItem<PostPrivacy>(
+                  value: privacy,
+                  child: Row(
+                    children: [
+                      Icon(privacy.icon, size: 16, color: Colors.black54),
+                      const SizedBox(width: 6),
+                      Text(
+                        privacy.displayName,
+                        style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.black87),
+                      ),
+                    ],
+                  ),
                 );
               }).toList(),
-          onChanged: (String? newValue) {
-            setState(() {
-              _selectedOption = newValue!;
-            });
-          },
+          onChanged: onChanged,
         ),
       ),
     );
