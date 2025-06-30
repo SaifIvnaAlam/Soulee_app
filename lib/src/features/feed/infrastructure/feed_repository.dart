@@ -169,22 +169,22 @@ class FeedRepository implements IFeedRepository {
         log('Video uploaded');
       }
       // AUDIO
-      if (attachmentUrls.isNotEmpty && isAudio) {
-        final audio = AudioModel(
-          id: refId,
-          title: '',
-          description: caption ?? "",
-          type: AudioType.song,
-          audioUrl: attachmentUrls[0],
-          coverImageUrl: '',
-          postedBy: postedByInfo,
-          uploadedAt: DateTime.now(),
-          playCount: 0,
-          tags: [],
-        );
-        await FirebaseHelper.audios.doc(refId).set(audio.toMap());
-        log('Audio uploaded');
-      }
+      // if (attachmentUrls.isNotEmpty && isAudio) {
+      //   final audio = AudioModel(
+      //     id: refId,
+      //     title: '',
+      //     description: caption ?? "",
+      //     type: AudioType.song,
+      //     audioUrl: attachmentUrls[0],
+      //     coverImageUrl: '',
+      //     postedBy: postedByInfo,
+      //     uploadedAt: DateTime.now(),
+      //     playCount: 0,
+      //     tags: [],
+      //   );
+      //   await FirebaseHelper.audios.doc(refId).set(audio.toMap());
+      //   log('Audio uploaded');
+      // }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 
       return true;

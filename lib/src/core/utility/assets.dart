@@ -25,6 +25,7 @@ class Assets {
   static const String businessIdSvg = "assets/svg/business_id.svg";
   static const String emailEnvelopeSvg = "assets/svg/email_envelope.svg";
   static const String uploadImageSvg = "assets/svg/upload_image.svg";
+  static const String noReactionSvg = "assets/svg/no_reaction.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
