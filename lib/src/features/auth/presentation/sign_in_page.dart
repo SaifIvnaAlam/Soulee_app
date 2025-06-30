@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
