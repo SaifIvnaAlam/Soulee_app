@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
@@ -48,7 +49,7 @@ class PostCard extends StatelessWidget {
 
           SizedBox(height: 20),
           post.caption!.isNotEmpty
-              ? SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400))
+              ? SelectableText(post.caption!, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400))
               : SizedBox.shrink(),
           SizedBox(height: 10),
           Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
@@ -86,6 +87,6 @@ Widget _buildTag(String text) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(color: Colors.redAccent.shade100, borderRadius: BorderRadius.circular(20)),
-    child: Text(text, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500, letterSpacing: 1.1)),
+    child: Text(text, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500, letterSpacing: 1.1)),
   );
 }

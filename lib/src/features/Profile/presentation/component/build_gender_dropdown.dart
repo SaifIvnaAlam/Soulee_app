@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
 class BuildGenderDropdown extends StatelessWidget {
@@ -19,7 +20,7 @@ class BuildGenderDropdown extends StatelessWidget {
     return InputDecorator(
       decoration: InputDecoration(
         labelText: "Gender",
-        labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        labelStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
         // prefixIcon: Icon(Icons.person_outline, color: AppColors.primaryColor),
         border: UnderlineInputBorder(borderSide: BorderSide(color: Colors.grey)),
         enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Colors.grey)),
@@ -37,7 +38,7 @@ class BuildGenderDropdown extends StatelessWidget {
               }).toList(),
           style: TextStyle(
             color: isEditingPersonal || genderOptions.contains(selectedGender) ? AppColors.black : AppColors.gray,
-            fontSize: 16,
+            fontSize: 16.sp,
           ),
           dropdownColor: AppColors.white,
         ),

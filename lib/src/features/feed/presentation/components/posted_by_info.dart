@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
@@ -105,7 +106,10 @@ class _PostedByInfoState extends State<PostedByInfo> {
                 children: [
                   GestureDetector(
                     onTap: _getUser,
-                    child: Text(widget.post.postedBy.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                    child: Text(
+                      widget.post.postedBy.name,
+                      style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+                    ),
                   ),
                   if (_isLoadingUser) SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2)),
                 ],

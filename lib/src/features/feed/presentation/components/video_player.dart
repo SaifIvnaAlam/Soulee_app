@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
@@ -145,7 +146,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   SizedBox(
                     width: 32,
                     height: 32,
@@ -159,7 +160,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                     'Loading video',
                     style: TextStyle(
                       color: Colors.white70,
-                      fontSize: 15,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0.3,
                     ),

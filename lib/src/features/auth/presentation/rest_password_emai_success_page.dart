@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
@@ -9,15 +10,15 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const TextStyle titleStyle = TextStyle(
+    TextStyle titleStyle = TextStyle(
       color: Color(0xFF131313),
-      fontSize: 18,
+      fontSize: 18.sp,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w600,
     );
-    const TextStyle subtitleStyle = TextStyle(
+    TextStyle subtitleStyle = TextStyle(
       color: Color(0xFF898989),
-      fontSize: 14,
+      fontSize: 14.sp,
       fontFamily: 'Poppins',
       fontWeight: FontWeight.w400,
     );
@@ -31,7 +32,7 @@ class RestPasswordEmailSuccessPage extends StatelessWidget {
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   // Green success circle with check icon
                   CircleAvatar(
                     radius: 35,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:soulee/src/features/LogInPage/professional_service_page.dart';
 import 'age_picker_page.dart';
@@ -19,15 +20,15 @@ class GroupPage extends StatelessWidget {
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
+                children: [
                   Icon(Icons.lock_clock, size: 64, color: Colors.grey),
                   SizedBox(height: 12),
                   Text(
                     "Coming Soon",
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black54),
+                    style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold, color: Colors.black54),
                   ),
                   SizedBox(height: 8),
-                  Text("This feature is under development.", style: TextStyle(fontSize: 14, color: Colors.black45)),
+                  Text("This feature is under development.", style: TextStyle(fontSize: 14.sp, color: Colors.black45)),
                 ],
               ),
             ),
@@ -83,10 +84,10 @@ class _GroupContentState extends State<_GroupContent> {
             ),
             const SizedBox(height: 16),
             const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/images/farhan.png')),
-            const SizedBox(height: 8),
-            const Text('Farhan', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4),
-            const Text('😂 Funny   🧠 Gossiping', style: TextStyle(fontSize: 14, color: Colors.grey)),
+            SizedBox(height: 8),
+            Text('Farhan', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
+            SizedBox(height: 4),
+            Text('😂 Funny   🧠 Gossiping', style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
             const SizedBox(height: 24),
             _sectionTitle('Hobbies'),
             const SizedBox(height: 12),
@@ -116,7 +117,7 @@ class _GroupContentState extends State<_GroupContent> {
               ],
             ),
             // const Spacer(),
-            const SizedBox(height: 99),
+            SizedBox(height: 99),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -125,7 +126,7 @@ class _GroupContentState extends State<_GroupContent> {
                   height: 56,
                   width: 56,
                   decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
-                  child: const Icon(Icons.link, color: Colors.white),
+                  child: Icon(Icons.link, color: Colors.white),
                 ),
                 _bottomButton(context, Icons.filter_list, "Filter", () {}),
               ],
@@ -143,18 +144,18 @@ class _GroupContentState extends State<_GroupContent> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFFFF675C) : Colors.white,
+          color: isActive ? Color(0xFFFF675C) : Colors.white,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: const Color(0xFFFF675C)),
           boxShadow: isActive ? [const BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
         ),
         child: Row(
           children: [
-            Icon(icon, color: isActive ? Colors.white : const Color(0xFFFF675C), size: 20),
-            const SizedBox(width: 8),
+            Icon(icon, color: isActive ? Colors.white : Color(0xFFFF675C), size: 20),
+            SizedBox(width: 8),
             Text(
               label,
-              style: TextStyle(color: isActive ? Colors.white : const Color(0xFFFF675C), fontWeight: FontWeight.bold),
+              style: TextStyle(color: isActive ? Colors.white : Color(0xFFFF675C), fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -165,7 +166,7 @@ class _GroupContentState extends State<_GroupContent> {
   Widget _sectionTitle(String title) {
     return Align(
       alignment: Alignment.centerLeft,
-      child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+      child: Text(title, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -178,8 +179,8 @@ class _GroupContentState extends State<_GroupContent> {
           decoration: const BoxDecoration(color: Color(0xFFFFF5F4), shape: BoxShape.circle),
           child: Center(child: Image.asset(assetPath, height: 32, width: 32)),
         ),
-        const SizedBox(height: 6),
-        Text(label, style: const TextStyle(fontSize: 12)),
+        SizedBox(height: 6),
+        Text(label, style: TextStyle(fontSize: 12.sp)),
       ],
     );
   }
@@ -268,11 +269,11 @@ class _GroupContentState extends State<_GroupContent> {
             child: Row(
               children: [
                 Icon(icon, color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C), size: 24),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Text(
                   label,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
                     color: isLike ? const Color(0xFF4285F4) : const Color(0xFFFF675C),
                   ),

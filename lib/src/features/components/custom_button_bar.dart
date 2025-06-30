@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 import 'package:flutter/material.dart';
 
 class CustomBottomBar extends StatelessWidget {
@@ -25,14 +17,14 @@ class CustomBottomBar extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              CustomButton(text: "Movies", icon: Image.asset('assets/icons/movie.png',height: 16,width: 16,),),
-              CustomButton(text: "Quiz", icon: Image.asset('assets/icons/quize.png',height: 16,width: 16,),),
-              CustomButton(text: "Music", icon: Image.asset('assets/icons/music.png',height: 16,width: 16,),),
-              CustomButton(text: "NSFW",icon: Image.asset('assets/icons/nsfw.png',height: 16,width: 16,),),
-              CustomButton(text: "Synopsis", icon: Image.asset('assets/icons/music.png',height: 16,width: 16,),),
-              CustomButton(text: "Game", icon: Image.asset('assets/icons/game.png',height: 16,width: 16,),),
-              CustomButton(text: "Theme", icon: Image.asset('assets/icons/theme.png',height: 16,width: 16,),),
-              CustomButton(text: "Emoji", icon: Image.asset('assets/icons/emoji.png',height: 16,width: 16,),),
+              CustomButton(text: "Movies", icon: Image.asset('assets/icons/movie.png', height: 16, width: 16)),
+              CustomButton(text: "Quiz", icon: Image.asset('assets/icons/quize.png', height: 16, width: 16)),
+              CustomButton(text: "Music", icon: Image.asset('assets/icons/music.png', height: 16, width: 16)),
+              CustomButton(text: "NSFW", icon: Image.asset('assets/icons/nsfw.png', height: 16, width: 16)),
+              CustomButton(text: "Synopsis", icon: Image.asset('assets/icons/music.png', height: 16, width: 16)),
+              CustomButton(text: "Game", icon: Image.asset('assets/icons/game.png', height: 16, width: 16)),
+              CustomButton(text: "Theme", icon: Image.asset('assets/icons/theme.png', height: 16, width: 16)),
+              CustomButton(text: "Emoji", icon: Image.asset('assets/icons/emoji.png', height: 16, width: 16)),
             ],
           ),
           Row(
@@ -65,17 +57,10 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.redAccent,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: BoxDecoration(color: Colors.redAccent, borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          icon,
-          SizedBox(width: 5,),
-          Text(text, style: TextStyle(color: Colors.white)),
-        ],
+        children: [icon, SizedBox(width: 5), Text(text, style: TextStyle(color: Colors.white))],
       ),
     );
   }

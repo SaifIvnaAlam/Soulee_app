@@ -657,7 +657,7 @@ class _$VideosLoadedImpl implements _VideosLoaded {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_videos));
+      Object.hash(runtimeType, DeepCollectionEquality().hash(_videos));
 
   /// Create a copy of VideosState
   /// with the given fields replaced by the non-null parameter values.

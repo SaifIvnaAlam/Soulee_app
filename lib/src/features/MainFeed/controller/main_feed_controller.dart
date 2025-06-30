@@ -1,13 +1,7 @@
-
-
-
 import 'package:get/get.dart';
 
-import '../../models/media_model.dart';
-
 class MainFeedController extends GetxController {
-
-   RxList posts = [].obs;
+  RxList posts = [].obs;
 
   @override
   void onInit() {
@@ -131,8 +125,7 @@ class MainFeedController extends GetxController {
 
   void _addNewPost(Map<String, dynamic> post) {
     // setState(() {
-      posts.insert(0, post);
+    posts.insert(0, post);
     // });
   }
-
 }

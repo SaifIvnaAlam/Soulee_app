@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
@@ -14,18 +15,18 @@ class MyStatusSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           "My Status",
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 14.sp,
             color: Colors.black,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w400,
             height: 1.20,
           ),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: 10),
         BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             return state.map(
@@ -67,7 +68,7 @@ class MyStatusSection extends StatelessWidget {
               color: isSelected ? Colors.white : Colors.black,
               fontWeight: FontWeight.w500,
               fontFamily: 'Poppins',
-              fontSize: 14,
+              fontSize: 14.sp,
             ),
           ),
         ),

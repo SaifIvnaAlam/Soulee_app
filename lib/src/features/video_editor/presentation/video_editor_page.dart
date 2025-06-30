@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
 import 'package:ffmpeg_kit_flutter_new/return_code.dart';
@@ -251,7 +252,7 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
                               exporting
                                   ? Container(
                                     color: Colors.black.withOpacity(0.5),
-                                    child: const Center(
+                                    child: Center(
                                       child: Card(
                                         child: Padding(
                                           padding: EdgeInsets.all(20.0),
@@ -260,7 +261,7 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
                                             children: [
                                               CircularProgressIndicator(),
                                               SizedBox(width: 20),
-                                              Text("Exporting video...", style: TextStyle(fontSize: 16)),
+                                              Text("Exporting video...", style: TextStyle(fontSize: 16.sp)),
                                             ],
                                           ),
                                         ),
@@ -293,14 +294,14 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
             Expanded(
               child: IconButton(
                 onPressed: () => _controller.rotate90Degrees(RotateDirection.left),
-                icon: const Icon(Icons.rotate_left),
+                icon: Icon(Icons.rotate_left),
                 tooltip: 'Rotate left',
               ),
             ),
             Expanded(
               child: IconButton(
                 onPressed: () => _controller.rotate90Degrees(RotateDirection.right),
-                icon: const Icon(Icons.rotate_right),
+                icon: Icon(Icons.rotate_right),
                 tooltip: 'Rotate right',
               ),
             ),

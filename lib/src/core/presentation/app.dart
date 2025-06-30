@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -113,11 +114,11 @@ class _AppState extends State<App> {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             theme: ThemeData(
               scaffoldBackgroundColor: Colors.white,
-              appBarTheme: const AppBarTheme(
+              appBarTheme: AppBarTheme(
                 backgroundColor: Colors.white,
                 elevation: 0,
                 iconTheme: IconThemeData(color: Colors.black),
-                titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
+                titleTextStyle: TextStyle(color: Colors.black, fontSize: 20.sp, fontWeight: FontWeight.w600),
               ),
               textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
               progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),

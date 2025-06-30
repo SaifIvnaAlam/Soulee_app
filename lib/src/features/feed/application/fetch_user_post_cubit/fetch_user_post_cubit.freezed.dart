@@ -402,7 +402,7 @@ class _$LoadedImpl implements _Loaded {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_posts));
+      Object.hash(runtimeType, DeepCollectionEquality().hash(_posts));
 
   /// Create a copy of FetchUserPostsState
   /// with the given fields replaced by the non-null parameter values.

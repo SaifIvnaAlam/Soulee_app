@@ -12,7 +12,7 @@ class SupportPage extends StatelessWidget {
       color: Colors.grey.shade200,
       child: ListTile(
         leading: Image.asset(imagePath, width: 24, height: 24),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
+        title: Text(title, style: TextStyle(fontWeight: FontWeight.w500)),
         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
         onTap: onTap,
       ),
@@ -32,10 +32,7 @@ class SupportPage extends StatelessWidget {
               // Back button
               Row(
                 children: [
-                  IconButton(
-                    onPressed: () => Get.back(),
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-                  ),
+                  IconButton(onPressed: () => Get.back(), icon: Icon(Icons.arrow_back_ios_new, color: Colors.red)),
                 ],
               ),
               const SizedBox(height: 8),

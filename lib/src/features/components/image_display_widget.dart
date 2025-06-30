@@ -236,7 +236,7 @@ class _ImageDisplayWidgetState extends State<ImageDisplayWidget> with SingleTick
               if (_showLikeOverlay)
                 ScaleTransition(
                   scale: CurvedAnimation(parent: _likeAnimationController, curve: Curves.elasticOut),
-                  child: const Icon(Icons.favorite, color: Colors.white, size: 80),
+                  child: Icon(Icons.favorite, color: Colors.white, size: 80),
                 ),
             ],
           ),

@@ -50,9 +50,9 @@ class _CommentTileState extends State<CommentTile> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.comment.userName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                      Text(widget.comment.userName, style: TextStyle(fontWeight: FontWeight.w600)),
                       Text(widget.comment.text),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       CommentActions(
                         postId: widget.postId,
                         comment: widget.comment,

@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 
 class ChatCard extends StatelessWidget {
   const ChatCard({super.key});
@@ -9,8 +8,7 @@ class ChatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-      },
+      onTap: () {},
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 5),
         padding: const EdgeInsets.all(12),
@@ -32,6 +30,7 @@ class ChatCard extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildHeaderRow() {
     return Column(
       children: [
@@ -53,11 +52,7 @@ class ChatCard extends StatelessWidget {
                       children: [
                         Text(
                           'Floyd Miles',
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                          ),
+                          style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14.sp),
                         ),
                         SizedBox(width: 10),
                         Icon(Icons.brightness_2, color: Colors.white, size: 12),
@@ -70,7 +65,11 @@ class ChatCard extends StatelessWidget {
                     // SizedBox(width: Get.width-330,),
                     Text(
                       '4:30 PM',
-                      style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 10,fontWeight: FontWeight.w500),
+                      style: GoogleFonts.montserrat(
+                        color: Colors.white70,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
@@ -78,23 +77,19 @@ class ChatCard extends StatelessWidget {
                   children: [
                     Text(
                       'Hello, are you here?',
-                      style: GoogleFonts.poppins(color: Colors.white, fontSize: 12,fontWeight: FontWeight.w600),
+                      style: GoogleFonts.poppins(color: Colors.white, fontSize: 12.sp, fontWeight: FontWeight.w600),
                     ),
 
-                    const SizedBox(width: 8),
-                    const Icon(Icons.check, color: Colors.white),
+                    SizedBox(width: 8),
+                    Icon(Icons.check, color: Colors.white),
 
                     Icon(Icons.cloud_outlined, color: Colors.white, size: 18),
                     SizedBox(width: 4),
-                    Text(
-                      '55%',
-                      style: TextStyle(color: Colors.white),
-                    )
+                    Text('55%', style: TextStyle(color: Colors.white)),
                   ],
-                )
+                ),
               ],
             ),
-
           ],
         ),
       ],
@@ -106,11 +101,11 @@ class ChatCard extends StatelessWidget {
   //     children: [
   //       Text(
   //         'Hello, are you here?',
-  //         style: TextStyle(color: Colors.white, fontSize: 16),
+  //         style: TextStyle(color: Colors.white, fontSize: 16.sp),
   //       ),
   //
-  //       const SizedBox(width: 8),
-  //       const Icon(Icons.check, color: Colors.white),
+  //       SizedBox(width: 8),
+  //       Icon(Icons.check, color: Colors.white),
   //
   //       Icon(Icons.cloud_outlined, color: Colors.white, size: 18),
   //       SizedBox(width: 4),
@@ -133,11 +128,7 @@ class ChatCard extends StatelessWidget {
             width: double.infinity,
             fit: BoxFit.fill,
           ),
-          Positioned(
-            left: 16,
-            top: 28,
-            child: Icon(Icons.arrow_forward, size: 32, color: Colors.white),
-          ),
+          Positioned(left: 16, top: 28, child: Icon(Icons.arrow_forward, size: 32, color: Colors.white)),
         ],
       ),
     );

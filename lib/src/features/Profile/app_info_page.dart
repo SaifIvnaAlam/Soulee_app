@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class AppInfoPage extends StatelessWidget {
@@ -16,8 +17,8 @@ class AppInfoPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: const TextStyle(fontSize: 15)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w500)),
+          Text(title, style: TextStyle(fontSize: 15.sp)),
+          Text(value, style: TextStyle(fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -34,10 +35,7 @@ class AppInfoPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Back Button
-              IconButton(
-                onPressed: () => Get.back(),
-                icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-              ),
+              IconButton(onPressed: () => Get.back(), icon: Icon(Icons.arrow_back_ios_new, color: Colors.red)),
               const SizedBox(height: 20),
 
               // Info Cards
