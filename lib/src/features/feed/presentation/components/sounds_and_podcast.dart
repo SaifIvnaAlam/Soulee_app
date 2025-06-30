@@ -64,7 +64,7 @@ class SoundsAndPodcast extends StatelessWidget {
                       children: [
                         Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14)),
                         Text(
-                          audio.description,
+                          audio.description ?? '',
                           style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                         ),
                         SizedBox(height: 6),

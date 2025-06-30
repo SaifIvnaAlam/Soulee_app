@@ -1,10 +1,13 @@
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
+enum AudioType { song, voice, podcast }
+
 class AudioModel {
   final String id;
   final String title;
-  final String description;
+  final String? description;
+  final AudioType type;
   final String audioUrl;
   String coverImageUrl;
   PostedBy postedBy;
@@ -19,7 +22,8 @@ class AudioModel {
     required this.postedBy,
     required this.id,
     required this.title,
-    required this.description,
+    this.description,
+    required this.type,
     required this.audioUrl,
     required this.coverImageUrl,
     required this.uploadedAt,
@@ -37,6 +41,7 @@ class AudioModel {
       'id': id,
       'title': title,
       'description': description,
+      'type': type,
       'audioUrl': audioUrl,
       'coverImageUrl': coverImageUrl,
       'postedBy': postedBy.toMap(),
@@ -51,6 +56,7 @@ class AudioModel {
       id: map['id'],
       title: map['title'],
       description: map['description'],
+      type: map['type'],
       audioUrl: map['audioUrl'],
       coverImageUrl: map['coverImageUrl'],
       postedBy: PostedBy.fromMap(map['postedBy']),
