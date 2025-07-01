@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
@@ -80,7 +81,18 @@ class _CreatePostPageState extends State<CreatePostPage> {
     }
   }
 
+  bool _containsVideo() {
+    return _mediaFiles.any((f) => f.path.toLowerCase().endsWith('.mp4'));
+  }
+
   Future<void> _handlePickImages() async {
+    if (_containsVideo()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Remove the video to add images.'), backgroundColor: AppColors.primaryColor),
+      );
+      return;
+    }
+
     final List<XFile> pickedFiles = await ImagePicker().pickMultiImage();
 
     if (pickedFiles.isNotEmpty) {
@@ -93,6 +105,14 @@ class _CreatePostPageState extends State<CreatePostPage> {
   }
 
   Future<void> _handlePickVideo() async {
+    // Restrict users to upload only one video at a time
+    if (_mediaFiles.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('You can only upload one video.'), backgroundColor: AppColors.primaryColor),
+      );
+      return;
+    }
+
     final XFile? pickedFile = await ImagePicker().pickVideo(source: ImageSource.gallery);
 
     if (pickedFile != null && mounted) {
