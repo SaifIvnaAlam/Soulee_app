@@ -15,17 +15,7 @@ class UserHeader extends StatelessWidget {
     return BlocBuilder<ProfilePicCubit, ProfilePicState>(
       builder: (context, state) {
         return state.map(
-          loading:
-              (_) => const Row(
-                children: [
-                  CircleAvatar(radius: 25, backgroundColor: Colors.black12),
-                  SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [SizedBox(height: 16, width: 80, child: LinearProgressIndicator())],
-                  ),
-                ],
-              ),
+          loading: (_) => SizedBox.shrink(),
           loaded:
               (value) => Row(
                 children: [
