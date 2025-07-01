@@ -108,7 +108,7 @@ class _FeedPageState extends State<FeedPage> {
               child: Column(
                 spacing: 14,
                 children: [
-                  _soundsAndPodcast(),
+                  // _soundsAndPodcast(), // TODO: Hidden. Because, it's incomplete.
                   BlocConsumer<FetchPostCubit, FetchPostState>(
                     listener: (context, state) {
                       state.map(
