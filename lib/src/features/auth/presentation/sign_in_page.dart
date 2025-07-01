@@ -121,7 +121,7 @@ class _SigninPageState extends State<SigninPage> {
               obscureText: _obscurePassword,
               decoration: InputDecoration(
                 hintText: appLocalizations.passwordPlaceholder,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                 border: InputBorder.none,
                 suffixIcon: IconButton(
                   icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
@@ -187,16 +187,12 @@ class _SigninPageState extends State<SigninPage> {
           const SizedBox(height: 24),
           _buildDivider(appLocalizations),
           const SizedBox(height: 24),
-          
+
           _buildSocialButton('assets/images/google.png', appLocalizations.continueWithGoogle),
           const SizedBox(height: 16),
           Platform.isIOS
-              ? _buildSocialButton(
-            null,
-            appLocalizations.continueWithApple,
-            icon: const Icon(Icons.apple, size: 24),
-          )
-              : SizedBox.shrink()
+              ? _buildSocialButton(null, appLocalizations.continueWithApple, icon: const Icon(Icons.apple, size: 24))
+              : SizedBox.shrink(),
         ],
       ),
     );
