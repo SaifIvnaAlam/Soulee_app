@@ -66,7 +66,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
     context.read<CreatePostCubit>().createPost(
       caption: _captionController.text,
       attachments: _mediaFiles.map((xfile) => File(xfile.path)).toList(),
-      tags: [''],
+      tags: [],
       isVideo: _mediaFiles.any((f) => f.path.toLowerCase().endsWith('.mp4')),
       isAudio: false,
       privacy: _selectedPrivacy,
