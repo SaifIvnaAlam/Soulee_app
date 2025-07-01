@@ -2,16 +2,33 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
+import 'package:soulee/src/features/knot/application/knot_cubit.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
 
-class NotificationPage extends StatelessWidget {
+class NotificationPage extends StatefulWidget {
   const NotificationPage({super.key});
+
+  @override
+  State<NotificationPage> createState() => _NotificationPageState();
+}
+
+class _NotificationPageState extends State<NotificationPage> {
+  bool _isLoadingUserProfile = false;
+  _setLoadingUserProfile(bool val) => setState(() => _isLoadingUserProfile = val);
+
+  _getUser(String userId) async {
+    _setLoadingUserProfile(true);
+    await context.read<ProfileSearchCubit>().getSearchUserInfo(userId);
+    _setLoadingUserProfile(false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,64 +127,169 @@ class NotificationPage extends StatelessWidget {
                   ),
                 ),
                 direction: DismissDirection.endToStart,
-                child: Column(
-                  // alignment: Alignment.topRight,
-                  children: [
-                    ListTile(
-                      onTap: () {
-                        //TODO route, read=true
-
-                        context.read<NotificationCubit>().markAsRead(notif.id);
+                child: BlocListener<ProfileSearchCubit, ProfileSearchState>(
+                  listenWhen: (previous, current) {
+                    return current.mapOrNull(
+                          loaded: (loadedState) => loadedState.user.uuid == (notif.payload.userId ?? notif.senderUid),
+                        ) ??
+                        false;
+                  },
+                  listener: (context, state) {
+                    state.map(
+                      loading: (_) => _setLoadingUserProfile(true),
+                      error: (_) => _setLoadingUserProfile(false),
+                      loaded: (value) {
+                        _setLoadingUserProfile(false);
+                        switch (value.user.userType) {
+                          case UserType.individual:
+                            context.pushNamed(
+                              IndividualProfilePage.route,
+                              extra: (
+                                user: value.user,
+                                individual: value.individualProfile,
+                                business: value.businessProfile,
+                                professional: value.professionalProfile,
+                                contentCreator: value.contentCreatorProfile,
+                              ),
+                            );
+                            break;
+                          case UserType.business:
+                            context.pushNamed(
+                              BusinessProfilePage.route,
+                              extra: (user: value.user, business: value.businessProfile),
+                            );
+                            break;
+                          case UserType.contentCreator:
+                            context.pushNamed(
+                              ContentCreatorProfilePage.route,
+                              extra: (user: value.user, contentCreator: value.contentCreatorProfile),
+                            );
+                            break;
+                          case UserType.professional:
+                            context.pushNamed(
+                              ProfessionalProfilePage.route,
+                              extra: (user: value.user, professional: value.professionalProfile),
+                            );
+                            break;
+                        }
                       },
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
-                      // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
-                      leading: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
-                      title: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: Text(
-                              Helpers.getTimeAgo(notif.createdAt.toString()),
-                              style: TextStyle(color: Colors.grey),
-                              textAlign: TextAlign.end,
-                            ),
+                    );
+                  },
+                  child: ListTile(
+                    onTap: () {
+                      //TODO route, read=true
+                      if (notif.type.name == NotificationType.knotRequest.name) {
+                        _getUser(notif.payload.userId ?? notif.senderUid);
+                      }
+                      context.read<NotificationCubit>().markAsRead(notif.id);
+                    },
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                    // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                    leading: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
+                    title: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            Helpers.getTimeAgo(notif.createdAt.toString()),
+                            style: TextStyle(color: Colors.grey),
+                            textAlign: TextAlign.end,
                           ),
-                          Text(notif.payload.title, style: TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
-                        ],
-                      ),
-                      subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Visibility(
-                            visible: notif.payload.body.isNotEmpty,
-                            child: Text(
-                              notif.payload.body,
-                              style: const TextStyle(fontWeight: FontWeight.normal),
-                              maxLines: 5,
-                            ),
-                          ),
-                          Visibility(
-                            visible: notif.type.name == NotificationType.knotRequest.name,
-                            child: Row(
-                              spacing: 8,
-                              children: [
-                                AppButton(onTap: () {}, label: 'Reject', isOutlined: true),
-                                AppButton(onTap: () {}, label: 'Accept', isOutlined: false),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                        Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                      ],
                     ),
-                  ],
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Visibility(
+                          visible: notif.payload.body.isNotEmpty,
+                          child: Text(
+                            notif.payload.body,
+                            style: const TextStyle(fontWeight: FontWeight.normal),
+                            maxLines: 5,
+                          ),
+                        ),
+                        Visibility(
+                          visible: (notif.type.name == NotificationType.knotRequest.name) && notif.payload.body.isEmpty,
+                          child: KnotRequestActions(
+                            senderUserId: notif.payload.userId ?? notif.senderUid,
+                            notificationId: notif.id,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               );
             },
           );
         },
       ),
+    );
+  }
+}
+
+class KnotRequestActions extends StatelessWidget {
+  final String senderUserId;
+  final String notificationId;
+
+  const KnotRequestActions({super.key, required this.senderUserId, required this.notificationId});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => KnotCubit(),
+      child: BlocBuilder<KnotCubit, KnotState>(
+        builder: (context, state) {
+          return state.when(
+            initial: () => _buildActionButtons(context),
+            error: (_) => _buildActionButtons(context),
+            loading: () => const SizedBox(height: 36, child: Center(child: CircularProgressIndicator(strokeWidth: 2))),
+            success: () => _buildConfirmationText('Success!'),
+            cancaledRequest: () => _buildConfirmationText('Request Canceled'),
+            rejectedRequest: () => _buildConfirmationText('Request Rejected'),
+            accepetedRequest: () => _buildConfirmationText('Knot Accepted!'),
+            checkingKnot: () => const SizedBox(height: 36),
+            hasRequestedKnot: () => _buildConfirmationText('Request Sent'),
+            hasIncomingKnot: () => _buildActionButtons(context),
+            isKnotted: () => _buildConfirmationText('Already Knotted'),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildActionButtons(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min, // Take up minimum space
+      children: [
+        AppButton(
+          label: 'Reject',
+          isOutlined: true,
+          onTap: () {
+            context.read<KnotCubit>().rejectKnotRequest(senderUserId);
+            context.read<NotificationCubit>().updateNotificationBody(notificationId, 'Request Rejected');
+          },
+        ),
+        const SizedBox(width: 8),
+        AppButton(
+          label: 'Accept',
+          onTap: () {
+            context.read<KnotCubit>().acceptKnotRequest(senderUserId);
+            context.read<NotificationCubit>().updateNotificationBody(notificationId, 'Request Accepted');
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildConfirmationText(String text) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Text(text, style: TextStyle(color: Colors.grey.shade700, fontWeight: FontWeight.bold)),
     );
   }
 }

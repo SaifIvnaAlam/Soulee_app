@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
@@ -91,7 +90,6 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
       '"$videoPath"',
     ].join(' ');
 
-    log("Running FFmpeg trim command: $trimCommand");
     final trimSession = await FFmpegKit.execute(trimCommand);
     final trimCode = await trimSession.getReturnCode();
 
@@ -102,20 +100,9 @@ class _VideoEditorPageState extends State<VideoEditorPage> {
       return null;
     }
 
-    // Thumbnail command (from trimmed video)
-    final thumbCommand = [
-      '-y',
-      '-ss',
-      '$coverTime',
-      '-i',
-      '"$videoPath"',
-      if (rotationFilter.isNotEmpty) rotationFilter,
-      '-vframes',
-      '1',
-      '"$thumbPath"',
-    ].join(' ');
+    // Thumbnail command
+    final thumbCommand = ['-y', '-ss', '$coverTime', '-i', '"$videoPath"', '-vframes', '1', '"$thumbPath"'].join(' ');
 
-    log("Running FFmpeg thumbnail command: $thumbCommand");
     final thumbSession = await FFmpegKit.execute(thumbCommand);
     final thumbCode = await thumbSession.getReturnCode();
 

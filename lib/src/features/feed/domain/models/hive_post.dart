@@ -56,7 +56,7 @@ class HivePost extends HiveObject {
 
   factory HivePost.fromPost(Post post) => HivePost(
     id: post.id,
-    privacy: post.privacy,
+    privacy: post.privacy.toString(),
     postedAt: post.postedAt,
     caption: post.caption,
     attachment: post.attachment,
@@ -70,7 +70,7 @@ class HivePost extends HiveObject {
 
   Post toPost() => Post(
     id: id,
-    privacy: privacy,
+    privacy: PostPrivacy.fromString(privacy),
     postedAt: postedAt,
     caption: caption,
     attachment: attachment,

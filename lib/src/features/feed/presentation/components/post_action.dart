@@ -27,7 +27,7 @@ class PostAction extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal:
-              count.isNotEmpty
+              count != '0'
                   ? 6
                   : isSmall
                   ? 2

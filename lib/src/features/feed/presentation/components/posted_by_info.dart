@@ -40,6 +40,17 @@ class _PostedByInfoState extends State<PostedByInfo> {
     );
   }
 
+  _getPrivacyIcon(PostPrivacy privacy) {
+    switch (privacy) {
+      case PostPrivacy.GLOBAL:
+        return Assets.globeSvg;
+      case PostPrivacy.KNOTS:
+        return Assets.knotsSvg;
+      case PostPrivacy.ONLYME:
+        return Assets.onlyMeSvg;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<ProfileSearchCubit, ProfileSearchState>(
@@ -94,7 +105,10 @@ class _PostedByInfoState extends State<PostedByInfo> {
       child: Row(
         spacing: 15,
         children: [
-          GestureDetector(onTap: _getUser, child: ProfilePicBlob(profilePicUrl: Assets.malePng, size: 50)),
+          GestureDetector(
+            onTap: _getUser,
+            child: ProfilePicBlob(profilePicUrl: widget.post.postedBy.imageUrl, size: 50),
+          ),
           // ? CircleAvatar(backgroundImage: CachedNetworkImageProvider(post.postedBy.imageUrl), minRadius: 30)
           // : CircleAvatar(minRadius: 30, child: Icon(Icons.person, size: 30)),
           Column(
@@ -115,13 +129,10 @@ class _PostedByInfoState extends State<PostedByInfo> {
                 ],
               ),
               Row(
-                spacing: 4,
+                spacing: 6,
                 children: [
-                  SvgPicture.asset('assets/icons/clock.svg'),
+                  SvgPicture.asset(_getPrivacyIcon(widget.post.privacy), width: 16, height: 16),
                   Text(Helpers.getTimeAgo(widget.post.postedAt)),
-                  SizedBox(width: 4),
-                  //TODO post audience dynamic
-                  Icon(Icons.public, color: Colors.black54, size: 18),
                 ],
               ),
             ],

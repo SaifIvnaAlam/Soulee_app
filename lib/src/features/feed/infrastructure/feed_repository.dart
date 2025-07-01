@@ -127,6 +127,7 @@ class FeedRepository implements IFeedRepository {
     List<String>? tags,
     bool isVideo = false,
     bool isAudio = false,
+    PostPrivacy privacy = PostPrivacy.GLOBAL,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -141,6 +142,7 @@ class FeedRepository implements IFeedRepository {
         refId: refId,
         isVideo: isVideo,
         isAudio: isAudio,
+        privacy: privacy,
         id: postId,
         postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),

@@ -122,7 +122,7 @@ class _SigninPageState extends State<SigninPage> {
               obscureText: _obscurePassword,
               decoration: InputDecoration(
                 hintText: appLocalizations.passwordPlaceholder,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                 border: InputBorder.none,
                 suffixIcon: IconButton(
                   icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
