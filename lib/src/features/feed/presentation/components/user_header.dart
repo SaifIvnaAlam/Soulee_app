@@ -29,12 +29,12 @@ class UserHeader extends StatelessWidget {
           loaded:
               (value) => Row(
                 children: [
-                  ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 60),
+                  ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 64),
                   const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
                       const SizedBox(height: 4),
                       PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
                     ],

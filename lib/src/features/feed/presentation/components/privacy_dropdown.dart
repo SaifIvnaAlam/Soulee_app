@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 
@@ -21,13 +22,25 @@ class PrivacyDropdown extends StatelessWidget {
       }
     }
 
+    _getPrivacyName(PostPrivacy privacy) {
+      switch (privacy) {
+        case PostPrivacy.GLOBAL:
+          return "Global";
+        case PostPrivacy.KNOTS:
+          return "Knots";
+        case PostPrivacy.ONLYME:
+          return "Only Me";
+      }
+    }
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-      decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(10)),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 0),
+      decoration: BoxDecoration(color: AppColors.gray200, borderRadius: BorderRadius.circular(10)),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<PostPrivacy>(
           value: value,
-          icon: const Icon(Icons.keyboard_arrow_down_outlined, size: 30, color: Colors.black54),
+          icon: const Icon(Icons.keyboard_arrow_down_outlined, size: 24, color: Colors.black87),
+          dropdownColor: Colors.white,
           items:
               PostPrivacy.values.map((PostPrivacy privacy) {
                 return DropdownMenuItem<PostPrivacy>(
@@ -37,7 +50,10 @@ class PrivacyDropdown extends StatelessWidget {
                       SvgPicture.asset(_getPrivacyIcon(privacy)),
 
                       const SizedBox(width: 6),
-                      Text(privacy.name, style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.black87)),
+                      Text(
+                        _getPrivacyName(privacy),
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w200, color: Colors.black87),
+                      ),
                     ],
                   ),
                 );

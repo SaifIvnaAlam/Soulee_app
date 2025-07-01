@@ -26,7 +26,6 @@ class AttachmentButtons extends StatelessWidget {
         Material(
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
-          elevation: 4.0,
           child: InkWell(
             onTap: onToggle,
             child: Container(
