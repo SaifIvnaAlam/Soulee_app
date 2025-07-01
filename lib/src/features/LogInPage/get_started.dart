@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
@@ -62,9 +63,9 @@ class GetStarted extends StatelessWidget {
                         Text(
                           appLocalizations.letsConnect,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: secondaryTextColor,
-                            fontSize: 22,
+                            fontSize: 22.sp,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w500,
                             height: 1.3,
@@ -87,9 +88,9 @@ class GetStarted extends StatelessWidget {
                             ),
                             child: Text(
                               appLocalizations.signIn,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 16,
+                                fontSize: 16.sp,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w600,
                               ),
@@ -103,9 +104,9 @@ class GetStarted extends StatelessWidget {
                           },
                           child: Text(
                             appLocalizations.createAnAccount,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textColor,
-                              fontSize: 15,
+                              fontSize: 15.sp,
                               fontFamily: 'Poppins',
                               fontWeight: FontWeight.w500,
                             ),

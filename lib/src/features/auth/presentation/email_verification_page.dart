@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -37,9 +38,9 @@ class EmailVerificationPage extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Text(
+                    Text(
                       'Didn’t got the link?',
-                      style: TextStyle(color: Color(0xFF6C7278), fontSize: 14, fontFamily: 'Poppins'),
+                      style: TextStyle(color: Color(0xFF6C7278), fontSize: 14.sp, fontFamily: 'Poppins'),
                     ),
                   ],
                 ),
@@ -47,7 +48,7 @@ class EmailVerificationPage extends StatelessWidget {
                   onPressed: () {},
                   child: Text(
                     'Resend',
-                    style: TextStyle(color: AppColors.primaryColor, fontSize: 12, fontFamily: 'Poppins'),
+                    style: TextStyle(color: AppColors.primaryColor, fontSize: 12.sp, fontFamily: 'Poppins'),
                   ),
                 ),
               ],

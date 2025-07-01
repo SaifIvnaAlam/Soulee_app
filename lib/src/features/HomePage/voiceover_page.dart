@@ -46,10 +46,7 @@ class _VoiceOverPageState extends State<VoiceOverPage> {
     if (!_isRecorderInitialized) return;
 
     final path = '/storage/emulated/0/Download/voiceover.aac'; // Save in Download folder
-    await _recorder.startRecorder(
-      toFile: path,
-      codec: Codec.aacADTS,
-    );
+    await _recorder.startRecorder(toFile: path, codec: Codec.aacADTS);
 
     setState(() {
       _isRecording = true;
@@ -80,27 +77,18 @@ class _VoiceOverPageState extends State<VoiceOverPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Voice Over'),
-        backgroundColor: Colors.deepPurple,
-      ),
+      appBar: AppBar(title: const Text('Voice Over'), backgroundColor: Colors.deepPurple),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              _isRecording ? Icons.mic : Icons.mic_none,
-              color: _isRecording ? Colors.red : Colors.black,
-              size: 100,
-            ),
-            const SizedBox(height: 20),
+            Icon(_isRecording ? Icons.mic : Icons.mic_none, color: _isRecording ? Colors.red : Colors.black, size: 100),
+            SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: _isRecording ? _stopRecording : _startRecording,
               icon: Icon(_isRecording ? Icons.stop : Icons.mic),
               label: Text(_isRecording ? 'Stop Recording' : 'Start Recording'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _isRecording ? Colors.red : Colors.blue,
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: _isRecording ? Colors.red : Colors.blue),
             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(

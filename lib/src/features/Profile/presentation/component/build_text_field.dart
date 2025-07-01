@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
 class BuildTextField extends StatelessWidget {
@@ -22,7 +23,7 @@ class BuildTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+        Text(label, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500)),
         const SizedBox(height: 6),
         TextField(
           onTap: onTap,

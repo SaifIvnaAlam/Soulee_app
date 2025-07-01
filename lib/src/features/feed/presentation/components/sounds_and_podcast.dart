@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -62,10 +63,10 @@ class SoundsAndPodcast extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14)),
+                        Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14.sp)),
                         Text(
                           audio.description,
-                          style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                          style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
                         ),
                         SizedBox(height: 6),
                         Row(
@@ -80,7 +81,7 @@ class SoundsAndPodcast extends StatelessWidget {
                             ),
                             Text(
                               audio.postedBy.name,
-                              style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                              style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
                             ),
                           ],
                         ),

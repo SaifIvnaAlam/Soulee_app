@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -86,7 +87,7 @@ class ChatListPage extends StatelessWidget {
                                       Text(
                                         chat.otherUserName ?? 'Unknown User',
                                         style: TextStyle(
-                                          fontSize: 16,
+                                          fontSize: 16.sp,
                                           fontWeight: FontWeight.bold,
                                           color: Colors.white,
                                         ),
@@ -96,7 +97,7 @@ class ChatListPage extends StatelessWidget {
                                           Text(
                                             chat.lastMessage ?? 'No message yet!',
                                             style: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: 14.sp,
                                               fontWeight: FontWeight.normal,
                                               color: Colors.white,
                                             ),
@@ -109,7 +110,7 @@ class ChatListPage extends StatelessWidget {
                                 Text(
                                   textAlign: TextAlign.right,
                                   Helpers.getTimeAgo(value.chats[index].createdAt!.toDate().toString()),
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w300, color: Colors.white),
+                                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w300, color: Colors.white),
                                 ),
                               ],
                             ),

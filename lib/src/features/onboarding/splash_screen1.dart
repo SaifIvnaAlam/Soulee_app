@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/features/onboarding/splash_screen3.dart';
-
 
 class SplashScreen1 extends StatelessWidget {
   const SplashScreen1({super.key});
@@ -32,13 +32,8 @@ class SplashScreen1 extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(height: 100), // Creates space below wave
-
                 // Boy and girl illustration
-                Image.asset(
-                  'assets/images/friend.png',
-                  height: 227,
-                  fit: BoxFit.cover,
-                ),
+                Image.asset('assets/images/friend.png', height: 227, fit: BoxFit.cover),
 
                 // Description
                 Padding(
@@ -46,7 +41,7 @@ class SplashScreen1 extends StatelessWidget {
                   child: Text(
                     'Connect with a soul that \naligns with your passions.',
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 17.sp,
                       fontFamily: 'Poppins',
                       color: const Color(0xFF898989),
                       fontWeight: FontWeight.w500,
@@ -65,45 +60,32 @@ class SplashScreen1 extends StatelessWidget {
                       width: 20,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF675C),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFFF675C), borderRadius: BorderRadius.circular(8)),
                     ),
                     Container(
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), shape: BoxShape.circle),
                     ),
                     Container(
                       width: 8,
                       height: 8,
                       margin: EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD9D9D9),
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(color: const Color(0xFFD9D9D9), shape: BoxShape.circle),
                     ),
                   ],
                 ),
 
                 // Skip and next button
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 20.0, vertical: 24.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => SplashScreen3()),
-                          );
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen3()));
                           // Skip logic
                         },
                         child: Text(
@@ -111,17 +93,14 @@ class SplashScreen1 extends StatelessWidget {
                           style: TextStyle(
                             color: const Color(0xFF898989),
                             fontFamily: 'Poppins',
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
                       ),
                       ElevatedButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => SplashScreen3()),
-                          );
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen3()));
                         },
                         style: ElevatedButton.styleFrom(
                           shape: CircleBorder(),

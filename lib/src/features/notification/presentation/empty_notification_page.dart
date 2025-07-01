@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmptyNotificationPage extends StatelessWidget {
   const EmptyNotificationPage({super.key});
@@ -19,18 +20,18 @@ class EmptyNotificationPage extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.redAccent, width: 3),
                 ),
-                child: const Icon(Icons.notifications_off_outlined, size: 60, color: Colors.redAccent),
+                child: Icon(Icons.notifications_off_outlined, size: 60, color: Colors.redAccent),
               ),
-              const SizedBox(height: 24),
-              const Text(
+              SizedBox(height: 24),
+              Text(
                 "There’s no notifications",
-                style: TextStyle(color: Colors.redAccent, fontSize: 20, fontWeight: FontWeight.w500),
+                style: TextStyle(color: Colors.redAccent, fontSize: 20.sp, fontWeight: FontWeight.w500),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: 8),
+              Text(
                 "Your notifications will be appear on this page.",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54, fontSize: 14),
+                style: TextStyle(color: Colors.black54, fontSize: 14.sp),
               ),
             ],
           ),

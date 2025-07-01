@@ -9,7 +9,7 @@ class AppSnackbar {
     SnackBarAction? action,
   }) {
     final snackBar = SnackBar(
-      content: Text(message, style: const TextStyle(color: Colors.white)),
+      content: Text(message, style: TextStyle(color: Colors.white)),
       backgroundColor: backgroundColor,
       duration: duration,
       action: action,

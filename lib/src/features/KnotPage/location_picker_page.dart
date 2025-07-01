@@ -18,12 +18,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
         child: Stack(
           children: [
             // Static Map Image
-            Image.asset(
-              'assets/images/map.png',
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
-            ),
+            Image.asset('assets/images/map.png', width: double.infinity, height: double.infinity, fit: BoxFit.cover),
 
             // Custom Top Bar
             Padding(
@@ -35,7 +30,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                       CircleAvatar(
                         backgroundColor: Colors.white,
                         child: IconButton(
-                          icon: const Icon(Icons.navigate_before, color: Colors.redAccent),
+                          icon: Icon(Icons.navigate_before, color: Colors.redAccent),
                           onPressed: () => Navigator.pop(context),
                         ),
                       ),
@@ -49,11 +44,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        ),
+                        BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 4)),
                       ],
                     ),
                     child: Row(
@@ -62,10 +53,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                         SizedBox(width: 8),
                         Expanded(
                           child: TextField(
-                            decoration: InputDecoration(
-                              hintText: "Search location",
-                              border: InputBorder.none,
-                            ),
+                            decoration: InputDecoration(hintText: "Search location", border: InputBorder.none),
                           ),
                         ),
                         Icon(Icons.location_pin, color: Colors.redAccent),

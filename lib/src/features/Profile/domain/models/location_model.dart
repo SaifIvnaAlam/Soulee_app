@@ -29,7 +29,7 @@ class Location {
   @override
   bool operator ==(covariant Location other) {
     if (identical(this, other)) return true;
-  
+
     return other.name == name && other.address == address;
   }
 

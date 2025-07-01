@@ -20,11 +20,13 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
   void initState() {
     super.initState();
     _controller = VideoPlayerController.network(widget.media.url)
-      ..initialize().then((_) {
-        setState(() => _isInitialized = true);
-      }).catchError((e) {
-        debugPrint('Video init error: $e');
-      });
+      ..initialize()
+          .then((_) {
+            setState(() => _isInitialized = true);
+          })
+          .catchError((e) {
+            debugPrint('Video init error: $e');
+          });
   }
 
   @override
@@ -47,7 +49,7 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
     if (!_isInitialized) {
       return SizedBox(
         width: screenWidth,
-        height: screenWidth,//videoHeight,
+        height: screenWidth, //videoHeight,
         child: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -61,9 +63,7 @@ class _VideoDisplayWidgetState extends State<VideoDisplayWidget> {
           alignment: Alignment.center,
           children: [
             VideoPlayer(_controller),
-            if (!_controller.value.isPlaying)
-              const Icon(Icons.play_circle_outline,
-                  size: 60, color: Colors.white),
+            if (!_controller.value.isPlaying) const Icon(Icons.play_circle_outline, size: 60, color: Colors.white),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 
@@ -44,8 +45,8 @@ class TopLabelTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
+          style: TextStyle(
+            fontSize: 14.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w500,
             height: 1.60,
@@ -61,9 +62,9 @@ class TopLabelTextField extends StatelessWidget {
           keyboardType: keyboardType,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: const TextStyle(
+            hintStyle: TextStyle(
               color: Color(0xFF6C7278),
-              fontSize: 14,
+              fontSize: 14.sp,
               fontFamily: 'Poppins',
               fontWeight: FontWeight.w400,
             ),
@@ -81,7 +82,7 @@ class TopLabelTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 1.5),
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             suffixIcon:
                 (obscureText && showSuffixIcon)
                     ? GestureDetector(

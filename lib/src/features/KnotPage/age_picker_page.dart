@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 
 class AgePickerPage extends StatefulWidget {
@@ -10,12 +11,22 @@ class AgePickerPage extends StatefulWidget {
 
 class _AgePickerPageState extends State<AgePickerPage> {
   int selectedMonth = 5; // June
-  int selectedDay = 19;  // 20
+  int selectedDay = 19; // 20
   int selectedYear = 27; // 1997
 
   final List<String> months = const [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
 
   final List<int> days = List.generate(31, (i) => i + 1);
@@ -30,11 +41,8 @@ class _AgePickerPageState extends State<AgePickerPage> {
           children: [
             const SizedBox(height: 12),
             _buildTopBar(),
-            const SizedBox(height: 16),
-            const Text(
-              "Select your age",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
+            SizedBox(height: 16),
+            Text("Select your age", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
             const SizedBox(height: 30),
             Expanded(child: _buildPickers()),
             Padding(
@@ -42,18 +50,14 @@ class _AgePickerPageState extends State<AgePickerPage> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                   padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                 ),
                 onPressed: () {
                   final selectedDate = "${months[selectedMonth]} ${days[selectedDay]}, ${years[selectedYear]}";
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Selected: $selectedDate")),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Selected: $selectedDate")));
                 },
-                child: const Text("Continue", style: TextStyle(fontSize: 16)),
+                child: Text("Continue", style: TextStyle(fontSize: 16.sp)),
               ),
             ),
           ],
@@ -66,7 +70,7 @@ class _AgePickerPageState extends State<AgePickerPage> {
     return Row(
       children: [
         IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.redAccent),
+          icon: Icon(Icons.arrow_back_ios, color: Colors.redAccent),
           onPressed: () => Navigator.pop(context),
         ),
         const Spacer(),
@@ -110,14 +114,10 @@ class _AgePickerPageState extends State<AgePickerPage> {
         scrollController: FixedExtentScrollController(initialItem: selectedIndex),
         itemExtent: 36,
         onSelectedItemChanged: onSelectedItemChanged,
-        children: items.map((item) {
-          return Center(
-            child: Text(
-              item.toString(),
-              style: const TextStyle(fontSize: 16),
-            ),
-          );
-        }).toList(),
+        children:
+            items.map((item) {
+              return Center(child: Text(item.toString(), style: TextStyle(fontSize: 16.sp)));
+            }).toList(),
       ),
     );
   }

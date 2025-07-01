@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -70,7 +71,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                   const SizedBox(height: 10),
 
                   /// Post Content
-                  Text(widget.post.caption ?? '', style: const TextStyle(fontSize: 16, height: 1.5)),
+                  Text(widget.post.caption ?? '', style: TextStyle(fontSize: 16.sp, height: 1.5)),
                   const SizedBox(height: 16),
 
                   /// Post Media
@@ -89,8 +90,8 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                   /// Comment Section Header
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Text("COMMENTS", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    children: [
+                      Text("COMMENTS", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp)),
                       Row(
                         children: [
                           Text("Recent", style: TextStyle(color: Colors.black87)),
@@ -218,7 +219,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                   decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle),
                                   child: Padding(
                                     padding: const EdgeInsets.all(8.0),
-                                    child: const Icon(Icons.send, color: Colors.white, size: 16),
+                                    child: Icon(Icons.send, color: Colors.white, size: 16),
                                   ),
                                 ),
                               ),
