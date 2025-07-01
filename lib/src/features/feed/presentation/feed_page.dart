@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
+import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
@@ -51,64 +54,111 @@ class _FeedPageState extends State<FeedPage> {
         onRefresh: () async {
           context.read<FetchPostCubit>().fetchPost();
         },
-        child: Scaffold(
-          floatingActionButton: OptionsFAB(),
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            child: Column(
-              spacing: 14,
-              children: [
-                _soundsAndPodcast(),
-                BlocConsumer<FetchPostCubit, FetchPostState>(
-                  listener: (context, state) {
-                    state.map(
-                      loading: (_) {},
-                      loaded: (s) {
-                        context.read<PostsCubit>().setPosts(s.posts);
-                      },
-                      error: (_) {},
-                    );
-                  },
-                  builder: (context, state) {
-                    return state.map(
-                      loading: (_) => const Center(child: CircularProgressIndicator()),
-                      error: (_) => const Center(child: Text("Something went wrong")),
-                      loaded: (_) {
-                        return BlocBuilder<PostsCubit, Map<String, Post>>(
-                          builder: (context, state) {
-                            var data = state.values.toList();
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: data.length,
-                                itemBuilder: (context, index) {
-                                  return Column(
-                                    children: [
-                                      GestureDetector(
-                                        onTap: () {
-                                          context.pushNamed(PostDetailsPage.route, extra: data[index]);
-                                        },
-                                        child: PostCard(
-                                          post: data[index],
-                                          mediaItems: [],
-                                          key: ValueKey(data[index].id),
+        child: BlocListener<CreatePostCubit, CreatePostState>(
+          listener: (context, state) async {
+            final localNotificationService = LocalNotificationService();
+
+            state.mapOrNull(
+              uploading: (uploadingState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'uploading-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Uploading Post...', body: uploadingState.message),
+                  ),
+                );
+              },
+              success: (successState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'success-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Post Published', body: successState.message),
+                  ),
+                );
+
+                // Reset the cubit's state to be ready for the next post
+                context.read<CreatePostCubit>().clearState();
+              },
+              error: (errorState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'error-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Post Failed', body: errorState.message),
+                  ),
+                );
+
+                // Also reset the state on error
+                context.read<CreatePostCubit>().clearState();
+              },
+            );
+          },
+          child: Scaffold(
+            floatingActionButton: OptionsFAB(),
+            backgroundColor: Colors.white,
+            body: SingleChildScrollView(
+              child: Column(
+                spacing: 14,
+                children: [
+                  _soundsAndPodcast(),
+                  BlocConsumer<FetchPostCubit, FetchPostState>(
+                    listener: (context, state) {
+                      state.map(
+                        loading: (_) {},
+                        loaded: (s) {
+                          context.read<PostsCubit>().setPosts(s.posts);
+                        },
+                        error: (_) {},
+                      );
+                    },
+                    builder: (context, state) {
+                      return state.map(
+                        loading: (_) => const Center(child: CircularProgressIndicator()),
+                        error: (_) => const Center(child: Text("Something went wrong")),
+                        loaded: (_) {
+                          return BlocBuilder<PostsCubit, Map<String, Post>>(
+                            builder: (context, state) {
+                              var data = state.values.toList();
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemCount: data.length,
+                                  itemBuilder: (context, index) {
+                                    return Column(
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                          },
+                                          child: PostCard(
+                                            post: data[index],
+                                            mediaItems: [],
+                                            key: ValueKey(data[index].id),
+                                          ),
                                         ),
-                                      ),
-                                      PostActions(postId: data[index].id),
-                                    ],
-                                  );
-                                },
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    );
-                  },
-                ),
-              ],
+                                        PostActions(postId: data[index].id),
+                                      ],
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

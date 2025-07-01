@@ -24,6 +24,10 @@ class Assets {
   static const String personSvg = "assets/svg/person.svg";
   static const String businessIdSvg = "assets/svg/business_id.svg";
   static const String emailEnvelopeSvg = "assets/svg/email_envelope.svg";
+  static const String globeSvg = "assets/svg/globe.svg";
+  static const String knotsSvg = "assets/svg/knots.svg";
+  static const String customKnotsSvg = "assets/svg/custom_knots.svg";
+  static const String onlyMeSvg = "assets/svg/only_me.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
