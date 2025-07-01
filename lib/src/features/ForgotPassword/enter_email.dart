@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'enter_code.dart';
 
 class EnterEmail extends StatefulWidget {
@@ -22,10 +23,7 @@ class _EnterEmailState extends State<EnterEmail> {
     // TODO: Add email validation logic here
     // TODO: Implement API call to send reset link
 
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => EnterCode()),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => EnterCode()));
   }
 
   @override
@@ -58,15 +56,8 @@ class _EnterEmailState extends State<EnterEmail> {
       child: Container(
         width: 32,
         height: 32,
-        decoration: const BoxDecoration(
-          color: Color(0xFFFF675C),
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(
-          Icons.navigate_before,
-          color: Colors.white,
-          size: 20,
-        ),
+        decoration: const BoxDecoration(color: Color(0xFFFF675C), shape: BoxShape.circle),
+        child: Icon(Icons.navigate_before, color: Colors.white, size: 20),
       ),
     );
   }
@@ -74,12 +65,12 @@ class _EnterEmailState extends State<EnterEmail> {
   Widget _buildTitleSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: const [
+      children: [
         Text(
           'Forgot password',
           style: TextStyle(
             color: Color(0xFF131313),
-            fontSize: 18,
+            fontSize: 18.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w600,
           ),
@@ -89,7 +80,7 @@ class _EnterEmailState extends State<EnterEmail> {
           'Please enter your email to reset the password',
           style: TextStyle(
             color: Color(0xFF898989),
-            fontSize: 14,
+            fontSize: 14.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w400,
           ),
@@ -102,11 +93,11 @@ class _EnterEmailState extends State<EnterEmail> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Your email',
           style: TextStyle(
             color: Color(0xFF131313),
-            fontSize: 18,
+            fontSize: 18.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w600,
           ),
@@ -116,33 +107,21 @@ class _EnterEmailState extends State<EnterEmail> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(30),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x0C000000),
-                blurRadius: 15,
-                offset: Offset(0, 4),
-              ),
-            ],
+            boxShadow: const [BoxShadow(color: Color(0x0C000000), blurRadius: 15, offset: Offset(0, 4))],
           ),
           child: TextField(
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               hintText: 'Enter your email',
-              hintStyle: const TextStyle(
+              hintStyle: TextStyle(
                 color: Color(0xFF898989),
-                fontSize: 14,
+                fontSize: 14.sp,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w400,
               ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 15,
-                vertical: 15,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(30),
-                borderSide: BorderSide.none,
-              ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
               filled: true,
               fillColor: Colors.white,
             ),
@@ -160,19 +139,12 @@ class _EnterEmailState extends State<EnterEmail> {
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFFFF675C),
           padding: const EdgeInsets.symmetric(vertical: 15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
           elevation: 2,
         ),
-        child: const Text(
+        child: Text(
           'Send Reset Link',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(color: Colors.white, fontSize: 16.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
         ),
       ),
     );

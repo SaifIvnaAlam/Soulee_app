@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -128,14 +129,14 @@ class _AppAudioPlayerState extends State<AppAudioPlayer> {
                         stream: _audioPlayer.positionStream,
                         builder: (context, snapshot) {
                           final position = snapshot.data ?? Duration.zero;
-                          return Text(_formatDuration(position), style: TextStyle(fontSize: 12, color: color));
+                          return Text(_formatDuration(position), style: TextStyle(fontSize: 12.sp, color: color));
                         },
                       ),
                       StreamBuilder<Duration?>(
                         stream: _audioPlayer.durationStream,
                         builder: (context, snapshot) {
                           final duration = snapshot.data;
-                          return Text(_formatDuration(duration), style: TextStyle(fontSize: 12, color: color));
+                          return Text(_formatDuration(duration), style: TextStyle(fontSize: 12.sp, color: color));
                         },
                       ),
                     ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'business_page.dart'; // Import the BusinessPage file
 
 class HomePage2 extends StatefulWidget {
@@ -12,32 +13,13 @@ class _HomePageState extends State<HomePage2> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<String> zoneImages = [
-    'assets/images/rectangle.png',
-    'assets/images/rectangle.png',
-  ];
+  final List<String> zoneImages = ['assets/images/rectangle.png', 'assets/images/rectangle.png'];
 
   final List<Map<String, dynamic>> categories = [
-    {
-      "label": "Business",
-      "color": Color(0xFFFF6B61),
-      "iconPath": "assets/images/businessoutline.png",
-    },
-    {
-      "label": "Discover",
-      "color": Color(0xFF4FA7FF),
-      "iconPath": "assets/images/discoverbold.png",
-    },
-    {
-      "label": "Save life",
-      "color": Color(0xFFB14DFF),
-      "iconPath": "assets/images/healthandseftyoutline.png",
-    },
-    {
-      "label": "Blood",
-      "color": Color(0xFFFF9533),
-      "iconPath": "assets/images/blooddropoutline.png",
-    },
+    {"label": "Business", "color": Color(0xFFFF6B61), "iconPath": "assets/images/businessoutline.png"},
+    {"label": "Discover", "color": Color(0xFF4FA7FF), "iconPath": "assets/images/discoverbold.png"},
+    {"label": "Save life", "color": Color(0xFFB14DFF), "iconPath": "assets/images/healthandseftyoutline.png"},
+    {"label": "Blood", "color": Color(0xFFFF9533), "iconPath": "assets/images/blooddropoutline.png"},
   ];
 
   final List<String> hypedImages = [
@@ -51,23 +33,18 @@ class _HomePageState extends State<HomePage2> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: false,
-      ),
+      appBar: AppBar(automaticallyImplyLeading: false, backgroundColor: Colors.white, elevation: 0, centerTitle: false),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           const SizedBox(height: 16),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text(
               "Your Zones",
               style: TextStyle(
                 color: Colors.black,
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w600,
                 height: 1.10,
@@ -82,13 +59,14 @@ class _HomePageState extends State<HomePage2> {
               controller: _pageController,
               onPageChanged: (index) => setState(() => _currentPage = index),
               itemCount: zoneImages.length,
-              itemBuilder: (_, index) => Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(zoneImages[index], fit: BoxFit.cover),
-                ),
-              ),
+              itemBuilder:
+                  (_, index) => Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.asset(zoneImages[index], fit: BoxFit.cover),
+                    ),
+                  ),
             ),
           ),
           const SizedBox(height: 10),
@@ -97,18 +75,19 @@ class _HomePageState extends State<HomePage2> {
             children: List.generate(zoneImages.length, (index) {
               bool isActive = index == _currentPage;
               return GestureDetector(
-                onTap: () => _pageController.animateToPage(index,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut),
+                onTap:
+                    () => _pageController.animateToPage(
+                      index,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    ),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   margin: const EdgeInsets.symmetric(horizontal: 4),
                   width: isActive ? 15 : 10,
                   height: isActive ? 15 : 10,
                   decoration: ShapeDecoration(
-                    color: isActive
-                        ? const Color(0xFFFF675C)
-                        : const Color(0xFF898989),
+                    color: isActive ? const Color(0xFFFF675C) : const Color(0xFF898989),
                     shape: const OvalBorder(),
                   ),
                 ),
@@ -128,12 +107,7 @@ class _HomePageState extends State<HomePage2> {
                 return InkWell(
                   onTap: () {
                     if (cat['label'] == 'Business') {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const BusinessPage(),
-                        ),
-                      );
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => const BusinessPage()));
                     }
                   },
                   child: Column(
@@ -141,27 +115,13 @@ class _HomePageState extends State<HomePage2> {
                       Container(
                         width: 60,
                         height: 60,
-                        decoration: BoxDecoration(
-                          color: cat['color'],
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            cat['iconPath'],
-                            width: 26,
-                            height: 26,
-                            color: Colors.white,
-                          ),
-                        ),
+                        decoration: BoxDecoration(color: cat['color'], borderRadius: BorderRadius.circular(16)),
+                        child: Center(child: Image.asset(cat['iconPath'], width: 26, height: 26, color: Colors.white)),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       Text(
                         cat['label'],
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: TextStyle(fontSize: 12.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),
@@ -170,12 +130,9 @@ class _HomePageState extends State<HomePage2> {
             ),
           ),
           const SizedBox(height: 20),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              "Hyped",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+            child: Text("Hyped", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
           ),
           const SizedBox(height: 10),
           GridView.builder(
@@ -202,9 +159,6 @@ class _HomePageState extends State<HomePage2> {
   }
 
   Widget _navIcon(String assetPath) {
-    return IconButton(
-      icon: Image.asset(assetPath, height: 32, width: 32),
-      onPressed: () {},
-    );
+    return IconButton(icon: Image.asset(assetPath, height: 32, width: 32), onPressed: () {});
   }
 }

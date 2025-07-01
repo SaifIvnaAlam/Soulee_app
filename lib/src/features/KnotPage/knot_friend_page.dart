@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:soulee/src/features/TrendingPage/activity_page.dart';
-
-
 
 class KnotFriendPage extends StatefulWidget {
   const KnotFriendPage({super.key});
@@ -13,20 +12,11 @@ class KnotFriendPage extends StatefulWidget {
 }
 
 class _KnotFriendPageState extends State<KnotFriendPage> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFDFDFD),
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopBar(),
-            Expanded(child: _buildContent()),
-            _buildMessageBar(),
-          ],
-        ),
-      ),
+      body: SafeArea(child: Column(children: [_buildTopBar(), Expanded(child: _buildContent()), _buildMessageBar()])),
     );
   }
 
@@ -35,17 +25,13 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back_ios, color: Colors.red),
-            onPressed: () => Get.back(),
-          ),
+          IconButton(icon: Icon(Icons.arrow_back_ios, color: Colors.red), onPressed: () => Get.back()),
           const SizedBox(width: 8),
           Image.asset('assets/images/soulee.png', height: 30), // Soulee logo
         ],
       ),
     );
   }
-
 
   Widget _buildContent() {
     return Column(
@@ -60,23 +46,14 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
           ),
           child: Column(
             children: [
-              const Text("Matches Friends",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text("Matches Friends", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp)),
               const SizedBox(height: 12),
-              const CircleAvatar(
-                radius: 40,
-                backgroundImage: AssetImage('assets/images/anya.png'),
-              ),
+              const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/images/anya.png')),
               const SizedBox(height: 10),
-              const Text(
-                "Anya S, 21",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const Text("ECB Dhaka, 1216",
-                  style: TextStyle(color: Colors.grey, fontSize: 13)),
-              const SizedBox(height: 24),
-              const Text("TEXT WITHIN 5 MIN",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              const Text("Anya S, 21", style: TextStyle(fontWeight: FontWeight.bold)),
+              Text("ECB Dhaka, 1216", style: TextStyle(color: Colors.grey, fontSize: 13.sp)),
+              SizedBox(height: 24),
+              Text("TEXT WITHIN 5 MIN", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp)),
               const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -99,9 +76,7 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
     return GestureDetector(
       onTap: () {
         if (label == "Knots") {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) =>  ActivityPage()),
-          );
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => ActivityPage()));
         }
       },
       child: Container(
@@ -113,10 +88,7 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
         ),
         child: Text(
           label,
-          style: TextStyle(
-            color: isActive ? Colors.white : Colors.redAccent,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(color: isActive ? Colors.white : Colors.redAccent, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -127,16 +99,14 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
       children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: Colors.grey[100],
-            borderRadius: BorderRadius.circular(8),
+          decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(8)),
+          child: Text(
+            value,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.sp, color: Colors.redAccent),
           ),
-          child: Text(value,
-              style: const TextStyle(
-                  fontWeight: FontWeight.bold, fontSize: 18, color: Colors.redAccent)),
         ),
-        const SizedBox(height: 4),
-        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        SizedBox(height: 4),
+        Text(label, style: TextStyle(fontSize: 12.sp, color: Colors.grey)),
       ],
     );
   }
@@ -151,13 +121,13 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
             child: TextField(
               decoration: InputDecoration(
                 hintText: "Write your message",
-                hintStyle: const TextStyle(color: Colors.white70),
+                hintStyle: TextStyle(color: Colors.white70),
                 border: InputBorder.none,
               ),
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: Colors.white),
             ),
           ),
-          const Icon(Icons.send, color: Colors.white),
+          Icon(Icons.send, color: Colors.white),
         ],
       ),
     );

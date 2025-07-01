@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/l10n/app_localizations.dart';
@@ -57,7 +58,7 @@ class MenuSection extends StatelessWidget {
           color: isLogout ? AppColors.primaryColor : Colors.black,
           fontFamily: 'Poppins',
           fontWeight: FontWeight.w400,
-          fontSize: 16,
+          fontSize: 16.sp,
         ),
       ),
       onTap: () {

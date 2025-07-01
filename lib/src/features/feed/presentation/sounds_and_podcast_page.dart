@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -72,7 +73,7 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
         height: MediaQuery.of(context).size.height * 0.28,
         width: double.infinity,
         decoration: BoxDecoration(color: AppColors.primaryColor.withValues(alpha: 0.8)),
-        child: const Center(child: Text('Select an audio to play', style: TextStyle(color: Colors.white))),
+        child: Center(child: Text('Select an audio to play', style: TextStyle(color: Colors.white))),
       );
     }
 
@@ -105,11 +106,11 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
               children: [
                 Text(
                   _selectedAudio!.title,
-                  style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: Colors.white, fontSize: 22.sp, fontWeight: FontWeight.bold),
                 ),
                 Text(
                   'by ${_selectedAudio!.postedBy.name}',
-                  style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14),
+                  style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14.sp),
                 ),
                 const SizedBox(height: 10),
                 FeedAudioPlayer(key: ValueKey(_selectedAudio!.id), url: _selectedAudio!.audioUrl, isSmall: false),
@@ -152,10 +153,10 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14)),
+                          Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14.sp)),
                           Text(
                             audio.description,
-                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
                           ),
                           SizedBox(height: 6),
                           Row(
@@ -170,7 +171,7 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
                               ),
                               Text(
                                 audio.postedBy.name,
-                                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
                               ),
                             ],
                           ),

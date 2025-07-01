@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -147,8 +148,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
+          style: TextStyle(
+            fontSize: 14.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w500,
             height: 1.60,
@@ -160,7 +161,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
           onTap: onTap,
           child: Container(
             height: 46,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
+            padding: EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
@@ -175,7 +176,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: selectedLocation != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w400,
                     ),
@@ -222,7 +223,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
         appBarTitle: l10n.createAnAccount,
         body: Column(
           children: [
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             Stack(
               children: [
                 CircleAvatar(
@@ -250,7 +251,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
-                      child: const Icon(Icons.add, size: 16, color: Colors.white),
+                      child: Icon(Icons.add, size: 16, color: Colors.white),
                     ),
                   ),
                 ),
@@ -296,8 +297,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   children: [
                                     Text(
                                       l10n.dateOfBirth,
-                                      style: const TextStyle(
-                                        fontSize: 14,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w500,
                                         height: 1.60,
@@ -329,7 +330,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                                     selectedDate != null
                                                         ? const Color(0xFF1A1C1E)
                                                         : const Color(0xFF6C7278),
-                                                fontSize: 14,
+                                                fontSize: 14.sp,
                                                 fontFamily: 'Poppins',
                                                 fontWeight: FontWeight.w400,
                                               ),
@@ -379,8 +380,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                   children: [
                                     Text(
                                       l10n.gender,
-                                      style: const TextStyle(
-                                        fontSize: 14,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w500,
                                         height: 1.60,
@@ -444,7 +445,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                 obscureText: true,
                                 showSuffixIcon: false,
                               ),
-                            ].map((e) => Padding(padding: const EdgeInsets.only(bottom: 16), child: e)).toList(),
+                            ].map((e) => Padding(padding: EdgeInsets.only(bottom: 16), child: e)).toList(),
                       ),
                     ),
                   );

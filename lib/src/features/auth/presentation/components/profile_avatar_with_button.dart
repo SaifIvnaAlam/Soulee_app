@@ -48,7 +48,7 @@ class _ProfileAvatarWithAddButtonState extends State<ProfileAvatarWithAddButton>
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
-              child: const Icon(Icons.add, size: 16, color: Colors.white),
+              child: Icon(Icons.add, size: 16, color: Colors.white),
             ),
           ),
         ),

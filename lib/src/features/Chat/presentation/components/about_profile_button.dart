@@ -1,5 +1,6 @@
 // Reusable button widget
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
 class AboutProfileButton extends StatelessWidget {
@@ -29,8 +30,8 @@ class AboutProfileButton extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, size: 24, color: iconColor ?? AppColors.black),
-            const SizedBox(width: 12),
-            Expanded(child: Text(label, style: TextStyle(fontSize: 16, color: textColor ?? AppColors.black))),
+            SizedBox(width: 12),
+            Expanded(child: Text(label, style: TextStyle(fontSize: 16.sp, color: textColor ?? AppColors.black))),
             if (label == "Media") Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.black),
           ],
         ),

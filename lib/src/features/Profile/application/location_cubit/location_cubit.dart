@@ -7,7 +7,7 @@ import 'location_state.dart';
 class LocationCubit extends Cubit<LocationState> {
   final ILocationRepository repository;
 
-  LocationCubit(this.repository) : super(const LocationState());
+  LocationCubit(this.repository) : super(LocationState());
 
   Future<void> search(String query) async {
     if (query.trim().isEmpty) {

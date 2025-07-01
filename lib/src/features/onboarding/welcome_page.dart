@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/onboarding/components/language_dropdown.dart';
@@ -31,7 +32,7 @@ class WelcomePage extends StatelessWidget {
                     Text(
                       "Find your desired knots.",
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: 17.sp,
                         fontFamily: 'Poppins',
                         fontWeight: FontWeight.w500,
                         height: 1.29,
@@ -53,7 +54,7 @@ class WelcomePage extends StatelessWidget {
                             "Skip",
                             style: TextStyle(
                               color: const Color(0xFF898989),
-                              fontSize: 16,
+                              fontSize: 16.sp,
                               fontFamily: 'Poppins',
                               fontWeight: FontWeight.w400,
                             ),

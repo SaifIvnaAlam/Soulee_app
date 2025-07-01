@@ -23,7 +23,6 @@
 //   final _isExporting = ValueNotifier<bool>(false);
 //   final double height = 60;
 
- 
 //   int cropGridViewerKey = 0;
 
 //   late final _controller = VideoEditorController.file(
@@ -162,7 +161,7 @@
 //                                               builder:
 //                                                   (_, double value, __) => Text(
 //                                                     "Exporting video ${(value * 100).ceil()}%",
-//                                                     style: const TextStyle(fontSize: 12),
+//                                                     style: TextStyle(fontSize: 12.sp),
 //                                                   ),
 //                                             ),
 //                                           ),
@@ -199,14 +198,14 @@
 //             Expanded(
 //               child: IconButton(
 //                 onPressed: () => _controller.rotate90Degrees(RotateDirection.left),
-//                 icon: const Icon(Icons.rotate_left),
+//                 icon: Icon(Icons.rotate_left),
 //                 tooltip: 'Rotate unclockwise',
 //               ),
 //             ),
 //             Expanded(
 //               child: IconButton(
 //                 onPressed: () => _controller.rotate90Degrees(RotateDirection.right),
-//                 icon: const Icon(Icons.rotate_right),
+//                 icon: Icon(Icons.rotate_right),
 //                 tooltip: 'Rotate clockwise',
 //               ),
 //             ),

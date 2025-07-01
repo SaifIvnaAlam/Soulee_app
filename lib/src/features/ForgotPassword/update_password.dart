@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class UpdatePassword extends StatefulWidget {
   const UpdatePassword({super.key});
@@ -16,9 +17,9 @@ class _UpdatePasswordState extends State<UpdatePassword> {
 
   static const Color primaryColor = Color(0xFFFF675C);
   static const Color textColor = Color(0xFF898989);
-  static const TextStyle hintStyle = TextStyle(
+  static TextStyle hintStyle = TextStyle(
     color: textColor,
-    fontSize: 14,
+    fontSize: 14.sp,
     fontFamily: 'Poppins',
     fontWeight: FontWeight.w400,
   );
@@ -40,7 +41,7 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                   width: 32,
                   height: 32,
                   decoration: const BoxDecoration(color: primaryColor, shape: BoxShape.circle),
-                  child: const Icon(Icons.navigate_before, color: Colors.white, size: 20),
+                  child: Icon(Icons.navigate_before, color: Colors.white, size: 20),
                 ),
               ),
             ),
@@ -51,20 +52,17 @@ class _UpdatePasswordState extends State<UpdatePassword> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Set a new password',
                     style: TextStyle(
                       color: Color(0xFF131313),
-                      fontSize: 18,
+                      fontSize: 18.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 5),
-                  const Text(
-                    'Create a new password. Ensure it differs from\nprevious ones for security.',
-                    style: hintStyle,
-                  ),
+                  Text('Create a new password. Ensure it differs from\nprevious ones for security.', style: hintStyle),
                   const SizedBox(height: 40),
 
                   // Password Fields
@@ -105,11 +103,11 @@ class _UpdatePasswordState extends State<UpdatePassword> {
                         elevation: 4,
                         shadowColor: const Color(0x0C000000),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Update Password',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
+                          fontSize: 16.sp,
                           fontFamily: 'Poppins',
                           fontWeight: FontWeight.w600,
                         ),
