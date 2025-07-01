@@ -36,22 +36,22 @@ class _OptionsFABState extends State<OptionsFAB> {
           child: SvgPicture.asset('assets/icons/memories.svg', height: 30),
           label: 'Memories',
         ),
-        SpeedDialChild(
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: const Text('Live Stream feature is coming soon!'),
-                behavior: SnackBarBehavior.floating,
-                backgroundColor: Colors.black87,
-                duration: const Duration(seconds: 2),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            );
-          },
-          shape: CircleBorder(),
-          child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
-          label: 'Live Stream',
-        ),
+        // SpeedDialChild(
+        //   onTap: () {
+        //     ScaffoldMessenger.of(context).showSnackBar(
+        //       SnackBar(
+        //         content: const Text('Live Stream feature is coming soon!'),
+        //         behavior: SnackBarBehavior.floating,
+        //         backgroundColor: Colors.black87,
+        //         duration: const Duration(seconds: 2),
+        //         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        //       ),
+        //     );
+        //   },
+        //   shape: CircleBorder(),
+        //   child: SvgPicture.asset('assets/icons/stream.svg', height: 30),
+        //   label: 'Live Stream',
+        // ),
         SpeedDialChild(
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
