@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
+import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
@@ -53,26 +55,46 @@ class _FeedPageState extends State<FeedPage> {
           context.read<FetchPostCubit>().fetchPost();
         },
         child: BlocListener<CreatePostCubit, CreatePostState>(
-          listener: (context, state) {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          listener: (context, state) async {
+            final localNotificationService = LocalNotificationService();
 
             state.mapOrNull(
-              uploading: (uploadingState) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(uploadingState.message), duration: const Duration(minutes: 5)));
+              uploading: (uploadingState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'uploading-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Uploading Post...', body: uploadingState.message),
+                  ),
+                );
               },
-              success: (successState) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(successState.message), backgroundColor: Colors.green));
+              success: (successState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'success-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Post Published', body: successState.message),
+                  ),
+                );
+
                 // Reset the cubit's state to be ready for the next post
                 context.read<CreatePostCubit>().clearState();
               },
-              error: (errorState) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(errorState.message), backgroundColor: Theme.of(context).colorScheme.error),
+              error: (errorState) async {
+                await localNotificationService.showNotification(
+                  notif: AppNotification(
+                    id: 'error-${DateTime.now().millisecondsSinceEpoch}',
+                    senderUid: 'self',
+                    type: NotificationType.postPublished,
+                    createdAt: DateTime.now(),
+                    payload: NotificationPayload(title: 'Post Failed', body: errorState.message),
+                  ),
                 );
+
                 // Also reset the state on error
                 context.read<CreatePostCubit>().clearState();
               },
