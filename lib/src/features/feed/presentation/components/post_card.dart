@@ -57,13 +57,6 @@ class PostCard extends StatelessWidget {
           if (post.caption!.isNotEmpty)
             SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
           if (post.tags.isNotEmpty) Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
-
-          SizedBox(height: 20),
-          post.caption!.isNotEmpty
-              ? SelectableText(post.caption!, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400))
-              : SizedBox.shrink(),
-          SizedBox(height: 10),
-          Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
           SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)
               ? (post.isVideo == true)
