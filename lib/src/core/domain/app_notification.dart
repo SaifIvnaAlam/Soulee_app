@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
-enum NotificationType { like, comment, follow, mention, message, knotRequest }
+enum NotificationType { like, comment, follow, mention, message, knotRequest, postPublished }
 
 extension NotificationTypeExtension on NotificationType {
   String get name => toString().split('.').last;
@@ -15,7 +15,7 @@ extension NotificationTypeExtension on NotificationType {
 class NotificationPayload {
   final String title;
   final String body;
-  final String image;
+  final String? image;
   final String? postId;
   final String? chatId;
   final String? commentId;
@@ -24,7 +24,7 @@ class NotificationPayload {
   const NotificationPayload({
     required this.title,
     required this.body,
-    required this.image,
+    this.image,
     this.postId,
     this.chatId,
     this.commentId,

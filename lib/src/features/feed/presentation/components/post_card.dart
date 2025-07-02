@@ -56,7 +56,7 @@ class PostCard extends StatelessWidget {
           if (post.caption!.isNotEmpty)
             SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
           if (post.tags.isNotEmpty) Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
-
+          SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)
               ? (post.isVideo == true)
                   ? VideoPlayerWidget(videoUrl: post.attachment!.first)
@@ -128,6 +128,6 @@ Widget _buildTag(String text) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(color: Colors.redAccent.shade100, borderRadius: BorderRadius.circular(20)),
-    child: Text(text, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500, letterSpacing: 1.1)),
+    child: Text(text, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500, letterSpacing: 1.1)),
   );
 }

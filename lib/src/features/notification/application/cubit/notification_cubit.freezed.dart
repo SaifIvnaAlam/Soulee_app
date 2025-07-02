@@ -430,7 +430,7 @@ class _$LoadedImpl implements _Loaded {
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      const DeepCollectionEquality().hash(_notifications),
+      DeepCollectionEquality().hash(_notifications),
       unreadCount,
       newNotification);
 

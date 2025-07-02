@@ -256,7 +256,7 @@ class _$LoadedImpl implements _Loaded {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_chats));
+      Object.hash(runtimeType, DeepCollectionEquality().hash(_chats));
 
   /// Create a copy of FetchChatRoomListState
   /// with the given fields replaced by the non-null parameter values.

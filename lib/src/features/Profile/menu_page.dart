@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -82,7 +83,7 @@ class MenuPage extends StatelessWidget {
                       child: Text(
                         value.user.name,
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 18.sp,
                           fontFamily: 'Poppins',
                           fontWeight: FontWeight.w600,
                           height: 1.20,

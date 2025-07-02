@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -312,7 +313,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
                       ),
                       child:
                           isLoading
-                              ? const SizedBox(
+                              ? SizedBox(
                                 width: 24,
                                 height: 24,
                                 child: CircularProgressIndicator(
@@ -345,7 +346,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Work and Education', style: TextStyle(fontSize: 16))),
+              Expanded(child: Text('Work and Education', style: TextStyle(fontSize: 16.sp))),
               Icon(Icons.edit_outlined, color: Colors.grey),
             ],
           ),
@@ -419,7 +420,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16.sp))),
               Icon(Icons.edit_outlined, color: Colors.grey),
             ],
           ),
@@ -444,7 +445,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16.sp))),
               Icon(Icons.edit_outlined, color: Colors.grey),
             ],
           ),
@@ -493,7 +494,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16))),
+              Expanded(child: Text('More Information', style: TextStyle(fontSize: 16.sp))),
               Icon(Icons.edit_outlined, color: Colors.grey),
             ],
           ),
@@ -519,7 +520,7 @@ class _ProfileUpdatePageState extends State<ProfileUpdatePage> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Personal Information', style: TextStyle(fontSize: 16))),
+              Expanded(child: Text('Personal Information', style: TextStyle(fontSize: 16.sp))),
               Icon(Icons.edit_outlined, color: Colors.grey),
             ],
           ),

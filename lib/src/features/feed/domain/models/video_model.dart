@@ -6,7 +6,7 @@ class VideoModel {
   final String title;
   final String description;
   final String videoUrl;
-   String thumbnailUrl;
+  String thumbnailUrl;
   PostedBy postedBy;
   final DateTime uploadedAt;
   final int viewCount;

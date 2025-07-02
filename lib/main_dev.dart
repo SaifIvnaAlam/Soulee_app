@@ -19,7 +19,7 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(HivePostAdapter());
   await bootStrap();
- log("===[Dev]==="); 
+  log("===[Dev]===");
   setupCallkitListeners();
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {

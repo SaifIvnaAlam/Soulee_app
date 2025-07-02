@@ -20,14 +20,14 @@
 //                 child: IconButton(
 //                   onPressed: () =>
 //                       controller.rotate90Degrees(RotateDirection.left),
-//                   icon: const Icon(Icons.rotate_left),
+//                   icon: Icon(Icons.rotate_left),
 //                 ),
 //               ),
 //               Expanded(
 //                 child: IconButton(
 //                   onPressed: () =>
 //                       controller.rotate90Degrees(RotateDirection.right),
-//                   icon: const Icon(Icons.rotate_right),
+//                   icon: Icon(Icons.rotate_right),
 //                 ),
 //               )
 //             ]),

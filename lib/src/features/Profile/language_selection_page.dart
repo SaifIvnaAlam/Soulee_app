@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class LanguageSelectionPage extends StatefulWidget {
@@ -27,7 +28,7 @@ class _LanguageSelectionPageState extends State<LanguageSelectionPage> {
                 alignment: Alignment.centerLeft,
                 child: IconButton(
                   onPressed: () => Get.back(),
-                  icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
+                  icon: Icon(Icons.arrow_back_ios_new, color: Colors.red),
                 ),
               ),
               const SizedBox(height: 30),
@@ -43,13 +44,8 @@ class _LanguageSelectionPageState extends State<LanguageSelectionPage> {
                 child: Row(
                   children: [
                     const Icon(Icons.language),
-                    const SizedBox(width: 10),
-                    const Expanded(
-                      child: Text(
-                        "Language",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
+                    SizedBox(width: 10),
+                    Expanded(child: Text("Language", style: TextStyle(fontSize: 16.sp))),
                     DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: _selectedLanguage,
@@ -59,12 +55,10 @@ class _LanguageSelectionPageState extends State<LanguageSelectionPage> {
                             _selectedLanguage = newValue!;
                           });
                         },
-                        items: _languages.map((String value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(value),
-                          );
-                        }).toList(),
+                        items:
+                            _languages.map((String value) {
+                              return DropdownMenuItem<String>(value: value, child: Text(value));
+                            }).toList(),
                       ),
                     ),
                   ],

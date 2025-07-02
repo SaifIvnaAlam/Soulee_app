@@ -8,7 +8,6 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
-import 'package:soulee/src/features/knot/infrustructure/knot_repository.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
@@ -72,7 +71,7 @@ class _NotificationPageState extends State<NotificationPage> {
               child: Text(
                 'Firestore error:\n${snapshot.error}',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.red),
+                style: TextStyle(color: Colors.red),
               ),
             );
           }

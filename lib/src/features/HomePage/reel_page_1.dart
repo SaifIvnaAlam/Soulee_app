@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ReelsPage1 extends StatelessWidget {
@@ -16,21 +17,15 @@ class ReelsPage1 extends StatelessWidget {
       'assets/images/reel_2.png',
       'assets/images/reel_1.png',
       'assets/images/reel_3.png',
-      'assets/images/reel_2.png'
+      'assets/images/reel_2.png',
     ];
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-          onPressed: () => Get.back(),
-        ),
+        leading: IconButton(icon: Icon(Icons.arrow_back_ios_new, color: Colors.red), onPressed: () => Get.back()),
         centerTitle: true,
-        title: const Text(
-          'Reels',
-          style: TextStyle(fontWeight: FontWeight.w600, color: Colors.black),
-        ),
+        title: Text('Reels', style: TextStyle(fontWeight: FontWeight.w600, color: Colors.black)),
         backgroundColor: Colors.white,
         elevation: 0,
       ),
@@ -45,10 +40,7 @@ class ReelsPage1 extends StatelessWidget {
             crossAxisSpacing: 16,
             childAspectRatio: 0.75,
           ),
-          itemBuilder: (context, index) => MediaCard(
-            imagePath: reelImages[index],
-            views: '4.3M',
-          ),
+          itemBuilder: (context, index) => MediaCard(imagePath: reelImages[index], views: '4.3M'),
         ),
       ),
     );
@@ -59,11 +51,7 @@ class MediaCard extends StatelessWidget {
   final String imagePath;
   final String views;
 
-  const MediaCard({
-    super.key,
-    required this.imagePath,
-    required this.views,
-  });
+  const MediaCard({super.key, required this.imagePath, required this.views});
 
   @override
   Widget build(BuildContext context) {
@@ -71,33 +59,22 @@ class MediaCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset(
-              imagePath,
-              fit: BoxFit.cover,
-            ),
-          ),
+          Positioned.fill(child: Image.asset(imagePath, fit: BoxFit.cover)),
           Positioned(
             bottom: 8,
             left: 8,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: Colors.black54,
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(8)),
               child: Row(
                 children: [
-                  const Icon(Icons.remove_red_eye, color: Colors.white, size: 14),
-                  const SizedBox(width: 4),
-                  Text(
-                    views,
-                    style: const TextStyle(color: Colors.white, fontSize: 12),
-                  ),
+                  Icon(Icons.remove_red_eye, color: Colors.white, size: 14),
+                  SizedBox(width: 4),
+                  Text(views, style: TextStyle(color: Colors.white, fontSize: 12.sp)),
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
     );

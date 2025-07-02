@@ -3,10 +3,30 @@ import 'package:equatable/equatable.dart';
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
+enum PostPrivacy {
+  GLOBAL,
+  KNOTS,
+  ONLYME;
+
+  /// Defaults to [PostPrivacy.GLOBAL] if the input is null or unknown.
+  static PostPrivacy fromString(String? value) {
+    switch (value?.toLowerCase()) {
+      case 'knots':
+        return PostPrivacy.KNOTS;
+      case 'onlyme':
+      case 'only_me':
+        return PostPrivacy.ONLYME;
+      case 'global':
+      default:
+        return PostPrivacy.GLOBAL;
+    }
+  }
+}
+
 class Post extends Equatable {
   final bool? isVideo;
   final bool? isAudio;
-  final String? privacy;
+  final PostPrivacy privacy;
   final String id;
   final PostedBy postedBy;
   final String postedAt;
@@ -22,7 +42,7 @@ class Post extends Equatable {
     this.isVideo,
     this.isAudio,
     this.refId,
-    this.privacy,
+    this.privacy = PostPrivacy.GLOBAL,
     required this.id,
     required this.postedBy,
     required this.postedAt,
@@ -39,7 +59,7 @@ class Post extends Equatable {
       isVideo: json['isVideo'],
       isAudio: json['isAudio'],
       refId: json['refId'],
-      privacy: json['privacy'],
+      privacy: PostPrivacy.fromString(json['privacy']),
       id: json['id'],
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
@@ -56,7 +76,7 @@ class Post extends Equatable {
       'isVideo': isVideo,
       'isAudio': isAudio,
       'refId': refId,
-      'privacy': privacy,
+      'privacy': privacy.name,
       'id': id,
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,
@@ -71,7 +91,7 @@ class Post extends Equatable {
   Post copyWith({
     bool? isVideo,
     bool? isAudio,
-    String? privacy,
+    PostPrivacy? privacy,
     String? id,
     PostedBy? postedBy,
     String? postedAt,

@@ -13,5 +13,6 @@ abstract class IFeedRepository {
     List<String>? tags,
     bool isVideo = false,
     bool isAudio = false,
+    PostPrivacy privacy = PostPrivacy.GLOBAL,
   });
 }

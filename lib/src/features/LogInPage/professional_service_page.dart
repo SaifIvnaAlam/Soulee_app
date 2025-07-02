@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ProfessionalServicePage extends StatelessWidget {
@@ -13,20 +14,8 @@ class ProfessionalServicePage extends StatelessWidget {
     ];
 
     final List<Map<String, dynamic>> cleaners = [
-      {
-        'name': 'Jane Cooper',
-        'image': 'assets/images/jane.png',
-        'price': 57,
-        'rating': 5.0,
-        'time': '4.58PM'
-      },
-      {
-        'name': 'Wade Warren',
-        'image': 'assets/images/wade.png',
-        'price': 70,
-        'rating': 5.0,
-        'time': '4.58PM'
-      },
+      {'name': 'Jane Cooper', 'image': 'assets/images/jane.png', 'price': 57, 'rating': 5.0, 'time': '4.58PM'},
+      {'name': 'Wade Warren', 'image': 'assets/images/wade.png', 'price': 70, 'rating': 5.0, 'time': '4.58PM'},
     ];
 
     return Scaffold(
@@ -40,18 +29,9 @@ class ProfessionalServicePage extends StatelessWidget {
               // Header
               Row(
                 children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.red),
-                    onPressed: () => Get.back(),
-                  ),
-                  const SizedBox(width: 8),
-                  const Text(
-                    'Professional Service',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  )
+                  IconButton(icon: Icon(Icons.arrow_back_ios_new, color: Colors.red), onPressed: () => Get.back()),
+                  SizedBox(width: 8),
+                  Text('Professional Service', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.sp)),
                 ],
               ),
 
@@ -60,29 +40,17 @@ class ProfessionalServicePage extends StatelessWidget {
               // Profile Card
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade100,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(12)),
                 child: Row(
                   children: [
-                    const CircleAvatar(
-                      backgroundImage: AssetImage('assets/images/anya.png'),
-                      radius: 28,
-                    ),
-                    const SizedBox(width: 12),
+                    const CircleAvatar(backgroundImage: AssetImage('assets/images/anya.png'), radius: 28),
+                    SizedBox(width: 12),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: const [
-                        Text(
-                          'Anya S, 21',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                        Text('Anya S, 21', style: TextStyle(fontWeight: FontWeight.w700)),
                         SizedBox(height: 4),
-                        Text(
-                          'UI UX DESIGNER',
-                          style: TextStyle(color: Colors.grey,fontWeight: FontWeight.w400),
-                        ),
+                        Text('UI UX DESIGNER', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.w400)),
                       ],
                     ),
                   ],
@@ -92,10 +60,7 @@ class ProfessionalServicePage extends StatelessWidget {
               const SizedBox(height: 20),
 
               // Select Category
-              const Text(
-                'Select Category',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
+              Text('Select Category', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16.sp)),
               const SizedBox(height: 12),
               SizedBox(
                 height: 130,
@@ -112,17 +77,14 @@ class ProfessionalServicePage extends StatelessWidget {
                           height: 100,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
-                            image: DecorationImage(
-                              image: AssetImage(cat['image']!),
-                              fit: BoxFit.fill,
-                            ),
+                            image: DecorationImage(image: AssetImage(cat['image']!), fit: BoxFit.fill),
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        SizedBox(height: 6),
                         Text(
                           cat['title']!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 12,fontWeight: FontWeight.w400),
+                          style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400),
                         ),
                       ],
                     );
@@ -133,45 +95,27 @@ class ProfessionalServicePage extends StatelessWidget {
               const SizedBox(height: 24),
 
               // Cleaners
-              const Text(
-                'Cleaners',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
+              Text('Cleaners', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16.sp)),
               const SizedBox(height: 12),
               ...cleaners.map((cleaner) {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(12)),
                   child: Row(
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
-                        child: Image.asset(
-                          cleaner['image'] as String,
-                          width: 60,
-                          height: 60,
-                          fit: BoxFit.cover,
-                        ),
+                        child: Image.asset(cleaner['image'] as String, width: 60, height: 60, fit: BoxFit.cover),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              cleaner['name'] as String,
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold),
-                            ),
+                            Text(cleaner['name'] as String, style: const TextStyle(fontWeight: FontWeight.bold)),
                             const SizedBox(height: 4),
-                            Text(
-                              "\$${cleaner['price']}",
-                              style: const TextStyle(color: Colors.red),
-                            )
+                            Text("\$${cleaner['price']}", style: TextStyle(color: Colors.red)),
                           ],
                         ),
                       ),
@@ -180,25 +124,20 @@ class ProfessionalServicePage extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.star,
-                                  color: Colors.amber, size: 18),
+                              const Icon(Icons.star, color: Colors.amber, size: 18),
                               Text('${cleaner['rating']}'),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              const Icon(Icons.access_time,
-                                  size: 16, color: Colors.grey),
-                              const SizedBox(width: 4),
-                              Text(
-                                cleaner['time'] as String,
-                                style: const TextStyle(fontSize: 12),
-                              ),
+                              const Icon(Icons.access_time, size: 16, color: Colors.grey),
+                              SizedBox(width: 4),
+                              Text(cleaner['time'] as String, style: TextStyle(fontSize: 12.sp)),
                             ],
-                          )
+                          ),
                         ],
-                      )
+                      ),
                     ],
                   ),
                 );
@@ -214,15 +153,13 @@ class ProfessionalServicePage extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFF675C),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(24),
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                   ),
-                  child: const Text(
+                  child: Text(
                     'BOOK NOW',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                      fontSize: 16.sp,
                       letterSpacing: 1,
                       color: Colors.white,
                     ),

@@ -9,37 +9,18 @@ part 'like_comment_cubit.freezed.dart';
 
 class LikeCommentCubit extends Cubit<LikeCommentState> {
   LikeCommentCubit({int initialCount = 0, String? initialReaction})
-    : super(
-        LikeCommentState.initial(
-          count: initialCount,
-          reaction: initialReaction,
-        ),
-      );
+    : super(LikeCommentState.initial(count: initialCount, reaction: initialReaction));
 
-  Future<void> reactComment(
-    String postId,
-    String commentId,
-    String? reactId,
-  ) async {
+  Future<void> reactComment(String postId, String commentId, String? reactId) async {
     final prevState = state;
 
-    final isRemoving =
-        (state.reaction != null &&
-            (reactId == null || reactId == state.reaction));
-    final isUpdating =
-        (state.reaction != null &&
-            reactId != null &&
-            reactId != state.reaction);
+    final isRemoving = (state.reaction != null && (reactId == null || reactId == state.reaction));
+    final isUpdating = (state.reaction != null && reactId != null && reactId != state.reaction);
     final isAdding = (state.reaction == null && reactId != null);
 
     // UI update instantly
     if (isRemoving) {
-      emit(
-        state.copyWith(
-          count: (state.count > 0 ? state.count - 1 : 0),
-          reaction: null,
-        ),
-      );
+      emit(state.copyWith(count: (state.count > 0 ? state.count - 1 : 0), reaction: null));
     } else if (isUpdating) {
       emit(state.copyWith(reaction: reactId));
     } else if (isAdding) {
@@ -47,19 +28,10 @@ class LikeCommentCubit extends Cubit<LikeCommentState> {
     }
 
     // Backend update
-    final result = await CommentRepository().reactComment(
-      postId,
-      commentId,
-      reactId,
-    );
+    final result = await CommentRepository().reactComment(postId, commentId, reactId);
 
     if (result != null) {
-      emit(
-        LikeCommentState.updated(
-          count: result.count,
-          reaction: result.reactionName,
-        ),
-      );
+      emit(LikeCommentState.updated(count: result.count, reaction: result.reactionName));
     } else {
       //Error: revert ui update
       emit(prevState);

@@ -22,7 +22,7 @@ class SignInSignUpButton extends StatelessWidget {
         ),
         child:
             isLoading
-                ? const SizedBox(
+                ? SizedBox(
                   width: 24,
                   height: 24,
                   child: CircularProgressIndicator(

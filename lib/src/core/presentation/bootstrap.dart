@@ -34,7 +34,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 Future<void> bootStrap() async {
   // log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
- 
 
   //app rotation, only portrait
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
@@ -56,7 +55,6 @@ Future<void> bootStrap() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   setupCallkitListeners();
-
 }
 
 void navigateToCallScreen({
@@ -203,13 +201,6 @@ Future<void> requestNotificationPermission() async {
     await Permission.notification.request();
   }
 }
-
-
-
-
-
-
-
 
 Future<void> configureCrashlytics() async {
   final crashlytics = FirebaseCrashlytics.instance;

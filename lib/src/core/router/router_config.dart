@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
+import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
@@ -337,6 +339,16 @@ final router = GoRouter(
       path: '/${SoundsAndPodcastPage.route}',
       builder: (context, state) {
         return SoundsAndPodcastPage();
+      },
+    ),
+    GoRoute(
+      name: MediaViewerPage.route,
+      path: '/${MediaViewerPage.route}',
+      builder: (context, state) {
+        final mediaFiles = state.extra as List<XFile>;
+        final indexStr = state.uri.queryParameters['index'];
+        final initialIndex = int.tryParse(indexStr ?? '0') ?? 0;
+        return MediaViewerPage(mediaFiles: mediaFiles, initialIndex: initialIndex);
       },
     ),
   ],

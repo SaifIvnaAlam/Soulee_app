@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelsPage extends StatefulWidget {
@@ -70,13 +71,13 @@ class _ReelsPageState extends State<ReelsPage> {
             children: [
               controller.value.isInitialized
                   ? FittedBox(
-                fit: BoxFit.cover,
-                child: SizedBox(
-                  width: controller.value.size.width,
-                  height: controller.value.size.height,
-                  child: VideoPlayer(controller),
-                ),
-              )
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      width: controller.value.size.width,
+                      height: controller.value.size.height,
+                      child: VideoPlayer(controller),
+                    ),
+                  )
                   : const Center(child: CircularProgressIndicator()),
 
               // Example Overlay UI
@@ -85,16 +86,13 @@ class _ReelsPageState extends State<ReelsPage> {
                 bottom: 60,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
                       '@username',
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16.sp),
                     ),
                     SizedBox(height: 8),
-                    Text(
-                      'This is a caption for the video...',
-                      style: TextStyle(color: Colors.white),
-                    ),
+                    Text('This is a caption for the video...', style: TextStyle(color: Colors.white)),
                   ],
                 ),
               ),
@@ -110,7 +108,7 @@ class _ReelsPageState extends State<ReelsPage> {
                     Icon(Icons.share, color: Colors.white, size: 32),
                   ],
                 ),
-              )
+              ),
             ],
           );
         },

@@ -16,4 +16,9 @@ class PostsCubit extends Cubit<Map<String, Post>> {
     updatedPosts[post.id] = post;
     emit(updatedPosts);
   }
+
+  void addPostAtTop(Post post) {
+    final updated = <String, Post>{post.id: post, ...state};
+    emit(updated);
+  }
 }
