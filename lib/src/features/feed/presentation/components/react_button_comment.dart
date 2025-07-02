@@ -96,39 +96,38 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create:
-          (_) => LikeCommentCubit(
-            initialCount: int.tryParse(widget.comment.reactionCount.toString()) ?? 0,
-            initialReaction: widget.currentReaction?.id,
-          ),
-      child: BlocBuilder<LikeCommentCubit, LikeCommentState>(
-        builder: (context, state) {
-          final count = state.count;
-          // final reaction = state.reaction;
+    return BlocBuilder<LikeCommentCubit, LikeCommentState>(
+      builder: (context, state) {
+        // final count = state.count;
+        // final reaction = state.reaction;
+        final isLiked = state.reaction != null;
 
-          return GestureDetector(
-            onTap: () {
-              if (widget.currentReaction == null) {
-                context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, reactions[0].id);
-              } else {
-                context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, null);
-              }
-            },
-            onLongPress: () => _showReactions(context),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              child: Row(
-                spacing: 4,
-                children: [
-                  Text("Like", style: TextStyle(color: Colors.grey[700])),
-                  count > 0 ? Text(count.toString(), style: TextStyle(color: Colors.grey[700])) : SizedBox.shrink(),
-                ],
-              ),
+        return GestureDetector(
+          onTap: () {
+            if (widget.currentReaction == null) {
+              context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, reactions[0].id);
+            } else {
+              context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, null);
+            }
+          },
+          onLongPress: () => _showReactions(context),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            child: Row(
+              spacing: 4,
+              children: [
+                Text(
+                  "Like",
+                  style: TextStyle(
+                    color: isLiked ? AppColors.primaryColor : Colors.grey[700],
+                    // fontWeight: isLiked ? FontWeight.bold : FontWeight.normal,
+                  ),
+                ),
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

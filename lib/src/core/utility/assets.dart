@@ -36,6 +36,7 @@ class Assets {
   static const String ProfilePicBlobPng = "assets/images/profile_picture_blob.png";
   static const String malePng = "assets/icons/boy_placeholder.png"; // Profile Pic Placeholder
   static const String femalePng = "assets/icons/female_placeholder.png";
+  static const String smilyReactionPng = "assets/svg/reaction4.png";
   //JSON
   static const String PhoneNumberCountryCodes = "assets/json/PhoneNumberCountryCodes.json";
 }
