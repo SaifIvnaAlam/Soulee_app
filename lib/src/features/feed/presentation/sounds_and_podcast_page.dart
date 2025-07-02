@@ -1,9 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
-import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'package:soulee/src/features/feed/presentation/components/audio_player_with_details.dart';
@@ -11,7 +9,9 @@ import 'package:soulee/src/features/feed/presentation/components/feed_audio_play
 
 class SoundsAndPodcastPage extends StatefulWidget {
   static String route = "sound_podcast_page";
-  const SoundsAndPodcastPage({super.key});
+  const SoundsAndPodcastPage({super.key, required this.audios});
+
+  final List<AudioModel> audios;
 
   @override
   State<SoundsAndPodcastPage> createState() => _SoundsAndPodcastPageState();
@@ -21,48 +21,78 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
   AudioModel? _selectedAudio;
 
   @override
+  void initState() {
+    setState(() {
+      _selectedAudio = widget.audios.first;
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppAppBar(title: 'Sounds and Podcast'),
-      body: BlocConsumer<FetchAudiosCubit, FetchAudiosState>(
-        listener: (context, state) {
-          state.mapOrNull(
-            loaded: (loadedState) {
-              if (_selectedAudio == null && loadedState.audios.isNotEmpty) {
-                setState(() {
-                  _selectedAudio = loadedState.audios.first;
-                });
-              }
-            },
-          );
-        },
-        builder: (context, state) {
-          return state.when(
-            initial: () => const SizedBox.shrink(),
-            loading: () => const Center(child: CircularProgressIndicator()),
-            loaded: (audios) {
-              return Column(
-                children: [
-                  _buildMainPlayer(),
-                  Expanded(
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16.0),
-                      itemCount: audios.length,
-                      itemBuilder: (context, index) {
-                        final audio = audios[index];
-                        return _buildAudioTile(audio, isSelected: _selectedAudio?.id == audio.id);
-                      },
-                    ),
-                  ),
-                ],
-              );
-            },
-            empty: () => const Center(child: Text("No audios have been posted yet.")),
-            error: (message) => Center(child: Text(message)),
-          );
-        },
+      body: Column(
+        children: [
+          _buildMainPlayer(),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(16.0),
+              itemCount: widget.audios.length,
+              itemBuilder: (context, index) {
+                final audio = widget.audios[index];
+                return _buildAudioTile(audio, isSelected: _selectedAudio?.id == audio.id);
+              },
+            ),
+          ),
+        ],
       ),
+      // body: BlocConsumer<FetchAudiosCubit, FetchAudiosState>(
+      //   listener: (context, state) {
+      //     state.mapOrNull(
+      //       loaded: (loadedState) {
+      //         if (_selectedAudio == null && loadedState.audios.isNotEmpty) {
+      //           setState(() {
+      //             _selectedAudio = loadedState.audios.first;
+      //           });
+      //         }
+      //       },
+      //     );
+      //   },
+      //   builder: (context, state) {
+      //     return state.when(
+      //       initial: () => const SizedBox.shrink(),
+      //       loading: () => const Center(child: CircularProgressIndicator()),
+      //       loaded: (audios) {
+      //         return Column(
+      //           children: [
+      //             _buildMainPlayer(),
+      //             Expanded(
+      //               child: ListView.builder(
+      //                 padding: const EdgeInsets.all(16.0),
+      //                 itemCount: audios.length,
+      //                 itemBuilder: (context, index) {
+      //                   final audio = audios[index];
+      //                   return _buildAudioTile(audio, isSelected: _selectedAudio?.id == audio.id);
+      //                 },
+      //               ),
+      //             ),
+      //           ],
+      //         );
+      //       },
+      //       empty: () => const Center(child: Text("No audios have been posted yet.")),
+      //       error: (message) => Center(child: Text(message)),
+      //     );
+      //   },
+      // ),
     );
+  }
+
+  bool showAudioControls = true;
+  toggleShowAudioControls() {
+    setState(() {
+      showAudioControls = !showAudioControls;
+    });
   }
 
   Widget _buildMainPlayer() {
@@ -75,47 +105,64 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
       );
     }
 
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.28,
-      width: double.infinity,
-      decoration: const BoxDecoration(color: Colors.black87),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          AppImageViewer(
-            _selectedAudio!.coverImageUrl,
-            fit: BoxFit.cover,
-            errorWidget: Container(color: Colors.grey.shade800),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.black.withValues(alpha: 0.5), Colors.transparent],
-                begin: Alignment.bottomCenter,
-                end: Alignment.center,
+    return GestureDetector(
+      onTap: toggleShowAudioControls,
+      child: Container(
+        height: MediaQuery.of(context).size.height * 0.28,
+        width: double.infinity,
+        decoration: const BoxDecoration(color: Colors.black87),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            AppImageViewer(
+              _selectedAudio!.coverImageUrl,
+              fit: BoxFit.cover,
+              darken: showAudioControls ? 0.25 : 0,
+              errorWidget: Container(color: Colors.grey.shade800),
+            ),
+            AnimatedOpacity(
+              duration: Durations.medium1,
+              opacity: showAudioControls ? 1 : 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Colors.black.withValues(alpha: 0.5), Colors.transparent],
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.center,
+                  ),
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _selectedAudio!.title,
-                  style: TextStyle(color: Colors.white, fontSize: 22.sp, fontWeight: FontWeight.bold),
+            AnimatedOpacity(
+              duration: Durations.medium1,
+              opacity: showAudioControls ? 1 : 0,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _selectedAudio!.title,
+                      style: TextStyle(color: Colors.white, fontSize: 18.sp, fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      'by ${_selectedAudio!.artist}',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 14.sp),
+                    ),
+                    const SizedBox(height: 10),
+                    FeedAudioPlayer(
+                      key: ValueKey(_selectedAudio!.id),
+                      url: _selectedAudio!.audioUrl,
+                      isSmall: false,
+                      color: Colors.white,
+                    ),
+                  ],
                 ),
-                Text(
-                  'by ${_selectedAudio!.postedBy.name}',
-                  style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14.sp),
-                ),
-                const SizedBox(height: 10),
-                FeedAudioPlayer(key: ValueKey(_selectedAudio!.id), url: _selectedAudio!.audioUrl, isSmall: false),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

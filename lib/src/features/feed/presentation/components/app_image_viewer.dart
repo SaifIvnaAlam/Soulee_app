@@ -11,6 +11,7 @@ class AppImageViewer extends StatelessWidget {
     this.errorWidget,
     this.fit,
     this.isCircle = false,
+    this.darken = 0,
   });
 
   final double? height, width;
@@ -18,6 +19,7 @@ class AppImageViewer extends StatelessWidget {
   final Widget? placeholderWidget, errorWidget;
   final BoxFit? fit;
   final bool isCircle;
+  final double darken;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,8 @@ class AppImageViewer extends StatelessWidget {
         placeholder: (_, _) => _buildImg(child: Center(child: placeholderWidget ?? CircularProgressIndicator())),
         errorWidget: (_, _, _) => _buildImg(child: errorWidget ?? Image.asset('assets/images/mediacontrol.png')),
         fadeInDuration: Durations.medium2,
+        colorBlendMode: BlendMode.darken,
+        color: Colors.black.withValues(alpha: darken),
       ),
     );
   }

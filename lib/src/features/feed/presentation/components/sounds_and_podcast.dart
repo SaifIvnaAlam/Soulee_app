@@ -28,7 +28,7 @@ class SoundsAndPodcast extends StatelessWidget {
                       Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
                       TextButton(
                         onPressed: () {
-                          context.pushNamed(SoundsAndPodcastPage.route);
+                          context.pushNamed(SoundsAndPodcastPage.route, extra: audios);
                         },
                         child: Text('See More'),
                       ),
