@@ -11,8 +11,9 @@ import 'package:soulee/src/features/feed/presentation/components/post_action.dar
 
 class AudioPlayerWithDetails extends StatefulWidget {
   final AudioModel audio;
+  final bool isMinimal;
 
-  const AudioPlayerWithDetails({super.key, required this.audio});
+  const AudioPlayerWithDetails({super.key, required this.audio, this.isMinimal = false});
 
   @override
   State<AudioPlayerWithDetails> createState() => _FeedAudioPlayerState();
@@ -113,38 +114,40 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
               const SizedBox(height: 6),
               Row(
                 spacing: 8,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Expanded(
-                    child: StreamBuilder<Duration?>(
-                      stream: _audioPlayer.durationStream,
-                      builder: (context, durationSnapshot) {
-                        final duration = durationSnapshot.data ?? Duration.zero;
-                        return StreamBuilder<Duration>(
-                          stream: _audioPlayer.positionStream,
-                          builder: (context, positionSnapshot) {
-                            var position = positionSnapshot.data ?? Duration.zero;
-                            if (position > duration) {
-                              position = duration;
-                            }
-                            return SliderTheme(
-                              data: SliderThemeData(trackHeight: 18, thumbShape: SliderComponentShape.noThumb),
-                              child: Slider(
-                                padding: EdgeInsets.zero,
-                                min: 0,
-                                max: duration.inSeconds.toDouble(),
-                                value: position.inSeconds.toDouble(),
-                                onChanged: (value) {
-                                  _audioPlayer.seek(Duration(seconds: value.round()));
-                                },
-                                activeColor: AppColors.primaryColor,
-                                inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
-                              ),
-                            );
-                          },
-                        );
-                      },
+                  if (!widget.isMinimal)
+                    Expanded(
+                      child: StreamBuilder<Duration?>(
+                        stream: _audioPlayer.durationStream,
+                        builder: (context, durationSnapshot) {
+                          final duration = durationSnapshot.data ?? Duration.zero;
+                          return StreamBuilder<Duration>(
+                            stream: _audioPlayer.positionStream,
+                            builder: (context, positionSnapshot) {
+                              var position = positionSnapshot.data ?? Duration.zero;
+                              if (position > duration) {
+                                position = duration;
+                              }
+                              return SliderTheme(
+                                data: SliderThemeData(trackHeight: 18, thumbShape: SliderComponentShape.noThumb),
+                                child: Slider(
+                                  padding: EdgeInsets.zero,
+                                  min: 0,
+                                  max: duration.inSeconds.toDouble(),
+                                  value: position.inSeconds.toDouble(),
+                                  onChanged: (value) {
+                                    _audioPlayer.seek(Duration(seconds: value.round()));
+                                  },
+                                  activeColor: AppColors.primaryColor,
+                                  inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
                     ),
-                  ),
                   PostAction(svgIcon: Assets.noReactionSvg, count: ''),
                   PostAction(svgIcon: Assets.commentIconSvg, count: ''),
                 ],

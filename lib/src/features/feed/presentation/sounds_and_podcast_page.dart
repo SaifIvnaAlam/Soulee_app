@@ -1,14 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/app_text_style.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+import 'package:soulee/src/features/feed/presentation/components/audio_player_with_details.dart';
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
 
 class SoundsAndPodcastPage extends StatefulWidget {
@@ -131,71 +129,13 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
       },
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor.withValues(alpha: 0.1) : AppColors.blue.withValues(alpha: 0.1),
+          color: isSelected ? AppColors.primaryColor.withValues(alpha: 0.15) : AppColors.blue.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(30),
-          border: Border.all(width: 1, color: isSelected ? AppColors.primaryColor : Colors.grey),
+          border: Border.all(width: 1, color: Colors.grey),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Row(
-            spacing: 6,
-            children: [
-              CircleAvatar(
-                backgroundImage:
-                    audio.coverImageUrl != ''
-                        ? CachedNetworkImageProvider(audio.coverImageUrl)
-                        : AssetImage('assets/images/mediacontrol.png'),
-              ),
-              Expanded(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14.sp)),
-                          Text(
-                            audio.artist,
-                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
-                          ),
-                          SizedBox(height: 6),
-                          Row(
-                            spacing: 2,
-                            children: [
-                              CircleAvatar(
-                                radius: 12,
-                                backgroundImage:
-                                    audio.coverImageUrl != ''
-                                        ? CachedNetworkImageProvider(audio.postedBy.imageUrl)
-                                        : AssetImage(Assets.malePng),
-                              ),
-                              Text(
-                                audio.postedBy.name,
-                                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    Visibility(
-                      visible: isSelected,
-                      replacement: const Icon(Icons.play_arrow, color: Colors.grey),
-                      child: Icon(Icons.volume_up, color: AppColors.primaryColor),
-                    ),
-                    // Expanded(
-                    //   child: Column(
-                    //     children: [
-                    //       FeedAudioPlayer(url: audio.audioUrl, isSmall: true),
-                    //       //TODO Reactions, Comments here
-                    //     ],
-                    //   ),
-                    // ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          padding: const EdgeInsets.all(8.0),
+          child: AudioPlayerWithDetails(audio: audio, isMinimal: true),
         ),
       ),
     );
