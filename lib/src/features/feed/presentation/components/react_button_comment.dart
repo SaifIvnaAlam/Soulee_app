@@ -100,15 +100,22 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
       builder: (context, state) {
         // final count = state.count;
         // final reaction = state.reaction;
-        final isLiked = state.reaction != null;
+
+        final reactionId = state.reaction;
+        final isLiked = reactionId != null;
+
+        final reaction = reactions.firstWhere(
+          (r) => r.id == reactionId,
+          orElse: () => Reaction(id: '', name: '', icon: ''),
+        );
 
         return GestureDetector(
           onTap: () {
-            if (widget.currentReaction == null) {
-              context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, reactions[0].id);
-            } else {
-              context.read<LikeCommentCubit>().reactComment(widget.postId, widget.comment.id, null);
-            }
+            context.read<LikeCommentCubit>().reactComment(
+              widget.postId,
+              widget.comment.id,
+              isLiked ? null : reactions[0].id,
+            );
           },
           onLongPress: () => _showReactions(context),
           child: Padding(
@@ -116,13 +123,9 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
             child: Row(
               spacing: 4,
               children: [
-                Text(
-                  "Like",
-                  style: TextStyle(
-                    color: isLiked ? AppColors.primaryColor : Colors.grey[700],
-                    // fontWeight: isLiked ? FontWeight.bold : FontWeight.normal,
-                  ),
-                ),
+                isLiked
+                    ? Image.asset(reaction.icon, height: 18, width: 18)
+                    : Text("Like", style: TextStyle(color: Colors.grey[700], fontWeight: FontWeight.normal)),
               ],
             ),
           ),

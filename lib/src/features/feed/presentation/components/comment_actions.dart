@@ -72,7 +72,7 @@ class _CommentActionsState extends State<CommentActions> {
                   return reactionCount > 0
                       ? Row(
                         children: [
-                          Image.asset(Assets.smilyReactionPng),
+                          Image.asset(Assets.noReactionIconPng),
                           const SizedBox(width: 10),
                           Text(reactionCount.toString(), style: TextStyle(color: Colors.grey[700])),
                         ],
