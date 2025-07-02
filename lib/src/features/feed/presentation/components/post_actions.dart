@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
@@ -33,18 +34,22 @@ class PostActions extends StatelessWidget {
               HapticFeedback.lightImpact();
               context.pushNamed(PostDetailsPage.route, extra: post);
             },
-            child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
+            child: PostAction(
+              svgIcon: Assets.commentIconSvg,
+              iconColor: AppColors.black,
+              count: commentCount.toString(),
+            ),
           ),
         ),
         SizedBox(width: 6),
-        Expanded(child: PostAction(svgIcon: Assets.sponsorIconSvg, count: "")),
-        Expanded(child: PostAction(svgIcon: Assets.tagIconSvg, count: "")),
+        Expanded(child: PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: "")),
+        Expanded(child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: "")),
         Expanded(
           child: GestureDetector(
             onTap: () {
               Helpers.sharePost(post);
             },
-            child: PostAction(svgIcon: Assets.shareIconSvg, count: ""),
+            child: PostAction(svgIcon: Assets.shareIconSvg, iconColor: AppColors.black, count: ""),
           ),
         ),
       ],
