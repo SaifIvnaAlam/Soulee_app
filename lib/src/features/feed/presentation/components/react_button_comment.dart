@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
@@ -101,7 +100,7 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
       child: BlocBuilder<LikeCommentCubit, LikeCommentState>(
         builder: (context, state) {
           final count = state.count;
-          final reaction = state.reaction;
+          // final reaction = state.reaction;
 
           return GestureDetector(
             onTap: () {
@@ -117,10 +116,8 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
               child: Row(
                 spacing: 4,
                 children: [
-                  reaction == null
-                      ? Image.asset(Assets.noReactionIconPng)
-                      : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
-                  Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
+                  Text("Like", style: TextStyle(color: Colors.grey[700])),
+                  count > 0 ? Text(count.toString(), style: TextStyle(color: Colors.grey[700])) : SizedBox.shrink(),
                 ],
               ),
             ),
