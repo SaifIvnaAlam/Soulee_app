@@ -8,6 +8,7 @@ import 'package:soulee/src/features/auth/domain/models/business_profile_model.da
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
+import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
@@ -349,6 +350,15 @@ final router = GoRouter(
         final indexStr = state.uri.queryParameters['index'];
         final initialIndex = int.tryParse(indexStr ?? '0') ?? 0;
         return MediaViewerPage(mediaFiles: mediaFiles, initialIndex: initialIndex);
+      },
+    ),
+    GoRoute(
+      path: CarouselMediaViewerPage.route,
+      name: CarouselMediaViewerPage.route,
+      builder: (context, state) {
+        final index = int.tryParse(state.uri.queryParameters['index'] ?? '0') ?? 0;
+        final urls = state.extra as List<String>;
+        return CarouselMediaViewerPage(imageUrls: urls, initialIndex: index);
       },
     ),
   ],
