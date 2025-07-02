@@ -63,15 +63,7 @@ class SoundsAndPodcast extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
         border: Border.all(width: 1, color: Colors.grey),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: AudioPlayerWithDetails(
-          url: audio.audioUrl,
-          coverImage: audio.coverImageUrl,
-          tittle: audio.title,
-          artist: audio.artist,
-        ),
-      ),
+      child: Padding(padding: const EdgeInsets.all(8.0), child: AudioPlayerWithDetails(audio: audio)),
     );
   }
 }
