@@ -29,9 +29,10 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
         CarouselSlider(
           options: CarouselOptions(
             height: widget.imageHeight,
-            viewportFraction: 0.7,
+            viewportFraction: 0.8,
             enableInfiniteScroll: false,
             enlargeCenterPage: true,
+            enlargeFactor: 0.2,
             onPageChanged: (index, reason) {
               setState(() {
                 _current = index;
@@ -57,7 +58,7 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
                           url,
                           height: widget.imageHeight,
                           width: double.infinity,
-                          fit: BoxFit.contain,
+                          fit: BoxFit.fitWidth,
                         ),
                       ),
                     );
