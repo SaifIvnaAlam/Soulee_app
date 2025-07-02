@@ -29,7 +29,7 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
         CarouselSlider(
           options: CarouselOptions(
             height: widget.imageHeight,
-            viewportFraction: 0.8,
+            viewportFraction: widget.items.length > 1 ? 0.8 : 1,
             enableInfiniteScroll: false,
             enlargeCenterPage: true,
             enlargeFactor: 0.2,
