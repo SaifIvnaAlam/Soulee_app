@@ -6,9 +6,10 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 
 class FeedAudioPlayer extends StatefulWidget {
   final String url;
+  final Color? color;
   final bool isSmall;
 
-  const FeedAudioPlayer({super.key, required this.url, this.isSmall = false});
+  const FeedAudioPlayer({super.key, required this.url, this.isSmall = false, this.color});
 
   @override
   State<FeedAudioPlayer> createState() => _FeedAudioPlayerState();
@@ -68,7 +69,7 @@ class _FeedAudioPlayerState extends State<FeedAudioPlayer> {
 
             if (processingState == ProcessingState.loading || processingState == ProcessingState.buffering) {
               return IconButton(
-                icon: const CircularProgressIndicator(strokeWidth: 2),
+                icon: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                 iconSize: widget.isSmall ? 22 : 30,
                 onPressed: _audioPlayer.stop,
               );
@@ -77,7 +78,7 @@ class _FeedAudioPlayerState extends State<FeedAudioPlayer> {
             return IconButton(
               icon: Icon(
                 isPlaying ? Icons.pause_circle : Icons.play_circle,
-                color: AppColors.primaryColor,
+                color: widget.color ?? AppColors.primaryColor,
                 size: widget.isSmall ? 22 : 30,
               ),
               onPressed: () {
@@ -113,8 +114,8 @@ class _FeedAudioPlayerState extends State<FeedAudioPlayer> {
                         onChanged: (value) {
                           _audioPlayer.seek(Duration(seconds: value.round()));
                         },
-                        activeColor: AppColors.primaryColor,
-                        inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
+                        activeColor: widget.color ?? AppColors.primaryColor,
+                        inactiveColor: Colors.grey.shade300,
                       );
                     },
                   );
@@ -132,7 +133,7 @@ class _FeedAudioPlayerState extends State<FeedAudioPlayer> {
                           final position = snapshot.data ?? Duration.zero;
                           return Text(
                             _formatDuration(position),
-                            style: TextStyle(fontSize: 12.sp, color: AppColors.primaryColor),
+                            style: TextStyle(fontSize: 12.sp, color: widget.color ?? AppColors.primaryColor),
                           );
                         },
                       ),
@@ -142,7 +143,7 @@ class _FeedAudioPlayerState extends State<FeedAudioPlayer> {
                           final duration = snapshot.data;
                           return Text(
                             _formatDuration(duration),
-                            style: TextStyle(fontSize: 12.sp, color: AppColors.primaryColor),
+                            style: TextStyle(fontSize: 12.sp, color: widget.color ?? AppColors.primaryColor),
                           );
                         },
                       ),

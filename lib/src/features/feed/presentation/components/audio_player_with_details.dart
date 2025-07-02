@@ -68,35 +68,36 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             return Stack(
               children: [
                 CircleAvatar(
-                  radius: 46,
+                  radius: widget.isMinimal ? 34 : 46,
                   backgroundImage:
                       widget.audio.coverImageUrl != ''
                           ? CachedNetworkImageProvider(widget.audio.coverImageUrl)
                           : AssetImage('assets/images/mediacontrol.png'),
                 ),
-                CircleAvatar(
-                  radius: 46,
-                  backgroundColor: Colors.black.withValues(alpha: 0.25),
-                  child: Visibility(
-                    visible:
-                        !(processingState == ProcessingState.loading || processingState == ProcessingState.buffering),
-                    replacement: IconButton(
-                      icon: const CircularProgressIndicator(color: Colors.white),
-                      iconSize: 30,
-                      onPressed: _audioPlayer.stop,
-                    ),
-                    child: IconButton(
-                      icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
-                      onPressed: () {
-                        if (isPlaying) {
-                          _audioPlayer.pause();
-                        } else {
-                          _audioPlayer.play();
-                        }
-                      },
+                if (!widget.isMinimal)
+                  CircleAvatar(
+                    radius: widget.isMinimal ? 34 : 46,
+                    backgroundColor: Colors.black.withValues(alpha: 0.25),
+                    child: Visibility(
+                      visible:
+                          !(processingState == ProcessingState.loading || processingState == ProcessingState.buffering),
+                      replacement: IconButton(
+                        icon: const CircularProgressIndicator(color: Colors.white),
+                        iconSize: 30,
+                        onPressed: _audioPlayer.stop,
+                      ),
+                      child: IconButton(
+                        icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
+                        onPressed: () {
+                          if (isPlaying) {
+                            _audioPlayer.pause();
+                          } else {
+                            _audioPlayer.play();
+                          }
+                        },
+                      ),
                     ),
                   ),
-                ),
               ],
             );
           },
@@ -112,11 +113,11 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                 style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
               ),
               const SizedBox(height: 6),
-              Row(
-                spacing: 8,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (!widget.isMinimal)
+              if (!widget.isMinimal)
+                Row(
+                  spacing: 8,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
                     Expanded(
                       child: StreamBuilder<Duration?>(
                         stream: _audioPlayer.durationStream,
@@ -140,7 +141,7 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                                     _audioPlayer.seek(Duration(seconds: value.round()));
                                   },
                                   activeColor: AppColors.primaryColor,
-                                  inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
+                                  inactiveColor: Colors.grey.shade300,
                                 ),
                               );
                             },
@@ -148,14 +149,19 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                         },
                       ),
                     ),
-                  PostAction(svgIcon: Assets.noReactionSvg, count: ''),
-                  PostAction(svgIcon: Assets.commentIconSvg, count: ''),
-                ],
-              ),
+                    _buildReact(),
+                    _buildComment(),
+                  ],
+                ),
             ],
           ),
         ),
+        if (widget.isMinimal) ...[_buildReact(), _buildComment()],
       ],
     );
   }
+
+  PostAction _buildComment() => PostAction(svgIcon: Assets.commentIconSvg, count: '');
+
+  PostAction _buildReact() => PostAction(svgIcon: Assets.noReactionSvg, count: '');
 }

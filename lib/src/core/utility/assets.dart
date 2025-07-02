@@ -30,6 +30,11 @@ class Assets {
   static const String knotsSvg = "assets/svg/knots.svg";
   static const String customKnotsSvg = "assets/svg/custom_knots.svg";
   static const String onlyMeSvg = "assets/svg/only_me.svg";
+  static const String copySvg = "assets/svg/copy.svg";
+  static const String saveSvg = "assets/svg/save.svg";
+  static const String editSvg = "assets/svg/edit.svg";
+  static const String reportSvg = "assets/svg/report.svg";
+  static const String supportSvg = "assets/svg/support.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
