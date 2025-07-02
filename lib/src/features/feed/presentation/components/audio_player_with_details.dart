@@ -64,14 +64,6 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             final processingState = playerState?.processingState;
             final isPlaying = playerState?.playing ?? false;
 
-            if (processingState == ProcessingState.loading || processingState == ProcessingState.buffering) {
-              return IconButton(
-                icon: const CircularProgressIndicator(strokeWidth: 2),
-                iconSize: 30,
-                onPressed: _audioPlayer.stop,
-              );
-            }
-
             return Stack(
               children: [
                 CircleAvatar(
@@ -83,16 +75,25 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                 ),
                 CircleAvatar(
                   radius: 46,
-                  backgroundColor: Colors.black.withOpacity(0.25),
-                  child: IconButton(
-                    icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
-                    onPressed: () {
-                      if (isPlaying) {
-                        _audioPlayer.pause();
-                      } else {
-                        _audioPlayer.play();
-                      }
-                    },
+                  backgroundColor: Colors.black.withValues(alpha: 0.25),
+                  child: Visibility(
+                    visible:
+                        !(processingState == ProcessingState.loading || processingState == ProcessingState.buffering),
+                    replacement: IconButton(
+                      icon: const CircularProgressIndicator(color: Colors.white),
+                      iconSize: 30,
+                      onPressed: _audioPlayer.stop,
+                    ),
+                    child: IconButton(
+                      icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
+                      onPressed: () {
+                        if (isPlaying) {
+                          _audioPlayer.pause();
+                        } else {
+                          _audioPlayer.play();
+                        }
+                      },
+                    ),
                   ),
                 ),
               ],
@@ -109,7 +110,9 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                 widget.audio.artist,
                 style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
               ),
+              const SizedBox(height: 6),
               Row(
+                spacing: 8,
                 children: [
                   Expanded(
                     child: StreamBuilder<Duration?>(
@@ -123,15 +126,19 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                             if (position > duration) {
                               position = duration;
                             }
-                            return Slider(
-                              min: 0,
-                              max: duration.inSeconds.toDouble(),
-                              value: position.inSeconds.toDouble(),
-                              onChanged: (value) {
-                                _audioPlayer.seek(Duration(seconds: value.round()));
-                              },
-                              activeColor: AppColors.primaryColor,
-                              inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
+                            return SliderTheme(
+                              data: SliderThemeData(trackHeight: 18, thumbShape: SliderComponentShape.noThumb),
+                              child: Slider(
+                                padding: EdgeInsets.zero,
+                                min: 0,
+                                max: duration.inSeconds.toDouble(),
+                                value: position.inSeconds.toDouble(),
+                                onChanged: (value) {
+                                  _audioPlayer.seek(Duration(seconds: value.round()));
+                                },
+                                activeColor: AppColors.primaryColor,
+                                inactiveColor: AppColors.primaryColor.withValues(alpha: 0.3),
+                              ),
                             );
                           },
                         );
@@ -139,7 +146,6 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                     ),
                   ),
                   PostAction(svgIcon: Assets.noReactionSvg, count: ''),
-                  const SizedBox(width: 8),
                   PostAction(svgIcon: Assets.commentIconSvg, count: ''),
                 ],
               ),
