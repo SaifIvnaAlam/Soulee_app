@@ -30,48 +30,53 @@ class _ReactButtonCommentState extends State<ReactButtonComment> {
         return Stack(
           children: [
             GestureDetector(onTap: _removeOverlay, child: Container(color: Colors.transparent)),
-            Positioned(
-              top: offset.dy - 60,
-              left: offset.dx,
-              child: Material(
-                color: Colors.transparent,
-                child: AnimatedContainer(
-                  duration: Duration(milliseconds: 200),
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
-                  ),
-                  child: Row(
-                    spacing: 12,
-                    mainAxisSize: MainAxisSize.min,
-                    children:
-                        _reactions.map((reaction) {
-                          return GestureDetector(
-                            onTap: () {
-                              //TODO
-
-                              blocContext.read<LikeCommentCubit>().reactComment(
-                                widget.postId,
-                                widget.comment.id,
-                                reaction.id,
-                              );
-                              _removeOverlay();
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: AppColors.primaryColor, width: 2),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: EdgeInsets.only(top: offset.dy - 70),
+                child: Material(
+                  color: Colors.transparent,
+                  child: AnimatedContainer(
+                    duration: Duration(milliseconds: 200),
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
+                    ),
+                    child: Row(
+                      spacing: 12,
+                      mainAxisSize: MainAxisSize.min,
+                      children:
+                          _reactions.map((reaction) {
+                            return TweenAnimationBuilder<double>(
+                              tween: Tween(begin: 0.0, end: 1.0),
+                              duration: Duration(milliseconds: 300),
+                              curve: Curves.elasticOut,
+                              builder: (context, scale, child) {
+                                return Transform.scale(scale: scale, child: child);
+                              },
+                              child: GestureDetector(
+                                onTap: () {
+                                  blocContext.read<LikeCommentCubit>().reactComment(
+                                    widget.postId,
+                                    widget.comment.id,
+                                    reaction.id,
+                                  );
+                                  _removeOverlay();
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                                  child: CircleAvatar(
+                                    radius: 20,
+                                    backgroundColor: AppColors.primaryColor.withAlpha(50),
+                                    child: Image.asset(reaction.icon),
+                                  ),
+                                ),
                               ),
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundColor: AppColors.primaryColor.withAlpha(50),
-                                child: Image.asset(reaction.icon),
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                            );
+                          }).toList(),
+                    ),
                   ),
                 ),
               ),
