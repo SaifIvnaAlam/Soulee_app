@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
-import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
@@ -13,7 +11,6 @@ import 'package:soulee/src/features/feed/presentation/components/post_actions.da
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
-import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -113,7 +110,7 @@ class _FeedPageState extends State<FeedPage> {
               child: Column(
                 spacing: 14,
                 children: [
-                  // _soundsAndPodcast(), // TODO: Hidden. Because, it's incomplete.
+                  SoundsAndPodcast(),
                   BlocConsumer<FetchPostCubit, FetchPostState>(
                     listener: (context, state) {
                       state.map(
@@ -168,29 +165,6 @@ class _FeedPageState extends State<FeedPage> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Padding _soundsAndPodcast() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16.sp)),
-              TextButton(
-                onPressed: () {
-                  context.pushNamed(SoundsAndPodcastPage.route);
-                },
-                child: Text('See More'),
-              ),
-            ],
-          ),
-          SoundsAndPodcast(),
-        ],
       ),
     );
   }

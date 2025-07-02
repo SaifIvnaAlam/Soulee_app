@@ -155,8 +155,8 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
                         children: [
                           Text(audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 14.sp)),
                           Text(
-                            audio.description,
-                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                            audio.artist,
+                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                           ),
                           SizedBox(height: 6),
                           Row(

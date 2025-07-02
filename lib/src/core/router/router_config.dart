@@ -9,6 +9,7 @@ import 'package:soulee/src/features/auth/domain/models/content_creator_profile_m
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
+import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
@@ -133,6 +134,11 @@ final router = GoRouter(
       name: CreatePostPage.route,
       path: '/${CreatePostPage.route}',
       builder: (context, state) => CreatePostPage(),
+    ),
+    GoRoute(
+      name: CreateAudioPage.route,
+      path: '/${CreateAudioPage.route}',
+      builder: (context, state) => CreateAudioPage(),
     ),
     GoRoute(
       name: PostDetailsPage.route,

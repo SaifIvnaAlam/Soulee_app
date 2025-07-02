@@ -3,6 +3,7 @@ import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 
 class OptionsFAB extends StatefulWidget {
   const OptionsFAB({super.key});
@@ -17,6 +18,8 @@ class _OptionsFABState extends State<OptionsFAB> {
   Widget build(BuildContext context) {
     return SpeedDial(
       backgroundColor: AppColors.primaryColor,
+      activeBackgroundColor: AppColors.primaryColor,
+      activeForegroundColor: AppColors.primaryColor,
       spacing: 8,
       spaceBetweenChildren: 8,
       children: [
@@ -53,17 +56,7 @@ class _OptionsFABState extends State<OptionsFAB> {
         //   label: 'Live Stream',
         // ),
         SpeedDialChild(
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: const Text('Voice feature is coming soon!'),
-                behavior: SnackBarBehavior.floating,
-                backgroundColor: Colors.black87,
-                duration: const Duration(seconds: 2),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            );
-          },
+          onTap: () => context.pushNamed(CreateAudioPage.route),
           shape: CircleBorder(),
           child: SvgPicture.asset('assets/icons/voice.svg', height: 30),
           label: 'Voice',

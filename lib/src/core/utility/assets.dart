@@ -24,6 +24,8 @@ class Assets {
   static const String personSvg = "assets/svg/person.svg";
   static const String businessIdSvg = "assets/svg/business_id.svg";
   static const String emailEnvelopeSvg = "assets/svg/email_envelope.svg";
+  static const String uploadImageSvg = "assets/svg/upload_image.svg";
+  static const String noReactionSvg = "assets/svg/no_reaction.svg";
   static const String globeSvg = "assets/svg/globe.svg";
   static const String knotsSvg = "assets/svg/knots.svg";
   static const String customKnotsSvg = "assets/svg/custom_knots.svg";
