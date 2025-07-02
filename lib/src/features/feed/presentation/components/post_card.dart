@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
@@ -74,17 +77,18 @@ class PostCard extends StatelessWidget {
   _actionsBottomSheet(BuildContext context) {
     return showModalBottomSheet(
       context: context,
+      showDragHandle: true,
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(20.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             spacing: 20,
             children: [
-              _buildIconTextTile(onTap: () {}, text: 'Copy', icon: Icons.copy_outlined),
-              _buildIconTextTile(onTap: () {}, text: 'Save', icon: Icons.bookmark_outline),
-              _buildIconTextTile(onTap: () {}, text: 'Report', icon: Icons.report_outlined),
-              _buildIconTextTile(onTap: () {}, text: 'Support', icon: Icons.contact_support_outlined),
+              _buildIconTextTile(onTap: () {}, text: 'Copy', icon: Assets.copySvg),
+              _buildIconTextTile(onTap: () {}, text: 'Save', icon: Assets.saveSvg),
+              _buildIconTextTile(onTap: () {}, text: 'Report', icon: Assets.reportSvg),
+              _buildIconTextTile(onTap: () {}, text: 'Support', icon: Assets.supportSvg),
             ],
           ),
         );
@@ -92,16 +96,16 @@ class PostCard extends StatelessWidget {
     );
   }
 
-  InkWell _buildIconTextTile({required VoidCallback onTap, required String text, required IconData icon}) {
+  InkWell _buildIconTextTile({required VoidCallback onTap, required String text, required String icon}) {
     return InkWell(
       onTap: () {},
       borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Row(
-          spacing: 12,
+          spacing: 14,
           children: [
-            Icon(icon, color: AppColors.primaryColor, size: 26),
+            SvgPicture.asset(icon, height: 28.r, width: 28.r),
             Text(text, style: AppTextStyles.switchTitle.copyWith(fontSize: 16)),
           ],
         ),
