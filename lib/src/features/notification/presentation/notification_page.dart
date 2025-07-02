@@ -24,10 +24,61 @@ class _NotificationPageState extends State<NotificationPage> {
   bool _isLoadingUserProfile = false;
   _setLoadingUserProfile(bool val) => setState(() => _isLoadingUserProfile = val);
 
-  _getUser(String userId) async {
+  Future<void> _onProfileTap(String userId) async {
     _setLoadingUserProfile(true);
-    await context.read<ProfileSearchCubit>().getSearchUserInfo(userId);
-    _setLoadingUserProfile(false);
+
+    try {
+      final profileArgs = await context.read<ProfileSearchCubit>().getSearchUserInfo(userId);
+      if (profileArgs == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not load user profile.')));
+        }
+        return;
+      }
+
+      // profile page route
+      if (mounted) {
+        switch (profileArgs.user.userType) {
+          case UserType.individual:
+            context.pushNamed(
+              IndividualProfilePage.route,
+              extra: (
+                user: profileArgs.user,
+                individual: profileArgs.individualProfile,
+                business: profileArgs.businessProfile,
+                professional: profileArgs.professionalProfile,
+                contentCreator: profileArgs.contentCreatorProfile,
+              ),
+            );
+            break;
+          case UserType.business:
+            context.pushNamed(
+              BusinessProfilePage.route,
+              extra: (user: profileArgs.user, business: profileArgs.businessProfile),
+            );
+            break;
+          case UserType.contentCreator:
+            context.pushNamed(
+              ContentCreatorProfilePage.route,
+              extra: (user: profileArgs.user, contentCreator: profileArgs.contentCreatorProfile),
+            );
+            break;
+          case UserType.professional:
+            context.pushNamed(
+              ProfessionalProfilePage.route,
+              extra: (user: profileArgs.user, professional: profileArgs.professionalProfile),
+            );
+            break;
+        }
+      }
+    } catch (e) {
+      _setLoadingUserProfile(false);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('An error occurred: $e')));
+      }
+    } finally {
+      _setLoadingUserProfile(false);
+    }
   }
 
   @override
@@ -63,170 +114,138 @@ class _NotificationPageState extends State<NotificationPage> {
         foregroundColor: Colors.black,
         elevation: 1,
       ),
-      body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: notifQuery.snapshots(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text(
-                'Firestore error:\n${snapshot.error}',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.red),
-              ),
-            );
-          }
+      body: Stack(
+        children: [
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: notifQuery.snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Text(
+                    'Firestore error:\n${snapshot.error}',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.red),
+                  ),
+                );
+              }
 
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
+              }
 
-          final docs = snapshot.data?.docs ?? [];
-          debugPrint('🔔 Fetched ${docs.length} notifications');
+              final docs = snapshot.data?.docs ?? [];
+              debugPrint('🔔 Fetched ${docs.length} notifications');
 
-          if (docs.isEmpty) {
-            return const EmptyNotificationPage();
-          }
+              if (docs.isEmpty) {
+                return const EmptyNotificationPage();
+              }
 
-          final notifications =
-              docs.map((d) {
-                final data = d.data();
-                data['id'] = data['id'] ?? d.id; // guarantee id
-                return AppNotification.fromMap(data);
-              }).toList();
+              final notifications =
+                  docs.map((d) {
+                    final data = d.data();
+                    data['id'] = data['id'] ?? d.id; // guarantee id
+                    return AppNotification.fromMap(data);
+                  }).toList();
 
-          return ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            itemCount: notifications.length,
-            separatorBuilder: (_, _) => SizedBox(height: 8),
-            itemBuilder: (_, i) {
-              final notif = notifications[i];
-              return Dismissible(
-                key: Key(notif.id),
-                onDismissed: (_) {
-                  //delete notification
-                  notifications.removeAt(i);
-                  context.read<NotificationCubit>().deleteNotification(notif.id);
-                },
-                // confirmDismiss: (_) async {
-                //   //TODO: confirm before delete
-                // },
-                background: DecoratedBox(
-                  decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(10)),
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        spacing: 6,
+              return ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                itemCount: notifications.length,
+                separatorBuilder: (_, _) => SizedBox(height: 8),
+                itemBuilder: (_, i) {
+                  final notif = notifications[i];
+                  return Dismissible(
+                    key: Key(notif.id),
+                    onDismissed: (_) {
+                      //delete notification
+                      notifications.removeAt(i);
+                      context.read<NotificationCubit>().deleteNotification(notif.id);
+                    },
+                    // confirmDismiss: (_) async {
+                    //   //TODO: confirm before delete
+                    // },
+                    background: DecoratedBox(
+                      decoration: BoxDecoration(color: Colors.red, borderRadius: BorderRadius.circular(10)),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            spacing: 6,
+                            children: [
+                              Text('Delete', style: TextStyle(color: Colors.white)),
+                              Icon(Icons.delete, color: Colors.white),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    direction: DismissDirection.endToStart,
+                    child: ListTile(
+                      onTap: () {
+                        if (notif.type.name == NotificationType.knotRequest.name) {
+                          _onProfileTap(notif.payload.userId ?? notif.senderUid);
+                        }
+                        context.read<NotificationCubit>().markAsRead(notif.id);
+                      },
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
+                      // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
+                      leading: InkWell(
+                        onTap: () {
+                          _onProfileTap(notif.payload.userId ?? notif.senderUid);
+                        },
+                        borderRadius: BorderRadius.circular(99),
+                        child: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
+                      ),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Delete', style: TextStyle(color: Colors.white)),
-                          Icon(Icons.delete, color: Colors.white),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              Helpers.getTimeAgo(notif.createdAt.toString()),
+                              style: TextStyle(color: Colors.grey),
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                          Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
+                        ],
+                      ),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Visibility(
+                            visible: notif.payload.body.isNotEmpty,
+                            child: Text(
+                              notif.payload.body,
+                              style: const TextStyle(fontWeight: FontWeight.normal),
+                              maxLines: 5,
+                            ),
+                          ),
+                          Visibility(
+                            visible:
+                                (notif.type.name == NotificationType.knotRequest.name) && notif.payload.body.isEmpty,
+                            child: KnotRequestActions(
+                              senderUserId: notif.payload.userId ?? notif.senderUid,
+                              notificationId: notif.id,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                ),
-                direction: DismissDirection.endToStart,
-                child: BlocListener<ProfileSearchCubit, ProfileSearchState>(
-                  listenWhen: (previous, current) {
-                    return current.mapOrNull(
-                          loaded: (loadedState) => loadedState.user.uuid == (notif.payload.userId ?? notif.senderUid),
-                        ) ??
-                        false;
-                  },
-                  listener: (context, state) {
-                    state.map(
-                      loading: (_) => _setLoadingUserProfile(true),
-                      error: (_) => _setLoadingUserProfile(false),
-                      loaded: (value) {
-                        _setLoadingUserProfile(false);
-                        switch (value.user.userType) {
-                          case UserType.individual:
-                            context.pushNamed(
-                              IndividualProfilePage.route,
-                              extra: (
-                                user: value.user,
-                                individual: value.individualProfile,
-                                business: value.businessProfile,
-                                professional: value.professionalProfile,
-                                contentCreator: value.contentCreatorProfile,
-                              ),
-                            );
-                            break;
-                          case UserType.business:
-                            context.pushNamed(
-                              BusinessProfilePage.route,
-                              extra: (user: value.user, business: value.businessProfile),
-                            );
-                            break;
-                          case UserType.contentCreator:
-                            context.pushNamed(
-                              ContentCreatorProfilePage.route,
-                              extra: (user: value.user, contentCreator: value.contentCreatorProfile),
-                            );
-                            break;
-                          case UserType.professional:
-                            context.pushNamed(
-                              ProfessionalProfilePage.route,
-                              extra: (user: value.user, professional: value.professionalProfile),
-                            );
-                            break;
-                        }
-                      },
-                    );
-                  },
-                  child: ListTile(
-                    onTap: () {
-                      //TODO route, read=true
-                      if (notif.type.name == NotificationType.knotRequest.name) {
-                        _getUser(notif.payload.userId ?? notif.senderUid);
-                      }
-                      context.read<NotificationCubit>().markAsRead(notif.id);
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    tileColor: notif.read ? Colors.transparent : AppColors.primaryColor.withValues(alpha: 0.12),
-                    // leading: AppImageViewer(notif.payload.image, isCircle: true, height: 48, width: 48),
-                    leading: ProfilePicBlob(profilePicUrl: notif.payload.image, size: 48),
-                    title: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Text(
-                            Helpers.getTimeAgo(notif.createdAt.toString()),
-                            style: TextStyle(color: Colors.grey),
-                            textAlign: TextAlign.end,
-                          ),
-                        ),
-                        Text(notif.payload.title, style: const TextStyle(fontWeight: FontWeight.w600), maxLines: 3),
-                      ],
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Visibility(
-                          visible: notif.payload.body.isNotEmpty,
-                          child: Text(
-                            notif.payload.body,
-                            style: const TextStyle(fontWeight: FontWeight.normal),
-                            maxLines: 5,
-                          ),
-                        ),
-                        Visibility(
-                          visible: (notif.type.name == NotificationType.knotRequest.name) && notif.payload.body.isEmpty,
-                          child: KnotRequestActions(
-                            senderUserId: notif.payload.userId ?? notif.senderUid,
-                            notificationId: notif.id,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                  );
+                },
               );
             },
-          );
-        },
+          ),
+          if (_isLoadingUserProfile)
+            Container(
+              height: double.infinity,
+              width: double.infinity,
+              color: Colors.white.withValues(alpha: 0.33),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+        ],
       ),
     );
   }
