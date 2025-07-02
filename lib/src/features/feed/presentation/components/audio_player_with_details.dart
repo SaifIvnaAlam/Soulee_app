@@ -6,23 +6,13 @@ import 'package:just_audio/just_audio.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_action.dart';
 
 class AudioPlayerWithDetails extends StatefulWidget {
-  final String url;
-  final bool isSmall;
-  final String coverImage;
-  final String tittle;
-  final String artist;
+  final AudioModel audio;
 
-  const AudioPlayerWithDetails({
-    super.key,
-    required this.url,
-    this.isSmall = false,
-    required this.coverImage,
-    required this.tittle,
-    required this.artist,
-  });
+  const AudioPlayerWithDetails({super.key, required this.audio});
 
   @override
   State<AudioPlayerWithDetails> createState() => _FeedAudioPlayerState();
@@ -48,7 +38,7 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
 
   Future<void> _initAudioPlayer() async {
     try {
-      await _audioPlayer.setUrl(widget.url);
+      await _audioPlayer.setUrl(widget.audio.audioUrl);
     } catch (e) {
       print("Error loading audio source: $e");
     }
@@ -77,7 +67,7 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             if (processingState == ProcessingState.loading || processingState == ProcessingState.buffering) {
               return IconButton(
                 icon: const CircularProgressIndicator(strokeWidth: 2),
-                iconSize: widget.isSmall ? 22 : 30,
+                iconSize: 30,
                 onPressed: _audioPlayer.stop,
               );
             }
@@ -87,19 +77,15 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                 CircleAvatar(
                   radius: 46,
                   backgroundImage:
-                      widget.coverImage != ''
-                          ? CachedNetworkImageProvider(widget.coverImage)
+                      widget.audio.coverImageUrl != ''
+                          ? CachedNetworkImageProvider(widget.audio.coverImageUrl)
                           : AssetImage('assets/images/mediacontrol.png'),
                 ),
                 CircleAvatar(
                   radius: 46,
                   backgroundColor: Colors.black.withOpacity(0.25),
                   child: IconButton(
-                    icon: Icon(
-                      isPlaying ? Icons.pause : Icons.play_arrow,
-                      color: Colors.white,
-                      size: widget.isSmall ? 22 : 30,
-                    ),
+                    icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
                     onPressed: () {
                       if (isPlaying) {
                         _audioPlayer.pause();
@@ -118,8 +104,11 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(widget.tittle, style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
-              Text(widget.artist, style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400)),
+              Text(widget.audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+              Text(
+                widget.audio.artist,
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+              ),
               Row(
                 children: [
                   Expanded(
