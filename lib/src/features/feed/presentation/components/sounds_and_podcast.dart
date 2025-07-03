@@ -20,22 +20,8 @@ class SoundsAndPodcast extends StatelessWidget {
         final localNotificationService = LocalNotificationService();
 
         state.mapOrNull(
-          uploading: (uploadingState) async {
-            await localNotificationService.showNotification(
-              notif: AppNotification(
-                id: 'uploading-${DateTime.now().millisecondsSinceEpoch}',
-                senderUid: 'self',
-                type: NotificationType.postPublished,
-                createdAt: DateTime.now(),
-                payload: NotificationPayload(title: 'Uploading Audio...', body: uploadingState.message),
-              ),
-            );
-          },
           success: (value) async {
-            final newAudio = value.audio;
-
-            // Append the new post to the list
-            context.read<FetchAudiosCubit>().addAudioAtTop(newAudio);
+            // TODO append audio list
 
             await localNotificationService.showNotification(
               notif: AppNotification(
@@ -86,7 +72,7 @@ class SoundsAndPodcast extends StatelessWidget {
                         ),
                       ],
                     ),
-                    ListView.builder(
+                    ListView.separated(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: audios.length >= 2 ? 2 : audios.length,
@@ -94,6 +80,7 @@ class SoundsAndPodcast extends StatelessWidget {
                         final audio = audios[index];
                         return _buildAudioTile(audio);
                       },
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                     ),
                   ],
                 ),

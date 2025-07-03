@@ -1,3 +1,4 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 
 class AppDropDown extends StatelessWidget {
@@ -24,6 +25,10 @@ class AppDropDown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final menuWidth = screenWidth * 0.4;
+    final horizontalOffset = screenWidth - menuWidth;
+
     return Container(
       decoration: BoxDecoration(
         color: bgColor,
@@ -31,19 +36,41 @@ class AppDropDown extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton(
-          padding: padding ?? EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          value: value,
+        child: DropdownButton2(
           hint: Text(hintText),
-          dropdownColor: Colors.white,
-          icon: Icon(Icons.keyboard_arrow_down, size: iconSize),
-          isExpanded: true,
-          // decoration: const InputDecoration(hintText: ''),
-          // validator: validator,
-          onChanged: onChanged,
           items: items,
+          value: value,
+          onChanged: onChanged,
+          buttonStyleData: const ButtonStyleData(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            height: 50,
+            width: double.infinity,
+          ),
+          iconStyleData: IconStyleData(icon: Icon(Icons.expand_more)),
+          dropdownStyleData: DropdownStyleData(
+            offset: Offset(horizontalOffset, 0),
+            width: menuWidth,
+            decoration: BoxDecoration(color: Colors.white),
+          ),
+          // menuItemStyleData: const MenuItemStyleData(height: 10),
         ),
       ),
     );
+    // child: DropdownButtonHideUnderline(
+    //   child: DropdownButton(
+    //     padding: padding ?? EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+    //     value: value,
+    //     hint: Text(hintText),
+    //     dropdownColor: Colors.white,
+    //     icon: Icon(Icons.keyboard_arrow_down, size: iconSize),
+    //     isExpanded: true,
+    //     // decoration: const InputDecoration(hintText: ''),
+    //     // validator: validator,
+    //     onChanged: onChanged,
+    //     items: items,
+    //     menuWidth: MediaQuery.sizeOf(context).width * 0.5,
+    //   ),
+    // ),
+    // );
   }
 }

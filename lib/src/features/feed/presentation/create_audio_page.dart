@@ -130,7 +130,10 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
                   ),
                   child:
                       _coverImage != null
-                          ? Image.file(_coverImage!, fit: BoxFit.cover)
+                          ? ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.file(_coverImage!, fit: BoxFit.cover),
+                          )
                           : Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             spacing: 14,
@@ -159,6 +162,7 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
               AppTextField(
                 controller: audioNameTEC,
                 labelText: 'Audio',
+                suffixIcon: Icon(Icons.attachment, color: Colors.black54),
                 onTap: () {
                   FocusScope.of(context).requestFocus(FocusNode());
                   _pickAudio();
