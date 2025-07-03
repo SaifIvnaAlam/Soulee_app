@@ -20,8 +20,22 @@ class SoundsAndPodcast extends StatelessWidget {
         final localNotificationService = LocalNotificationService();
 
         state.mapOrNull(
+          uploading: (uploadingState) async {
+            await localNotificationService.showNotification(
+              notif: AppNotification(
+                id: 'uploading-${DateTime.now().millisecondsSinceEpoch}',
+                senderUid: 'self',
+                type: NotificationType.postPublished,
+                createdAt: DateTime.now(),
+                payload: NotificationPayload(title: 'Uploading Audio...', body: uploadingState.message),
+              ),
+            );
+          },
           success: (value) async {
-            // TODO append audio list
+            final newAudio = value.audio;
+
+            // Append the new post to the list
+            context.read<FetchAudiosCubit>().addAudioAtTop(newAudio);
 
             await localNotificationService.showNotification(
               notif: AppNotification(

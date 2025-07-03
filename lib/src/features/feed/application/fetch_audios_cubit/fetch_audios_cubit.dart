@@ -27,4 +27,11 @@ class FetchAudiosCubit extends Cubit<FetchAudiosState> {
       emit(const FetchAudiosState.error('Failed to load audio feed.'));
     }
   }
+
+  void addAudioAtTop(AudioModel audio) {
+    if (state is _Loaded) {
+      final current = (state as _Loaded).audios;
+      emit(FetchAudiosState.loaded([audio, ...current]));
+    }
+  }
 }
