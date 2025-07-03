@@ -61,7 +61,7 @@ class FetchPostCubit extends Cubit<FetchPostState> {
     }
   }
 
-  Future<void> FetchCachedPosts() async {
+  Future<void> fetchCachedPosts() async {
     emit(FetchPostState.loading());
 
     final cachedData = await _feedRepository.getPostsFromHive();
