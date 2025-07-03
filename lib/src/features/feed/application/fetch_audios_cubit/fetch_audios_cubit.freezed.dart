@@ -402,7 +402,7 @@ class _$LoadedImpl implements _Loaded {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, DeepCollectionEquality().hash(_audios));
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_audios));
 
   /// Create a copy of FetchAudiosState
   /// with the given fields replaced by the non-null parameter values.

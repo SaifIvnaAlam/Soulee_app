@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/media_picker_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_extensions.dart';
 import 'package:soulee/src/core/utility/app_local_audio_player.dart';
@@ -13,7 +15,6 @@ import 'package:soulee/src/core/utility/app_text_field.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/app_drop_down.dart';
 import 'package:soulee/src/features/feed/application/create_audio_cubit/create_audio_cubit.dart';
-import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_appbar.dart';
 
@@ -108,20 +109,32 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
       ),
       body: BlocListener<CreateAudioCubit, CreateAudioState>(
         listener: (context, state) {
-          state.map(
-            initial: (_) {},
-            loadding: (_) {
-              showDialog(
-                context: context,
-                barrierDismissible: false,
-                builder: (_) => const Center(child: CircularProgressIndicator()),
+          state.mapOrNull(
+            uploading: (value) async {
+              await LocalNotificationService().showNotification(
+                notif: AppNotification(
+                  id: 'uploading-${DateTime.now().millisecondsSinceEpoch}',
+                  senderUid: 'self',
+                  type: NotificationType.postPublished,
+                  createdAt: DateTime.now(),
+                  payload: NotificationPayload(title: 'Uploading Audio...', body: value.message),
+                ),
               );
+              if (mounted) context.pop();
             },
-            success: (_) {
-              context.pushReplacementNamed(NavWrapperPage.route);
-              context.read<FetchAudiosCubit>().fetchAudios();
-            },
-            error: (_) {},
+            // initial: (_) {},
+            // loadding: (_) {
+            //   showDialog(
+            //     context: context,
+            //     barrierDismissible: false,
+            //     builder: (_) => const Center(child: CircularProgressIndicator()),
+            //   );
+            // },
+            // success: (_) {
+            //   context.pushReplacementNamed(NavWrapperPage.route);
+            //   context.read<FetchAudiosCubit>().fetchAudios();
+            // },
+            // error: (_) {},
           );
         },
         child: SingleChildScrollView(

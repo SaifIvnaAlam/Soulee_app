@@ -10,7 +10,7 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class AudioRepository {
-  Future<bool> createAudio({
+  Future<AudioModel?> createAudio({
     required String title,
     required String artist,
     required String audioType,
@@ -47,10 +47,10 @@ class AudioRepository {
 
       await FirebaseHelper.currentUserDoc.collection("audios").doc(audioId).set(audio.toMap());
 
-      return true;
+      return audio;
     } catch (e) {
       print('Error creating audio: $e');
-      return false;
+      return null;
     }
   }
 

@@ -20,7 +20,8 @@ mixin _$CreateAudioState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loadding,
-    required TResult Function() success,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -28,7 +29,8 @@ mixin _$CreateAudioState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loadding,
-    TResult? Function()? success,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,7 +38,8 @@ mixin _$CreateAudioState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loadding,
-    TResult Function()? success,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -45,6 +48,7 @@ mixin _$CreateAudioState {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
     required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) =>
@@ -53,6 +57,7 @@ mixin _$CreateAudioState {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
     TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) =>
@@ -61,6 +66,7 @@ mixin _$CreateAudioState {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
     TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
@@ -132,7 +138,8 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loadding,
-    required TResult Function() success,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -143,7 +150,8 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loadding,
-    TResult? Function()? success,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -154,7 +162,8 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loadding,
-    TResult Function()? success,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -169,6 +178,7 @@ class _$InitialImpl implements _Initial {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
     required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
@@ -180,6 +190,7 @@ class _$InitialImpl implements _Initial {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
     TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
@@ -191,6 +202,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
     TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
@@ -249,7 +261,8 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loadding,
-    required TResult Function() success,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
     required TResult Function(String message) error,
   }) {
     return loadding();
@@ -260,7 +273,8 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loadding,
-    TResult? Function()? success,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
     TResult? Function(String message)? error,
   }) {
     return loadding?.call();
@@ -271,7 +285,8 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loadding,
-    TResult Function()? success,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -286,6 +301,7 @@ class _$LoadingImpl implements _Loading {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
     required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
@@ -297,6 +313,7 @@ class _$LoadingImpl implements _Loading {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
     TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
@@ -308,6 +325,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
     TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
@@ -324,10 +342,170 @@ abstract class _Loading implements CreateAudioState {
 }
 
 /// @nodoc
+abstract class _$$UploadingImplCopyWith<$Res> {
+  factory _$$UploadingImplCopyWith(
+          _$UploadingImpl value, $Res Function(_$UploadingImpl) then) =
+      __$$UploadingImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$UploadingImplCopyWithImpl<$Res>
+    extends _$CreateAudioStateCopyWithImpl<$Res, _$UploadingImpl>
+    implements _$$UploadingImplCopyWith<$Res> {
+  __$$UploadingImplCopyWithImpl(
+      _$UploadingImpl _value, $Res Function(_$UploadingImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of CreateAudioState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$UploadingImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UploadingImpl implements _Uploading {
+  const _$UploadingImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'CreateAudioState.uploading(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UploadingImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  /// Create a copy of CreateAudioState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UploadingImplCopyWith<_$UploadingImpl> get copyWith =>
+      __$$UploadingImplCopyWithImpl<_$UploadingImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loadding,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
+    required TResult Function(String message) error,
+  }) {
+    return uploading(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loadding,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
+    TResult? Function(String message)? error,
+  }) {
+    return uploading?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loadding,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
+    TResult Function(String message)? error,
+    required TResult orElse(),
+  }) {
+    if (uploading != null) {
+      return uploading(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
+    required TResult Function(_Success value) success,
+    required TResult Function(_Error value) error,
+  }) {
+    return uploading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
+    TResult? Function(_Success value)? success,
+    TResult? Function(_Error value)? error,
+  }) {
+    return uploading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
+    TResult Function(_Success value)? success,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (uploading != null) {
+      return uploading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Uploading implements CreateAudioState {
+  const factory _Uploading({required final String message}) = _$UploadingImpl;
+
+  String get message;
+
+  /// Create a copy of CreateAudioState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UploadingImplCopyWith<_$UploadingImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 abstract class _$$SuccessImplCopyWith<$Res> {
   factory _$$SuccessImplCopyWith(
           _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
       __$$SuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message, AudioModel audio});
 }
 
 /// @nodoc
@@ -340,36 +518,70 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
   /// Create a copy of CreateAudioState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+    Object? audio = null,
+  }) {
+    return _then(_$SuccessImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+      audio: null == audio
+          ? _value.audio
+          : audio // ignore: cast_nullable_to_non_nullable
+              as AudioModel,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl();
+  const _$SuccessImpl({required this.message, required this.audio});
+
+  @override
+  final String message;
+  @override
+  final AudioModel audio;
 
   @override
   String toString() {
-    return 'CreateAudioState.success()';
+    return 'CreateAudioState.success(message: $message, audio: $audio)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SuccessImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$SuccessImpl &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.audio, audio) || other.audio == audio));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, message, audio);
+
+  /// Create a copy of CreateAudioState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      __$$SuccessImplCopyWithImpl<_$SuccessImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loadding,
-    required TResult Function() success,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
     required TResult Function(String message) error,
   }) {
-    return success();
+    return success(message, audio);
   }
 
   @override
@@ -377,10 +589,11 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loadding,
-    TResult? Function()? success,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
     TResult? Function(String message)? error,
   }) {
-    return success?.call();
+    return success?.call(message, audio);
   }
 
   @override
@@ -388,12 +601,13 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loadding,
-    TResult Function()? success,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
-      return success();
+      return success(message, audio);
     }
     return orElse();
   }
@@ -403,6 +617,7 @@ class _$SuccessImpl implements _Success {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
     required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
@@ -414,6 +629,7 @@ class _$SuccessImpl implements _Success {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
     TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
@@ -425,6 +641,7 @@ class _$SuccessImpl implements _Success {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
     TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
@@ -437,7 +654,18 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements CreateAudioState {
-  const factory _Success() = _$SuccessImpl;
+  const factory _Success(
+      {required final String message,
+      required final AudioModel audio}) = _$SuccessImpl;
+
+  String get message;
+  AudioModel get audio;
+
+  /// Create a copy of CreateAudioState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -510,7 +738,8 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loadding,
-    required TResult Function() success,
+    required TResult Function(String message) uploading,
+    required TResult Function(String message, AudioModel audio) success,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -521,7 +750,8 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loadding,
-    TResult? Function()? success,
+    TResult? Function(String message)? uploading,
+    TResult? Function(String message, AudioModel audio)? success,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -532,7 +762,8 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loadding,
-    TResult Function()? success,
+    TResult Function(String message)? uploading,
+    TResult Function(String message, AudioModel audio)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -547,6 +778,7 @@ class _$ErrorImpl implements _Error {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loadding,
+    required TResult Function(_Uploading value) uploading,
     required TResult Function(_Success value) success,
     required TResult Function(_Error value) error,
   }) {
@@ -558,6 +790,7 @@ class _$ErrorImpl implements _Error {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loadding,
+    TResult? Function(_Uploading value)? uploading,
     TResult? Function(_Success value)? success,
     TResult? Function(_Error value)? error,
   }) {
@@ -569,6 +802,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loadding,
+    TResult Function(_Uploading value)? uploading,
     TResult Function(_Success value)? success,
     TResult Function(_Error value)? error,
     required TResult orElse(),
