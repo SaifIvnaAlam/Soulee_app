@@ -72,7 +72,7 @@ class _FeedPageState extends State<FeedPage> {
                 final newPost = successState.post;
 
                 // Append the new post to the list
-                context.read<PostsCubit>().addPostAtTop(newPost);
+                context.read<PostsCubit>().addPostAtTop(newPost!);
 
                 await localNotificationService.showNotification(
                   notif: AppNotification(

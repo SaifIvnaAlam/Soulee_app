@@ -107,9 +107,16 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(widget.audio.title, style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+              Text(
+                widget.audio.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 16),
+              ),
               Text(
                 widget.audio.artist,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
               ),
               const SizedBox(height: 6),
