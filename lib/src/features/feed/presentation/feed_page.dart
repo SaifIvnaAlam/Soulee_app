@@ -46,13 +46,6 @@ class _FeedPageState extends State<FeedPage> {
   // }
 
   @override
-  void initState() {
-    context.read<FetchPostCubit>().fetchCachedPosts();
-
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: RefreshIndicator(

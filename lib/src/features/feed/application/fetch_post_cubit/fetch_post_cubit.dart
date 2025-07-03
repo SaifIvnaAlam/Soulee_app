@@ -11,7 +11,7 @@ part 'fetch_post_cubit.freezed.dart';
 
 class FetchPostCubit extends Cubit<FetchPostState> {
   FetchPostCubit(this._feedRepository) : super(FetchPostState.loading()) {
-    fetchPost();
+    fetchCachedPosts();
   }
   final IFeedRepository _feedRepository;
 
