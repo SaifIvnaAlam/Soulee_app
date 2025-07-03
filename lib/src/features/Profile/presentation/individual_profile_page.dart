@@ -6,10 +6,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
@@ -59,9 +61,18 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
   }
 
+  String? userInsight;
+  final userInsightTEC = TextEditingController();
+  updateUserInsight(String val) {
+    setState(() {
+      userInsight = val;
+    });
+  }
+
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
+    userInsight = widget.individual?.bio;
     _checkCurentUser();
     super.initState();
   }
@@ -90,6 +101,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
+                  if (isIndividual) _insightSection(),
                   if (!isCurentUser && isIndividual)
                     BlocProvider(
                       create: (context) => KnotCubit(),
@@ -99,7 +111,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                   //usertypes profile section
                   if (isIndividual) ...[
                     if (!isCurentUser) _compatibilitySection(),
-                    _insightSection(),
                     SizedBox(height: 8),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
                     SizedBox(height: 8),
@@ -344,66 +355,93 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   // }
 
   Widget _insightSection() {
-    final bool hasInsight = widget.individual?.bio?.isNotEmpty ?? false;
+    final bool hasInsight = userInsight?.isNotEmpty ?? false;
 
     if (isCurentUser) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GestureDetector(
-              onTap: () {
-                // showModalBottomSheet(
-                //   context: context,
-                //   isScrollControlled: true,
-                //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-                //   builder: (context) => UpdateInsightSheet(insight: widget.individual?.bio ?? ''),
-                // );
-              },
-              child: Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child:
-                  hasInsight
-                      ? Text(
-                        widget.individual?.bio ?? '',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
-                      )
-                      : InkWell(
-                        onTap: () {
-                          context.pushNamed(
-                            ProfileUpdatePage.route,
-                            extra: (
-                              user: widget.user,
-                              individual: widget.individual,
-                              business: widget.business,
-                              professional: widget.professinal,
-                              contentCreator: widget.contentCreator,
-                            ),
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(10),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 1, color: AppColors.primaryColor),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                            child: Text(
-                              'Write short bio',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
-                            ),
-                          ),
+        child: GestureDetector(
+          onTap: () {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+              builder: (context) {
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('Insight'),
+                    BuildTextField(controller: userInsightTEC, hintText: 'Update insight'),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        AppButton(onTap: context.pop, label: 'Cancel', isOutlined: true),
+                        AppButton(
+                          onTap: () {
+                            //TODO
+                          },
+                          label: 'Update',
+                          isOutlined: false,
                         ),
-                      ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+          child: Card(
+            color: Colors.white,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 14.sp)),
+                  const SizedBox(height: 8),
+                  Center(
+                    child:
+                        hasInsight
+                            ? Text(
+                              widget.individual?.bio ?? '',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 16.sp),
+                            )
+                            : InkWell(
+                              onTap: () {
+                                context.pushNamed(
+                                  ProfileUpdatePage.route,
+                                  extra: (
+                                    user: widget.user,
+                                    individual: widget.individual,
+                                    business: widget.business,
+                                    professional: widget.professinal,
+                                    contentCreator: widget.contentCreator,
+                                  ),
+                                );
+                              },
+                              borderRadius: BorderRadius.circular(10),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  border: Border.all(width: 1, color: AppColors.primaryColor),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                                  child: Text(
+                                    'Write short bio',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
+                                  ),
+                                ),
+                              ),
+                            ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ),
             ),
-            const SizedBox(height: 8),
-          ],
+          ),
         ),
       );
     } else {
@@ -710,56 +748,56 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 }
 
-class UpdateInsightSheet extends StatefulWidget {
-  final String insight;
+// class UpdateInsightSheet extends StatefulWidget {
+//   final String insight;
 
-  const UpdateInsightSheet({super.key, required this.insight});
+//   const UpdateInsightSheet({super.key, required this.insight});
 
-  @override
-  State<UpdateInsightSheet> createState() => _UpdateInsightSheetState();
-}
+//   @override
+//   State<UpdateInsightSheet> createState() => _UpdateInsightSheetState();
+// }
 
-class _UpdateInsightSheetState extends State<UpdateInsightSheet> {
-  late TextEditingController _controller;
+// class _UpdateInsightSheetState extends State<UpdateInsightSheet> {
+//   late TextEditingController _controller;
 
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.insight);
-  }
+//   @override
+//   void initState() {
+//     super.initState();
+//     _controller = TextEditingController(text: widget.insight);
+//   }
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+//   @override
+//   void dispose() {
+//     _controller.dispose();
+//     super.dispose();
+//   }
 
-  void _updateInsight() {
-    final updatedText = _controller.text.trim();
-    if (updatedText.isNotEmpty) {
-      // e.g., InsightRepository.updateInsight(widget.insight.id, updatedText);
-      Navigator.pop(context); // Close the sheet
-    }
-  }
+//   void _updateInsight() {
+//     final updatedText = _controller.text.trim();
+//     if (updatedText.isNotEmpty) {
+//       // e.g., InsightRepository.updateInsight(widget.insight.id, updatedText);
+//       Navigator.pop(context); // Close the sheet
+//     }
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(left: 16, right: 16, top: 24, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('Update Insight', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _controller,
-            decoration: InputDecoration(labelText: 'Your insight', border: OutlineInputBorder()),
-            maxLines: 4,
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(onPressed: _updateInsight, child: Text('Save Changes')),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: EdgeInsets.only(left: 16, right: 16, top: 24, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
+//       child: Column(
+//         mainAxisSize: MainAxisSize.min,
+//         children: [
+//           Text('Update Insight', style: Theme.of(context).textTheme.titleLarge),
+//           const SizedBox(height: 16),
+//           TextField(
+//             controller: _controller,
+//             decoration: InputDecoration(labelText: 'Your insight', border: OutlineInputBorder()),
+//             maxLines: 4,
+//           ),
+//           const SizedBox(height: 16),
+//           ElevatedButton(onPressed: _updateInsight, child: Text('Save Changes')),
+//         ],
+//       ),
+//     );
+//   }
+// }
