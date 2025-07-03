@@ -15,8 +15,11 @@ class FetchPostCubit extends Cubit<FetchPostState> {
   }
   final IFeedRepository _feedRepository;
 
-  Future<void> fetchPost() async {
-    emit(FetchPostState.loading());
+  Future<void> fetchPost({bool cacheLoaded = false}) async {
+    if (!cacheLoaded) {
+      emit(FetchPostState.loading());
+    }
+
     final connectivityResult = await Connectivity().checkConnectivity();
 
     final isOnline = !connectivityResult.contains(ConnectivityResult.none);
@@ -55,6 +58,18 @@ class FetchPostCubit extends Cubit<FetchPostState> {
       } else {
         emit(FetchPostState.error());
       }
+    }
+  }
+
+  Future<void> FetchCachedPosts() async {
+    emit(FetchPostState.loading());
+
+    final cachedData = await _feedRepository.getPostsFromHive();
+    if (cachedData.isNotEmpty) {
+      emit(FetchPostState.loaded(cachedData));
+      fetchPost(cacheLoaded: true);
+    } else {
+      fetchPost();
     }
   }
 }
