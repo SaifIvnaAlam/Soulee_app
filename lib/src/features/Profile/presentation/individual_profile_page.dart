@@ -11,6 +11,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
 import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
@@ -72,6 +73,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
+    userInsightTEC.text = widget.individual?.bio ?? '';
     userInsight = widget.individual?.bio;
     _checkCurentUser();
     super.initState();
@@ -367,25 +369,33 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               isScrollControlled: true,
               shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
               builder: (context) {
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Insight'),
-                    BuildTextField(controller: userInsightTEC, hintText: 'Update insight'),
-                    Row(
-                      spacing: 8,
-                      children: [
-                        AppButton(onTap: context.pop, label: 'Cancel', isOutlined: true),
-                        AppButton(
-                          onTap: () {
-                            //TODO
-                          },
-                          label: 'Update',
-                          isOutlined: false,
-                        ),
-                      ],
-                    ),
-                  ],
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    spacing: 12,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('Insight'),
+                      BuildTextField(controller: userInsightTEC, hintText: 'Update insight'),
+                      Row(
+                        spacing: 8,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          AppButton(onTap: context.pop, label: 'Cancel', isOutlined: true),
+                          AppButton(
+                            onTap: () {
+                              //TODO check if works or not
+                              updateUserInsight(userInsightTEC.text);
+                              context.pop();
+                              ProfileRepository().updateInsight(userInsightTEC.text);
+                            },
+                            label: 'Update',
+                            isOutlined: false,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 );
               },
             );
