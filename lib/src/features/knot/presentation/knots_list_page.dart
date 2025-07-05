@@ -71,47 +71,60 @@ class _KnotsListPageState extends State<KnotsListPage> {
             return Center(child: CircularProgressIndicator());
           }
 
-          return Column(
-            spacing: 12,
-            children: [
-              Row(
-                spacing: 12,
-                children: [
-                  AppButton(
-                    onTap: () => updateknotsListUI(knots, 'knots'),
-                    label: 'Knots',
-                    isOutlined: activeKnotsOnUI != knots,
-                  ),
-                  AppButton(
-                    onTap: () => updateknotsListUI(requestedKnots, 'requested knots'),
-                    label: 'Requested',
-                    isOutlined: activeKnotsOnUI != requestedKnots,
-                  ),
-                  AppButton(
-                    onTap: () => updateknotsListUI(incomingKnots, 'incoming knots'),
-                    label: 'Incoming',
-                    isOutlined: activeKnotsOnUI != incomingKnots,
-                  ),
-                ],
-              ),
-              Visibility(
-                visible: activeKnotsOnUI.isNotEmpty,
-                replacement: _emptyWarning(),
-                child: Expanded(
-                  child: ListView.builder(
-                    itemCount: activeKnotsOnUI.length,
-                    itemBuilder: (context, i) {
-                      var knot = activeKnotsOnUI[i];
-                      return ListTile(
-                        leading: ProfilePicBlob(profilePicUrl: knot.imageUrl),
-                        title: Text(knot.name),
-                        subtitle: Align(alignment: Alignment.centerRight, child: _buildTrailingWidget(knot.userId)),
-                      );
-                    },
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              spacing: 14,
+              children: [
+                Row(
+                  spacing: 8,
+                  children: [
+                    Expanded(
+                      child: AppButton(
+                        onTap: () => updateknotsListUI(knots, 'knots'),
+                        label: 'Knots',
+                        isOutlined: activeKnotsOnUI != knots,
+                      ),
+                    ),
+                    Expanded(
+                      child: AppButton(
+                        onTap: () => updateknotsListUI(requestedKnots, 'requested knots'),
+                        label: 'Requested',
+                        isOutlined: activeKnotsOnUI != requestedKnots,
+                      ),
+                    ),
+                    Expanded(
+                      child: AppButton(
+                        onTap: () => updateknotsListUI(incomingKnots, 'incoming knots'),
+                        label: 'Incoming',
+                        isOutlined: activeKnotsOnUI != incomingKnots,
+                      ),
+                    ),
+                  ],
+                ),
+                Visibility(
+                  visible: activeKnotsOnUI.isNotEmpty,
+                  replacement: _emptyWarning(),
+                  child: Expanded(
+                    child: ListView.separated(
+                      itemCount: activeKnotsOnUI.length,
+                      itemBuilder: (context, i) {
+                        var knot = activeKnotsOnUI[i];
+                        return Card(
+                          color: Colors.white,
+                          child: ListTile(
+                            leading: ProfilePicBlob(profilePicUrl: knot.imageUrl),
+                            title: Text(knot.name),
+                            subtitle: Align(alignment: Alignment.centerRight, child: _buildTrailingWidget(knot.userId)),
+                          ),
+                        );
+                      },
+                      separatorBuilder: (_, _) => SizedBox(height: 8),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),
