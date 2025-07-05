@@ -189,27 +189,12 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                               : Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  // IconButton(
-                                  //   icon: Icon(Icons.add, size: 20),
-                                  //   padding: EdgeInsets.zero,
-                                  //   constraints: BoxConstraints(),
-                                  //   onPressed: () {},
-                                  // ),
-                                  // SizedBox(width: 4),
-                                  // IconButton(
-                                  //   icon: Icon(Icons.emoji_emotions_outlined, size: 20),
-                                  //   padding: EdgeInsets.zero,
-                                  //   constraints: BoxConstraints(),
-                                  //   onPressed: () {},
-                                  // ),
-                                  // SizedBox(width: 4),
-                                  // IconButton(
-                                  //   icon: Icon(Icons.gif_box_outlined, size: 20),
-                                  //   padding: EdgeInsets.zero,
-                                  //   constraints: BoxConstraints(),
-                                  //   onPressed: () {},
-                                  // ),
-                                  SizedBox(width: 4),
+                                  // InkWell(onTap: () {}, child: Icon(Icons.add, size: 20)),
+                                  // SizedBox(width: 8),
+                                  // InkWell(onTap: () {}, child: Icon(Icons.emoji_emotions_outlined, size: 20)),
+                                  // SizedBox(width: 8),
+                                  // InkWell(onTap: () {}, child: Icon(Icons.gif_box_outlined, size: 20)),
+                                  // SizedBox(width: 8),
                                   GestureDetector(
                                     onTap: () {
                                       final comment = commentController.text.trim();
