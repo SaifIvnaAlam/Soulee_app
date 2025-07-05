@@ -163,10 +163,13 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
               bottom: 0,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                color: AppColors.primaryColor,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(25)),
+                  decoration: BoxDecoration(
+                    color: AppColors.gray200,
+                    border: Border.all(color: AppColors.gray),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
                   child: TextField(
                     focusNode: commentFocusNode,
                     controller: commentController,
@@ -183,45 +186,66 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                                   child: CircularProgressIndicator(strokeWidth: 2),
                                 ),
                               )
-                              : GestureDetector(
-                                onTap:
-                                    isSubmitting
-                                        ? null
-                                        : () {
-                                          final comment = commentController.text.trim();
-                                          if (comment.isEmpty) return;
+                              : Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // IconButton(
+                                  //   icon: Icon(Icons.add, size: 20),
+                                  //   padding: EdgeInsets.zero,
+                                  //   constraints: BoxConstraints(),
+                                  //   onPressed: () {},
+                                  // ),
+                                  // SizedBox(width: 4),
+                                  // IconButton(
+                                  //   icon: Icon(Icons.emoji_emotions_outlined, size: 20),
+                                  //   padding: EdgeInsets.zero,
+                                  //   constraints: BoxConstraints(),
+                                  //   onPressed: () {},
+                                  // ),
+                                  // SizedBox(width: 4),
+                                  // IconButton(
+                                  //   icon: Icon(Icons.gif_box_outlined, size: 20),
+                                  //   padding: EdgeInsets.zero,
+                                  //   constraints: BoxConstraints(),
+                                  //   onPressed: () {},
+                                  // ),
+                                  SizedBox(width: 4),
+                                  GestureDetector(
+                                    onTap: () {
+                                      final comment = commentController.text.trim();
+                                      if (comment.isEmpty || isSubmitting) return;
 
-                                          setState(() {
-                                            isSubmitting = true;
+                                      setState(() {
+                                        isSubmitting = true;
+                                      });
+
+                                      FeedRepository()
+                                          .addCommentToPost(
+                                            postId: widget.post.id,
+                                            commentText: comment,
+                                            parentCommentId: replyToCommentId,
+                                            notificationReceiverId: widget.post.postedBy.id,
+                                          )
+                                          .then((success) {
+                                            if (success) {
+                                              commentController.clear();
+                                              replyToCommentId = null;
+                                              context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
+                                            }
+                                          })
+                                          .whenComplete(() {
+                                            setState(() {
+                                              isSubmitting = false;
+                                            });
                                           });
-
-                                          FeedRepository()
-                                              .addCommentToPost(
-                                                postId: widget.post.id,
-                                                commentText: comment,
-                                                parentCommentId: replyToCommentId,
-                                                notificationReceiverId: widget.post.postedBy.id,
-                                              )
-                                              .then((success) {
-                                                if (success) {
-                                                  commentController.clear();
-                                                  replyToCommentId = null;
-                                                  context.read<FetchPostCommentsCubit>().fetchComments(widget.post.id);
-                                                }
-                                              })
-                                              .whenComplete(() {
-                                                setState(() {
-                                                  isSubmitting = false;
-                                                });
-                                              });
-                                        },
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(color: Colors.redAccent, shape: BoxShape.circle),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Icon(Icons.send, color: Colors.white, size: 16),
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(6),
+                                      decoration: BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
+                                      child: Icon(Icons.send, color: Colors.white, size: 16),
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
                     ),
                   ),
