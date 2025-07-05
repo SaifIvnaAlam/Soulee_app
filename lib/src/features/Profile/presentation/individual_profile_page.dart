@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
@@ -23,6 +24,7 @@ import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
+import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 
 class IndividualProfilePage extends StatefulWidget {
   static const String route = 'individual_profile_page';
@@ -85,6 +87,12 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               child: Column(
                 spacing: 12,
                 children: [
+                  AppButton(
+                    onTap: () {
+                      context.pushNamed(KnotsListPage.route);
+                    },
+                    label: 'Knot List',
+                  ),
                   Visibility(
                     visible: isIndividual,
                     child: _individualUserOverview(),
