@@ -32,7 +32,7 @@ class PostActions extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               HapticFeedback.lightImpact();
-              context.pushNamed(PostDetailsPage.route, extra: post);
+              context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
             },
             child: PostAction(
               svgIcon: Assets.commentIconSvg,

@@ -153,7 +153,7 @@ class _ProfessionalProfilePageState extends State<ProfessionalProfilePage> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              context.pushNamed(PostDetailsPage.route, extra: post);
+                              context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
                             },
                             child: PostCard(post: post, mediaItems: const []),
                           ),
