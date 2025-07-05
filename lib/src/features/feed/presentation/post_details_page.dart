@@ -59,7 +59,7 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
       },
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppAppBar(title: 'POST'),
+        appBar: AppAppBar(title: 'POST', onBackFallback: NavWrapperPage.route),
         body: Stack(
           children: [
             Padding(

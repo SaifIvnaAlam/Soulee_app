@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_back_button.dart';
 
 class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const AppAppBar({super.key, required this.title, this.actions});
+  const AppAppBar({super.key, required this.title, this.actions, this.onBackFallback});
 
   final String title;
   final List<Widget>? actions;
+  final String? onBackFallback;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         spacing: 18,
         children: [
-          AppBackButton(),
+          AppBackButton(onBackFallback: onBackFallback ?? NavWrapperPage.route),
           Text(title, style: AppTextStyles.appBarTitle),
           // SizedBox.shrink(),
         ],
