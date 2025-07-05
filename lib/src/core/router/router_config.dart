@@ -9,6 +9,7 @@ import 'package:soulee/src/features/auth/domain/models/content_creator_profile_m
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
+import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
@@ -146,8 +147,27 @@ final router = GoRouter(
       name: PostDetailsPage.route,
       path: '/${PostDetailsPage.route}',
       builder: (context, state) {
-        final post = state.extra as Post;
-        return PostDetailsPage(post: post);
+        final postId = state.uri.queryParameters['id'];
+
+        if (postId != null) {
+          // Fetch post by id for deep links
+          return FutureBuilder<Post?>(
+            future: FeedRepository().fetchPostById(postId),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Scaffold(body: Center(child: CircularProgressIndicator()));
+              }
+              if (!snapshot.hasData || snapshot.data == null) {
+                return const Scaffold(body: Center(child: Text("Post not found")));
+              }
+              return PostDetailsPage(post: snapshot.data!);
+            },
+          );
+        } else {
+          // Not a deep link
+          final post = state.extra as Post;
+          return PostDetailsPage(post: post);
+        }
       },
     ),
     GoRoute(
