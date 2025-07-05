@@ -36,13 +36,14 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
         children: [
           _buildMainPlayer(),
           Expanded(
-            child: ListView.builder(
+            child: ListView.separated(
               padding: const EdgeInsets.all(16.0),
               itemCount: widget.audios.length,
               itemBuilder: (context, index) {
                 final audio = widget.audios[index];
                 return _buildAudioTile(audio, isSelected: _selectedAudio?.id == audio.id);
               },
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
             ),
           ),
         ],

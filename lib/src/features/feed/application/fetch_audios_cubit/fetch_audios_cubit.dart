@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
@@ -16,7 +14,6 @@ class FetchAudiosCubit extends Cubit<FetchAudiosState> {
   }
 
   Future<void> fetchAudios() async {
-    log('=================fetchAudios()');
     emit(const FetchAudiosState.loading());
     try {
       final audios = await _audioRepository.fetchAudios();
@@ -28,6 +25,13 @@ class FetchAudiosCubit extends Cubit<FetchAudiosState> {
       }
     } catch (e) {
       emit(const FetchAudiosState.error('Failed to load audio feed.'));
+    }
+  }
+
+  void addAudioAtTop(AudioModel audio) {
+    if (state is _Loaded) {
+      final current = (state as _Loaded).audios;
+      emit(FetchAudiosState.loaded([audio, ...current]));
     }
   }
 }

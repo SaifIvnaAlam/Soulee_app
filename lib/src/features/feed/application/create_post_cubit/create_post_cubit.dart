@@ -31,8 +31,8 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     }
 
     try {
-      var postedby = PostedBy(id: result.uuid, name: result.name, imageUrl: result.imageUrl);
-      var isSuccessful = await _iFeedRepository.createPost(
+      final postedby = PostedBy(id: result.uuid, name: result.name, imageUrl: result.imageUrl);
+      final post = await _iFeedRepository.createPost(
         postedBy: postedby,
         attachments: attachments,
         caption: caption,
@@ -41,22 +41,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         privacy: privacy,
       );
 
-      if (isSuccessful) {
-        final post = Post(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          postedBy: postedby,
-          postedAt: DateTime.now().toIso8601String(),
-          caption: caption,
-          isVideo: isVideo,
-          isAudio: isAudio,
-          privacy: privacy,
-          attachment: attachments?.map((f) => f.path).toList() ?? [],
-          tags: tags ?? [],
-          reactionCount: 0,
-          commentCount: 0,
-          currentUserReaction: null,
-        );
-
+      if (post != null) {
         emit(CreatePostState.success(message: 'Post published successfully!', post: post));
       } else {
         emit(const CreatePostState.error(message: 'Failed to publish post. Please try again.'));

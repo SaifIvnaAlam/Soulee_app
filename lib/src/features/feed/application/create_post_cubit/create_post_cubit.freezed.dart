@@ -20,7 +20,7 @@ mixin _$CreatePostState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(String message) uploading,
-    required TResult Function(String message, Post post) success,
+    required TResult Function(String message, Post? post) success,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -28,7 +28,7 @@ mixin _$CreatePostState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(String message)? uploading,
-    TResult? Function(String message, Post post)? success,
+    TResult? Function(String message, Post? post)? success,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,7 +36,7 @@ mixin _$CreatePostState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(String message)? uploading,
-    TResult Function(String message, Post post)? success,
+    TResult Function(String message, Post? post)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -132,7 +132,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(String message) uploading,
-    required TResult Function(String message, Post post) success,
+    required TResult Function(String message, Post? post) success,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -143,7 +143,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(String message)? uploading,
-    TResult? Function(String message, Post post)? success,
+    TResult? Function(String message, Post? post)? success,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -154,7 +154,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(String message)? uploading,
-    TResult Function(String message, Post post)? success,
+    TResult Function(String message, Post? post)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -276,7 +276,7 @@ class _$UploadingImpl implements _Uploading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(String message) uploading,
-    required TResult Function(String message, Post post) success,
+    required TResult Function(String message, Post? post) success,
     required TResult Function(String message) error,
   }) {
     return uploading(message);
@@ -287,7 +287,7 @@ class _$UploadingImpl implements _Uploading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(String message)? uploading,
-    TResult? Function(String message, Post post)? success,
+    TResult? Function(String message, Post? post)? success,
     TResult? Function(String message)? error,
   }) {
     return uploading?.call(message);
@@ -298,7 +298,7 @@ class _$UploadingImpl implements _Uploading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(String message)? uploading,
-    TResult Function(String message, Post post)? success,
+    TResult Function(String message, Post? post)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -364,7 +364,7 @@ abstract class _$$SuccessImplCopyWith<$Res> {
           _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
       __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String message, Post post});
+  $Res call({String message, Post? post});
 }
 
 /// @nodoc
@@ -381,17 +381,17 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? message = null,
-    Object? post = null,
+    Object? post = freezed,
   }) {
     return _then(_$SuccessImpl(
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String,
-      post: null == post
+      post: freezed == post
           ? _value.post
           : post // ignore: cast_nullable_to_non_nullable
-              as Post,
+              as Post?,
     ));
   }
 }
@@ -404,7 +404,7 @@ class _$SuccessImpl implements _Success {
   @override
   final String message;
   @override
-  final Post post;
+  final Post? post;
 
   @override
   String toString() {
@@ -436,7 +436,7 @@ class _$SuccessImpl implements _Success {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(String message) uploading,
-    required TResult Function(String message, Post post) success,
+    required TResult Function(String message, Post? post) success,
     required TResult Function(String message) error,
   }) {
     return success(message, post);
@@ -447,7 +447,7 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(String message)? uploading,
-    TResult? Function(String message, Post post)? success,
+    TResult? Function(String message, Post? post)? success,
     TResult? Function(String message)? error,
   }) {
     return success?.call(message, post);
@@ -458,7 +458,7 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(String message)? uploading,
-    TResult Function(String message, Post post)? success,
+    TResult Function(String message, Post? post)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -509,10 +509,10 @@ class _$SuccessImpl implements _Success {
 abstract class _Success implements CreatePostState {
   const factory _Success(
       {required final String message,
-      required final Post post}) = _$SuccessImpl;
+      required final Post? post}) = _$SuccessImpl;
 
   String get message;
-  Post get post;
+  Post? get post;
 
   /// Create a copy of CreatePostState
   /// with the given fields replaced by the non-null parameter values.
@@ -591,7 +591,7 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function(String message) uploading,
-    required TResult Function(String message, Post post) success,
+    required TResult Function(String message, Post? post) success,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -602,7 +602,7 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function(String message)? uploading,
-    TResult? Function(String message, Post post)? success,
+    TResult? Function(String message, Post? post)? success,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -613,7 +613,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function(String message)? uploading,
-    TResult Function(String message, Post post)? success,
+    TResult Function(String message, Post? post)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {

@@ -11,7 +11,6 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
-import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
 import 'package:soulee/src/features/feed/domain/models/hive_post.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
@@ -120,7 +119,7 @@ class FeedRepository implements IFeedRepository {
   }
 
   @override
-  Future<bool> createPost({
+  Future<Post?> createPost({
     required PostedBy postedBy,
     String? caption,
     List<File>? attachments,
@@ -189,10 +188,10 @@ class FeedRepository implements IFeedRepository {
       // }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 
-      return true;
+      return post;
     } catch (e) {
       print('Error creating post: $e');
-      return false;
+      return null;
     }
   }
 
