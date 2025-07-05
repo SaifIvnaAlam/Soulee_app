@@ -20,7 +20,7 @@ class Helpers {
 
   static Future<void> sharePost(Post post) async {
     SharePlus.instance.share(
-      ShareParams(text: "Check out this post: https://souleeapp.com/post_details_page?id=${post.id}"),
+      ShareParams(text: "Check out this post: https://souleeapp.com/post_details_page/{post.id}"),
     );
   }
 
