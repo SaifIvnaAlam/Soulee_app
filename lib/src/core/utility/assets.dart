@@ -35,6 +35,7 @@ class Assets {
   static const String editSvg = "assets/svg/edit.svg";
   static const String reportSvg = "assets/svg/report.svg";
   static const String supportSvg = "assets/svg/support.svg";
+  static const String knottedSvg = "assets/svg/knotted.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
