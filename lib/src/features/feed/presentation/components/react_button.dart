@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
@@ -141,13 +142,13 @@ class _ReactButtonState extends State<ReactButton> {
                 }
               },
               onLongPress: () => _showReactions(context),
-              child: Container(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.grey, width: 2),
+                  borderRadius: BorderRadius.circular(32.r),
+                  border: Border.all(color: Color(0xFFBFBFBF), width: 1),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: 4,
