@@ -142,7 +142,7 @@ class _ReactButtonState extends State<ReactButton> {
                 }
               },
               onLongPress: () => _showReactions(context),
-              child: Container(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(32.r),
                   border: Border.all(color: Color(0xFFBFBFBF), width: 1),

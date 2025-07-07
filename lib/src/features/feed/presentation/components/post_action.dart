@@ -49,7 +49,7 @@ class PostAction extends StatelessWidget {
               fit: BoxFit.contain,
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
-            if (count.isNotEmpty)
+            if (count.isNotEmpty && count != '0')
               Text(count, style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400)),
           ],
         ),

@@ -69,7 +69,7 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             return Stack(
               children: [
                 CircleAvatar(
-                  radius: widget.isMinimal ? 34 : 46.r,
+                  radius: widget.isMinimal ? 36.r : 46.r,
                   backgroundImage:
                       widget.audio.coverImageUrl != ''
                           ? CachedNetworkImageProvider(widget.audio.coverImageUrl)
