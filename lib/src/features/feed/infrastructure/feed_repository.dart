@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
@@ -22,6 +23,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:path/path.dart' as path;
 
+@LazySingleton(as: IFeedRepository)
 class FeedRepository implements IFeedRepository {
   final firestore = FirebaseFirestore.instance;
   // final FirebaseStorage _storage = FirebaseStorage.instance;

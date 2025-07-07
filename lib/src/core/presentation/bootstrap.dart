@@ -14,7 +14,7 @@ import 'package:flutter_callkit_incoming/entities/ios_params.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:soulee/dependency_injection.dart';
+import 'package:soulee/injection.dart';
 import 'package:soulee/firebase_options.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
@@ -36,7 +36,7 @@ Future<void> bootStrap() async {
   // log("Main running");
   WidgetsFlutterBinding.ensureInitialized();
 
-  diSetupLocator();
+  configureDependencies();
 
   //app rotation, only portrait
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
