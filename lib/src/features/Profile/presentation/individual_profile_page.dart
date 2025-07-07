@@ -87,12 +87,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               child: Column(
                 spacing: 12,
                 children: [
-                  AppButton(
-                    onTap: () {
-                      context.pushNamed(KnotsListPage.route);
-                    },
-                    label: 'Knot List',
-                  ),
+                  if (isCurentUser)
+                    AppButton(
+                      onTap: () {
+                        context.pushNamed(KnotsListPage.route);
+                      },
+                      label: 'Knot List',
+                    ),
                   Visibility(
                     visible: isIndividual,
                     child: _individualUserOverview(),
