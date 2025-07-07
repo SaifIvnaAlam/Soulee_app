@@ -41,6 +41,8 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/knot/application/knots_list_cubit/knots_list_cubit.dart';
+import 'package:soulee/src/features/knot/infrustructure/knots_list_repository.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
@@ -94,6 +96,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
         BlocProvider(create: (context) => VideosBloc()),
         BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
+        BlocProvider(create: (context) => KnotsListCubit(KnotsListRepository())),
         // notification
         BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
         // Locale
