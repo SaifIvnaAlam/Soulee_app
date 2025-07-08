@@ -14,6 +14,7 @@ import 'package:soulee/src/features/feed/presentation/components/media_viewer_pa
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
+import 'package:soulee/src/features/memories/presentation/memories_image_editor_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -368,6 +369,13 @@ final router = GoRouter(
         final index = int.tryParse(state.uri.queryParameters['index'] ?? '0') ?? 0;
         final urls = state.extra as List<String>;
         return CarouselMediaViewerPage(imageUrls: urls, initialIndex: index);
+      },
+    ),
+    GoRoute(
+      name: MemoriesImageEditorPage.route,
+      path: '/${MemoriesImageEditorPage.route}',
+      builder: (context, state) {
+        return MemoriesImageEditorPage(imagePath: state.extra as String);
       },
     ),
   ],
