@@ -5,6 +5,7 @@ import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/components/memories_section.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -110,6 +111,7 @@ class _FeedPageState extends State<FeedPage> {
               child: Column(
                 spacing: 14,
                 children: [
+                  MemoriesSection(),
                   SoundsAndPodcast(),
                   BlocConsumer<FetchPostCubit, FetchPostState>(
                     listener: (context, state) {

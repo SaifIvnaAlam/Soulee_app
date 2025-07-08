@@ -8,7 +8,7 @@ import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
-import 'package:soulee/src/features/memories/presentation/memories_image_editor_page.dart';
+import 'package:soulee/src/features/memories/presentation/create_memory_page.dart';
 
 class OptionsFAB extends StatefulWidget {
   const OptionsFAB({super.key});
@@ -26,7 +26,7 @@ class _OptionsFABState extends State<OptionsFAB> {
       final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
       if (pickedFile != null && context.mounted) {
-        context.pushNamed(MemoriesImageEditorPage.route, extra: pickedFile.path);
+        context.pushNamed(CreateMemoryPage.route, extra: pickedFile.path);
       } else {
         //
       }
