@@ -26,7 +26,7 @@ class TextIconButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(text, style: AppTextStyles.buttonText.copyWith(fontWeight: FontWeight.w400)),
+            Text(text, style: AppTextStyles.shadow),
             SvgPicture.asset(iconPath, colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn)),
           ],
         ),

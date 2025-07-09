@@ -80,9 +80,10 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
             children: [
               IconButton(
                 onPressed: context.pop,
-                icon: DecoratedBox(
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.10)),
-                  child: Padding(padding: const EdgeInsets.all(8.0), child: Icon(Icons.close, color: Colors.white)),
+                icon: Icon(
+                  Icons.close,
+                  color: Colors.white,
+                  shadows: [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 1)],
                 ),
               ),
               Column(
@@ -105,12 +106,10 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
             children: [
               IconButton(
                 onPressed: () {},
-                icon: DecoratedBox(
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.10)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Icon(Icons.settings_outlined, color: Colors.white),
-                  ),
+                icon: Icon(
+                  Icons.settings_outlined,
+                  color: Colors.white,
+                  shadows: [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 1)],
                 ),
               ),
               AppButton(onTap: _publishMemory, label: 'Share'),

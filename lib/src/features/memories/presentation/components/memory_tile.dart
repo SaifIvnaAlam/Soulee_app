@@ -37,15 +37,20 @@ class MemoryTile extends StatelessWidget {
                     children: [
                       Text(
                         memory.postedBy.name,
-                        style: AppTextStyles.buttonText.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w500),
+                        style: AppTextStyles.shadow.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w500),
                       ),
                       Row(
                         spacing: 6,
                         children: [
-                          Icon(Icons.access_time_outlined, color: Colors.white, size: 10.sp),
+                          Icon(
+                            Icons.access_time_outlined,
+                            color: Colors.white,
+                            size: 10.sp,
+                            shadows: [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 1)],
+                          ),
                           Text(
                             Helpers.getTimeAgo(memory.postedAt, isShort: true),
-                            style: AppTextStyles.buttonText.copyWith(fontSize: 10.sp, fontWeight: FontWeight.w400),
+                            style: AppTextStyles.shadow.copyWith(fontSize: 10.sp),
                           ),
                         ],
                       ),
