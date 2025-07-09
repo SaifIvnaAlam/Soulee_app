@@ -24,8 +24,8 @@ enum PostPrivacy {
 }
 
 class Post extends Equatable {
-  final bool isVideo;
-  final bool isAudio;
+  final bool? isVideo;
+  final bool? isAudio;
   final PostPrivacy privacy;
   final String id;
   final PostedBy postedBy;
@@ -39,8 +39,8 @@ class Post extends Equatable {
   Reaction? currentUserReaction;
 
   Post({
-    this.isVideo = false,
-    this.isAudio = false,
+    this.isVideo,
+    this.isAudio,
     this.refId,
     this.privacy = PostPrivacy.GLOBAL,
     required this.id,

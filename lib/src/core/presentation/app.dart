@@ -44,6 +44,7 @@ import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/knot/application/knots_list_cubit/knots_list_cubit.dart';
 import 'package:soulee/src/features/knot/infrustructure/knots_list_repository.dart';
 import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
+import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fetch_memories_cubit.dart';
 import 'package:soulee/src/features/memories/infrastructure/memories_repository.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
@@ -80,9 +81,10 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LikeCubit()),
         BlocProvider(create: (context) => LikeCommentCubit()),
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
-        BlocProvider(create: (context) => CreateMemoriesCubit(MemoriesRepository())),
         BlocProvider(create: (context) => CreateAudioCubit(AudioRepository())),
         BlocProvider(create: (context) => FetchAudiosCubit(AudioRepository())),
+        BlocProvider(create: (context) => CreateMemoriesCubit(MemoriesRepository())),
+        BlocProvider(create: (context) => FetchMemoriesCubit(MemoriesRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => ProfileSearchCubit(AuthRepository())),
