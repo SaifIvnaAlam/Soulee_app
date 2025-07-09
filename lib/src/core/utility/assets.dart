@@ -41,6 +41,7 @@ class Assets {
   static const String musicSvg = "assets/svg/music.svg";
   static const String bindSvg = "assets/svg/bind.svg";
   static const String tagSvg = "assets/svg/tag.svg";
+  static const String doubleTickSvg = "assets/svg/double_tick.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";
