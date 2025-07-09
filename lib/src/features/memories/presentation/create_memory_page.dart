@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/assets.dart';
+import 'package:soulee/src/features/feed/presentation/components/privacy_dropdown.dart';
 import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
 import 'package:soulee/src/features/memories/presentation/components/text_icon_button.dart';
 
@@ -25,7 +26,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
     context.read<CreateMemoriesCubit>().createMemory(
       attachments: [File(widget.imagePath)],
       tags: [],
-      // privacy: _selectedPrivacy, //TODO
+      privacy: _selectedPrivacy,
     );
 
     if (context.canPop()) {
@@ -41,6 +42,8 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
       _isOptionsVisible = !_isOptionsVisible;
     });
   }
+
+  PostPrivacy _selectedPrivacy = PostPrivacy.GLOBAL;
 
   @override
   Widget build(BuildContext context) {
@@ -111,6 +114,15 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
                   color: Colors.white,
                   shadows: [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 1)],
                 ),
+              ),
+              PrivacyDropdown(
+                isDark: true,
+                value: _selectedPrivacy,
+                onChanged: (val) {
+                  setState(() {
+                    if (val != null) _selectedPrivacy = val;
+                  });
+                },
               ),
               AppButton(onTap: _publishMemory, label: 'Share'),
             ],
