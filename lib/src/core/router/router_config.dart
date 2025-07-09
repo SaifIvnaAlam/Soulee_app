@@ -14,6 +14,7 @@ import 'package:soulee/src/features/feed/presentation/components/media_viewer_pa
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
 import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
+import 'package:soulee/src/features/memories/presentation/all_memories_page.dart';
 import 'package:soulee/src/features/memories/presentation/create_memory_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
@@ -376,6 +377,13 @@ final router = GoRouter(
       path: '/${CreateMemoryPage.route}',
       builder: (context, state) {
         return CreateMemoryPage(imagePath: state.extra as String);
+      },
+    ),
+    GoRoute(
+      name: AllMemoriesPage.route,
+      path: '/${AllMemoriesPage.route}',
+      builder: (context, state) {
+        return AllMemoriesPage(memories: state.extra as List<Post>);
       },
     ),
   ],
