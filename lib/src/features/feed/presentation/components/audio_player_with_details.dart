@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
@@ -55,7 +56,7 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: 12,
+      spacing: 14.w,
       mainAxisSize: MainAxisSize.min,
       children: [
         StreamBuilder<PlayerState>(
@@ -68,33 +69,42 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
             return Stack(
               children: [
                 CircleAvatar(
-                  radius: widget.isMinimal ? 34 : 46,
+                  radius: widget.isMinimal ? 36.r : 46.r,
                   backgroundImage:
                       widget.audio.coverImageUrl != ''
                           ? CachedNetworkImageProvider(widget.audio.coverImageUrl)
                           : AssetImage('assets/images/mediacontrol.png'),
                 ),
                 if (!widget.isMinimal)
-                  CircleAvatar(
-                    radius: widget.isMinimal ? 34 : 46,
-                    backgroundColor: Colors.black.withValues(alpha: 0.25),
-                    child: Visibility(
-                      visible:
-                          !(processingState == ProcessingState.loading || processingState == ProcessingState.buffering),
-                      replacement: IconButton(
-                        icon: const CircularProgressIndicator(color: Colors.white),
-                        iconSize: 30,
-                        onPressed: _audioPlayer.stop,
-                      ),
-                      child: IconButton(
-                        icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 30),
-                        onPressed: () {
-                          if (isPlaying) {
-                            _audioPlayer.pause();
-                          } else {
-                            _audioPlayer.play();
-                          }
-                        },
+                  GestureDetector(
+                    onTap: () {
+                      if (isPlaying) {
+                        _audioPlayer.pause();
+                      } else {
+                        _audioPlayer.play();
+                      }
+                    },
+                    child: CircleAvatar(
+                      radius: widget.isMinimal ? 34 : 46.r,
+                      backgroundColor: Colors.black.withValues(alpha: 0.20),
+                      child: Visibility(
+                        visible:
+                            !(processingState == ProcessingState.loading ||
+                                processingState == ProcessingState.buffering),
+                        replacement: IconButton(
+                          icon: const CircularProgressIndicator(color: Colors.white),
+                          iconSize: 30,
+                          onPressed: _audioPlayer.stop,
+                        ),
+                        child: Container(
+                          height: 30.r,
+                          width: 30.r,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(width: 0.75, color: Colors.white),
+                          ),
+                          child: Icon(isPlaying ? Icons.pause : Icons.play_arrow_outlined, color: Colors.white),
+                        ),
                       ),
                     ),
                   ),
@@ -111,18 +121,19 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                 widget.audio.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.appBarTitle.copyWith(fontSize: 16),
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 16.sp, fontWeight: FontWeight.w700),
               ),
+              const SizedBox(height: 6),
               Text(
                 widget.audio.artist,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
               ),
               const SizedBox(height: 6),
               if (!widget.isMinimal)
                 Row(
-                  spacing: 8,
+                  spacing: 6.w,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
@@ -138,7 +149,10 @@ class _FeedAudioPlayerState extends State<AudioPlayerWithDetails> {
                                 position = duration;
                               }
                               return SliderTheme(
-                                data: SliderThemeData(trackHeight: 18, thumbShape: SliderComponentShape.noThumb),
+                                data: SliderThemeData(
+                                  trackHeight: 18,
+                                  //thumbShape: SliderComponentShape.noThumb
+                                ),
                                 child: Slider(
                                   padding: EdgeInsets.zero,
                                   min: 0,

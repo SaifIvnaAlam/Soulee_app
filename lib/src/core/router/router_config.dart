@@ -13,6 +13,7 @@ import 'package:soulee/src/features/feed/presentation/components/carousel_media_
 import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
 import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
 import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
+import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -187,6 +188,13 @@ final router = GoRouter(
           professinal: record.professional,
           contentCreator: record.contentCreator,
         );
+      },
+    ),
+    GoRoute(
+      name: KnotsListPage.route,
+      path: '/${KnotsListPage.route}',
+      builder: (context, state) {
+        return KnotsListPage();
       },
     ),
     GoRoute(

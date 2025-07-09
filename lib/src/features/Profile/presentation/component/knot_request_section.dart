@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/knot/components/already_knotted.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
+import 'package:soulee/src/features/knot/components/knot_sent_received_options.dart';
 
 class KnotRequestSection extends StatefulWidget {
   KnotRequestSection({super.key, required this.requestedUser});
@@ -39,10 +39,10 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
             checkingKnot: () => SizedBox(),
             hasRequestedKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: false),
             hasIncomingKnot: () => _buildKnotAlreadySent(isIncomingKnotRequest: true),
-            isKnotted: () => _buildAlreadyKnotted(),
+            isKnotted: () => AlreadyKnotted(),
             cancaledRequest: () => _sendCustomKnotBtn(),
             rejectedRequest: () => _sendCustomKnotBtn(),
-            accepetedRequest: () => _buildAlreadyKnotted(),
+            accepetedRequest: () => AlreadyKnotted(),
             error: (_) => _sendCustomKnotBtn(),
           ),
         );
@@ -63,77 +63,60 @@ class _KnotRequestSectionState extends State<KnotRequestSection> {
   }
 
   Widget _buildKnotAlreadySent({required bool isIncomingKnotRequest}) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColors.primaryColor.withValues(alpha: 0.15),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        child: Column(
-          spacing: 8,
-          children: [
-            Text(
-              isIncomingKnotRequest ? 'Incoming knot request' : 'Knot request sent already',
-              style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16.sp),
-              textAlign: TextAlign.center,
-            ),
-            Row(
-              spacing: 12,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _knotBtn(
-                  onTap: () {
-                    if (isIncomingKnotRequest)
-                      context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser.uuid);
-                    else
-                      context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser.uuid);
-                  },
-                  label: isIncomingKnotRequest ? 'Reject' : 'Cancel',
-                  isOutlined: true,
-                ),
-                if (isIncomingKnotRequest)
-                  _knotBtn(
-                    onTap: () {
-                      context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser.uuid);
-                    },
-                    label: 'Accept',
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
+    return KnotSentReceivedOptions(
+      isIncomingKnotRequest: isIncomingKnotRequest,
+      onAccept: () {
+        context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser.uuid);
+      },
+      onReject: () {
+        if (isIncomingKnotRequest)
+          context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser.uuid);
+        else
+          context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser.uuid);
+      },
     );
-  }
-
-  Widget _buildAlreadyKnotted() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColors.primaryColor.withValues(alpha: 0.15),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-        child: Column(
-          spacing: 8,
-          children: [
-            Row(
-              spacing: 12,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.diversity_1_outlined, color: AppColors.primaryColor, size: 26),
-                Text(
-                  'Knotted',
-                  style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16.sp),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
+    // return DecoratedBox(
+    //   decoration: BoxDecoration(
+    //     borderRadius: BorderRadius.circular(10),
+    //     color: AppColors.primaryColor.withValues(alpha: 0.15),
+    //   ),
+    //   child: Padding(
+    //     padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+    //     child: Column(
+    //       spacing: 8,
+    //       children: [
+    //         Text(
+    //           isIncomingKnotRequest ? 'Incoming knot request' : 'Knot request sent already',
+    //           style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 16.sp),
+    //           textAlign: TextAlign.center,
+    //         ),
+    //         Row(
+    //           spacing: 12,
+    //           mainAxisAlignment: MainAxisAlignment.center,
+    //           children: [
+    //             _knotBtn(
+    // onTap: () {
+    //   if (isIncomingKnotRequest)
+    //     context.read<KnotCubit>().rejectKnotRequest(widget.requestedUser.uuid);
+    //   else
+    //     context.read<KnotCubit>().cancelKnotRequest(widget.requestedUser.uuid);
+    // },
+    //               label: isIncomingKnotRequest ? 'Reject' : 'Cancel',
+    //               isOutlined: true,
+    //             ),
+    //             if (isIncomingKnotRequest)
+    //               _knotBtn(
+    //                 onTap: () {
+    //                   context.read<KnotCubit>().acceptKnotRequest(widget.requestedUser.uuid);
+    //                 },
+    //                 label: 'Accept',
+    //               ),
+    //           ],
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   ElevatedButton _buildLoader() {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
-import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/feed/application/create_audio_cubit/create_audio_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
@@ -63,12 +63,22 @@ class SoundsAndPodcast extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Sounds and Podcast', style: AppTextStyles.appBarTitle.copyWith(fontSize: 16)),
+                        Text(
+                          'Sounds and Podcast',
+                          style: AppTextStyles.appBarTitle.copyWith(fontSize: 18.sp, fontWeight: FontWeight.w700),
+                        ),
                         TextButton(
                           onPressed: () {
                             context.pushNamed(SoundsAndPodcastPage.route, extra: audios);
                           },
-                          child: Text('See More'),
+                          child: Text(
+                            'See More',
+                            style: AppTextStyles.appBarTitle.copyWith(
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -80,7 +90,7 @@ class SoundsAndPodcast extends StatelessWidget {
                         final audio = audios[index];
                         return _buildAudioTile(audio);
                       },
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
+                      separatorBuilder: (_, _) => SizedBox(height: 12.h),
                     ),
                   ],
                 ),
@@ -98,12 +108,8 @@ class SoundsAndPodcast extends StatelessWidget {
 
   DecoratedBox _buildAudioTile(AudioModel audio) {
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.blue.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(width: 1, color: Colors.grey),
-      ),
-      child: Padding(padding: const EdgeInsets.all(8.0), child: AudioPlayerWithDetails(audio: audio)),
+      decoration: BoxDecoration(color: Color(0xFFE6F4FC), borderRadius: BorderRadius.circular(22.r)),
+      child: Padding(padding: EdgeInsets.all(12.r), child: AudioPlayerWithDetails(audio: audio)),
     );
   }
 }
