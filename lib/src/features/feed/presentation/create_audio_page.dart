@@ -14,6 +14,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/core/utility/components/app_drop_down.dart';
 import 'package:soulee/src/features/feed/application/create_audio_cubit/create_audio_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
+import 'package:soulee/src/features/feed/presentation/components/audio_cover_photo_selection_buttons.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_appbar.dart';
 
 class CreateAudioPage extends StatefulWidget {
@@ -30,6 +31,8 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
   final audioNameTEC = TextEditingController();
   String? _selectedType;
   File? _coverImage;
+  bool coverPhotoSelected = false;
+
   Future<void> _pickCoverImage() async {
     final ImagePicker picker = ImagePicker();
     final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -39,6 +42,7 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
     if (pickedFile != null) {
       setState(() {
         _coverImage = File(pickedFile.path);
+        coverPhotoSelected = true;
       });
     }
 
@@ -144,6 +148,8 @@ class _CreateAudioPageState extends State<CreateAudioPage> {
                           ),
                 ),
               ),
+              // Cover Photo Selection Buttons
+              AudioCoverPhotoSelectionButtons(coverPhotoSelected: coverPhotoSelected, pickCoverImage: _pickCoverImage),
               AppTextField(controller: titleTEC, labelText: 'Title'),
               AppDropDown(
                 value: _selectedType,
