@@ -40,6 +40,6 @@ class AppImageViewer extends StatelessWidget {
   }
 
   SizedBox _buildImg({required Widget child}) {
-    return SizedBox(height: height, width: width, child: ColoredBox(color: Colors.grey.shade300, child: child));
+    return SizedBox(height: height, width: width, child: ColoredBox(color: Colors.black, child: child));
   }
 }
