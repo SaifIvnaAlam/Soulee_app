@@ -104,24 +104,7 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
             _tabNavigationHistory.removeLast();
             context.read<NavigationCubit>().navigateTo(_tabNavigationHistory.last);
           } else {
-            // Exit confirmation if no history is left in stack
-            final shouldExit = await showDialog<bool>(
-              context: context,
-              builder:
-                  (_) => AlertDialog.adaptive(
-                    title: const Text('Exit App'),
-                    content: const Text('Are you sure you want to exit?'),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-                      TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Exit')),
-                    ],
-                  ),
-            );
-
-            // Close the app, if true
-            if (shouldExit ?? false) {
-              SystemNavigator.pop();
-            }
+            SystemNavigator.pop();
           }
         },
         child: Scaffold(
