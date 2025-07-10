@@ -1,12 +1,21 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/professional_profile_model.dart';
+import 'package:soulee/src/features/feed/domain/models/audio_model.dart';
+import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
+import 'package:soulee/src/features/feed/presentation/components/media_viewer_page.dart';
+import 'package:soulee/src/features/feed/presentation/create_audio_page.dart';
+import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.dart';
+import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
+import 'package:soulee/src/features/memories/presentation/all_memories_page.dart';
+import 'package:soulee/src/features/memories/presentation/create_memory_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -132,6 +141,11 @@ final router = GoRouter(
       builder: (context, state) => CreatePostPage(),
     ),
     GoRoute(
+      name: CreateAudioPage.route,
+      path: '/${CreateAudioPage.route}',
+      builder: (context, state) => CreateAudioPage(),
+    ),
+    GoRoute(
       name: PostDetailsPage.route,
       path: '/${PostDetailsPage.route}',
       builder: (context, state) {
@@ -174,6 +188,13 @@ final router = GoRouter(
           professinal: record.professional,
           contentCreator: record.contentCreator,
         );
+      },
+    ),
+    GoRoute(
+      name: KnotsListPage.route,
+      path: '/${KnotsListPage.route}',
+      builder: (context, state) {
+        return KnotsListPage();
       },
     ),
     GoRoute(
@@ -323,6 +344,46 @@ final router = GoRouter(
       path: '/${SettingsPage.route}',
       builder: (context, state) {
         return SettingsPage();
+      },
+    ),
+    GoRoute(
+      name: SoundsAndPodcastPage.route,
+      path: '/${SoundsAndPodcastPage.route}',
+      builder: (context, state) {
+        return SoundsAndPodcastPage(audios: state.extra as List<AudioModel>);
+      },
+    ),
+    GoRoute(
+      name: MediaViewerPage.route,
+      path: '/${MediaViewerPage.route}',
+      builder: (context, state) {
+        final mediaFiles = state.extra as List<XFile>;
+        final indexStr = state.uri.queryParameters['index'];
+        final initialIndex = int.tryParse(indexStr ?? '0') ?? 0;
+        return MediaViewerPage(mediaFiles: mediaFiles, initialIndex: initialIndex);
+      },
+    ),
+    GoRoute(
+      path: CarouselMediaViewerPage.route,
+      name: CarouselMediaViewerPage.route,
+      builder: (context, state) {
+        final index = int.tryParse(state.uri.queryParameters['index'] ?? '0') ?? 0;
+        final urls = state.extra as List<String>;
+        return CarouselMediaViewerPage(imageUrls: urls, initialIndex: index);
+      },
+    ),
+    GoRoute(
+      name: CreateMemoryPage.route,
+      path: '/${CreateMemoryPage.route}',
+      builder: (context, state) {
+        return CreateMemoryPage(imagePath: state.extra as String);
+      },
+    ),
+    GoRoute(
+      name: AllMemoriesPage.route,
+      path: '/${AllMemoriesPage.route}',
+      builder: (context, state) {
+        return AllMemoriesPage(memories: state.extra as List<Post>);
       },
     ),
   ],

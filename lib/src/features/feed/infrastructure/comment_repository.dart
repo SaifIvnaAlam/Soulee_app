@@ -9,11 +9,7 @@ import 'package:uuid/uuid.dart';
 
 class CommentRepository implements ICommentRepository {
   @override
-  Future<ReactionResult?> reactComment(
-    String postId,
-    String commentId,
-    String? reactId,
-  ) async {
+  Future<ReactionResult?> reactComment(String postId, String commentId, String? reactId) async {
     try {
       final currentUser = await AuthRepository().getCurrentUserData();
       if (currentUser == null) return null;
@@ -28,10 +24,7 @@ class CommentRepository implements ICommentRepository {
       int reactionCount = commentData['reactionCount'] ?? 0;
 
       final existingReactionQuery =
-          await reactionsCollection
-              .where('reactedBy', isEqualTo: currentUser.uuid)
-              .limit(1)
-              .get();
+          await reactionsCollection.where('reactedBy', isEqualTo: currentUser.uuid).limit(1).get();
 
       if (existingReactionQuery.docs.isNotEmpty) {
         final existingDoc = existingReactionQuery.docs.first;
@@ -54,12 +47,7 @@ class CommentRepository implements ICommentRepository {
       } else if (reactId != null) {
         //Add reaction
         final reactionId = const Uuid().v4();
-        final reactPost = Reaction(
-          id: reactionId,
-          icon: '',
-          name: reactId,
-          reactedBy: currentUser.uuid,
-        );
+        final reactPost = Reaction(id: reactionId, icon: '', name: reactId, reactedBy: currentUser.uuid);
 
         await reactionsCollection.doc(reactionId).set(reactPost.toMap());
         await commentRef.update({'reactionCount': FieldValue.increment(1)});

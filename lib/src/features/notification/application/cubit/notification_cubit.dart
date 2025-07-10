@@ -1,12 +1,8 @@
 import 'dart:async';
 import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
-import 'package:soulee/src/core/helpers/firebase_helper.dart';
-import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:rxdart/rxdart.dart';
@@ -65,34 +61,33 @@ class NotificationCubit extends Cubit<NotificationState> {
     _localNotificationService.showNotification(notif: notif);
   }
 
-  /// Mark all notification as "read"
+  Future<void> markAsRead(String notificationId) async {
+    try {
+      await _notificationRepository.markAsRead(notificationId);
+    } catch (e) {
+      log('Failed to delete notification from cubit: $e');
+    }
+  }
+
   Future<void> markAllAsRead() async {
-    final currentUserId = await HiveHelper.getCurrentUserId();
-    if (currentUserId == null) return;
-
-    final notificationsRef = FirebaseHelper.users.doc(currentUserId).collection('notifications');
-
-    // Get all unread notifications
-    final unreadSnapshot = await notificationsRef.where('read', isEqualTo: false).get();
-
-    if (unreadSnapshot.docs.isEmpty) {
-      log('No unread notifications to mark.');
-      return;
+    try {
+      await _notificationRepository.markAllAsRead();
+    } catch (e) {
+      log('Failed to delete notification from cubit: $e');
     }
-
-    // Create a batched write to update all of them in one go
-    final batch = FirebaseFirestore.instance.batch();
-    for (final doc in unreadSnapshot.docs) {
-      batch.update(doc.reference, {'read': true});
-    }
-
-    await batch.commit();
-    log('Marked ${unreadSnapshot.docs.length} notifications as read.');
   }
 
   Future<void> deleteNotification(String notificationId) async {
     try {
       await _notificationRepository.deleteNotification(notificationId);
+    } catch (e) {
+      log('Failed to delete notification from cubit: $e');
+    }
+  }
+
+  Future<void> updateNotificationBody(String notificationId, String body) async {
+    try {
+      await _notificationRepository.updateNotificationBody(notificationId, body);
     } catch (e) {
       log('Failed to delete notification from cubit: $e');
     }

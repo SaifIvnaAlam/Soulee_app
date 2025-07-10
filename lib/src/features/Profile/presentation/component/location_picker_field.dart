@@ -50,7 +50,7 @@ class _LocationPickerFieldState extends State<LocationPickerField> {
               onChanged: _onChanged,
               decoration: const InputDecoration(hintText: "Search location"),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Expanded(
               child: BlocBuilder<LocationCubit, LocationState>(
                 builder: (context, state) {

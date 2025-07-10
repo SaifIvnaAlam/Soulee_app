@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
-enum NotificationType { like, comment, follow, mention, message, knotRequest }
+enum NotificationType { like, comment, follow, mention, message, knotRequest, postPublished }
 
 extension NotificationTypeExtension on NotificationType {
   String get name => toString().split('.').last;
@@ -15,22 +15,32 @@ extension NotificationTypeExtension on NotificationType {
 class NotificationPayload {
   final String title;
   final String body;
-  final String image;
+  final String? image;
   final String? postId;
   final String? chatId;
   final String? commentId;
+  final String? userId;
 
   const NotificationPayload({
     required this.title,
     required this.body,
-    required this.image,
+    this.image,
     this.postId,
     this.chatId,
     this.commentId,
+    this.userId,
   });
 
   Map<String, dynamic> toMap() {
-    return {'title': title, 'body': body, 'image': image, 'postId': postId, 'chatId': chatId, 'commentId': commentId};
+    return {
+      'title': title,
+      'body': body,
+      'image': image,
+      'postId': postId,
+      'chatId': chatId,
+      'commentId': commentId,
+      'userId': userId,
+    };
   }
 
   factory NotificationPayload.fromMap(Map<String, dynamic> map) {
@@ -41,6 +51,7 @@ class NotificationPayload {
       postId: map['postId'] as String?,
       chatId: map['chatId'] as String?,
       commentId: map['commentId'] as String?,
+      userId: map['userId'] as String?,
     );
   }
 }

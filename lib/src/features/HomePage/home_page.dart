@@ -1,5 +1,6 @@
 // Your imports stay the same
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/features/HomePage/voiceover_page.dart';
 import '../feed/presentation/create_post_page.dart';
 
@@ -141,11 +142,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
           Center(
             child: Padding(
               padding: const EdgeInsets.only(top: 2.0),
-              child: SizedBox(
-                height: 28,
-                width: 28,
-                child: Image.asset(assetPath, fit: BoxFit.contain),
-              ),
+              child: SizedBox(height: 28, width: 28, child: Image.asset(assetPath, fit: BoxFit.contain)),
             ),
           ),
           if (showNotification)
@@ -155,10 +152,7 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
               child: Container(
                 width: 8,
                 height: 8,
-                decoration: const BoxDecoration(
-                  color: Colors.red,
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(color: Colors.red, shape: BoxShape.circle),
               ),
             ),
         ],
@@ -182,13 +176,13 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
           ),
           const SizedBox(width: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
             ),
-            child: Text(label, style: const TextStyle(fontSize: 14, color: Colors.black)),
+            child: Text(label, style: TextStyle(fontSize: 14.sp, color: Colors.black)),
           ),
         ],
       ),
@@ -196,17 +190,9 @@ class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin
   }
 }
 
-
-
 Widget _pageTemplate(String title) {
   return Scaffold(
     backgroundColor: Colors.white,
-    body: Center(child: Text(title, style: const TextStyle(fontSize: 20))),
+    body: Center(child: Text(title, style: TextStyle(fontSize: 20.sp))),
   );
 }
-
-
-
-
-
-

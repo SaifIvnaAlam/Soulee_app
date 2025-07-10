@@ -27,7 +27,7 @@ class SettingsPage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               Text(appLocalizations.changeLanguage, style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 24),
+              SizedBox(height: 24),
               ...AppLocales.supportedLocales.map((locale) {
                 final languageCode = locale.languageCode;
                 final languageName = AppLocales.getDisplayName(languageCode);
@@ -45,8 +45,8 @@ class SettingsPage extends StatelessWidget {
                 );
               }).toList(),
               if (state is LocaleLoadFailure) ...[
-                const SizedBox(height: 16),
-                Text('Error loading locale: ${state.error}', style: const TextStyle(color: Colors.red)),
+                SizedBox(height: 16),
+                Text('Error loading locale: ${state.error}', style: TextStyle(color: Colors.red)),
               ],
             ],
           );

@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -355,7 +356,7 @@ class _ChatPageState extends State<ChatPage> {
                                   padding: const EdgeInsets.only(top: 4.0),
                                   child: Text(
                                     'Sending...',
-                                    style: TextStyle(color: isMe ? Colors.white70 : Colors.black54, fontSize: 12),
+                                    style: TextStyle(color: isMe ? Colors.white70 : Colors.black54, fontSize: 12.sp),
                                   ),
                                 ),
                             ],
@@ -458,7 +459,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SvgPicture.asset(icon ?? 'assets/icons/${text.toLowerCase()}.svg'),
-            Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: Colors.white)),
+            Text(text, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.normal, color: Colors.white)),
           ],
         ),
       ),
@@ -474,9 +475,9 @@ class _ChatInputBarState extends State<ChatInputBar> {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              const Icon(Icons.mic, color: Colors.red, size: 30),
-              const SizedBox(width: 12),
-              const Expanded(child: Text("Recording...", style: TextStyle(color: Colors.white))),
+              Icon(Icons.mic, color: Colors.red, size: 30),
+              SizedBox(width: 12),
+              Expanded(child: Text("Recording...", style: TextStyle(color: Colors.white))),
               GestureDetector(
                 onTap: widget.onStopRecording,
                 child: const CircleAvatar(
@@ -538,7 +539,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
               const SizedBox(width: 8),
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)),
                   child: Row(
                     children: [
@@ -630,7 +631,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 image: DecorationImage(image: CachedNetworkImageProvider(profileImageUrl), fit: BoxFit.cover),
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -641,7 +642,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                         () => context.pushNamed(AboutProfile.route, extra: (name: userName, imageUrl: profileImageUrl)),
                     child: Text(
                       userName,
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -715,7 +716,7 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Icon(icon, color: Colors.white, size: 16),
           if (text != null)
-            Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white)),
+            Text(text, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold, color: Colors.white)),
           if (secondIcon != null) Icon(secondIcon, color: Colors.white, size: 16),
         ],
       ),

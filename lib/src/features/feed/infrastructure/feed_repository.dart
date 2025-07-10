@@ -119,12 +119,14 @@ class FeedRepository implements IFeedRepository {
   }
 
   @override
-  Future<bool> createPost({
+  Future<Post?> createPost({
     required PostedBy postedBy,
     String? caption,
     List<File>? attachments,
     List<String>? tags,
-    bool? isVideo,
+    bool isVideo = false,
+    bool isAudio = false,
+    PostPrivacy privacy = PostPrivacy.GLOBAL,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -138,6 +140,8 @@ class FeedRepository implements IFeedRepository {
       final post = Post(
         refId: refId,
         isVideo: isVideo,
+        isAudio: isAudio,
+        privacy: privacy,
         id: postId,
         postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),
@@ -149,7 +153,8 @@ class FeedRepository implements IFeedRepository {
       );
       await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
-      if (attachmentUrls.isNotEmpty && isVideo == true) {
+      // VIDEO
+      if (attachmentUrls.isNotEmpty && isVideo) {
         final video = VideoModel(
           id: refId,
           title: '',
@@ -162,13 +167,31 @@ class FeedRepository implements IFeedRepository {
           tags: [],
         );
         await FirebaseHelper.videos.doc(refId).set(video.toMap());
+        log('Video uploaded');
       }
+      // AUDIO
+      // if (attachmentUrls.isNotEmpty && isAudio) {
+      //   final audio = AudioModel(
+      //     id: refId,
+      //     title: '',
+      //     description: caption ?? "",
+      //     type: AudioType.song,
+      //     audioUrl: attachmentUrls[0],
+      //     coverImageUrl: '',
+      //     postedBy: postedByInfo,
+      //     uploadedAt: DateTime.now(),
+      //     playCount: 0,
+      //     tags: [],
+      //   );
+      //   await FirebaseHelper.audios.doc(refId).set(audio.toMap());
+      //   log('Audio uploaded');
+      // }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 
-      return true;
+      return post;
     } catch (e) {
       print('Error creating post: $e');
-      return false;
+      return null;
     }
   }
 
@@ -357,7 +380,7 @@ class FeedRepository implements IFeedRepository {
         //Notification
         await NotificationServices().sendNotification(
           receiverUid: notificationRecieverId,
-          type: NotificationType.knotRequest,
+          type: NotificationType.like,
           payload: NotificationPayload(
             title: 'New reaction',
             body: "${currentUser.name} reacted to your post",

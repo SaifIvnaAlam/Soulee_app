@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/components/app_locales.dart';
-import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
-import 'package:soulee/src/features/Locale/application/locale_state.dart';
 import 'package:soulee/src/features/auth/presentation/account_type_page.dart';
 import 'package:soulee/src/features/auth/presentation/sign_in_page.dart';
 import 'package:soulee/l10n/app_localizations.dart';
+import 'package:soulee/src/features/onboarding/components/language_dropdown.dart';
 
 class GetStarted extends StatelessWidget {
   const GetStarted({super.key});
@@ -48,36 +45,8 @@ class GetStarted extends StatelessWidget {
           SafeArea(
             child: Stack(
               children: [
-                // Language Dropdown
-                Positioned(
-                  top: 16,
-                  right: 16,
-                  child: BlocBuilder<LocaleCubit, LocaleState>(
-                    builder: (context, state) {
-                      final currentCode = state is LocaleLoadSuccess ? state.locale.languageCode : 'en';
-                      return DropdownButton<String>(
-                        value: currentCode,
-                        icon: Icon(Icons.language, color: AppColors.black),
-                        underline: const SizedBox(),
-                        items:
-                            AppLocales.supportedLocales.map((locale) {
-                              return DropdownMenuItem<String>(
-                                value: locale.languageCode,
-                                child: Text(
-                                  AppLocales.getDisplayName(locale.languageCode),
-                                  style: TextStyle(color: AppColors.black),
-                                ),
-                              );
-                            }).toList(),
-                        onChanged: (code) {
-                          if (code == null) return;
-                          final newLocale = AppLocales.supportedLocales.firstWhere((e) => e.languageCode == code);
-                          context.read<LocaleCubit>().changeLocale(newLocale);
-                        },
-                      );
-                    },
-                  ),
-                ),
+                // Language selector dropdown
+                Positioned(top: 16, right: 16, child: SafeArea(child: LanguageDropdownTopRightCorner())),
 
                 // Main content
                 Positioned(
@@ -94,9 +63,9 @@ class GetStarted extends StatelessWidget {
                         Text(
                           appLocalizations.letsConnect,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: secondaryTextColor,
-                            fontSize: 22,
+                            fontSize: 22.sp,
                             fontFamily: 'Poppins',
                             fontWeight: FontWeight.w500,
                             height: 1.3,
@@ -119,9 +88,9 @@ class GetStarted extends StatelessWidget {
                             ),
                             child: Text(
                               appLocalizations.signIn,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 16,
+                                fontSize: 16.sp,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w600,
                               ),
@@ -135,9 +104,9 @@ class GetStarted extends StatelessWidget {
                           },
                           child: Text(
                             appLocalizations.createAnAccount,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: textColor,
-                              fontSize: 15,
+                              fontSize: 15.sp,
                               fontFamily: 'Poppins',
                               fontWeight: FontWeight.w500,
                             ),

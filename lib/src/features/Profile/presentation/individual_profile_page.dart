@@ -1,10 +1,12 @@
 import 'dart:developer';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
@@ -21,6 +23,8 @@ import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dar
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
+import 'package:soulee/src/features/knot/application/knot_cubit.dart';
+import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 
 class IndividualProfilePage extends StatefulWidget {
   static const String route = 'individual_profile_page';
@@ -83,12 +87,23 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               child: Column(
                 spacing: 12,
                 children: [
+                  if (isCurentUser)
+                    AppButton(
+                      onTap: () {
+                        context.pushNamed(KnotsListPage.route);
+                      },
+                      label: 'Knot List',
+                    ),
                   Visibility(
                     visible: isIndividual,
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (!isCurentUser && isIndividual) KnotRequestSection(requestedUser: widget.user),
+                  if (!isCurentUser && isIndividual)
+                    BlocProvider(
+                      create: (context) => KnotCubit(),
+                      child: KnotRequestSection(requestedUser: widget.user),
+                    ),
                   _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
@@ -144,7 +159,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           ),
           Text(
             '5.9M likes • 17M followers',
-            style: TextStyle(fontSize: 14, color: AppColors.black),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.black),
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -215,7 +230,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 12,
               children: [
-                Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+                Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
                 SizedBox(
                   width: double.infinity,
                   child: Wrap(
@@ -241,7 +256,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 4,
           children: [
-            Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
             const SizedBox(height: 4),
             _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
             _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
@@ -253,7 +268,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 4,
           children: [
-            Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
             const SizedBox(height: 4),
             _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
             _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
@@ -267,7 +282,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 4,
           children: [
-            Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+            Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
             const SizedBox(height: 4),
             _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
             _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
@@ -324,7 +339,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   //               child: Text(
   //                 categories[index],
   //                 style: TextStyle(
-  //                   fontSize: 16,
+  //                   fontSize: 16.sp,
   //                   fontWeight: FontWeight.w600,
   //                   color: isSelected ? Colors.red : Colors.grey,
   //                 ),
@@ -355,7 +370,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                 //   builder: (context) => UpdateInsightSheet(insight: widget.individual?.bio ?? ''),
                 // );
               },
-              child: Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              child: Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
             ),
             const SizedBox(height: 8),
             Center(
@@ -364,7 +379,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                       ? Text(
                         widget.individual?.bio ?? '',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
+                        style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
                       )
                       : InkWell(
                         onTap: () {
@@ -386,11 +401,11 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                             child: Text(
                               'Write short bio',
                               textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 16, color: AppColors.primaryColor),
+                              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
                             ),
                           ),
                         ),
@@ -408,13 +423,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
-              const SizedBox(height: 8),
+              Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+              SizedBox(height: 8),
               Center(
                 child: Text(
                   widget.individual?.bio ?? '',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 26, color: AppColors.primaryColor),
+                  style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
                 ),
               ),
               const SizedBox(height: 8),
@@ -429,9 +444,9 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
-        Text(" •••• ", style: TextStyle(fontSize: 18, color: Colors.indigo)),
-        Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14)),
+        Text("Compatibility", style: AppTextStyles.switchTitle.copyWith(fontSize: 14.sp)),
+        Text(" •••• ", style: TextStyle(fontSize: 18.sp, color: Colors.indigo)),
+        Text("35%", style: AppTextStyles.switchTitle.copyWith(fontSize: 14.sp)),
       ],
     );
   }
@@ -445,7 +460,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               if (isCurentUser)
                 TextButton(
                   onPressed: () {
@@ -463,7 +478,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                   child: Row(
                     spacing: 8,
                     children: [
-                      Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+                      Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
                       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
                     ],
                   ),
@@ -538,7 +553,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               // TextButton(
               //   onPressed: () {
               //     context.pushNamed(UpdateProfilePage.route);
@@ -546,7 +561,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               //   child: Row(
               //     spacing: 8,
               //     children: [
-              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
               //       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
               //     ],
               //   ),
@@ -595,7 +610,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               // TextButton(
               //   onPressed: () {
               //     context.pushNamed(UpdateProfilePage.route);
@@ -603,7 +618,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               //   child: Row(
               //     spacing: 8,
               //     children: [
-              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
               //       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
               //     ],
               //   ),
@@ -652,7 +667,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18)),
+              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               // TextButton(
               //   onPressed: () {
               //     context.pushNamed(UpdateProfilePage.route);
@@ -660,7 +675,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               //   child: Row(
               //     spacing: 8,
               //     children: [
-              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14)),
+              //       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
               //       SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
               //     ],
               //   ),

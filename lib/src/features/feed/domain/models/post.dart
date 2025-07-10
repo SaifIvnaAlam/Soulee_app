@@ -3,9 +3,30 @@ import 'package:equatable/equatable.dart';
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
 import 'package:soulee/src/features/feed/domain/models/reaction.dart';
 
+enum PostPrivacy {
+  GLOBAL,
+  KNOTS,
+  ONLYME;
+
+  /// Defaults to [PostPrivacy.GLOBAL] if the input is null or unknown.
+  static PostPrivacy fromString(String? value) {
+    switch (value?.toLowerCase()) {
+      case 'knots':
+        return PostPrivacy.KNOTS;
+      case 'onlyme':
+      case 'only_me':
+        return PostPrivacy.ONLYME;
+      case 'global':
+      default:
+        return PostPrivacy.GLOBAL;
+    }
+  }
+}
+
 class Post extends Equatable {
   final bool? isVideo;
-  final String? privacy;
+  final bool? isAudio;
+  final PostPrivacy privacy;
   final String id;
   final PostedBy postedBy;
   final String postedAt;
@@ -19,8 +40,9 @@ class Post extends Equatable {
 
   Post({
     this.isVideo,
+    this.isAudio,
     this.refId,
-    this.privacy,
+    this.privacy = PostPrivacy.GLOBAL,
     required this.id,
     required this.postedBy,
     required this.postedAt,
@@ -35,8 +57,9 @@ class Post extends Equatable {
   factory Post.fromJson(Map<String, dynamic> json) {
     return Post(
       isVideo: json['isVideo'],
+      isAudio: json['isAudio'],
       refId: json['refId'],
-      privacy: json['privacy'],
+      privacy: PostPrivacy.fromString(json['privacy']),
       id: json['id'],
       postedBy: PostedBy.fromMap(json['postedBy']),
       postedAt: json['postedAt'],
@@ -51,8 +74,9 @@ class Post extends Equatable {
   Map<String, dynamic> toJson() {
     return {
       'isVideo': isVideo,
+      'isAudio': isAudio,
       'refId': refId,
-      'privacy': privacy,
+      'privacy': privacy.name,
       'id': id,
       'postedBy': postedBy.toMap(),
       'postedAt': postedAt,
@@ -66,7 +90,8 @@ class Post extends Equatable {
 
   Post copyWith({
     bool? isVideo,
-    String? privacy,
+    bool? isAudio,
+    PostPrivacy? privacy,
     String? id,
     PostedBy? postedBy,
     String? postedAt,
@@ -80,6 +105,7 @@ class Post extends Equatable {
   }) {
     return Post(
       isVideo: isVideo ?? this.isVideo,
+      isAudio: isAudio ?? this.isAudio,
       privacy: privacy ?? this.privacy,
       id: id ?? this.id,
       postedBy: postedBy ?? this.postedBy,
@@ -97,6 +123,7 @@ class Post extends Equatable {
   @override
   List<Object?> get props => [
     isVideo,
+    isAudio,
     privacy,
     id,
     postedBy,

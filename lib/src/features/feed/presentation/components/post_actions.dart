@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/react_button.dart';
@@ -24,32 +26,25 @@ class PostActions extends StatelessWidget {
     final commentCount = int.tryParse(post.commentCount.toString()) ?? 0;
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      spacing: 8.w,
       children: [
-        Row(
-          children: [
-            ReactButton(post: post),
-            SizedBox(width: 10),
-            GestureDetector(
-              onTap: () {
-                HapticFeedback.lightImpact();
-                context.pushNamed(PostDetailsPage.route, extra: post);
-              },
-              child: PostAction(svgIcon: Assets.commentIconSvg, count: commentCount.toString()),
-            ),
-          ],
+        ReactButton(post: post),
+        GestureDetector(
+          onTap: () {
+            HapticFeedback.lightImpact();
+            context.pushNamed(PostDetailsPage.route, extra: post);
+          },
+          child: PostAction(svgIcon: Assets.commentIconSvg, iconColor: AppColors.black, count: '${post.commentCount}'),
         ),
-        Row(
-          children: [
-            PostAction(svgIcon: Assets.sponsorIconSvg, count: "1"),
-            SizedBox(width: 10),
-            GestureDetector(
-              onTap: () {
-                Helpers.sharePost(post);
-              },
-              child: PostAction(svgIcon: Assets.shareIconSvg, count: "1"),
-            ),
-          ],
+        // SizedBox(width: 38.w),
+        Spacer(),
+        PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: ""),
+        PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
+        GestureDetector(
+          onTap: () {
+            Helpers.sharePost(post);
+          },
+          child: PostAction(svgIcon: Assets.shareIconSvg, iconColor: AppColors.black, count: ""),
         ),
       ],
     );

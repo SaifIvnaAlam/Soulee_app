@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/primary_scaffold.dart';
@@ -110,8 +111,8 @@ class _SignUpPageState extends State<SignUpPage> {
                           children: [
                             Text(
                               l10n.gender,
-                              style: const TextStyle(
-                                fontSize: 14,
+                              style: TextStyle(
+                                fontSize: 14.sp,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w500,
                                 height: 1.60,
@@ -150,8 +151,8 @@ class _SignUpPageState extends State<SignUpPage> {
                           children: [
                             Text(
                               l10n.dateOfBirth,
-                              style: const TextStyle(
-                                fontSize: 14,
+                              style: TextStyle(
+                                fontSize: 14.sp,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w500,
                                 height: 1.60,
@@ -163,7 +164,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               onTap: () => _selectDate(context),
                               child: Container(
                                 height: 46,
-                                padding: const EdgeInsets.symmetric(horizontal: 14),
+                                padding: EdgeInsets.symmetric(horizontal: 14),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(10),
@@ -180,7 +181,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                           : l10n.selectYourBirthDate,
                                       style: TextStyle(
                                         color: selectedDate != null ? const Color(0xFF1A1C1E) : const Color(0xFF6C7278),
-                                        fontSize: 14,
+                                        fontSize: 14.sp,
                                         fontFamily: 'Poppins',
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -265,9 +266,9 @@ class _SignUpPageState extends State<SignUpPage> {
       children: [
         Text(
           l10n.alreadyHaveAnAccount,
-          style: const TextStyle(
+          style: TextStyle(
             color: Color(0xFF6C7278),
-            fontSize: 12,
+            fontSize: 12.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w500,
           ),
@@ -278,9 +279,9 @@ class _SignUpPageState extends State<SignUpPage> {
           },
           child: Text(
             l10n.login,
-            style: const TextStyle(
+            style: TextStyle(
               color: Color(0xFFFF675C),
-              fontSize: 12,
+              fontSize: 12.sp,
               fontFamily: 'Poppins',
               fontWeight: FontWeight.w600,
             ),

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -27,16 +28,24 @@ import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/feed/application/create_audio_cubit/create_audio_cubit.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
+import 'package:soulee/src/features/feed/application/fetch_audios_cubit/fetch_audios_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch_user_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_comment_cubit/like_comment_cubit.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
+import 'package:soulee/src/features/feed/infrastructure/audio_repository.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/knot/application/knots_list_cubit/knots_list_cubit.dart';
+import 'package:soulee/src/features/knot/infrustructure/knots_list_repository.dart';
+import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
+import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fetch_memories_cubit.dart';
+import 'package:soulee/src/features/memories/infrastructure/memories_repository.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
@@ -72,6 +81,10 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LikeCubit()),
         BlocProvider(create: (context) => LikeCommentCubit()),
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
+        BlocProvider(create: (context) => CreateAudioCubit(AudioRepository())),
+        BlocProvider(create: (context) => FetchAudiosCubit(AudioRepository())),
+        BlocProvider(create: (context) => CreateMemoriesCubit(MemoriesRepository())),
+        BlocProvider(create: (context) => FetchMemoriesCubit(MemoriesRepository())),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => ProfileSearchCubit(AuthRepository())),
@@ -88,6 +101,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
         BlocProvider(create: (context) => VideosBloc()),
         BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
+        BlocProvider(create: (context) => KnotsListCubit(KnotsListRepository())),
         // notification
         BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
         // Locale
@@ -103,27 +117,34 @@ class _AppState extends State<App> {
             appLocale = Locale(state.locale.languageCode, state.locale.countryCode);
           }
 
-          return MaterialApp.router(
-            debugShowCheckedModeBanner: false,
-            title: AppConfig.instance.appName,
-            locale: appLocale,
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            theme: ThemeData(
-              scaffoldBackgroundColor: Colors.white,
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Colors.white,
-                elevation: 0,
-                iconTheme: IconThemeData(color: Colors.black),
-                titleTextStyle: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
-              ),
-              textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
-              progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
-            ),
-            routerConfig: router,
+          return ScreenUtilInit(
+            designSize: const Size(360, 690),
+            minTextAdapt: true,
+            splitScreenMode: true,
             builder: (context, child) {
-              return _networkListener(
-                UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+              return MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                title: AppConfig.instance.appName,
+                locale: appLocale,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                theme: ThemeData(
+                  scaffoldBackgroundColor: Colors.white,
+                  appBarTheme: AppBarTheme(
+                    backgroundColor: Colors.white,
+                    elevation: 0,
+                    iconTheme: IconThemeData(color: Colors.black),
+                    titleTextStyle: TextStyle(color: Colors.black, fontSize: 20.sp, fontWeight: FontWeight.w600),
+                  ),
+                  textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
+                  progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.primaryColor),
+                ),
+                routerConfig: router,
+                builder: (context, child) {
+                  return _networkListener(
+                    UpgradeAlert(upgrader: Upgrader(debugLogging: true, minAppVersion: '0.1.1'), child: child!),
+                  );
+                },
               );
             },
           );

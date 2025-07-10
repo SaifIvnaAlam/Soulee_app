@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:soulee/src/core/utility/assets.dart';
@@ -9,7 +10,7 @@ class PhoneNumberField extends StatefulWidget {
   final String label;
   final String hintText;
 
-  const PhoneNumberField({super.key, required this.phoneController, required this.label, required this.hintText});
+  PhoneNumberField({super.key, required this.phoneController, required this.label, required this.hintText});
 
   @override
   State<PhoneNumberField> createState() => _PhoneNumberFieldState();
@@ -71,8 +72,8 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
       children: [
         Text(
           widget.label,
-          style: const TextStyle(
-            fontSize: 14,
+          style: TextStyle(
+            fontSize: 14.sp,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w500,
             height: 1.60,
@@ -106,9 +107,9 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                 child: TextFormField(
                   controller: _visibleController,
                   keyboardType: TextInputType.phone,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Color(0xFF1A1C1E),
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w400,
                     height: 1.40,
@@ -116,13 +117,13 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                   ),
                   decoration: InputDecoration(
                     hintText: widget.hintText,
-                    hintStyle: const TextStyle(
+                    hintStyle: TextStyle(
                       color: Color(0xFF6C7278),
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w400,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 14),
                     border: InputBorder.none,
                   ),
                   validator: (value) => value == null || value.isEmpty ? 'This field is required' : null,

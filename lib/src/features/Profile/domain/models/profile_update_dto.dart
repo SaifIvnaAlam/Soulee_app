@@ -4,6 +4,8 @@ class ProfileUpdateDto {
   final String uuid;
   final String refid;
   final String name;
+  final String name_lower;
+  final String username;
   final String email;
   final UserType userType;
   final String? imageUrl, coverImageUrl;
@@ -33,6 +35,8 @@ class ProfileUpdateDto {
     required this.uuid,
     required this.refid,
     required this.name,
+    required this.name_lower,
+    required this.username,
     required this.email,
     required this.userType,
     this.imageUrl,
@@ -65,6 +69,8 @@ class ProfileUpdateDto {
       'uuid': uuid,
       'refid': refid,
       'name': name,
+      'name_lower': name.toLowerCase(),
+      'username': username,
       'email': email,
       'userType': userType.name,
       'imageUrl': imageUrl,
