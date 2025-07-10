@@ -142,7 +142,11 @@ class _FeedPageState extends State<FeedPage> {
                                       children: [
                                         GestureDetector(
                                           onTap: () {
-                                            context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                            context.pushNamed(
+                                              PostDetailsPage.route,
+                                              pathParameters: {'id': data[index].id},
+                                              extra: data[index],
+                                            );
                                           },
                                           child: PostCard(
                                             post: data[index],

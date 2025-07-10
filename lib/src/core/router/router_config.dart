@@ -147,10 +147,12 @@ final router = GoRouter(
     ),
     GoRoute(
       name: PostDetailsPage.route,
-      path: '/${PostDetailsPage.route}',
+      path: '/${PostDetailsPage.route}/:id',
       builder: (context, state) {
-        final post = state.extra as Post;
-        return PostDetailsPage(post: post);
+        final postId = state.pathParameters['id'];
+        final post = state.extra as Post?;
+
+        return PostDetailsPage(post: post, postId: postId);
       },
     ),
     GoRoute(

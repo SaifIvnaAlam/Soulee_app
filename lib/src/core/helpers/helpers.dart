@@ -19,12 +19,9 @@ class Helpers {
   }
 
   static Future<void> sharePost(Post post) async {
-    final content = '${post.caption}\n';
-    if (post.attachment?.isNotEmpty == true) {
-      Share.share('$content\n${post.attachment![0]}');
-    } else {
-      Share.share(content);
-    }
+    SharePlus.instance.share(
+      ShareParams(text: "Check out this post: https://souleeapp.com/post_details_page/{post.id}"),
+    );
   }
 
   static Future<String?> generateThumbnail(String videoUrl, String postId) async {

@@ -75,6 +75,41 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
+  Future<Post?> fetchPostById(String postId) async {
+    try {
+      final doc = await FirebaseHelper.posts.doc(postId).get();
+      if (!doc.exists) return null;
+
+      final data = doc.data() as Map<String, dynamic>;
+      final post = Post.fromJson(data);
+
+      final currentUser = await AuthRepository().getCurrentUserData();
+
+      // Get current user's reaction
+      if (currentUser != null) {
+        final reactionSnap =
+            await FirebaseHelper.posts
+                .doc(postId)
+                .collection('reactions')
+                .where('reactedBy', isEqualTo: currentUser.uuid)
+                .limit(1)
+                .get();
+
+        if (reactionSnap.docs.isNotEmpty) {
+          final reactionId = reactionSnap.docs.first.data()['react'] as String?;
+          if (reactionId != null) {
+            post.currentUserReaction = reactions.firstWhere((r) => r.id == reactionId, orElse: () => reactions[0]);
+          }
+        }
+      }
+
+      return post;
+    } catch (e) {
+      log("Error fetching post by ID: $e");
+      return null;
+    }
+  }
+
   Future<void> updatePostedByInfo({
     required String postId,
     required String newName,
