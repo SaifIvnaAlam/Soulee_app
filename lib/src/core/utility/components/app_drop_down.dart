@@ -60,7 +60,7 @@ class AppDropDown extends StatelessWidget {
             height: buttonHeight ?? 50,
             width: buttonWidth ?? double.infinity,
           ),
-          iconStyleData: IconStyleData(icon: Icon(Icons.expand_more, color: iconColor)),
+          iconStyleData: IconStyleData(icon: Icon(Icons.expand_more, color: iconColor, size: iconSize)),
           dropdownStyleData: DropdownStyleData(
             offset: Offset(horizontalOffset, 0),
             width: menuWidth,

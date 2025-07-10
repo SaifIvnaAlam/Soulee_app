@@ -50,6 +50,7 @@ class MemoryPrivacyDropdown extends StatelessWidget {
       iconColor: Colors.white,
       dropdownColor: Colors.black54,
       buttonPadding: EdgeInsets.symmetric(horizontal: 6.w),
+      iconSize: 12.sp,
       items:
           PostPrivacy.values.map<DropdownMenuItem>((value) {
             return DropdownMenuItem(

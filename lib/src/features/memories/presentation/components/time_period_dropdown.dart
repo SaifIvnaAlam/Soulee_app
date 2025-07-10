@@ -25,6 +25,7 @@ class TimePeriodDropdown extends StatelessWidget {
       iconColor: Colors.white,
       dropdownColor: Colors.black54,
       buttonPadding: EdgeInsets.symmetric(horizontal: 6.w),
+      iconSize: 12.sp,
       items:
           ['1 Hour', '4 Hour', '8 Hour', '24 Hour'].map<DropdownMenuItem>((value) {
             return DropdownMenuItem(value: value, child: Text(value, style: btnStyle));
