@@ -12,6 +12,7 @@ class TopLabelTextField extends StatelessWidget {
   final bool readOnly;
   final bool showSuffixIcon;
   final VoidCallback? onTap;
+  final int maxLength;
 
   const TopLabelTextField({
     super.key,
@@ -23,6 +24,7 @@ class TopLabelTextField extends StatelessWidget {
     this.readOnly = false,
     this.showSuffixIcon = true,
     this.onTap,
+    this.maxLength = 255,
   });
 
   @override
@@ -55,6 +57,7 @@ class TopLabelTextField extends StatelessWidget {
         ),
         const SizedBox(height: 5),
         TextFormField(
+          maxLength: maxLength,
           controller: controller,
           readOnly: readOnly,
           onTap: onTap,
@@ -95,6 +98,7 @@ class TopLabelTextField extends StatelessWidget {
                       ),
                     )
                     : null,
+            counterText: "",
           ),
         ),
       ],

@@ -74,6 +74,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                 ? l10n.ottName
                                 : l10n.name,
                         hintText: l10n.enterYourFullName,
+                        maxLength: 100,
                       ),
                       if (widget.userType == UserType.business || widget.userType == UserType.contentCreator)
                         TopLabelTextField(
