@@ -42,16 +42,26 @@ class _SigninPageState extends State<SigninPage> {
 
     return Scaffold(
       backgroundColor: AppColors.primaryColor,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(top: 60),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(context, appLocalizations),
-            const SizedBox(height: 40),
-            _buildFormSection(context, appLocalizations),
-          ],
-        ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 60),
+          _buildHeader(context, appLocalizations),
+          const SizedBox(height: 40),
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              ),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(top: 40),
+                child: _buildFormSection(context, appLocalizations),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

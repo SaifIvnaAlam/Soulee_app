@@ -36,6 +36,12 @@ class Assets {
   static const String reportSvg = "assets/svg/report.svg";
   static const String supportSvg = "assets/svg/support.svg";
   static const String knottedSvg = "assets/svg/knotted.svg";
+  static const String stickerSvg = "assets/svg/sticker.svg";
+  static const String radioSvg = "assets/svg/radio.svg";
+  static const String musicSvg = "assets/svg/music.svg";
+  static const String bindSvg = "assets/svg/bind.svg";
+  static const String tagSvg = "assets/svg/tag.svg";
+  static const String doubleTickSvg = "assets/svg/double_tick.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";

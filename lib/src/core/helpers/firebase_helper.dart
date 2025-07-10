@@ -12,6 +12,7 @@ class FirebaseHelper {
   static CollectionReference get posts => FirebaseFirestore.instance.collection('posts');
   static CollectionReference get videos => FirebaseFirestore.instance.collection('videos');
   static CollectionReference get audios => FirebaseFirestore.instance.collection('audios');
+  static CollectionReference get memories => FirebaseFirestore.instance.collection('memories');
   //Current User Dto
   static String get currentUserId => _auth.currentUser?.uid ?? '';
   static DocumentReference get currentUserDoc => FirebaseFirestore.instance.collection('users').doc(currentUserId);
