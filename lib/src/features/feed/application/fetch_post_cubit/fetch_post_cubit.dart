@@ -3,12 +3,14 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
 import 'package:soulee/src/features/feed/domain/interface/i_feed_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 
 part 'fetch_post_state.dart';
 part 'fetch_post_cubit.freezed.dart';
 
+@injectable
 class FetchPostCubit extends Cubit<FetchPostState> {
   FetchPostCubit(this._feedRepository) : super(FetchPostState.loading()) {
     fetchCachedPosts();
