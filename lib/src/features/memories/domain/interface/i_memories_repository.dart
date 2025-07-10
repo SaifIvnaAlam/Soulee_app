@@ -10,5 +10,6 @@ abstract class IMemoriesRepository {
     required List<File> attachments,
     List<String>? tags,
     required PostPrivacy privacy,
+    required int timePeriodInHour,
   });
 }

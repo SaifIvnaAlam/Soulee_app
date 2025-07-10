@@ -17,6 +17,7 @@ class MemoriesRepository implements IMemoriesRepository {
     required List<File> attachments,
     List<String>? tags,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
+    required int timePeriodInHour,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -39,6 +40,7 @@ class MemoriesRepository implements IMemoriesRepository {
         reactionCount: 0,
         commentCount: 0,
         tags: tags ?? [],
+        timePeriodInHour: timePeriodInHour,
       );
       await FirebaseHelper.memories.doc(memoryId).set(memory.toJson());
 

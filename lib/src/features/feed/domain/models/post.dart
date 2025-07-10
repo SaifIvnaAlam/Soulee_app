@@ -37,6 +37,7 @@ class Post extends Equatable {
   final List<String> tags;
   final String? refId;
   Reaction? currentUserReaction;
+  final int? timePeriodInHour;
 
   Post({
     this.isVideo,
@@ -52,6 +53,7 @@ class Post extends Equatable {
     this.commentCount = 0,
     required this.tags,
     this.currentUserReaction,
+    this.timePeriodInHour,
   });
 
   factory Post.fromJson(Map<String, dynamic> json) {
@@ -68,6 +70,7 @@ class Post extends Equatable {
       reactionCount: json['reactionCount'],
       commentCount: json['commentCount'],
       tags: List<String>.from(json['tags'] ?? []),
+      timePeriodInHour: json['timePeriodInHour'] as int?,
     );
   }
 
@@ -85,6 +88,7 @@ class Post extends Equatable {
       'reactionCount': reactionCount,
       'commentCount': commentCount,
       'tags': tags,
+      if (timePeriodInHour != null) 'timePeriodInHour': timePeriodInHour,
     };
   }
 

@@ -28,6 +28,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
       attachments: [File(widget.imagePath)],
       tags: [],
       privacy: _selectedPrivacy,
+      timePeriodInHour: _selectedTimePeriod ?? 24,
     );
 
     if (context.canPop()) {
@@ -45,7 +46,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
   }
 
   PostPrivacy _selectedPrivacy = PostPrivacy.GLOBAL;
-  String? _selectedTimePeriod;
+  int? _selectedTimePeriod;
 
   @override
   Widget build(BuildContext context) {
