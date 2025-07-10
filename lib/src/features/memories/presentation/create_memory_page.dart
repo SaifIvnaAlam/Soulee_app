@@ -5,9 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/feed/presentation/components/privacy_dropdown.dart';
 import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
+import 'package:soulee/src/features/memories/presentation/components/memory_privacy_dropdown.dart';
 import 'package:soulee/src/features/memories/presentation/components/text_icon_button.dart';
+import 'package:soulee/src/features/memories/presentation/components/time_period_dropdown.dart';
 
 class CreateMemoryPage extends StatefulWidget {
   static const String route = 'create_memory_page';
@@ -44,6 +45,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
   }
 
   PostPrivacy _selectedPrivacy = PostPrivacy.GLOBAL;
+  String? _selectedTimePeriod;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +108,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 6.w,
             children: [
               IconButton(
                 onPressed: () {},
@@ -115,14 +118,25 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
                   shadows: [Shadow(color: Colors.black54, offset: Offset(1, 1), blurRadius: 1)],
                 ),
               ),
-              PrivacyDropdown(
-                isDark: true,
-                value: _selectedPrivacy,
-                onChanged: (val) {
-                  setState(() {
-                    if (val != null) _selectedPrivacy = val;
-                  });
-                },
+              Expanded(
+                child: MemoryPrivacyDropdown(
+                  value: _selectedPrivacy,
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedPrivacy = val;
+                    });
+                  },
+                ),
+              ),
+              Expanded(
+                child: TimePeriodDropdown(
+                  value: _selectedTimePeriod,
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedTimePeriod = val;
+                    });
+                  },
+                ),
               ),
               AppButton(onTap: _publishMemory, label: 'Share'),
             ],
