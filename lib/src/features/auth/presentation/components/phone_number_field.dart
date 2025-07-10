@@ -107,6 +107,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                 child: TextFormField(
                   controller: _visibleController,
                   keyboardType: TextInputType.phone,
+                  maxLength: 10,
                   style: TextStyle(
                     color: Color(0xFF1A1C1E),
                     fontSize: 14.sp,
@@ -125,6 +126,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                     ),
                     contentPadding: EdgeInsets.symmetric(horizontal: 14),
                     border: InputBorder.none,
+                    counterText: "",
                   ),
                   validator: (value) => value == null || value.isEmpty ? 'This field is required' : null,
                 ),
