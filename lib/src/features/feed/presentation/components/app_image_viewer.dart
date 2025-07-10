@@ -12,6 +12,7 @@ class AppImageViewer extends StatelessWidget {
     this.fit,
     this.isCircle = false,
     this.darken = 0,
+    this.placeholderColor,
   });
 
   final double? height, width;
@@ -20,6 +21,7 @@ class AppImageViewer extends StatelessWidget {
   final BoxFit? fit;
   final bool isCircle;
   final double darken;
+  final Color? placeholderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +42,10 @@ class AppImageViewer extends StatelessWidget {
   }
 
   SizedBox _buildImg({required Widget child}) {
-    return SizedBox(height: height, width: width, child: ColoredBox(color: Colors.black, child: child));
+    return SizedBox(
+      height: height,
+      width: width,
+      child: ColoredBox(color: placeholderColor ?? Colors.grey.shade300, child: child),
+    );
   }
 }
