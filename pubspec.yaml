@@ -101,12 +101,21 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/app_logo/appLogo.png"
+  image_path: "assets/app_logo/appIcon.png"
   min_sdk_android: 21
+  adaptive_icon_background: "#F7F7F7"
 
 flutter_native_splash:
-  color: "#ffffff"
-  image: "assets/images/soulee.png"
+  color: "#F7F7F7"
+  image: assets/app_logo/appLogo.png
+  color_dark: "#F7F7F7"
+  image_dark: assets/app_logo/appLogo.png
   android: true
   ios: true
   web: false
+  
+  android_12:
+    image: assets/app_logo/appLogo.png
+    icon_background_color: "#F7F7F7"
+    image_dark: assets/app_logo/appLogo.png
+    icon_background_color_dark: "#F7F7F7"
