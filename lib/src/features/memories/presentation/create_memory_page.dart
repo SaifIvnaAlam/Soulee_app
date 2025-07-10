@@ -107,7 +107,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             spacing: 6.w,
             children: [
               IconButton(
@@ -138,6 +138,7 @@ class _CreateMemoryPageState extends State<CreateMemoryPage> {
                   },
                 ),
               ),
+              SizedBox(width: 6.w),
               AppButton(onTap: _publishMemory, label: 'Share'),
             ],
           ),

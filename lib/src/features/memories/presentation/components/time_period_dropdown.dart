@@ -10,11 +10,11 @@ class TimePeriodDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle btnStyle = AppTextStyles.buttonText.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400);
+    final TextStyle btnStyle = AppTextStyles.buttonText.copyWith(fontSize: 11.sp, fontWeight: FontWeight.w400);
 
     return AppDropDown(
-      buttonHeight: 30.h,
-      buttonWidth: 100.w,
+      buttonHeight: 26.h,
+      buttonWidth: 90.w,
       value: value,
       valueStyle: btnStyle,
       hintText: 'Time',
