@@ -12,6 +12,14 @@ class AppDropDown extends StatelessWidget {
     this.bgColor = Colors.white,
     this.iconSize = 15.0,
     this.padding,
+    this.valueStyle,
+    this.hintStyle,
+    this.buttonPadding,
+    this.buttonHeight,
+    this.buttonWidth,
+    this.iconColor = Colors.grey,
+    this.dropdownColor = Colors.white,
+    this.borderColor,
   });
 
   final dynamic value;
@@ -22,6 +30,11 @@ class AppDropDown extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final Color bgColor;
   final double iconSize;
+  final TextStyle? valueStyle, hintStyle;
+  final EdgeInsetsGeometry? buttonPadding;
+  final double? buttonHeight, buttonWidth;
+  final Color iconColor, dropdownColor;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,25 +45,26 @@ class AppDropDown extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: bgColor,
-        border: Border.all(color: Colors.grey.shade300, width: 1.25),
+        border: Border.all(color: borderColor ?? Colors.grey.shade300, width: 1.25),
         borderRadius: BorderRadius.circular(10),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton2(
-          hint: Text(hintText),
+          hint: Text(hintText, style: hintStyle),
           items: items,
           value: value,
+          style: valueStyle,
           onChanged: onChanged,
-          buttonStyleData: const ButtonStyleData(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            height: 50,
-            width: double.infinity,
+          buttonStyleData: ButtonStyleData(
+            padding: buttonPadding ?? EdgeInsets.symmetric(horizontal: 16),
+            height: buttonHeight ?? 50,
+            width: buttonWidth ?? double.infinity,
           ),
-          iconStyleData: IconStyleData(icon: Icon(Icons.expand_more)),
+          iconStyleData: IconStyleData(icon: Icon(Icons.expand_more, color: iconColor), iconSize: iconSize),
           dropdownStyleData: DropdownStyleData(
             offset: Offset(horizontalOffset, 0),
             width: menuWidth,
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: dropdownColor),
           ),
           // menuItemStyleData: const MenuItemStyleData(height: 10),
         ),

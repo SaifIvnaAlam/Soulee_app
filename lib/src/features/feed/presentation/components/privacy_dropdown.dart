@@ -42,6 +42,7 @@ class PrivacyDropdown extends StatelessWidget {
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<PostPrivacy>(
+          padding: EdgeInsets.all(0),
           value: value,
           style: TextStyle(color: isDark ? Colors.white : Colors.black87),
           icon: Icon(Icons.keyboard_arrow_down_outlined, size: 24, color: isDark ? Colors.white : Colors.black87),

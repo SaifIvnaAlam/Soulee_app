@@ -19,6 +19,7 @@ class CreateMemoriesCubit extends Cubit<CreateMemoriesState> {
     required List<File> attachments,
     List<String>? tags,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
+    required int timePeriodInHour,
   }) async {
     emit(const CreateMemoriesState.uploading(message: 'Publishing your memory...'));
     var result = await AuthRepository().getCurrentUserData();
@@ -34,6 +35,7 @@ class CreateMemoriesCubit extends Cubit<CreateMemoriesState> {
         attachments: attachments,
         caption: caption,
         privacy: privacy,
+        timePeriodInHour: timePeriodInHour,
       );
 
       if (memory != null) {
