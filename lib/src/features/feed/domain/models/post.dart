@@ -36,9 +36,10 @@ class Post extends Equatable {
   final int? commentCount;
   final List<String> tags;
   final String? refId;
-  Reaction? currentUserReaction;
+  Reaction? currentUserReaction; //for UI only
   final int? timePeriodInHour;
   final String? bindedPostId;
+  Post? bindedPost; //for UI only
 
   Post({
     this.isVideo,
@@ -56,6 +57,7 @@ class Post extends Equatable {
     this.currentUserReaction,
     this.timePeriodInHour,
     this.bindedPostId,
+    this.bindedPost,
   });
 
   factory Post.fromJson(Map<String, dynamic> json) {

@@ -12,6 +12,7 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_tile.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_card_by_id.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 
@@ -112,6 +113,15 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                     post.isVideo == true
                         ? VideoPlayerWidget(videoUrl: post.attachment!.first)
                         : AppCarouselSlider(items: post.attachment!),
+                  if (post.bindedPostId != null)
+                    //TODO show sharedPost
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: PostCardById(postId: post.bindedPostId!),
+                    ),
                   const SizedBox(height: 8),
                   PostActions(postId: post.id),
                   const Divider(height: 20),

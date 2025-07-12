@@ -136,6 +136,13 @@ class FeedRepository implements IFeedRepository {
       final postData = doc.data() as Map<String, dynamic>;
       final post = Post.fromJson(postData);
 
+      if (post.bindedPostId != null && post.bindedPostId!.isNotEmpty) {
+        final bindedPostData = await fetchPostById(post.bindedPostId!);
+        if (bindedPostData != null) {
+          post.bindedPost = bindedPostData;
+        }
+      }
+
       final reactionsSnapshot =
           await FirebaseHelper.posts
               .doc(doc.id)

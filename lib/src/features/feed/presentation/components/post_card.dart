@@ -73,7 +73,7 @@ class PostCard extends StatelessWidget {
                 border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: PostCardById(postId: post.bindedPostId!),
+              child: PostCard(post: post.bindedPost!),
             ),
           // if (post.bindedPostId != null) Text(post.bindedPostId.toString()),
           // SizedBox(height: 10),
