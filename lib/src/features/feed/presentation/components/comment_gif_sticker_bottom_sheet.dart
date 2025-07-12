@@ -105,7 +105,6 @@ class _CommentGifStickerBottomSheetState extends State<CommentGifStickerBottomSh
 
   @override
   Widget build(BuildContext context) {
-    // Dynamic UI text for better UX
     final hintText = _isSearchingForStickers ? 'Search for a Sticker' : 'Search for a GIF';
 
     return DraggableScrollableSheet(
@@ -118,6 +117,7 @@ class _CommentGifStickerBottomSheetState extends State<CommentGifStickerBottomSh
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: TextField(
+                // Search
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: hintText,
@@ -139,7 +139,8 @@ class _CommentGifStickerBottomSheetState extends State<CommentGifStickerBottomSh
                         controller: _scrollController,
                         padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: _isSearchingForStickers ? 3 : 2, // Stickers are smaller
+                          crossAxisCount:
+                              _isSearchingForStickers ? 3 : 2, // Stickers are smaller, because looks good :)
                           crossAxisSpacing: 4.0,
                           mainAxisSpacing: 4.0,
                         ),
@@ -155,9 +156,6 @@ class _CommentGifStickerBottomSheetState extends State<CommentGifStickerBottomSh
                             onTap: () {
                               if (previewUrl.isNotEmpty) {
                                 final selectedUrl = item.media.tinyGif?.url.toString() ?? previewUrl;
-
-                                // --- This is where the magic happens ---
-                                // We return a different `CommentType` based on what we searched for.
                                 final selectedItem = SelectedMedia(
                                   url: selectedUrl,
                                   aspectRatio: aspectRatio,
