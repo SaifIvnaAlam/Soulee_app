@@ -171,6 +171,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 UserHeader(
+                  canSetPrivacy: widget.bindedPost == null,
                   selectedPrivacy: _selectedPrivacy,
                   onPrivacyChanged: (newValue) {
                     if (newValue != null) {

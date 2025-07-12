@@ -153,9 +153,12 @@ class _FeedPageState extends State<FeedPage> {
                                         ),
                                         PostActions(
                                           postId: data[index].id,
-                                          onBindingTap: () {
-                                            context.pushNamed(CreatePostPage.route, extra: data[index]);
-                                          },
+                                          onBindingTap:
+                                              data[index].bindedPostId == null
+                                                  ? null
+                                                  : () {
+                                                    context.pushNamed(CreatePostPage.route, extra: data[index]);
+                                                  },
                                         ),
                                       ],
                                     );

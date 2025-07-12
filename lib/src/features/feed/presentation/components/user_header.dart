@@ -8,7 +8,8 @@ import 'package:soulee/src/features/feed/presentation/components/privacy_dropdow
 class UserHeader extends StatelessWidget {
   final PostPrivacy selectedPrivacy;
   final ValueChanged<PostPrivacy?> onPrivacyChanged;
-  const UserHeader({required this.selectedPrivacy, required this.onPrivacyChanged});
+  final bool canSetPrivacy;
+  const UserHeader({required this.selectedPrivacy, required this.onPrivacyChanged, required this.canSetPrivacy});
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +24,10 @@ class UserHeader extends StatelessWidget {
                   const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
                     children: [
                       Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
-                      const SizedBox(height: 4),
-                      PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
+                      if (canSetPrivacy) PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
                     ],
                   ),
                 ],

@@ -44,10 +44,11 @@ class PostActions extends StatelessWidget {
         // SizedBox(width: 38.w),
         Spacer(),
         PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: ""),
-        GestureDetector(
-          onTap: onBindingTap,
-          child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
-        ),
+        if (onBindingTap != null)
+          GestureDetector(
+            onTap: onBindingTap,
+            child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
+          ),
         GestureDetector(
           onTap: () {
             Helpers.sharePost(post);
@@ -58,3 +59,10 @@ class PostActions extends StatelessWidget {
     );
   }
 }
+
+//TODO
+//binded post disable bind button (test)
+//privacy same as original post (test)
+//original post reaction/comment
+//notification
+//react/comment notification to original owner
