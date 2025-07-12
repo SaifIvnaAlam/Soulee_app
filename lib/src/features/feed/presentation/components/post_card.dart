@@ -10,11 +10,9 @@ import 'package:soulee/src/features/feed/presentation/components/app_carousel_sl
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
-import 'package:soulee/src/features/models/media_model.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, required this.mediaItems, required this.post});
-  final List<MediaModel> mediaItems;
+  const PostCard({super.key, required this.post});
 
   final Post post;
 

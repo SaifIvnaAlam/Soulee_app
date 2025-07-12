@@ -13,9 +13,10 @@ import 'package:soulee/src/features/feed/presentation/components/post_action.dar
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 
 class PostActions extends StatelessWidget {
-  PostActions({super.key, required this.postId});
+  PostActions({super.key, required this.postId, this.onBindingTap});
 
   final String postId;
+  final VoidCallback? onBindingTap;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +44,10 @@ class PostActions extends StatelessWidget {
         // SizedBox(width: 38.w),
         Spacer(),
         PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: ""),
-        PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
+        GestureDetector(
+          onTap: onBindingTap,
+          child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
+        ),
         GestureDetector(
           onTap: () {
             Helpers.sharePost(post);

@@ -138,7 +138,7 @@ final router = GoRouter(
     GoRoute(
       name: CreatePostPage.route,
       path: '/${CreatePostPage.route}',
-      builder: (context, state) => CreatePostPage(),
+      builder: (context, state) => CreatePostPage(bindedPost: state.extra as Post?),
     ),
     GoRoute(
       name: CreateAudioPage.route,

@@ -12,14 +12,17 @@ import 'package:soulee/src/features/feed/presentation/components/attachment_butt
 import 'package:soulee/src/features/feed/presentation/components/caption_text_field.dart';
 import 'package:soulee/src/features/feed/presentation/components/create_post_app_bar.dart';
 import 'package:soulee/src/features/feed/presentation/components/media_grid_preview.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/feed/presentation/components/user_header.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 
 import '../domain/models/post.dart';
 
 class CreatePostPage extends StatefulWidget {
-  const CreatePostPage({super.key});
+  const CreatePostPage({super.key, this.bindedPost});
   static String route = "create_post_page";
+
+  final Post? bindedPost;
 
   @override
   State<CreatePostPage> createState() => _CreatePostPageState();
@@ -70,6 +73,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
       isVideo: _mediaFiles.any((f) => f.path.toLowerCase().endsWith('.mp4')),
       isAudio: false,
       privacy: _selectedPrivacy,
+      bindedPostId: widget.bindedPost?.id,
     );
 
     // Immediately navigate back to the feed.
@@ -182,19 +186,28 @@ class _CreatePostPageState extends State<CreatePostPage> {
                   videoThumbnails: _videoThumbnails,
                   onRemove: _removeMediaFile,
                 ),
+                if (widget.bindedPost != null)
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: PostCard(post: widget.bindedPost!),
+                  ),
               ],
             ),
           ),
-          Positioned(
-            top: 16,
-            right: 16,
-            child: AttachmentButtons(
-              isOpen: _isAttachmentDialOpen,
-              onToggle: () => setState(() => _isAttachmentDialOpen = !_isAttachmentDialOpen),
-              onPickImages: _handlePickImages,
-              onPickVideo: _handlePickVideo,
+          if (widget.bindedPost == null)
+            Positioned(
+              top: 16,
+              right: 16,
+              child: AttachmentButtons(
+                isOpen: _isAttachmentDialOpen,
+                onToggle: () => setState(() => _isAttachmentDialOpen = !_isAttachmentDialOpen),
+                onPickImages: _handlePickImages,
+                onPickVideo: _handlePickVideo,
+              ),
             ),
-          ),
         ],
       ),
     );

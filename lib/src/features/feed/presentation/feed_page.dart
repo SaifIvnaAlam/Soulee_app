@@ -5,6 +5,7 @@ import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
 import 'package:soulee/src/features/memories/presentation/components/memories_on_feed.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
@@ -148,13 +149,14 @@ class _FeedPageState extends State<FeedPage> {
                                               extra: data[index],
                                             );
                                           },
-                                          child: PostCard(
-                                            post: data[index],
-                                            mediaItems: [],
-                                            key: ValueKey(data[index].id),
-                                          ),
+                                          child: PostCard(post: data[index], key: ValueKey(data[index].id)),
                                         ),
-                                        PostActions(postId: data[index].id),
+                                        PostActions(
+                                          postId: data[index].id,
+                                          onBindingTap: () {
+                                            context.pushNamed(CreatePostPage.route, extra: data[index]);
+                                          },
+                                        ),
                                       ],
                                     );
                                   },

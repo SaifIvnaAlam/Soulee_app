@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/application/like_cubit/like_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
@@ -148,15 +149,23 @@ class _ReactButtonState extends State<ReactButton> {
                   border: Border.all(color: Color(0xFFBFBFBF), width: 1),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 4,
+                    spacing: 2,
                     children: [
                       reaction == null
                           ? Image.asset(Assets.noReactionIconPng)
                           : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
-                      if (count != 0) Text(count.toString(), style: TextStyle(color: Colors.grey[700])),
+                      if (count != 0)
+                        Expanded(
+                          child: Text(
+                            count.toString(),
+                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                     ],
                   ),
                 ),

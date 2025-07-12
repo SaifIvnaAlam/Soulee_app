@@ -164,6 +164,7 @@ class FeedRepository implements IFeedRepository {
     bool isVideo = false,
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
+    String? bindedPostId,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -187,6 +188,7 @@ class FeedRepository implements IFeedRepository {
         reactionCount: 0,
         commentCount: 0,
         tags: tags ?? [],
+        bindedPostId: bindedPostId,
       );
       await FirebaseHelper.posts.doc(postId).set(post.toJson());
 

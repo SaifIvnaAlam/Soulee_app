@@ -16,7 +16,7 @@ class PostAction extends StatelessWidget {
     required this.svgIcon,
     required this.count,
     this.iconColor = Colors.black,
-    this.iconSize = 22,
+    this.iconSize = 18,
     this.isSmall = false,
   });
 
@@ -34,7 +34,7 @@ class PostAction extends StatelessWidget {
                   ? 12
                   : isSmall
                   ? 2
-                  : 14.w,
+                  : 8.w,
           vertical: isSmall ? 2 : 8.h,
         ),
         child: Row(
@@ -50,7 +50,14 @@ class PostAction extends StatelessWidget {
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
             if (count.isNotEmpty && count != '0')
-              Text(count, style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400)),
+              Expanded(
+                child: Text(
+                  count,
+                  style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
           ],
         ),
       ),
