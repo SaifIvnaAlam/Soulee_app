@@ -1,11 +1,13 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/memories/domain/interface/i_memories_repository.dart';
 
 part 'fetch_memories_state.dart';
 part 'fetch_memories_cubit.freezed.dart';
 
+@injectable
 class FetchMemoriesCubit extends Cubit<FetchMemoriesState> {
   final IMemoriesRepository _iMemoriesRepository;
 
