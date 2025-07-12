@@ -9,8 +9,9 @@ class Comment {
   final String postId;
   final String? parentId; // for nested replies
   final CommentType type;
-  final String text;
+  final String? text;
   final String? mediaUrl; // For GIF or Sticker URL
+  final double? aspectRatio;
   // final List<String> likes; // userIds who liked
   final DateTime createdAt;
   //counters
@@ -30,8 +31,9 @@ class Comment {
     required this.userId,
     required this.userName,
     this.userProfileUrl,
-    required this.text,
+    this.text,
     this.mediaUrl,
+    this.aspectRatio,
     // this.likes = const [],
     this.parentId,
     required this.createdAt,
@@ -49,6 +51,7 @@ class Comment {
       'userProfileUrl': userProfileUrl,
       'text': text,
       'mediaUrl': mediaUrl,
+      'aspectRatio': aspectRatio,
       // 'likes': likes,
       'parentId': parentId,
       'createdAt': Timestamp.fromDate(createdAt),
@@ -67,6 +70,7 @@ class Comment {
       type: CommentType.values.byName(map['type'] ?? 'text'),
       text: map['text'],
       mediaUrl: map['mediaUrl'],
+      aspectRatio: map['aspectRatio'],
       // likes: List<String>.from(map['likes'] ?? []),
       parentId: map['parentId'],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
