@@ -288,9 +288,12 @@ class FeedRepository implements IFeedRepository {
 
   Future<bool> addCommentToPost({
     required String postId,
-    required String commentText,
+    String? commentText,
     String? parentCommentId,
     required String notificationReceiverId,
+    required CommentType type,
+    String? mediaUrl,
+    double? aspectRatio,
   }) async {
     try {
       final commentId = const Uuid().v4();
@@ -298,7 +301,10 @@ class FeedRepository implements IFeedRepository {
       final comment = Comment(
         postId: postId,
         id: commentId,
+        type: type,
         text: commentText,
+        mediaUrl: mediaUrl,
+        aspectRatio: aspectRatio,
         userId: currentUser!.uuid,
         userName: currentUser.name,
         userProfileUrl: currentUser.imageUrl,
@@ -318,12 +324,23 @@ class FeedRepository implements IFeedRepository {
       }
 
       //Notification
+      String notificationBody;
+      if (commentText != null && commentText.isNotEmpty) {
+        notificationBody = commentText;
+      } else if (type == CommentType.gif) {
+        notificationBody = 'sent a GIF';
+      } else if (type == CommentType.sticker) {
+        notificationBody = 'sent a sticker';
+      } else {
+        notificationBody = 'commented on your post';
+      }
+
       await NotificationServices().sendNotification(
         receiverUid: notificationReceiverId,
         type: NotificationType.comment,
         payload: NotificationPayload(
-          title: '${currentUser.name} commented on your post',
-          body: commentText,
+          title: '${currentUser.name} $notificationBody',
+          body: commentText ?? '',
           image: currentUser.imageUrl,
           postId: postId,
         ),

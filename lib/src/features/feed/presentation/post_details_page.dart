@@ -8,12 +8,15 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_comments/fetch_post_comments_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/comment.dart';
+import 'package:soulee/src/features/feed/domain/models/selected_media.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_tile.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card_by_id.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
+import 'package:soulee/src/features/feed/presentation/components/comment_gif_sticker_bottom_sheet.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 
 class PostDetailsPage extends StatefulWidget {
@@ -33,7 +36,9 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
   TextEditingController commentController = TextEditingController();
   String? replyToCommentId;
   final commentFocusNode = FocusNode();
+  final ValueNotifier<bool> canSubmitNotifier = ValueNotifier(false);
   bool isSubmitting = false;
+  SelectedMedia? _selectedMedia;
 
   Post? _post;
   bool _isLoading = true;
@@ -185,64 +190,187 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
     );
   }
 
+  Widget _makeMediaPreview() {
+    if (_selectedMedia == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0, left: 16.0, right: 16.0),
+      child: Align(
+        alignment: Alignment.bottomLeft,
+        child: Stack(
+          children: [
+            Container(
+              height: 100, // Fixed height for the preview
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+              child: AspectRatio(
+                aspectRatio: _selectedMedia!.aspectRatio,
+                child: AppImageViewer(_selectedMedia!.url, fit: BoxFit.cover),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: GestureDetector(
+                onTap: () => setState(() => _selectedMedia = null),
+                child: CircleAvatar(
+                  radius: 12,
+                  backgroundColor: AppColors.black,
+                  child: Icon(Icons.close, color: Colors.white, size: 16),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildCommentInput(Post post) {
     return Positioned(
       left: 0,
       right: 0,
       bottom: 0,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: AppColors.gray200,
-            border: Border.all(color: AppColors.gray),
-            borderRadius: BorderRadius.circular(50),
-          ),
-          child: TextField(
-            focusNode: commentFocusNode,
-            controller: commentController,
-            decoration: InputDecoration(
-              hintText: 'Type your comment here...',
-              border: InputBorder.none,
-              suffix:
-                  isSubmitting
-                      ? const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-                      )
-                      : GestureDetector(
-                        onTap: () async {
-                          final comment = commentController.text.trim();
-                          if (comment.isEmpty || isSubmitting) return;
-
-                          setState(() => isSubmitting = true);
-
-                          final success = await FeedRepository().addCommentToPost(
-                            postId: post.id,
-                            commentText: comment,
-                            parentCommentId: replyToCommentId,
-                            notificationReceiverId: post.postedBy.id,
-                          );
-
-                          if (success) {
-                            commentController.clear();
-                            replyToCommentId = null;
-                            context.read<FetchPostCommentsCubit>().fetchComments(post.id);
-                          }
-
-                          setState(() => isSubmitting = false);
+        color: Colors.white,
+        child: Column(
+          children: [
+            // media preview
+            _makeMediaPreview(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: AppColors.gray200,
+                  border: Border.all(color: AppColors.gray),
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        focusNode: commentFocusNode,
+                        controller: commentController,
+                        onChanged: (_) {
+                          final text = commentController.text.trim();
+                          canSubmitNotifier.value = text.isNotEmpty || _selectedMedia != null;
                         },
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(color: AppColors.primaryColor, shape: BoxShape.circle),
-                          child: const Icon(Icons.send, color: Colors.white, size: 16),
-                        ),
+
+                        decoration: const InputDecoration(hintText: 'Type your comment...', border: InputBorder.none),
                       ),
+                    ),
+                    // action buttons
+                    isSubmitting
+                        ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                        : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            InkWell(onTap: () {}, child: const Icon(Icons.add, size: 20)),
+                            const SizedBox(width: 8),
+                            // Sticker Button
+                            InkWell(
+                              onTap: () async {
+                                FocusScope.of(context).unfocus();
+                                // Call the sheet with the STICKER type
+                                final result = await showCommentGifStickerBottomSheet(
+                                  context,
+                                  mediaType: SearchMediaType.sticker,
+                                );
+                                if (result != null) {
+                                  setState(() => _selectedMedia = result);
+                                }
+                              },
+                              child: const Icon(Icons.emoji_emotions_outlined, size: 20),
+                            ),
+                            const SizedBox(width: 8),
+                            // GIF Button
+                            InkWell(
+                              onTap: () async {
+                                FocusScope.of(context).unfocus();
+                                // Call the sheet with the GIF type
+                                final result = await showCommentGifStickerBottomSheet(
+                                  context,
+                                  mediaType: SearchMediaType.gif,
+                                );
+                                if (result != null) {
+                                  setState(() => _selectedMedia = result);
+                                }
+                              },
+                              child: const Icon(Icons.gif_box_outlined, size: 20),
+                            ),
+                            const SizedBox(width: 8),
+                            ValueListenableBuilder<bool>(
+                              valueListenable: canSubmitNotifier,
+                              builder: (context, canSubmit, _) {
+                                return GestureDetector(
+                                  onTap: canSubmit ? () => _submitComment(post) : null,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: canSubmit ? AppColors.primaryColor : Colors.grey,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(Icons.send, color: Colors.white, size: 16),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                  ],
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
+  }
+
+  // handle comment submission
+  Future<void> _submitComment(Post post) async {
+    setState(() => isSubmitting = true);
+
+    final commentText = commentController.text.trim();
+    bool success = false;
+
+    // Case 1: The user selected a GIF (and maybe also typed some text)
+    if (_selectedMedia != null) {
+      success = await FeedRepository().addCommentToPost(
+        postId: post.id,
+        notificationReceiverId: post.postedBy.id,
+        parentCommentId: replyToCommentId,
+        type: _selectedMedia!.type,
+        mediaUrl: _selectedMedia!.url,
+        aspectRatio: _selectedMedia!.aspectRatio,
+        commentText: commentText.isNotEmpty ? commentText : null,
+      );
+    }
+    // Case 2: The user is only posting text
+    else if (commentText.isNotEmpty) {
+      success = await FeedRepository().addCommentToPost(
+        postId: post.id,
+        notificationReceiverId: post.postedBy.id,
+        parentCommentId: replyToCommentId,
+        type: CommentType.text,
+        commentText: commentText,
+      );
+    }
+
+    if (success && mounted) {
+      // Reset everything after a successful post
+      commentController.clear();
+      FocusScope.of(context).unfocus();
+      setState(() {
+        _selectedMedia = null;
+        replyToCommentId = null;
+      });
+      context.read<FetchPostCommentsCubit>().fetchComments(post.id);
+    }
+
+    if (mounted) {
+      setState(() => isSubmitting = false);
+    }
   }
 }
