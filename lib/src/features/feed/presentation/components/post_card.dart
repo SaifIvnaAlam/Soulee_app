@@ -8,6 +8,7 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_card_by_id.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 
@@ -66,6 +67,15 @@ class PostCard extends StatelessWidget {
                   ? _buildAudioPlayer()
                   : AppCarouselSlider(items: post.attachment!)
               : const SizedBox.shrink(),
+          if (post.bindedPostId != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: PostCardById(postId: post.bindedPostId!),
+            ),
+          // if (post.bindedPostId != null) Text(post.bindedPostId.toString()),
           // SizedBox(height: 10),
           // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
         ],
