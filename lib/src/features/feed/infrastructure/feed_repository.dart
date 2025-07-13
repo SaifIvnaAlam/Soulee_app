@@ -171,7 +171,7 @@ class FeedRepository implements IFeedRepository {
     bool isVideo = false,
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
-    String? bindedPostId,
+    Post? bindedPost,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -195,7 +195,7 @@ class FeedRepository implements IFeedRepository {
         reactionCount: 0,
         commentCount: 0,
         tags: tags ?? [],
-        bindedPostId: bindedPostId,
+        bindedPostId: bindedPost?.id,
       );
       await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
@@ -233,6 +233,23 @@ class FeedRepository implements IFeedRepository {
       //   log('Audio uploaded');
       // }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
+
+      //Notification for bind post
+      if (bindedPost != null) {
+        final bool isGlobal = bindedPost.privacy == PostPrivacy.GLOBAL;
+        if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+          await NotificationServices().sendNotification(
+            receiverUid: bindedPost.postedBy.id,
+            type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
+            payload: NotificationPayload(
+              title: isGlobal ? 'Post bound' : 'Post bind request',
+              body: '${postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
+              image: postedBy.imageUrl,
+              postId: postId,
+            ),
+          );
+        }
+      }
 
       return post;
     } catch (e) {

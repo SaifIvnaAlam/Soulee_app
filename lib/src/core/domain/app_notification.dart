@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
-enum NotificationType { like, comment, follow, mention, message, knotRequest, postPublished }
+enum NotificationType { like, comment, follow, mention, message, knotRequest, postPublished, bindPost, bindPostRequest }
 
 extension NotificationTypeExtension on NotificationType {
   String get name => toString().split('.').last;

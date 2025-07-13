@@ -73,7 +73,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
       isVideo: _mediaFiles.any((f) => f.path.toLowerCase().endsWith('.mp4')),
       isAudio: false,
       privacy: _selectedPrivacy,
-      bindedPostId: widget.bindedPost?.id,
+      bindedPost: widget.bindedPost,
     );
 
     // Immediately navigate back to the feed.

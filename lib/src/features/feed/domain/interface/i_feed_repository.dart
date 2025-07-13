@@ -14,6 +14,6 @@ abstract class IFeedRepository {
     bool isVideo = false,
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
-    String? bindedPostId,
+    Post? bindedPost,
   });
 }
