@@ -172,7 +172,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
               children: [
                 UserHeader(
                   canSetPrivacy: widget.bindedPost == null,
-                  selectedPrivacy: _selectedPrivacy,
+                  selectedPrivacy: widget.bindedPost?.privacy ?? _selectedPrivacy,
                   onPrivacyChanged: (newValue) {
                     if (newValue != null) {
                       setState(() => _selectedPrivacy = newValue);

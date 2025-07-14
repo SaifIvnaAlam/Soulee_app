@@ -262,7 +262,7 @@ class FeedRepository implements IFeedRepository {
         type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
         payload: NotificationPayload(
           title: '${post.postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
-          body: '',
+          body: '${bindedPost.caption}',
           image: post.postedBy.imageUrl,
           postId: post.id,
         ),

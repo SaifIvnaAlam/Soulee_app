@@ -39,7 +39,7 @@ class Post extends Equatable {
   Reaction? currentUserReaction; //for UI only
   final int? timePeriodInHour;
   final String? bindedPostId;
-  final int bindedPostCount;
+  final int? bindedPostCount;
   Post? bindedPost; //for UI only
 
   Post({
