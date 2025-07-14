@@ -27,19 +27,13 @@ class PostActions extends StatelessWidget {
     return Row(
       spacing: 8.w,
       children: [
-        Expanded(child: ReactButton(post: post)),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              HapticFeedback.lightImpact();
-              context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
-            },
-            child: PostAction(
-              svgIcon: Assets.commentIconSvg,
-              iconColor: AppColors.black,
-              count: '${post.commentCount}',
-            ),
-          ),
+        ReactButton(post: post),
+        GestureDetector(
+          onTap: () {
+            HapticFeedback.lightImpact();
+            context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
+          },
+          child: PostAction(svgIcon: Assets.commentIconSvg, iconColor: AppColors.black, count: '${post.commentCount}'),
         ),
         // SizedBox(width: 38.w),
         Spacer(),

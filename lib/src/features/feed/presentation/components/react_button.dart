@@ -158,13 +158,11 @@ class _ReactButtonState extends State<ReactButton> {
                           ? Image.asset(Assets.noReactionIconPng)
                           : Image.asset(reactions.firstWhere((r) => r.id == reaction).icon),
                       if (count != 0)
-                        Expanded(
-                          child: Text(
-                            count.toString(),
-                            style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        Text(
+                          count.toString(),
+                          style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                     ],
                   ),

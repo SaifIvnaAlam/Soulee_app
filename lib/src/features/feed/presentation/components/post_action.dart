@@ -31,14 +31,14 @@ class PostAction extends StatelessWidget {
         padding: EdgeInsets.symmetric(
           horizontal:
               count != '0'
-                  ? 12
+                  ? 12.w
                   : isSmall
-                  ? 2
+                  ? 2.w
                   : 8.w,
-          vertical: isSmall ? 2 : 8.h,
+          vertical: isSmall ? 2.h : 8.h,
         ),
         child: Row(
-          spacing: 2,
+          spacing: 2.w,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
@@ -52,7 +52,7 @@ class PostAction extends StatelessWidget {
             if (count.isNotEmpty && count != '0')
               Text(
                 count,
-                style: AppTextStyles.appBarTitle.copyWith(fontSize: 10.sp, fontWeight: FontWeight.w400),
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
