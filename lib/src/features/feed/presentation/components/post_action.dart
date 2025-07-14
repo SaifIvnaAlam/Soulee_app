@@ -50,13 +50,11 @@ class PostAction extends StatelessWidget {
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
             if (count.isNotEmpty && count != '0')
-              Expanded(
-                child: Text(
-                  count,
-                  style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              Text(
+                count,
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 10.sp, fontWeight: FontWeight.w400),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
           ],
         ),

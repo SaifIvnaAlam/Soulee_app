@@ -43,6 +43,7 @@ class PostActions extends StatelessWidget {
         ),
         // SizedBox(width: 38.w),
         Spacer(),
+        if (onBindingTap == null) SizedBox(width: 46.w),
         PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: ""),
         if (onBindingTap != null)
           GestureDetector(
@@ -59,10 +60,3 @@ class PostActions extends StatelessWidget {
     );
   }
 }
-
-//TODO
-//binded post disable bind button (test)
-//privacy same as original post (test)
-//original post reaction/comment
-//notification (test)
-//react/comment notification to original owner

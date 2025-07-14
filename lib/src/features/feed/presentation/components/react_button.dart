@@ -152,7 +152,7 @@ class _ReactButtonState extends State<ReactButton> {
                   padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 2,
+                    spacing: 4.w,
                     children: [
                       reaction == null
                           ? Image.asset(Assets.noReactionIconPng)

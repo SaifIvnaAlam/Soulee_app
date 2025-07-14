@@ -117,6 +117,7 @@ class _PostBindRequestPageState extends State<PostBindRequestPage> {
   Row _actionButtons(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
+      spacing: 10.w,
       children: [
         AppButton(
           label: 'Reject',
@@ -132,7 +133,6 @@ class _PostBindRequestPageState extends State<PostBindRequestPage> {
             );
           },
         ),
-        const SizedBox(width: 8),
         AppButton(
           label: 'Accept',
           onTap: () {

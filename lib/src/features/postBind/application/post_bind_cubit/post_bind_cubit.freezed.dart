@@ -20,7 +20,6 @@ mixin _$PostBindState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -30,7 +29,6 @@ mixin _$PostBindState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -40,7 +38,6 @@ mixin _$PostBindState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -51,7 +48,6 @@ mixin _$PostBindState {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -61,7 +57,6 @@ mixin _$PostBindState {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -71,7 +66,6 @@ mixin _$PostBindState {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,
@@ -144,7 +138,6 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -157,7 +150,6 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -170,7 +162,6 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -187,7 +178,6 @@ class _$InitialImpl implements _Initial {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -200,7 +190,6 @@ class _$InitialImpl implements _Initial {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -213,7 +202,6 @@ class _$InitialImpl implements _Initial {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,
@@ -273,7 +261,6 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -286,7 +273,6 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -299,7 +285,6 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -316,7 +301,6 @@ class _$LoadingImpl implements _Loading {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -329,7 +313,6 @@ class _$LoadingImpl implements _Loading {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -342,7 +325,6 @@ class _$LoadingImpl implements _Loading {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,
@@ -357,135 +339,6 @@ class _$LoadingImpl implements _Loading {
 
 abstract class _Loading implements PostBindState {
   const factory _Loading() = _$LoadingImpl;
-}
-
-/// @nodoc
-abstract class _$$SuccessImplCopyWith<$Res> {
-  factory _$$SuccessImplCopyWith(
-          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
-      __$$SuccessImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$PostBindStateCopyWithImpl<$Res, _$SuccessImpl>
-    implements _$$SuccessImplCopyWith<$Res> {
-  __$$SuccessImplCopyWithImpl(
-      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of PostBindState
-  /// with the given fields replaced by the non-null parameter values.
-}
-
-/// @nodoc
-
-class _$SuccessImpl implements _Success {
-  const _$SuccessImpl();
-
-  @override
-  String toString() {
-    return 'PostBindState.success()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SuccessImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function() loading,
-    required TResult Function() success,
-    required TResult Function() rejectedRequest,
-    required TResult Function() accepetedRequest,
-    required TResult Function(String message) error,
-  }) {
-    return success();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function()? loading,
-    TResult? Function()? success,
-    TResult? Function()? rejectedRequest,
-    TResult? Function()? accepetedRequest,
-    TResult? Function(String message)? error,
-  }) {
-    return success?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function()? loading,
-    TResult Function()? success,
-    TResult Function()? rejectedRequest,
-    TResult Function()? accepetedRequest,
-    TResult Function(String message)? error,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
-    required TResult Function(_RejectedRequest value) rejectedRequest,
-    required TResult Function(_AccepetedRequest value) accepetedRequest,
-    required TResult Function(_Error value) error,
-  }) {
-    return success(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
-    TResult? Function(_RejectedRequest value)? rejectedRequest,
-    TResult? Function(_AccepetedRequest value)? accepetedRequest,
-    TResult? Function(_Error value)? error,
-  }) {
-    return success?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
-    TResult Function(_RejectedRequest value)? rejectedRequest,
-    TResult Function(_AccepetedRequest value)? accepetedRequest,
-    TResult Function(_Error value)? error,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Success implements PostBindState {
-  const factory _Success() = _$SuccessImpl;
 }
 
 /// @nodoc
@@ -531,7 +384,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -544,7 +396,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -557,7 +408,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -574,7 +424,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -587,7 +436,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -600,7 +448,6 @@ class _$RejectedRequestImpl implements _RejectedRequest {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,
@@ -660,7 +507,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -673,7 +519,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -686,7 +531,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -703,7 +547,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -716,7 +559,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -729,7 +571,6 @@ class _$AccepetedRequestImpl implements _AccepetedRequest {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,
@@ -816,7 +657,6 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function() success,
     required TResult Function() rejectedRequest,
     required TResult Function() accepetedRequest,
     required TResult Function(String message) error,
@@ -829,7 +669,6 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function()? success,
     TResult? Function()? rejectedRequest,
     TResult? Function()? accepetedRequest,
     TResult? Function(String message)? error,
@@ -842,7 +681,6 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function()? success,
     TResult Function()? rejectedRequest,
     TResult Function()? accepetedRequest,
     TResult Function(String message)? error,
@@ -859,7 +697,6 @@ class _$ErrorImpl implements _Error {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
     required TResult Function(_RejectedRequest value) rejectedRequest,
     required TResult Function(_AccepetedRequest value) accepetedRequest,
     required TResult Function(_Error value) error,
@@ -872,7 +709,6 @@ class _$ErrorImpl implements _Error {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
     TResult? Function(_RejectedRequest value)? rejectedRequest,
     TResult? Function(_AccepetedRequest value)? accepetedRequest,
     TResult? Function(_Error value)? error,
@@ -885,7 +721,6 @@ class _$ErrorImpl implements _Error {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
     TResult Function(_RejectedRequest value)? rejectedRequest,
     TResult Function(_AccepetedRequest value)? accepetedRequest,
     TResult Function(_Error value)? error,

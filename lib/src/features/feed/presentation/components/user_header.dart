@@ -22,14 +22,14 @@ class UserHeader extends StatelessWidget {
           loading: (_) => SizedBox.shrink(),
           loaded:
               (value) => Row(
+                spacing: 12.w,
                 children: [
                   ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 64),
-                  const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 4,
+                    spacing: 6.w,
                     children: [
-                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
+                      Text(value.user.name, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18.sp)),
                       Visibility(
                         visible: canSetPrivacy,
                         replacement: _bindedPrivacy(selectedPrivacy),
@@ -69,7 +69,7 @@ class UserHeader extends StatelessWidget {
     }
 
     return Row(
-      spacing: 6,
+      spacing: 8.w,
       children: [
         SvgPicture.asset(_getPrivacyIcon(selectedPrivacy), height: 16.sp),
         Text(
