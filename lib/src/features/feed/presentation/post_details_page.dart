@@ -14,7 +14,7 @@ import 'package:soulee/src/features/feed/presentation/components/app_carousel_sl
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_tile.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_card_by_id.dart';
+import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/comment_gif_sticker_bottom_sheet.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
@@ -112,20 +112,19 @@ class _PostDetailsPageState extends State<PostDetailsPage> {
                 children: [
                   PostedByInfo(post: post),
                   const SizedBox(height: 10),
-                  Text(post.caption ?? '', style: TextStyle(fontSize: 16.sp, height: 1.5)),
-                  const SizedBox(height: 16),
+                  Text(post.caption ?? '', style: TextStyle(fontSize: 14.sp, height: 1.5)),
+                  const SizedBox(height: 10),
                   if (post.attachment?.isNotEmpty == true)
                     post.isVideo == true
                         ? VideoPlayerWidget(videoUrl: post.attachment!.first)
                         : AppCarouselSlider(items: post.attachment!),
                   if (post.bindedPostId != null)
-                    //TODO show sharedPost
                     DecoratedBox(
                       decoration: BoxDecoration(
                         border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: PostCardById(postId: post.bindedPostId!),
+                      child: PostCard(post: post.bindedPost!),
                     ),
                   const SizedBox(height: 8),
                   PostActions(postId: post.id),

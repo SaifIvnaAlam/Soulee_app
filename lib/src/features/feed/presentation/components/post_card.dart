@@ -8,7 +8,6 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_carousel_slider.dart';
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
-import 'package:soulee/src/features/feed/presentation/components/post_card_by_id.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
 
@@ -57,7 +56,7 @@ class PostCard extends StatelessWidget {
             ],
           ),
           if (post.caption!.isNotEmpty)
-            SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
+            SelectableText(post.caption!, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400)),
           if (post.tags.isNotEmpty) Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
           SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)

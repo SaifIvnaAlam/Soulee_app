@@ -64,5 +64,5 @@ class PostActions extends StatelessWidget {
 //binded post disable bind button (test)
 //privacy same as original post (test)
 //original post reaction/comment
-//notification
+//notification (test)
 //react/comment notification to original owner
