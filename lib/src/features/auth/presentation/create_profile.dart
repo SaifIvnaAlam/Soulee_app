@@ -429,13 +429,17 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                                 ),
                               ],
                               BlocProvider(
-                                create: (context) => ObscureTextCubit(),
-                                child: TopLabelTextField(
-                                  controller: _setPasswordController,
-                                  hintText: '******',
-                                  label: l10n.password,
-                                  obscureText: true,
-                                  showSuffixIcon: true,
+                                create: (_) => ObscureTextCubit(),
+                                child: Builder(
+                                  builder: (context) {
+                                    return TopLabelTextField(
+                                      controller: _setPasswordController,
+                                      hintText: '******',
+                                      label: l10n.password,
+                                      obscureText: true,
+                                      showSuffixIcon: true,
+                                    );
+                                  },
                                 ),
                               ),
                               TopLabelTextField(
