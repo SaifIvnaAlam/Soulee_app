@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/domain/models/posted_by.dart';
@@ -10,6 +11,7 @@ import 'package:soulee/src/features/memories/domain/interface/i_memories_reposit
 part 'create_memories_state.dart';
 part 'create_memories_cubit.freezed.dart';
 
+@injectable
 class CreateMemoriesCubit extends Cubit<CreateMemoriesState> {
   CreateMemoriesCubit(this._iMemoriesRepository) : super(CreateMemoriesState.initial());
   final IMemoriesRepository _iMemoriesRepository;

@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:injectable/injectable.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
@@ -9,6 +10,7 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:uuid/uuid.dart';
 import '../domain/interface/i_memories_repository.dart';
 
+@LazySingleton(as: IMemoriesRepository)
 class MemoriesRepository implements IMemoriesRepository {
   @override
   Future<Post?> createMemory({
