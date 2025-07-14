@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
@@ -16,8 +17,9 @@ import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.da
 import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 import 'package:soulee/src/features/memories/presentation/all_memories_page.dart';
 import 'package:soulee/src/features/memories/presentation/create_memory_page.dart';
+import 'package:soulee/src/features/postBind/application/post_bind_cubit/post_bind_cubit.dart';
 import 'package:soulee/src/features/postBind/domain/post_bind_request_args.dart';
-import 'package:soulee/src/features/postBind/presentation/bind_post_request_page.dart';
+import 'package:soulee/src/features/postBind/presentation/post_bind_request_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';
@@ -391,10 +393,13 @@ final router = GoRouter(
       },
     ),
     GoRoute(
-      name: BindPostRequestPage.route,
-      path: '/${BindPostRequestPage.route}',
+      name: PostBindRequestPage.route,
+      path: '/${PostBindRequestPage.route}',
       builder: (context, state) {
-        return BindPostRequestPage(args: state.extra as PostBindRequestPageArgs);
+        return BlocProvider(
+          create: (context) => PostBindCubit(),
+          child: PostBindRequestPage(args: state.extra as PostBindRequestPageArgs),
+        );
       },
     ),
   ],

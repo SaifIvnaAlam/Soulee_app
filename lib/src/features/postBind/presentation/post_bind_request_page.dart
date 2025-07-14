@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
+import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
@@ -9,17 +11,17 @@ import 'package:soulee/src/features/postBind/infrastructure/post_bind_repository
 import '../../feed/domain/models/post.dart';
 import '../domain/post_bind_request_args.dart';
 
-class BindPostRequestPage extends StatefulWidget {
+class PostBindRequestPage extends StatefulWidget {
   static String route = "bind_post_request_page";
-  const BindPostRequestPage({super.key, required this.args});
+  const PostBindRequestPage({super.key, required this.args});
 
   final PostBindRequestPageArgs args;
 
   @override
-  State<BindPostRequestPage> createState() => _BindPostRequestPageState();
+  State<PostBindRequestPage> createState() => _PostBindRequestPageState();
 }
 
-class _BindPostRequestPageState extends State<BindPostRequestPage> {
+class _PostBindRequestPageState extends State<PostBindRequestPage> {
   Post? post;
   _getPost() async {
     post = await PostBindRepository().fetchRequestedBindPost(
@@ -60,9 +62,11 @@ class _BindPostRequestPageState extends State<BindPostRequestPage> {
   }
 
   String statusText = '';
-  updateStatueText(String val) {
+  Color statusColor = Colors.black87;
+  updateStatueText(String val, Color color) {
     setState(() {
       statusText = val;
+      statusColor = color;
     });
   }
 
@@ -81,11 +85,11 @@ class _BindPostRequestPageState extends State<BindPostRequestPage> {
             updateIsAcceptRejectLoadig(true);
           },
           accepetedRequest: (_) {
-            updateStatueText('Accepted post bind request!');
+            updateStatueText('Accepted post bind request!', Colors.green);
             updateIsAcceptRejectLoadig(false);
           },
           rejectedRequest: (_) {
-            updateStatueText('Rejected post bind request!');
+            updateStatueText('Rejected post bind request!', Colors.redAccent);
             updateIsAcceptRejectLoadig(false);
           },
         );
@@ -94,9 +98,19 @@ class _BindPostRequestPageState extends State<BindPostRequestPage> {
         return isAcceptRejectLoading
             ? Center(child: CircularProgressIndicator())
             : statusText.isNotEmpty
-            ? Text(statusText)
+            ? _statusText()
             : _actionButtons(context);
       },
+    );
+  }
+
+  DecoratedBox _statusText() {
+    return DecoratedBox(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: statusColor.withValues(alpha: 0.12)),
+      child: Padding(
+        padding: EdgeInsets.all(12.0),
+        child: Text(statusText, style: AppTextStyles.buttonText.copyWith(color: statusColor)),
+      ),
     );
   }
 

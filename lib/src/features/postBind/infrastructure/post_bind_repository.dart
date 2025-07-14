@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
@@ -52,11 +53,21 @@ class PostBindRepository {
 
   Future<bool> acceptPostBindRequest({required Post post, required String bindedPostId}) async {
     try {
+      //save to posts collection
       final docRef = FirebaseHelper.posts.doc(post.id);
       await docRef.set(post.toJson());
 
+      //save to users collection
       final userPostRef = FirebaseHelper.users.doc(post.postedBy.id).collection("createdPosts").doc(post.id);
       await userPostRef.set(post.toJson());
+
+      //save to sub-collection of the original post
+      final bindedPostRef = FirebaseHelper.posts.doc(bindedPostId);
+      final bindedPostSubCollectionRef = bindedPostRef.collection('bindedPost').doc(post.id);
+      await bindedPostSubCollectionRef.set(post.toJson());
+
+      //binding count increment on original post
+      bindedPostRef.update({'bindedPostCount': FieldValue.increment(1)});
 
       await rejectPostBindRequest(postId: post.id, bindedPostId: bindedPostId);
 

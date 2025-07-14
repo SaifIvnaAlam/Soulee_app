@@ -72,7 +72,7 @@ class _CreatePostPageState extends State<CreatePostPage> {
       tags: [],
       isVideo: _mediaFiles.any((f) => f.path.toLowerCase().endsWith('.mp4')),
       isAudio: false,
-      privacy: _selectedPrivacy,
+      privacy: widget.bindedPost?.privacy ?? _selectedPrivacy,
       bindedPost: widget.bindedPost,
     );
 

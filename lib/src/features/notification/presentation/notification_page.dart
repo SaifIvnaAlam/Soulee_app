@@ -11,7 +11,7 @@ import 'package:soulee/src/features/Profile/presentation/component/profile_pic_b
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/postBind/domain/post_bind_request_args.dart';
-import 'package:soulee/src/features/postBind/presentation/bind_post_request_page.dart';
+import 'package:soulee/src/features/postBind/presentation/post_bind_request_page.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
@@ -190,7 +190,7 @@ class _NotificationPageState extends State<NotificationPage> {
                         } else if (notif.type == NotificationType.bindPostRequest) {
                           if (notif.payload.postId != null && notif.payload.bindedPostId != null) {
                             context.pushNamed(
-                              BindPostRequestPage.route,
+                              PostBindRequestPage.route,
                               extra: PostBindRequestPageArgs(
                                 postId: notif.payload.postId ?? '',
                                 bindedPostId: notif.payload.bindedPostId ?? '',
