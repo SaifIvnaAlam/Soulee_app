@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 
 class AvatarPicker extends StatefulWidget {
@@ -44,6 +45,20 @@ class _AvatarPickerState extends State<AvatarPicker> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    final avatars = widget.gender == 'Male' ? _maleAvatars : _femaleAvatars;
+    _selectedAvatar = avatars.isNotEmpty ? avatars.first : null;
+
+    // Notify parent about initial selection
+    if (_selectedAvatar != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        widget.onAvatarSelected(_selectedAvatar!);
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final avatars = widget.gender == 'Male' ? _maleAvatars : _femaleAvatars;
@@ -51,10 +66,7 @@ class _AvatarPickerState extends State<AvatarPicker> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.chooseYourAvatar,
-          style: TextStyle(fontSize: 16.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w600),
-        ),
+        Text(l10n.yourAvatar, style: TextStyle(fontSize: 16.sp, fontFamily: 'Poppins', fontWeight: FontWeight.w600)),
         const SizedBox(height: 10),
         SizedBox(
           height: 80,
@@ -73,11 +85,28 @@ class _AvatarPickerState extends State<AvatarPicker> {
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 10),
+                  padding: EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: isSelected ? Border.all(color: Colors.redAccent, width: 3) : null,
+                    border: isSelected ? Border.all(color: AppColors.primaryColor, width: 3) : null,
                   ),
-                  child: CircleAvatar(radius: 40, backgroundImage: AssetImage(avatar)),
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        CircleAvatar(radius: 36, backgroundImage: AssetImage(avatar)),
+                        if (isSelected)
+                          Container(
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.black.withAlpha(100)),
+                            child: const Icon(Icons.check, color: Colors.white, size: 30),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               );
             },

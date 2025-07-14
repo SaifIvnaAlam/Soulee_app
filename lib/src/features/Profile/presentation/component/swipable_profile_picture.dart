@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/public_avatar_helper.dart';
+import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 
@@ -60,7 +61,10 @@ class _SwipeableProfilePictureState extends State<SwipeableProfilePicture> {
           margin: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           width: _currentIndex == index ? 12 : 8,
           height: _currentIndex == index ? 12 : 8,
-          decoration: BoxDecoration(color: _currentIndex == index ? Colors.blue : Colors.grey, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: _currentIndex == index ? AppColors.primaryColor : AppColors.gray,
+            shape: BoxShape.circle,
+          ),
         ),
       ),
     );

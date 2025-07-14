@@ -74,6 +74,7 @@
   "login": "Login",
   "comingSoon": "Coming Soon!",
   "letsConnect": "Let's Connect",
-  "chooseYourAvatar": "Choose Your Avatar",
+  "yourProfilePicture": "Your Profile Picture",
+  "yourAvatar": "Your Avatar",
   "pleaseSelectAnAvatar": "Please select an avatar!"
 }
