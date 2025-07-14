@@ -16,8 +16,8 @@ import 'package:soulee/src/features/feed/presentation/sounds_and_podcast_page.da
 import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 import 'package:soulee/src/features/memories/presentation/all_memories_page.dart';
 import 'package:soulee/src/features/memories/presentation/create_memory_page.dart';
-import 'package:soulee/src/features/notification/presentation/models/post_bind_request_args.dart';
-import 'package:soulee/src/features/postBind/bind_post_request_page.dart';
+import 'package:soulee/src/features/postBind/domain/post_bind_request_args.dart';
+import 'package:soulee/src/features/postBind/presentation/bind_post_request_page.dart';
 import 'package:soulee/src/features/settings/presentation/settings_page.dart';
 import 'package:soulee/src/features/video_editor/presentation/video_editor_page.dart';
 import 'package:soulee/src/sandbox/presentation/sandbox_page.dart';

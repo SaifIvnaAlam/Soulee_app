@@ -8,19 +8,15 @@ class PostBindRepository {
     try {
       log('Fetching requested bind post: $bindedPostId from original post: $postId');
 
-      // 1. Create a reference to the specific document in the subcollection.
       final docRef = FirebaseHelper.posts.doc(bindedPostId).collection('requestedBindPost').doc(postId);
 
-      // 2. Get the document snapshot.
       final doc = await docRef.get();
 
-      // 3. Check if the document exists.
       if (!doc.exists) {
         log('Requested bind post with ID $bindedPostId does not exist.');
         return null;
       }
 
-      // 4. Parse the data and return the Post object.
       final data = doc.data() as Map<String, dynamic>;
       final post = Post.fromJson(data);
 
@@ -31,13 +27,44 @@ class PostBindRepository {
         }
       }
 
-      // Note: We are not fetching reactions here as this is just retrieving
-      // the raw data of the requested post.
+      //reactions
 
       return post;
     } catch (e) {
       log("Error fetching requested bind post: $e");
       return null;
+    }
+  }
+
+  Future<bool> rejectPostBindRequest({required String postId, required String bindedPostId}) async {
+    try {
+      final docRef = FirebaseHelper.posts.doc(bindedPostId).collection('requestedBindPost').doc(postId);
+
+      await docRef.delete();
+
+      log('Rejected post bind request');
+      return true;
+    } catch (e, stack) {
+      log('Error rejecting post bind request: $e', stackTrace: stack);
+      return false;
+    }
+  }
+
+  Future<bool> acceptPostBindRequest({required Post post, required String bindedPostId}) async {
+    try {
+      final docRef = FirebaseHelper.posts.doc(post.id);
+      await docRef.set(post.toJson());
+
+      final userPostRef = FirebaseHelper.users.doc(post.postedBy.id).collection("createdPosts").doc(post.id);
+      await userPostRef.set(post.toJson());
+
+      await rejectPostBindRequest(postId: post.id, bindedPostId: bindedPostId);
+
+      log('Accepted post bind request');
+      return true;
+    } catch (e, stack) {
+      log('Error accepting post bind request: $e', stackTrace: stack);
+      return false;
     }
   }
 }
