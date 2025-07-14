@@ -9,6 +9,7 @@ class ProfileUpdateDto {
   final String email;
   final UserType userType;
   final String? imageUrl, coverImageUrl;
+  final String? publicAvatar;
   final String? phoneNumber;
   final String? dob;
   final String? gender;
@@ -41,6 +42,7 @@ class ProfileUpdateDto {
     required this.userType,
     this.imageUrl,
     this.coverImageUrl,
+    this.publicAvatar,
     this.dob,
     this.gender,
     this.phoneNumber,
@@ -74,6 +76,7 @@ class ProfileUpdateDto {
       'email': email,
       'userType': userType.name,
       'imageUrl': imageUrl,
+      'publicAvatar': publicAvatar,
       'dob': dob,
       'gender': gender,
       'phoneNumber': phoneNumber,

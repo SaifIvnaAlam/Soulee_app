@@ -68,6 +68,7 @@ class AuthRepository implements IAuthRepository {
         hometown: signupDto.homeAddress ?? '',
         dob: signupDto.dob,
         gender: signupDto.gender,
+        publicAvatar: signupDto.publicAvatar!,
       );
 
       await FirebaseHelper.individualProfile.doc(refId).set(businessUser.toMap());

@@ -4,6 +4,7 @@ class IndividualProfileModel {
   final String dob;
   final String gender;
   final String? nickname;
+  final String publicAvatar;
   final String? quality;
   final String? currentAddress;
   final String? hometown;
@@ -17,6 +18,7 @@ class IndividualProfileModel {
     required this.dob,
     required this.gender,
     this.nickname,
+    required this.publicAvatar,
     this.quality,
     this.currentAddress,
     this.hometown,
@@ -32,6 +34,7 @@ class IndividualProfileModel {
       'dob': dob,
       'gender': gender,
       'nickname': nickname,
+      'publicAvatar': publicAvatar,
       'quality': quality,
       'currentAddress': currentAddress,
       'hometown': hometown,
@@ -48,6 +51,7 @@ class IndividualProfileModel {
       dob: map['dob'],
       gender: map['gender'],
       nickname: map['nickname'],
+      publicAvatar: map['publicAvatar'],
       quality: map['quality'],
       currentAddress: map['currentAddress'],
       hometown: map['hometown'],

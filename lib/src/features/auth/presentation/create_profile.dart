@@ -19,6 +19,7 @@ import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/auth/domain/models/signup_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
+import 'package:soulee/src/features/auth/presentation/components/avatar_picker.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/presentation/email_verification_page.dart';
 
@@ -88,6 +89,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
 
   File? _imageFile;
   final ImagePicker _picker = ImagePicker();
+  String? _selectedAvatar;
+
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
 
@@ -268,6 +271,16 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                       child: Column(
                         children:
                             [
+                              if (widget.userType == UserType.individual)
+                                AvatarPicker(
+                                  gender: widget.gender,
+                                  onAvatarSelected: (avatarPath) {
+                                    setState(() {
+                                      _selectedAvatar = avatarPath;
+                                    });
+                                  },
+                                ),
+
                               if (widget.userType == UserType.individual)
                                 _locationPicker(
                                   label: l10n.homeTown,
@@ -470,6 +483,13 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 bool isInvalidForm() {
                   switch (widget.userType) {
                     case UserType.individual:
+                      // Avatar validation
+                      if (_selectedAvatar == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.pleaseSelectAnAvatar), behavior: SnackBarBehavior.floating),
+                        );
+                        return true;
+                      }
                       return _homeTownLocation == null || _currentLocation == null;
                     case UserType.business:
                       return regiNumber.isEmpty || _currentLocation == null;
@@ -506,6 +526,8 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                 }
 
                 String deviceId = await _getFirebaseDeviceToken() ?? '';
+                String _fallbackAvatar =
+                    widget.gender == 'Male' ? Assets.malePlaceholder1Png : Assets.femalePlaceholder1Png;
 
                 context.read<SignUpCubit>().signUp(
                   dto: SignupDto(
@@ -520,6 +542,7 @@ class _CreateProfilePageState extends State<CreateProfilePage> {
                     name: widget.name,
                     phoneNumber: widget.phoneNumber,
                     imageUrl: _imageFile?.path,
+                    publicAvatar: _selectedAvatar ?? _fallbackAvatar,
                     deviceId: deviceId,
                     userType: widget.userType,
                     homeAddress: hometownAddress,

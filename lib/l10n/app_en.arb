@@ -73,5 +73,7 @@
   "alreadyHaveAnAccount": "Already have an account? ",
   "login": "Login",
   "comingSoon": "Coming Soon!",
-  "letsConnect": "Let's Connect"
+  "letsConnect": "Let's Connect",
+  "chooseYourAvatar": "Choose Your Avatar",
+  "pleaseSelectAnAvatar": "Please select an avatar!"
 }
