@@ -10,11 +10,9 @@ import 'package:soulee/src/features/feed/presentation/components/app_carousel_sl
 import 'package:soulee/src/features/feed/presentation/components/feed_audio_player.dart';
 import 'package:soulee/src/features/feed/presentation/components/posted_by_info.dart';
 import 'package:soulee/src/features/feed/presentation/components/video_player.dart';
-import 'package:soulee/src/features/models/media_model.dart';
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, required this.mediaItems, required this.post});
-  final List<MediaModel> mediaItems;
+  const PostCard({super.key, required this.post});
 
   final Post post;
 
@@ -58,7 +56,7 @@ class PostCard extends StatelessWidget {
             ],
           ),
           if (post.caption!.isNotEmpty)
-            SelectableText(post.caption!, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
+            SelectableText(post.caption!, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400)),
           if (post.tags.isNotEmpty) Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
           SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)
@@ -68,6 +66,15 @@ class PostCard extends StatelessWidget {
                   ? _buildAudioPlayer()
                   : AppCarouselSlider(items: post.attachment!)
               : const SizedBox.shrink(),
+          if (post.bindedPostId != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(width: 0.65, color: AppColors.gray, strokeAlign: 10),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: PostCard(post: post.bindedPost!),
+            ),
+          // if (post.bindedPostId != null) Text(post.bindedPostId.toString()),
           // SizedBox(height: 10),
           // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
         ],
