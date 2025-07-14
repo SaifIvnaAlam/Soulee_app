@@ -9,10 +9,11 @@ import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_image_cubit/profile_image_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
+import 'package:soulee/src/features/Profile/presentation/component/swipable_profile_picture.dart';
 
 class ProfileAndCoverImage extends StatefulWidget {
   final String profileImage, coverImage;
+  final String? publicAvatar;
   final bool isCurrentUser;
   final bool isCenterImage;
   final bool isFemale;
@@ -24,6 +25,7 @@ class ProfileAndCoverImage extends StatefulWidget {
     required this.isCurrentUser,
     required this.isCenterImage,
     required this.isFemale,
+    this.publicAvatar,
   });
 
   @override
@@ -169,18 +171,11 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                       alignment: Alignment.bottomRight,
                       clipBehavior: Clip.none,
                       children: [
-                        // CircleAvatar(
-                        //   radius: 72,
-                        //   backgroundColor: isUpdatingProfileImage ? AppColors.primaryColor : Colors.transparent,
-                        //   child: CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                        // ),
-                        ProfilePicBlob(
-                          profilePicUrl:
-                              _mediaFile?.path ??
-                              (widget.profileImage.isNotEmpty
-                                  ? widget.profileImage
-                                  : (widget.isFemale ? Assets.femalePng : Assets.malePng)),
-                          size: 120,
+                        SwipeableProfilePicture(
+                          profileImage: widget.profileImage,
+                          isFemale: widget.isFemale,
+                          publicAvatar: widget.publicAvatar,
+                          mediaFile: _mediaFile,
                         ),
                         if (widget.isCurrentUser && !isLoading)
                           Material(

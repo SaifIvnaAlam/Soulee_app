@@ -81,6 +81,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               isCurrentUser: isCurentUser,
               isCenterImage: true,
               isFemale: widget.individual?.gender == 'Female',
+              publicAvatar: widget.individual!.publicAvatar,
             ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
