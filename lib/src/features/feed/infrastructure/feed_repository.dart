@@ -186,7 +186,7 @@ class FeedRepository implements IFeedRepository {
         refId: refId,
         isVideo: isVideo,
         isAudio: isAudio,
-        privacy: privacy,
+        privacy: bindedPost?.privacy ?? privacy,
         id: postId,
         postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),
@@ -278,6 +278,7 @@ class FeedRepository implements IFeedRepository {
         body: '${bindedPost.caption}',
         image: post.postedBy.imageUrl,
         postId: post.id,
+        bindedPostId: bindedPost.id,
       ),
     );
   }

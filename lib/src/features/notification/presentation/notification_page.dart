@@ -5,10 +5,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
+import 'package:soulee/src/features/notification/presentation/models/post_bind_request_args.dart';
+import 'package:soulee/src/features/postBind/bind_post_request_page.dart';
 import '../../../core/helpers/helpers.dart';
 import 'empty_notification_page.dart';
 import '../../../core/domain/app_notification.dart';
@@ -182,9 +185,22 @@ class _NotificationPageState extends State<NotificationPage> {
                     direction: DismissDirection.endToStart,
                     child: ListTile(
                       onTap: () {
-                        if (notif.type.name == NotificationType.knotRequest.name) {
+                        if (notif.type == NotificationType.knotRequest) {
                           _onProfileTap(notif.payload.userId ?? notif.senderUid);
+                        } else if (notif.type == NotificationType.bindPostRequest) {
+                          if (notif.payload.postId != null && notif.payload.bindedPostId != null) {
+                            context.pushNamed(
+                              BindPostRequestPage.route,
+                              extra: PostBindRequestPageArgs(
+                                postId: notif.payload.postId ?? '',
+                                bindedPostId: notif.payload.bindedPostId ?? '',
+                              ),
+                            );
+                          } else {
+                            AppSnackbar.show(context, message: 'Not available');
+                          }
                         }
+
                         context.read<NotificationCubit>().markAsRead(notif.id);
                       },
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
