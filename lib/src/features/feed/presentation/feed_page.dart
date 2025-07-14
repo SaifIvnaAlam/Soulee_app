@@ -73,6 +73,11 @@ class _FeedPageState extends State<FeedPage> {
               success: (successState) async {
                 final newPost = successState.post;
 
+                if (newPost?.bindedPost?.privacy != PostPrivacy.GLOBAL) {
+                  context.read<CreatePostCubit>().clearState();
+                  return;
+                }
+
                 // Append the new post to the list
                 context.read<PostsCubit>().addPostAtTop(newPost!);
 

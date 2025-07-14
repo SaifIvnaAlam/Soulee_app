@@ -196,8 +196,8 @@ class FeedRepository implements IFeedRepository {
         commentCount: 0,
         tags: tags ?? [],
         bindedPostId: bindedPost?.id,
+        bindedPost: bindedPost,
       );
-      await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
       // VIDEO
       if (attachmentUrls.isNotEmpty && isVideo) {
@@ -232,9 +232,17 @@ class FeedRepository implements IFeedRepository {
       //   await FirebaseHelper.audios.doc(refId).set(audio.toMap());
       //   log('Audio uploaded');
       // }
-      await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 
-      if (bindedPost != null) {
+      final mainPostRef = FirebaseHelper.posts.doc(postId);
+      final userPostRef = FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id);
+      if (bindedPost == null) {
+        await mainPostRef.set(post.toJson());
+        await userPostRef.set(post.toJson());
+      } else {
+        if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+          await mainPostRef.set(post.toJson());
+          await userPostRef.set(post.toJson());
+        }
         await _bindedPost(bindedPost, post);
       }
 
@@ -246,28 +254,32 @@ class FeedRepository implements IFeedRepository {
   }
 
   Future<void> _bindedPost(Post bindedPost, Post post) async {
-    //bind count++ for binded post
     final bindedPostRef = FirebaseHelper.posts.doc(bindedPost.id);
-    await bindedPostRef.update({'bindedPostCount': FieldValue.increment(1)});
+    if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+      //bind count++ for binded post
+      await bindedPostRef.update({'bindedPostCount': FieldValue.increment(1)});
 
-    //store new post on binedPost sub-collection
-    final bindedPostSubCollectionRef = bindedPostRef.collection('bindedPost').doc(post.id);
-    await bindedPostSubCollectionRef.set(post.toJson());
+      //store new post on bindedPost sub-collection
+      final bindedPostSubCollectionRef = bindedPostRef.collection('bindedPost').doc(post.id);
+      await bindedPostSubCollectionRef.set(post.toJson());
+    } else {
+      //store new post on requestedBindPost sub-collection
+      final requestedBindPostSubCollectionRef = bindedPostRef.collection('requestedBindPost').doc(post.id);
+      await requestedBindPostSubCollectionRef.set(post.toJson());
+    }
 
     //notification
     final bool isGlobal = bindedPost.privacy == PostPrivacy.GLOBAL;
-    if (bindedPost.privacy == PostPrivacy.GLOBAL) {
-      await NotificationServices().sendNotification(
-        receiverUid: bindedPost.postedBy.id,
-        type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
-        payload: NotificationPayload(
-          title: '${post.postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
-          body: '${bindedPost.caption}',
-          image: post.postedBy.imageUrl,
-          postId: post.id,
-        ),
-      );
-    }
+    await NotificationServices().sendNotification(
+      receiverUid: bindedPost.postedBy.id,
+      type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
+      payload: NotificationPayload(
+        title: '${post.postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
+        body: '${bindedPost.caption}',
+        image: post.postedBy.imageUrl,
+        postId: post.id,
+      ),
+    );
   }
 
   Future<List<String>> uploadPostAttachments({required List<File> attachments, required String postId}) async {
