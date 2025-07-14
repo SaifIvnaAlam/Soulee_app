@@ -66,8 +66,8 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
 
   _clearValues() {
     setState(() {
-      // _mediaFile = null;
-      // _mediaFileCover = null;
+      _mediaFile = null;
+      _mediaFileCover = null;
       isUpdatingCoverImage = false;
       isUpdatingProfileImage = false;
       isLoading = false;
@@ -117,137 +117,118 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
         builder: (context, state) {
           return Column(
             children: [
-              //loading stack
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    children: [
-                      Container(
-                        height: 225,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryColor.withValues(alpha: 0.33),
-                          border: Border.all(
-                            color: isUpdatingCoverImage ? AppColors.primaryColor : Colors.transparent,
-                            width: 5,
-                          ),
-                          image: DecorationImage(
-                            image: coverImageProvider,
-                            fit: (_mediaFileCover != null || (widget.coverImage.isNotEmpty)) ? BoxFit.cover : null,
-                          ),
-                        ),
-                      ),
-                      if (widget.isCurrentUser && !isLoading)
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Material(
-                            color: Colors.white.withValues(alpha: 0.33),
-                            shape: const CircleBorder(),
-                            elevation: 2,
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => _pickMedia(isCoverImage: true),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  if (isLoading) CircularProgressIndicator(),
-                ],
-              ),
-              Transform.translate(
-                offset: Offset(widget.isCenterImage ? 0 : -130, -65),
-                //loading stack
+              SizedBox(
+                height: 300,
                 child: Stack(
-                  alignment: Alignment.center,
+                  alignment: Alignment.topCenter,
+                  clipBehavior: Clip.none,
                   children: [
-                    Stack(
-                      alignment: Alignment.bottomRight,
-                      clipBehavior: Clip.none,
-                      children: [
-                        SwipeableProfilePicture(
-                          profileImage: widget.profileImage,
-                          isFemale: widget.isFemale,
-                          publicAvatar: widget.publicAvatar,
-                          mediaFile: _mediaFile,
-                        ),
-                        if (widget.isCurrentUser && !isLoading)
-                          Material(
-                            color: Colors.white.withValues(alpha: 0.33),
-                            shape: const CircleBorder(),
-                            elevation: 2,
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => _pickMedia(isCoverImage: false),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                    // Cover Image
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          Container(
+                            height: 225,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor.withValues(alpha: 0.33),
+                              border: Border.all(
+                                color: isUpdatingCoverImage ? AppColors.primaryColor : Colors.transparent,
+                                width: 5,
+                              ),
+                              image: DecorationImage(
+                                image: coverImageProvider,
+                                fit: (_mediaFileCover != null || (widget.coverImage.isNotEmpty)) ? BoxFit.cover : null,
                               ),
                             ),
                           ),
-                      ],
+                          if (widget.isCurrentUser && !isLoading)
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Material(
+                                color: Colors.white.withValues(alpha: 0.33),
+                                shape: const CircleBorder(),
+                                elevation: 2,
+                                child: InkWell(
+                                  customBorder: const CircleBorder(),
+                                  onTap: () => _pickMedia(isCoverImage: true),
+                                  child: const Padding(
+                                    padding: EdgeInsets.all(8),
+                                    child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                    if (isLoading) CircularProgressIndicator(),
+
+                    // Profile Picture
+                    Positioned(
+                      top: 140,
+                      child: SwipeableProfilePicture(
+                        profileImage: widget.profileImage,
+                        isFemale: widget.isFemale,
+                        publicAvatar: widget.publicAvatar,
+                        mediaFile: _mediaFile,
+                        isCurrentUser: widget.isCurrentUser,
+                        isLoading: isLoading,
+                        onPickMedia: () => _pickMedia(isCoverImage: false),
+                      ),
+                    ),
                   ],
                 ),
               ),
-              Transform.translate(
-                offset: Offset(0, -60),
-                child: AnimatedSize(
-                  duration: Durations.medium3,
-                  child: SizedBox(
-                    height: (isUpdatingProfileImage || isUpdatingCoverImage) ? null : 0,
-                    child: Row(
-                      spacing: 12,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            _mediaFile = null;
-                            _mediaFileCover = null;
-                            _clearValues();
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(100),
-                              side: BorderSide(width: 2, color: AppColors.primaryColor),
+              // Confirm/Cancel Buttons
+              AnimatedSize(
+                duration: const Duration(milliseconds: 300),
+                child:
+                    (isUpdatingProfileImage || isUpdatingCoverImage)
+                        ? Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ElevatedButton(
+                              onPressed: _clearValues,
+                              child: Text('Cancel', style: AppTextStyles.buttonText.copyWith(color: Colors.black)),
+                              style: ElevatedButton.styleFrom(
+                                elevation: 0,
+                                backgroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(100),
+                                  side: BorderSide(width: 2, color: AppColors.primaryColor),
+                                ),
+                              ),
                             ),
-                          ),
-                          child: Text('Cancel', style: AppTextStyles.buttonText.copyWith(color: Colors.black)),
-                        ),
-                        ElevatedButton(
-                          onPressed: () {
-                            if (isUpdatingProfileImage)
-                              context.read<ProfileImageCubit>().updateUserImage(
-                                _mediaFile?.path ?? '',
-                                isCoverImage: false,
-                              );
-                            if (isUpdatingCoverImage)
-                              context.read<ProfileImageCubit>().updateUserImage(
-                                _mediaFileCover?.path ?? '',
-                                isCoverImage: true,
-                              );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-                            backgroundColor: AppColors.primaryColor,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-                          ),
-                          child: Text('Confirm', style: AppTextStyles.buttonText),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                            const SizedBox(width: 12),
+                            ElevatedButton(
+                              onPressed: () {
+                                if (isUpdatingProfileImage)
+                                  context.read<ProfileImageCubit>().updateUserImage(
+                                    _mediaFile?.path ?? '',
+                                    isCoverImage: false,
+                                  );
+                                if (isUpdatingCoverImage)
+                                  context.read<ProfileImageCubit>().updateUserImage(
+                                    _mediaFileCover?.path ?? '',
+                                    isCoverImage: true,
+                                  );
+                              },
+                              child: Text('Confirm', style: AppTextStyles.buttonText),
+                              style: ElevatedButton.styleFrom(
+                                elevation: 0,
+                                backgroundColor: AppColors.primaryColor,
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                              ),
+                            ),
+                          ],
+                        )
+                        : const SizedBox.shrink(),
               ),
+              const SizedBox(height: 50),
             ],
           );
         },

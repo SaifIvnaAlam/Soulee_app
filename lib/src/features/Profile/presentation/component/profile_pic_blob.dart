@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,9 +8,11 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 
 class ProfilePicBlob extends StatelessWidget {
-  ProfilePicBlob({super.key, required this.profilePicUrl, this.size = 60});
+  ProfilePicBlob({super.key, required this.profilePicUrl, this.profilePicFile, this.size = 60});
 
   final String? profilePicUrl;
+  final File? profilePicFile;
+
   final double size;
   static const _placeholderPath = Assets.malePng;
 
@@ -36,15 +39,22 @@ class ProfilePicBlob extends StatelessWidget {
 
   // Load the profile picture
   Future<ui.Image> _loadProfileImage() async {
+    if (profilePicFile != null) {
+      try {
+        final bytes = await profilePicFile!.readAsBytes();
+        return await _decodeImage(bytes);
+      } catch (e) {
+        log("Failed to load local file: $e");
+      }
+    }
+
     if (profilePicUrl == null || profilePicUrl!.trim().isEmpty) {
-      // If it's null or empty, load placeholder
       return await _loadUiImageFromAsset(_placeholderPath);
     }
 
     final trimmed = profilePicUrl!.trim();
 
     if (trimmed.startsWith('assets/')) {
-      // If it's a local asset path
       return await _loadUiImageFromAsset(trimmed);
     }
 
@@ -57,7 +67,6 @@ class ProfilePicBlob extends StatelessWidget {
       }
     }
 
-    // Fallback if invalid or failed
     return await _loadUiImageFromAsset(_placeholderPath);
   }
 
