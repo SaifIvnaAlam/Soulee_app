@@ -129,13 +129,13 @@ enum UserType {
   String localizedName(AppLocalizations localizations) {
     switch (this) {
       case UserType.individual:
-        return localizations.individual;
+        return "individual";
       case UserType.business:
-        return localizations.business;
+        return "business";
       case UserType.contentCreator:
-        return localizations.contentCreator;
+        return "contentCreator";
       case UserType.professional:
-        return localizations.professional;
+        return "professional";
     }
   }
 }
