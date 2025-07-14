@@ -234,27 +234,39 @@ class FeedRepository implements IFeedRepository {
       // }
       await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
 
-      //Notification for bind post
       if (bindedPost != null) {
-        final bool isGlobal = bindedPost.privacy == PostPrivacy.GLOBAL;
-        if (bindedPost.privacy == PostPrivacy.GLOBAL) {
-          await NotificationServices().sendNotification(
-            receiverUid: bindedPost.postedBy.id,
-            type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
-            payload: NotificationPayload(
-              title: isGlobal ? 'Post bound' : 'Post bind request',
-              body: '${postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
-              image: postedBy.imageUrl,
-              postId: postId,
-            ),
-          );
-        }
+        await _bindedPost(bindedPost, post);
       }
 
       return post;
     } catch (e) {
       print('Error creating post: $e');
       return null;
+    }
+  }
+
+  Future<void> _bindedPost(Post bindedPost, Post post) async {
+    //bind count++ for binded post
+    final bindedPostRef = FirebaseHelper.posts.doc(bindedPost.id);
+    await bindedPostRef.update({'bindedPostCount': FieldValue.increment(1)});
+
+    //store new post on binedPost sub-collection
+    final bindedPostSubCollectionRef = bindedPostRef.collection('bindedPost').doc(post.id);
+    await bindedPostSubCollectionRef.set(post.toJson());
+
+    //notification
+    final bool isGlobal = bindedPost.privacy == PostPrivacy.GLOBAL;
+    if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+      await NotificationServices().sendNotification(
+        receiverUid: bindedPost.postedBy.id,
+        type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
+        payload: NotificationPayload(
+          title: '${post.postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
+          body: '',
+          image: post.postedBy.imageUrl,
+          postId: post.id,
+        ),
+      );
     }
   }
 

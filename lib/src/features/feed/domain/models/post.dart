@@ -39,6 +39,7 @@ class Post extends Equatable {
   Reaction? currentUserReaction; //for UI only
   final int? timePeriodInHour;
   final String? bindedPostId;
+  final int bindedPostCount;
   Post? bindedPost; //for UI only
 
   Post({
@@ -57,6 +58,7 @@ class Post extends Equatable {
     this.currentUserReaction,
     this.timePeriodInHour,
     this.bindedPostId,
+    this.bindedPostCount = 0,
     this.bindedPost,
   });
 
@@ -76,6 +78,7 @@ class Post extends Equatable {
       tags: List<String>.from(json['tags'] ?? []),
       timePeriodInHour: json['timePeriodInHour'] as int?,
       bindedPostId: json['bindedPostId'],
+      bindedPostCount: json['bindedPostCount'],
     );
   }
 
@@ -95,6 +98,7 @@ class Post extends Equatable {
       'tags': tags,
       if (timePeriodInHour != null) 'timePeriodInHour': timePeriodInHour,
       'bindedPostId': bindedPostId,
+      'bindedPostCount': bindedPostCount,
     };
   }
 
