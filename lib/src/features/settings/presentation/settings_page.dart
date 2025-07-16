@@ -5,6 +5,7 @@ import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/app_locales.dart';
 import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
 import 'package:soulee/src/features/Locale/application/locale_state.dart';
+import 'package:soulee/src/features/settings/application/settings_cubit.dart';
 import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -19,41 +20,59 @@ class SettingsPage extends StatelessWidget {
       return const Scaffold(body: Center(child: Text('Localization not available')));
     }
 
-    const ProfilePicturePrivacy currentPrivacySetting = ProfilePicturePrivacy.public;
-
     return Scaffold(
       appBar: AppBar(title: Text(appLocalizations.settings)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            /// Profile Picture Privacy Selector
-            ProfilePicturePrivacySelector(
-              initialPrivacy: currentPrivacySetting,
-              onPrivacySelected: (privacy) {
-                final String privacyTitle;
-                switch (privacy) {
-                  case ProfilePicturePrivacy.public:
-                    privacyTitle = appLocalizations.public;
-                    break;
-                  case ProfilePicturePrivacy.knots:
-                    privacyTitle = appLocalizations.knots;
-                    break;
-                  case ProfilePicturePrivacy.onlyMe:
-                    privacyTitle = appLocalizations.onlyMe;
-                    break;
-                }
+            // Profile Picture Privacy Selector
+            BlocConsumer<SettingsCubit, SettingsState>(
+              listener: (context, state) {
+                state.whenOrNull(
+                  loading:
+                      () => showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (_) => const Center(child: CircularProgressIndicator()),
+                      ),
+                  success: (privacy) {
+                    Navigator.of(context).pop(); // dismiss loader
+                    final titleMapping = {
+                      ProfilePicturePrivacy.public: appLocalizations.public,
+                      ProfilePicturePrivacy.knots: appLocalizations.knots,
+                      ProfilePicturePrivacy.onlyMe: appLocalizations.onlyMe,
+                    };
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(content: Text('${appLocalizations.privacyUpdatedTo} ${titleMapping[privacy]}')),
+                      );
+                  },
+                  error: (msg) {
+                    Navigator.of(context).pop();
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(content: Text(msg)));
+                  },
+                );
+              },
+              builder: (context, state) {
+                final privacy = state.maybeWhen(
+                  success: (privacy) => privacy,
+                  orElse: () => ProfilePicturePrivacy.public,
+                );
 
-                final snackBarMessage = '${appLocalizations.privacyUpdatedTo} $privacyTitle';
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(content: Text(snackBarMessage)));
+                return ProfilePicturePrivacySelector(
+                  initialPrivacy: privacy,
+                  onPrivacySelected: (p) => context.read<SettingsCubit>().updatePrivacy(p),
+                );
               },
             ),
 
             SizedBox(height: 30.h),
 
-            /// Locale Selector
+            // Locale Selector
             Expanded(
               child: BlocBuilder<LocaleCubit, LocaleState>(
                 builder: (context, state) {
