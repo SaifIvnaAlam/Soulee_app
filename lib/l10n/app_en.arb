@@ -76,5 +76,14 @@
   "letsConnect": "Let's Connect",
   "yourProfilePicture": "Your Profile Picture",
   "yourAvatar": "Your Avatar",
-  "pleaseSelectAnAvatar": "Please select an avatar!"
+  "pleaseSelectAnAvatar": "Please select an avatar!",
+  "profilePicturePrivacy": "Profile Picture Privacy",
+  "public": "Public",
+  "publicDescription": "Everyone can see your profile picture.",
+  "knots": "Knots",
+  "knotsDescription": "Only your knots (friends) can see your profile picture.",
+  "onlyMe": "Only Me",
+  "onlyMeDescription": "Your profile picture will be private.",
+  "privacyUpdatedTo": "Privacy updated to:",
+  "errorLoadingLocale": "Error loading locale:"
 }
