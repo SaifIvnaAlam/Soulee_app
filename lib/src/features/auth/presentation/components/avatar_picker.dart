@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
+import 'package:soulee/src/core/helpers/public_avatar_helper.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 
 class AvatarPicker extends StatefulWidget {
   final String gender;
@@ -16,33 +16,11 @@ class AvatarPicker extends StatefulWidget {
 
 class _AvatarPickerState extends State<AvatarPicker> {
   String? _selectedAvatar;
+  final _avatarHelper = PublicAvatarHelper();
 
-  // Avatar lists
-  final List<String> _maleAvatars = [
-    Assets.malePlaceholder1Png,
-    Assets.malePlaceholder2Png,
-    Assets.malePlaceholder3Png,
-    Assets.malePlaceholder4Png,
-    Assets.malePlaceholder5Png,
-    Assets.malePlaceholder6Png,
-    Assets.malePlaceholder7Png,
-    Assets.malePlaceholder8Png,
-    Assets.malePlaceholder9Png,
-    Assets.malePlaceholder10Png,
-  ];
-
-  final List<String> _femaleAvatars = [
-    Assets.femalePlaceholder1Png,
-    Assets.femalePlaceholder2Png,
-    Assets.femalePlaceholder3Png,
-    Assets.femalePlaceholder4Png,
-    Assets.femalePlaceholder5Png,
-    Assets.femalePlaceholder6Png,
-    Assets.femalePlaceholder7Png,
-    Assets.femalePlaceholder8Png,
-    Assets.femalePlaceholder9Png,
-    Assets.femalePlaceholder10Png,
-  ];
+  // Lists of avatars
+  final List<String> _maleAvatars = List.generate(10, (i) => 'male_placeholder_${i + 1}');
+  final List<String> _femaleAvatars = List.generate(10, (i) => 'female_placeholder_${i + 1}');
 
   @override
   void initState() {
@@ -50,7 +28,7 @@ class _AvatarPickerState extends State<AvatarPicker> {
     final avatars = widget.gender == 'Male' ? _maleAvatars : _femaleAvatars;
     _selectedAvatar = avatars.isNotEmpty ? avatars.first : null;
 
-    // Notify parent about initial selection
+    // Notify parent about selection
     if (_selectedAvatar != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         widget.onAvatarSelected(_selectedAvatar!);
@@ -75,28 +53,31 @@ class _AvatarPickerState extends State<AvatarPicker> {
             itemCount: avatars.length,
             itemBuilder: (context, index) {
               final avatar = avatars[index];
+              final avatarPath = _avatarHelper.getAssetPath(avatar);
               final isSelected = _selectedAvatar == avatar;
+
               return GestureDetector(
                 onTap: () {
                   setState(() {
                     _selectedAvatar = avatar;
                   });
+                  // Pass the selected avatar to the parent widget.
                   widget.onAvatarSelected(avatar);
                 },
                 child: Container(
                   margin: const EdgeInsets.only(right: 10),
-                  padding: EdgeInsets.all(2),
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: isSelected ? Border.all(color: AppColors.primaryColor, width: 3) : null,
                   ),
-                  child: Container(
+                  child: SizedBox(
                     width: 80,
                     height: 80,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        CircleAvatar(radius: 36, backgroundImage: AssetImage(avatar)),
+                        CircleAvatar(radius: 36, backgroundImage: AssetImage(avatarPath)),
                         if (isSelected)
                           Container(
                             width: 80,
