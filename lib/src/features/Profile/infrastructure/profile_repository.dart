@@ -106,6 +106,7 @@ class ProfileRepository {
             dob: dto.dob ?? '',
             gender: dto.gender ?? '',
             publicAvatar: dto.publicAvatar ?? _fallbackAvatar,
+            profilePicturePrivacy: dto.profilePicturePrivacy,
             bio: dto.bio,
             collegeName: dto.collegeName,
             subject: dto.subject,

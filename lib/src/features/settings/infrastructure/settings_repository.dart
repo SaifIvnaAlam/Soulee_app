@@ -1,24 +1,20 @@
 import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/features/auth/domain/models/user.dart';
+import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
 import 'package:soulee/src/features/settings/domain/interface/i_settings_repository.dart';
-import 'package:soulee/src/features/auth/domain/models/user.dart'; // Userx, UserType
 
 class SettingsRepository implements ISettingsRepository {
   static const String _privacyFieldKey = 'profilePicturePrivacy';
 
-  /// Fetches the current Firebase user (from users collection)
-  Future<Userx> _fetchCurrentUser() async {
-    final userDoc = await FirebaseHelper.users.doc(FirebaseHelper.currentUserId).get();
-    final userData = userDoc.data() as Map<String, dynamic>?;
-    if (userData == null) throw Exception('User document not found');
-    return Userx.fromMap(userData);
-  }
+  final AuthRepository _authRepo = AuthRepository();
 
-  /// Returns the correct profile collection based on user type
-  Future<CollectionReference> _getUserProfileCollection(Userx user) async {
-    switch (user.userType) {
+  // Returns the profile collection for the given user type
+  CollectionReference _getProfileCollection(UserType userType) {
+    switch (userType) {
       case UserType.individual:
         return FirebaseHelper.individualProfile;
       case UserType.business:
@@ -28,31 +24,37 @@ class SettingsRepository implements ISettingsRepository {
       case UserType.contentCreator:
         return FirebaseHelper.contentCreatorProfile;
       default:
-        throw Exception('Unknown user type: ${user.userType}');
+        throw Exception('Unknown user type: $userType');
     }
   }
 
   @override
   Future<ProfilePicturePrivacy> getCurrentPrivacy() async {
     try {
-      final user = await _fetchCurrentUser();
-      final profileCollection = await _getUserProfileCollection(user);
-      final profileDocRef = profileCollection.doc(user.refid);
-      final profileDoc = await profileDocRef.get();
-      final profileData = profileDoc.data() as Map<String, dynamic>?;
+      final user = await _authRepo.getCurrentUserData();
+      if (user == null) throw Exception('User not found');
 
-      if (profileData == null || !profileData.containsKey(_privacyFieldKey)) {
-        await profileDocRef.set({_privacyFieldKey: ProfilePicturePrivacy.public.name}, SetOptions(merge: true));
+      if (user.userType != UserType.individual) {
+        // Only individual users have profile privacy settings
         return ProfilePicturePrivacy.public;
       }
 
-      final savedValue = profileData[_privacyFieldKey] as String;
+      final profileCollection = _getProfileCollection(user.userType);
+      final profileDoc = await profileCollection.doc(user.refid).get();
+      final data = profileDoc.data() as Map<String, dynamic>?;
+
+      if (data == null || !data.containsKey(_privacyFieldKey)) {
+        await profileDoc.reference.set({_privacyFieldKey: ProfilePicturePrivacy.public.name}, SetOptions(merge: true));
+        return ProfilePicturePrivacy.public;
+      }
+
+      final value = data[_privacyFieldKey] as String;
       return ProfilePicturePrivacy.values.firstWhere(
-        (value) => value.name == savedValue,
+        (e) => e.name == value,
         orElse: () => ProfilePicturePrivacy.public,
       );
-    } catch (error, stackTrace) {
-      log('Error getting profile picture privacy: $error', stackTrace: stackTrace);
+    } catch (e, st) {
+      log('Error retrieving profile privacy: $e', stackTrace: st);
       return ProfilePicturePrivacy.public;
     }
   }
@@ -60,12 +62,19 @@ class SettingsRepository implements ISettingsRepository {
   @override
   Future<void> updateProfilePrivacy(ProfilePicturePrivacy newPrivacy) async {
     try {
-      final user = await _fetchCurrentUser();
-      final profileCollection = await _getUserProfileCollection(user);
+      final user = await _authRepo.getCurrentUserData();
+      if (user == null) throw Exception('User not found');
+
+      if (user.userType != UserType.individual) {
+        throw Exception('Privacy update not supported for this user type');
+      }
+
+      final profileCollection = _getProfileCollection(user.userType);
       final profileDocRef = profileCollection.doc(user.refid);
+
       await profileDocRef.set({_privacyFieldKey: newPrivacy.name}, SetOptions(merge: true));
-    } catch (error, stackTrace) {
-      log('Error updating profile picture privacy: $error', stackTrace: stackTrace);
+    } catch (e, st) {
+      log('Error updating profile privacy: $e', stackTrace: st);
       rethrow;
     }
   }

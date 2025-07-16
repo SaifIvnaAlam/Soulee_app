@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +9,7 @@ import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
 import 'package:soulee/src/features/Locale/application/locale_state.dart';
 import 'package:soulee/src/features/settings/application/settings_cubit.dart';
 import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+import '../../auth/domain/models/user.dart';
 
 class SettingsPage extends StatelessWidget {
   static const String route = 'settings_page';
@@ -30,27 +33,37 @@ class SettingsPage extends StatelessWidget {
             BlocConsumer<SettingsCubit, SettingsState>(
               listener: (context, state) {
                 state.whenOrNull(
-                  loading:
-                      () => showDialog(
+                  loading: () async {
+                    // Add delay to ensure dialog is shown outside build
+                    Future.delayed(Duration.zero, () {
+                      showDialog(
                         context: context,
                         barrierDismissible: false,
                         builder: (_) => const Center(child: CircularProgressIndicator()),
-                      ),
-                  success: (privacy) {
-                    Navigator.of(context).pop(); // dismiss loader
+                      );
+                    });
+                  },
+                  success: (privacy, userType) {
+                    // Dismiss loading dialog if open
+                    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+
+                    if (userType != UserType.individual) return;
+
                     final titleMapping = {
                       ProfilePicturePrivacy.public: appLocalizations.public,
                       ProfilePicturePrivacy.knots: appLocalizations.knots,
                       ProfilePicturePrivacy.onlyMe: appLocalizations.onlyMe,
                     };
+
+                    final title = titleMapping[privacy] ?? '';
+
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        SnackBar(content: Text('${appLocalizations.privacyUpdatedTo} ${titleMapping[privacy]}')),
-                      );
+                      ..showSnackBar(SnackBar(content: Text('${appLocalizations.privacyUpdatedTo} $title')));
                   },
                   error: (msg) {
-                    Navigator.of(context).pop();
+                    if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
                       ..showSnackBar(SnackBar(content: Text(msg)));
@@ -58,14 +71,17 @@ class SettingsPage extends StatelessWidget {
                 );
               },
               builder: (context, state) {
-                final privacy = state.maybeWhen(
-                  success: (privacy) => privacy,
-                  orElse: () => ProfilePicturePrivacy.public,
-                );
+                return state.maybeWhen(
+                  success: (privacy, userType) {
+                    log(userType.toString());
+                    if (userType != UserType.individual) return const SizedBox.shrink();
 
-                return ProfilePicturePrivacySelector(
-                  initialPrivacy: privacy,
-                  onPrivacySelected: (p) => context.read<SettingsCubit>().updatePrivacy(p),
+                    return ProfilePicturePrivacySelector(
+                      initialPrivacy: privacy,
+                      onPrivacySelected: (p) => context.read<SettingsCubit>().updatePrivacy(p),
+                    );
+                  },
+                  orElse: () => const SizedBox.shrink(),
                 );
               },
             ),

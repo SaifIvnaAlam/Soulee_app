@@ -2,17 +2,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/helpers/public_avatar_helper.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 
 class SwipeableProfilePicture extends StatefulWidget {
-  final String profileImage;
+  final String? profileImage;
   final bool isFemale;
   final String? publicAvatar;
   final File? mediaFile;
   final bool isCurrentUser;
   final bool isLoading;
-  final VoidCallback onPickMedia; // Callback for picking media
+  final VoidCallback onPickMedia;
 
   const SwipeableProfilePicture({
     Key? key,
@@ -51,20 +50,32 @@ class _SwipeableProfilePictureState extends State<SwipeableProfilePicture> {
   }
 
   void _buildPages() {
-    String profilePicUrl =
-        widget.mediaFile?.path ??
-        (widget.profileImage.isNotEmpty ? widget.profileImage : (widget.isFemale ? Assets.femalePng : Assets.malePng));
+    final List<Widget> pages = [];
 
-    _pages = [
-      Center(child: ProfilePicBlob(profilePicUrl: profilePicUrl, profilePicFile: widget.mediaFile, size: 120)),
-      if (widget.publicAvatar != null && widget.publicAvatar!.isNotEmpty)
-        Center(
-          child: ProfilePicBlob(
-            profilePicUrl: PublicAvatarHelper().getAssetPath(widget.publicAvatar!.trim()),
-            size: 120,
-          ),
-        ),
-    ];
+    final String? trimmedProfileImage = widget.profileImage?.trim();
+    final bool hasProfileImage =
+        widget.mediaFile != null || (trimmedProfileImage != null && trimmedProfileImage.isNotEmpty);
+
+    // Only add profile picture if it exists
+    if (hasProfileImage) {
+      final String profilePicUrl = widget.mediaFile?.path ?? trimmedProfileImage!;
+      pages.add(
+        Center(child: ProfilePicBlob(profilePicUrl: profilePicUrl, profilePicFile: widget.mediaFile, size: 120)),
+      );
+    }
+
+    // Add avatar if present
+    final String? trimmedAvatar = widget.publicAvatar?.trim();
+    if (trimmedAvatar != null && trimmedAvatar.isNotEmpty) {
+      pages.add(
+        Center(child: ProfilePicBlob(profilePicUrl: PublicAvatarHelper().getAssetPath(trimmedAvatar), size: 120)),
+      );
+    }
+
+    setState(() {
+      _pages = pages;
+      if (_currentIndex >= _pages.length) _currentIndex = 0;
+    });
   }
 
   @override
@@ -73,9 +84,8 @@ class _SwipeableProfilePictureState extends State<SwipeableProfilePicture> {
       alignment: Alignment.center,
       clipBehavior: Clip.none,
       children: [
-        // --- Base Widget: PageView and Dots ---
         SizedBox(
-          width: 150, // Give the SizedBox a defined width
+          width: 150,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -93,19 +103,18 @@ class _SwipeableProfilePictureState extends State<SwipeableProfilePicture> {
           ),
         ),
 
-        // --- Layered on top: The Camera Icon ---
-        // This button is only visible for the main profile picture (index 0)
+        // Camera Icon - only on profile pic page
         if (widget.isCurrentUser && !widget.isLoading && _currentIndex == 0)
           Positioned(
-            bottom: 25, // Adjust vertical position to align with picture
-            right: 0, // Adjust horizontal position
+            bottom: 25,
+            right: 0,
             child: Material(
               color: Colors.white.withOpacity(0.33),
               shape: const CircleBorder(),
               elevation: 2,
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: widget.onPickMedia, // This now correctly triggers the callback
+                onTap: widget.onPickMedia,
                 child: const Padding(
                   padding: EdgeInsets.all(8),
                   child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
@@ -118,9 +127,7 @@ class _SwipeableProfilePictureState extends State<SwipeableProfilePicture> {
   }
 
   Widget _buildDots() {
-    if (_pages.length <= 1) {
-      return const SizedBox(height: 28); // Maintain height to prevent layout jumps
-    }
+    if (_pages.length <= 1) return const SizedBox(height: 28);
     return SizedBox(
       height: 28,
       child: Row(

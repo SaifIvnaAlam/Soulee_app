@@ -49,7 +49,6 @@ import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fe
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:soulee/src/features/settings/application/settings_cubit.dart';
-import 'package:soulee/src/features/settings/domain/interface/i_settings_repository.dart';
 import 'package:soulee/src/features/settings/infrastructure/settings_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
 import 'package:upgrader/upgrader.dart';
@@ -70,7 +69,6 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     final FirebaseFirestore firestore = FirebaseFirestore.instance;
     final ILocationRepository locationRepository = LocationRepository(Secrets.googleCloudPlacesApiKey, firestore);
-    final ISettingsRepository _settingsRepository = SettingsRepository();
     // _appContext = context;
     return MultiBlocProvider(
       providers: [
@@ -113,7 +111,7 @@ class _AppState extends State<App> {
         // Obscure Password
         BlocProvider(create: (context) => ObscureTextCubit()),
         // Settings
-        BlocProvider(create: (context) => SettingsCubit(_settingsRepository)),
+        BlocProvider(create: (context) => SettingsCubit(SettingsRepository(), AuthRepository())),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {

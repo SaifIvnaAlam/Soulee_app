@@ -20,7 +20,8 @@ mixin _$SettingsState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(ProfilePicturePrivacy privacy) success,
+    required TResult Function(ProfilePicturePrivacy privacy, UserType userType)
+        success,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -28,7 +29,8 @@ mixin _$SettingsState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(ProfilePicturePrivacy privacy)? success,
+    TResult? Function(ProfilePicturePrivacy privacy, UserType userType)?
+        success,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,7 +38,7 @@ mixin _$SettingsState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(ProfilePicturePrivacy privacy)? success,
+    TResult Function(ProfilePicturePrivacy privacy, UserType userType)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -132,7 +134,8 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(ProfilePicturePrivacy privacy) success,
+    required TResult Function(ProfilePicturePrivacy privacy, UserType userType)
+        success,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -143,7 +146,8 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(ProfilePicturePrivacy privacy)? success,
+    TResult? Function(ProfilePicturePrivacy privacy, UserType userType)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -154,7 +158,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(ProfilePicturePrivacy privacy)? success,
+    TResult Function(ProfilePicturePrivacy privacy, UserType userType)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -249,7 +253,8 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(ProfilePicturePrivacy privacy) success,
+    required TResult Function(ProfilePicturePrivacy privacy, UserType userType)
+        success,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -260,7 +265,8 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(ProfilePicturePrivacy privacy)? success,
+    TResult? Function(ProfilePicturePrivacy privacy, UserType userType)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -271,7 +277,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(ProfilePicturePrivacy privacy)? success,
+    TResult Function(ProfilePicturePrivacy privacy, UserType userType)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -329,7 +335,7 @@ abstract class _$$SuccessImplCopyWith<$Res> {
           _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
       __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({ProfilePicturePrivacy privacy});
+  $Res call({ProfilePicturePrivacy privacy, UserType userType});
 }
 
 /// @nodoc
@@ -346,12 +352,17 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? privacy = null,
+    Object? userType = freezed,
   }) {
     return _then(_$SuccessImpl(
       null == privacy
           ? _value.privacy
           : privacy // ignore: cast_nullable_to_non_nullable
               as ProfilePicturePrivacy,
+      freezed == userType
+          ? _value.userType
+          : userType // ignore: cast_nullable_to_non_nullable
+              as UserType,
     ));
   }
 }
@@ -359,14 +370,16 @@ class __$$SuccessImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.privacy);
+  const _$SuccessImpl(this.privacy, this.userType);
 
   @override
   final ProfilePicturePrivacy privacy;
+  @override
+  final UserType userType;
 
   @override
   String toString() {
-    return 'SettingsState.success(privacy: $privacy)';
+    return 'SettingsState.success(privacy: $privacy, userType: $userType)';
   }
 
   @override
@@ -374,11 +387,13 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            (identical(other.privacy, privacy) || other.privacy == privacy));
+            (identical(other.privacy, privacy) || other.privacy == privacy) &&
+            const DeepCollectionEquality().equals(other.userType, userType));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, privacy);
+  int get hashCode => Object.hash(
+      runtimeType, privacy, const DeepCollectionEquality().hash(userType));
 
   /// Create a copy of SettingsState
   /// with the given fields replaced by the non-null parameter values.
@@ -393,10 +408,11 @@ class _$SuccessImpl implements _Success {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(ProfilePicturePrivacy privacy) success,
+    required TResult Function(ProfilePicturePrivacy privacy, UserType userType)
+        success,
     required TResult Function(String message) error,
   }) {
-    return success(privacy);
+    return success(privacy, userType);
   }
 
   @override
@@ -404,10 +420,11 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(ProfilePicturePrivacy privacy)? success,
+    TResult? Function(ProfilePicturePrivacy privacy, UserType userType)?
+        success,
     TResult? Function(String message)? error,
   }) {
-    return success?.call(privacy);
+    return success?.call(privacy, userType);
   }
 
   @override
@@ -415,12 +432,12 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(ProfilePicturePrivacy privacy)? success,
+    TResult Function(ProfilePicturePrivacy privacy, UserType userType)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
-      return success(privacy);
+      return success(privacy, userType);
     }
     return orElse();
   }
@@ -464,9 +481,12 @@ class _$SuccessImpl implements _Success {
 }
 
 abstract class _Success implements SettingsState {
-  const factory _Success(final ProfilePicturePrivacy privacy) = _$SuccessImpl;
+  const factory _Success(
+          final ProfilePicturePrivacy privacy, final UserType userType) =
+      _$SuccessImpl;
 
   ProfilePicturePrivacy get privacy;
+  UserType get userType;
 
   /// Create a copy of SettingsState
   /// with the given fields replaced by the non-null parameter values.
@@ -545,7 +565,8 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(ProfilePicturePrivacy privacy) success,
+    required TResult Function(ProfilePicturePrivacy privacy, UserType userType)
+        success,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -556,7 +577,8 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(ProfilePicturePrivacy privacy)? success,
+    TResult? Function(ProfilePicturePrivacy privacy, UserType userType)?
+        success,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -567,7 +589,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(ProfilePicturePrivacy privacy)? success,
+    TResult Function(ProfilePicturePrivacy privacy, UserType userType)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {

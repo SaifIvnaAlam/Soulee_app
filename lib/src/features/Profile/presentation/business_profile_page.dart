@@ -65,7 +65,7 @@ class _BusinessProfilePageState extends State<BusinessProfilePage> {
               isFemale: false,
             ),
             Transform.translate(
-              offset: Offset(0, -115),
+              offset: Offset(0, -160),
               child: Column(
                 spacing: 12,
                 children: [
