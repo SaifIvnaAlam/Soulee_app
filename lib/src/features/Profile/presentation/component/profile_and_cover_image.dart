@@ -3,7 +3,10 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
@@ -116,48 +119,53 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
           return Column(
             children: [
               //loading stack
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    children: [
-                      Container(
-                        height: 225,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryColor.withValues(alpha: 0.33),
-                          border: Border.all(
-                            color: isUpdatingCoverImage ? AppColors.primaryColor : Colors.transparent,
-                            width: 5,
-                          ),
-                          image: DecorationImage(
-                            image: coverImageProvider,
-                            fit: (_mediaFileCover != null || (widget.coverImage.isNotEmpty)) ? BoxFit.cover : null,
-                          ),
-                        ),
-                      ),
-                      if (widget.isCurrentUser && !isLoading)
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Material(
-                            color: Colors.white.withValues(alpha: 0.33),
-                            shape: const CircleBorder(),
-                            elevation: 2,
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => _pickMedia(isCoverImage: true),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
-                              ),
+              GestureDetector(
+                onTap: () {
+                  _showImageBottomSheet(context, isCoverImage: true);
+                },
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        Container(
+                          height: 225,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryColor.withValues(alpha: 0.33),
+                            border: Border.all(
+                              color: isUpdatingCoverImage ? AppColors.primaryColor : Colors.transparent,
+                              width: 5,
+                            ),
+                            image: DecorationImage(
+                              image: coverImageProvider,
+                              fit: (_mediaFileCover != null || (widget.coverImage.isNotEmpty)) ? BoxFit.cover : null,
                             ),
                           ),
                         ),
-                    ],
-                  ),
-                  if (isLoading) CircularProgressIndicator(),
-                ],
+                        if (widget.isCurrentUser && !isLoading)
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Material(
+                              color: Colors.white.withValues(alpha: 0.33),
+                              shape: const CircleBorder(),
+                              elevation: 2,
+                              child: InkWell(
+                                customBorder: const CircleBorder(),
+                                // onTap: () => _pickMedia(isCoverImage: true),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    if (isLoading) CircularProgressIndicator(),
+                  ],
+                ),
               ),
               Transform.translate(
                 offset: Offset(widget.isCenterImage ? 0 : -130, -65),
@@ -165,38 +173,43 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    Stack(
-                      alignment: Alignment.bottomRight,
-                      clipBehavior: Clip.none,
-                      children: [
-                        // CircleAvatar(
-                        //   radius: 72,
-                        //   backgroundColor: isUpdatingProfileImage ? AppColors.primaryColor : Colors.transparent,
-                        //   child: CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                        // ),
-                        ProfilePicBlob(
-                          profilePicUrl:
-                              _mediaFile?.path ??
-                              (widget.profileImage.isNotEmpty
-                                  ? widget.profileImage
-                                  : (widget.isFemale ? Assets.femalePng : Assets.malePng)),
-                          size: 120,
-                        ),
-                        if (widget.isCurrentUser && !isLoading)
-                          Material(
-                            color: Colors.white.withValues(alpha: 0.33),
-                            shape: const CircleBorder(),
-                            elevation: 2,
-                            child: InkWell(
-                              customBorder: const CircleBorder(),
-                              onTap: () => _pickMedia(isCoverImage: false),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                    GestureDetector(
+                      onTap: () {
+                        _showImageBottomSheet(context, isCoverImage: false);
+                      },
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        clipBehavior: Clip.none,
+                        children: [
+                          // CircleAvatar(
+                          //   radius: 72,
+                          //   backgroundColor: isUpdatingProfileImage ? AppColors.primaryColor : Colors.transparent,
+                          //   child: CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
+                          // ),
+                          ProfilePicBlob(
+                            profilePicUrl:
+                                _mediaFile?.path ??
+                                (widget.profileImage.isNotEmpty
+                                    ? widget.profileImage
+                                    : (widget.isFemale ? Assets.femalePng : Assets.malePng)),
+                            size: 120,
+                          ),
+                          if (widget.isCurrentUser && !isLoading)
+                            Material(
+                              color: Colors.white.withValues(alpha: 0.33),
+                              shape: const CircleBorder(),
+                              elevation: 2,
+                              child: InkWell(
+                                customBorder: const CircleBorder(),
+                                // onTap: () => _pickMedia(isCoverImage: false),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
                     if (isLoading) CircularProgressIndicator(),
                   ],
@@ -257,6 +270,43 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
           );
         },
       ),
+    );
+  }
+
+  Future<dynamic> _showImageBottomSheet(BuildContext context, {required bool isCoverImage}) {
+    return showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18.r))),
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 14.r, vertical: 24.r),
+          child: Column(
+            spacing: 8.r,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ListTile(
+                onTap: () {
+                  //isCoverImage
+                },
+                leading: SvgPicture.asset(Assets.userSvg),
+                title: Text('View Profile Picture'),
+              ),
+              ListTile(
+                onTap: () {
+                  context.pop();
+                  _pickMedia(isCoverImage: isCoverImage);
+                },
+                leading: SvgPicture.asset(Assets.imageUploadSvg),
+                title: Text('Upload Profile Picture'),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
