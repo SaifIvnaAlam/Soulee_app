@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -24,9 +25,7 @@ import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
-import 'package:soulee/src/features/knot/infrustructure/knot_repository.dart';
 import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
-import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
 
 class IndividualProfilePage extends StatefulWidget {
   static const String route = 'individual_profile_page';
@@ -54,37 +53,23 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   int selectedCategory = 0;
   bool isCurentUser = false;
   bool isIndividual = true;
-  bool isKnotted = false;
+  String? profileImageUrl;
+  bool isLoading = true;
 
   _checkCurentUser() async {
     String? currentUserId = await HiveHelper.getCurrentUserId();
     isCurentUser = widget.user.uuid == currentUserId;
     isIndividual = widget.user.userType == UserType.individual;
 
-    if (!isCurentUser) {
-      isKnotted = await KnotRepository().isAlreadyKnotted(widget.user.uuid);
-    }
-
-    setState(() {});
+    profileImageUrl = await ProfilePictureHelper().getProfilePictureUrl(widget.user.uuid);
 
     if (isCurentUser) {
       context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
     }
-  }
 
-  String? getProfilePicture() {
-    final privacy = widget.individual?.profilePicturePrivacy ?? ProfilePicturePrivacy.public;
-
-    if (isCurentUser || privacy == ProfilePicturePrivacy.public) {
-      return widget.user.imageUrl;
-    }
-
-    if (privacy == ProfilePicturePrivacy.knots && isKnotted) {
-      return widget.user.imageUrl;
-    }
-
-    // User can't see profile image — return null to fallback on avatar
-    return null;
+    setState(() {
+      isLoading = false;
+    });
   }
 
   @override
@@ -102,7 +87,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
         child: Column(
           children: [
             ProfileAndCoverImage(
-              profileImage: getProfilePicture() ?? '',
+              profileImage: profileImageUrl ?? '',
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: true,
