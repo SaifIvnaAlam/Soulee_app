@@ -75,6 +75,10 @@ dependencies:
   file_picker: ^10.2.0
   flutter_screenutil: ^5.9.3
   dropdown_button2: ^2.3.9
+  app_links: ^6.4.0
+  injectable: ^2.5.0
+  get_it: ^8.0.3
+  tenor_dart: ^0.0.2
 
 dependency_overrides:
   intl: 0.19.0
@@ -85,6 +89,7 @@ dev_dependencies:
   # flutter_lints: ^5.0.0
   build_runner: ^2.4.15
   hive_generator: ^2.0.1
+  injectable_generator: ^2.6.2
   flutter_launcher_icons: ^0.14.3
   auto_translator: ^2.3.5
 
@@ -101,12 +106,21 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/app_logo/appLogo.png"
+  image_path: "assets/app_logo/appIcon.png"
   min_sdk_android: 21
+  adaptive_icon_background: "#F7F7F7"
 
 flutter_native_splash:
-  color: "#ffffff"
-  image: "assets/images/soulee.png"
+  color: "#F7F7F7"
+  image: assets/app_logo/appLogo.png
+  color_dark: "#F7F7F7"
+  image_dark: assets/app_logo/appLogo.png
   android: true
   ios: true
   web: false
+  
+  android_12:
+    image: assets/app_logo/appLogo.png
+    icon_background_color: "#F7F7F7"
+    image_dark: assets/app_logo/appLogo.png
+    icon_background_color_dark: "#F7F7F7"

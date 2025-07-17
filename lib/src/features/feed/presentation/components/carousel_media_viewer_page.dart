@@ -28,6 +28,7 @@ class CarouselMediaViewerPage extends StatelessWidget {
                     fit: BoxFit.contain,
                     width: double.infinity,
                     height: double.infinity,
+                    placeholderColor: Colors.black,
                   ),
                 ),
               );

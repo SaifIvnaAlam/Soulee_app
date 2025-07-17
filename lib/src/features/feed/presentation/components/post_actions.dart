@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -12,9 +13,10 @@ import 'package:soulee/src/features/feed/presentation/components/post_action.dar
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
 
 class PostActions extends StatelessWidget {
-  PostActions({super.key, required this.postId});
+  PostActions({super.key, required this.postId, this.onBindingTap});
 
   final String postId;
+  final VoidCallback? onBindingTap;
 
   @override
   Widget build(BuildContext context) {
@@ -22,35 +24,31 @@ class PostActions extends StatelessWidget {
 
     if (post == null) return SizedBox();
 
-    final commentCount = int.tryParse(post.commentCount.toString()) ?? 0;
-
     return Row(
-      spacing: 4,
+      spacing: 8.w,
       children: [
-        Expanded(child: ReactButton(post: post)),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              HapticFeedback.lightImpact();
-              context.pushNamed(PostDetailsPage.route, extra: post);
-            },
-            child: PostAction(
-              svgIcon: Assets.commentIconSvg,
-              iconColor: AppColors.black,
-              count: commentCount.toString(),
-            ),
-          ),
+        ReactButton(post: post),
+        GestureDetector(
+          onTap: () {
+            HapticFeedback.lightImpact();
+            context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
+          },
+          child: PostAction(svgIcon: Assets.commentIconSvg, iconColor: AppColors.black, count: '${post.commentCount}'),
         ),
-        SizedBox(width: 6),
-        Expanded(child: PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: "")),
-        Expanded(child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: "")),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              Helpers.sharePost(post);
-            },
-            child: PostAction(svgIcon: Assets.shareIconSvg, iconColor: AppColors.black, count: ""),
+        // SizedBox(width: 38.w),
+        Spacer(),
+        if (onBindingTap == null) SizedBox(width: 46.w),
+        PostAction(svgIcon: Assets.sponsorIconSvg, iconColor: AppColors.black, count: ""),
+        if (onBindingTap != null)
+          GestureDetector(
+            onTap: onBindingTap,
+            child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: ""),
           ),
+        GestureDetector(
+          onTap: () {
+            Helpers.sharePost(post);
+          },
+          child: PostAction(svgIcon: Assets.shareIconSvg, iconColor: AppColors.black, count: ""),
         ),
       ],
     );

@@ -5,6 +5,8 @@ import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
+import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
+import 'package:soulee/src/features/memories/presentation/components/memories_on_feed.dart';
 import 'package:soulee/src/features/feed/presentation/components/sounds_and_podcast.dart';
 import 'package:soulee/src/features/feed/presentation/components/options_fab.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
@@ -71,6 +73,11 @@ class _FeedPageState extends State<FeedPage> {
               success: (successState) async {
                 final newPost = successState.post;
 
+                if (newPost?.bindedPost?.privacy != PostPrivacy.GLOBAL) {
+                  context.read<CreatePostCubit>().clearState();
+                  return;
+                }
+
                 // Append the new post to the list
                 context.read<PostsCubit>().addPostAtTop(newPost!);
 
@@ -110,6 +117,7 @@ class _FeedPageState extends State<FeedPage> {
               child: Column(
                 spacing: 14,
                 children: [
+                  MemoriesOnFeed(),
                   SoundsAndPodcast(),
                   BlocConsumer<FetchPostCubit, FetchPostState>(
                     listener: (context, state) {
@@ -140,15 +148,23 @@ class _FeedPageState extends State<FeedPage> {
                                       children: [
                                         GestureDetector(
                                           onTap: () {
-                                            context.pushNamed(PostDetailsPage.route, extra: data[index]);
+                                            context.pushNamed(
+                                              PostDetailsPage.route,
+                                              pathParameters: {'id': data[index].id},
+                                              extra: data[index],
+                                            );
                                           },
-                                          child: PostCard(
-                                            post: data[index],
-                                            mediaItems: [],
-                                            key: ValueKey(data[index].id),
-                                          ),
+                                          child: PostCard(post: data[index], key: ValueKey(data[index].id)),
                                         ),
-                                        PostActions(postId: data[index].id),
+                                        PostActions(
+                                          postId: data[index].id,
+                                          onBindingTap:
+                                              data[index].bindedPostId != null
+                                                  ? null
+                                                  : () {
+                                                    context.pushNamed(CreatePostPage.route, extra: data[index]);
+                                                  },
+                                        ),
                                       ],
                                     );
                                   },

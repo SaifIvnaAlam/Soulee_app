@@ -22,6 +22,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     bool isVideo = false,
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
+    Post? bindedPost,
   }) async {
     emit(const CreatePostState.uploading(message: 'Publishing your post...'));
     var result = await AuthRepository().getCurrentUserData();
@@ -39,6 +40,7 @@ class CreatePostCubit extends Cubit<CreatePostState> {
         isVideo: isVideo,
         isAudio: isAudio,
         privacy: privacy,
+        bindedPost: bindedPost,
       );
 
       if (post != null) {

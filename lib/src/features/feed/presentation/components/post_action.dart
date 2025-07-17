@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+
+import '../../../../core/utility/app_text_style.dart';
 
 class PostAction extends StatelessWidget {
   final String svgIcon;
@@ -12,8 +15,8 @@ class PostAction extends StatelessWidget {
     super.key,
     required this.svgIcon,
     required this.count,
-    this.iconColor = Colors.grey,
-    this.iconSize = 20,
+    this.iconColor = Colors.black,
+    this.iconSize = 18,
     this.isSmall = false,
   });
 
@@ -21,21 +24,21 @@ class PostAction extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey, width: 2),
+        borderRadius: BorderRadius.circular(32.r),
+        border: Border.all(color: Color(0xFFBFBFBF), width: 1),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal:
               count != '0'
-                  ? 6
+                  ? 12.w
                   : isSmall
-                  ? 2
-                  : 6,
-          vertical: isSmall ? 2 : 5,
+                  ? 2.w
+                  : 8.w,
+          vertical: isSmall ? 2.h : 8.h,
         ),
         child: Row(
-          spacing: 2,
+          spacing: 2.w,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
@@ -46,7 +49,13 @@ class PostAction extends StatelessWidget {
               fit: BoxFit.contain,
               placeholderBuilder: (context) => SizedBox(width: iconSize, height: iconSize),
             ),
-            if (count.isNotEmpty) Text(count, style: TextStyle(fontWeight: FontWeight.w500)),
+            if (count.isNotEmpty && count != '0')
+              Text(
+                count,
+                style: AppTextStyles.appBarTitle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.w400),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
           ],
         ),
       ),

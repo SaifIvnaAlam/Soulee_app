@@ -154,9 +154,9 @@ class _ContentCreatorProfilePageState extends State<ContentCreatorProfilePage> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              context.pushNamed(PostDetailsPage.route, extra: post);
+                              context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
                             },
-                            child: PostCard(post: post, mediaItems: const []),
+                            child: PostCard(post: post),
                           ),
                           //TODO modify post actions
                           PostActions(postId: post.id),

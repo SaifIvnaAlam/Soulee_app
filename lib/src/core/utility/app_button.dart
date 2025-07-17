@@ -21,9 +21,11 @@ class AppButton extends StatelessWidget {
           side: BorderSide(color: AppColors.primaryColor, width: 2),
         ),
       ),
-      child: Text(
-        label,
-        style: AppTextStyles.buttonText.copyWith(color: isOutlined ? AppColors.primaryColor : Colors.white),
+      child: FittedBox(
+        child: Text(
+          label,
+          style: AppTextStyles.buttonText.copyWith(color: isOutlined ? AppColors.primaryColor : Colors.white),
+        ),
       ),
     );
   }

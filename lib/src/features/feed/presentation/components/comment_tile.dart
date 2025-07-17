@@ -26,6 +26,56 @@ class CommentTile extends StatefulWidget {
 class _CommentTileState extends State<CommentTile> {
   bool _areRepliesVisible = false;
 
+  Widget _displayCommentContent(BuildContext context) {
+    final comment = widget.comment;
+
+    // Determine if text or media content exists
+    final bool hasText = comment.text != null && comment.text!.trim().isNotEmpty;
+    final bool hasMedia = comment.mediaUrl != null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Display text if it exists
+        if (hasText)
+          Padding(
+            // Add spacing below the text only if there is media as well
+            padding: EdgeInsets.only(top: 4, bottom: hasMedia ? 8.0 : 4.0),
+            child: Text(comment.text!),
+          ),
+
+        // Display media (GIF/Sticker) if it exists
+        if (hasMedia)
+          Padding(
+            // Ensure consistent spacing
+            padding: const EdgeInsets.only(top: 4.0, bottom: 4.0),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: AspectRatio(
+                aspectRatio: comment.aspectRatio ?? 1.0, // Default to 1:1 if null
+                child: Image.network(
+                  comment.mediaUrl!,
+                  fit: BoxFit.cover,
+                  // Show a placeholder while the image loads
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Container(color: AppColors.grayLight);
+                  },
+                  // Show an error icon if the media fails to load
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: AppColors.grayLight,
+                      child: Center(child: Icon(Icons.error, color: AppColors.gray)),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final replies = widget.commentsByParentId[widget.comment.id] ?? [];
@@ -51,8 +101,7 @@ class _CommentTileState extends State<CommentTile> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(widget.comment.userName, style: TextStyle(fontWeight: FontWeight.w600)),
-                      Text(widget.comment.text),
-                      SizedBox(height: 4),
+                      _displayCommentContent(context),
                       CommentActions(
                         postId: widget.postId,
                         comment: widget.comment,

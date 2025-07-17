@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
@@ -22,6 +23,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:path/path.dart' as path;
 
+@LazySingleton(as: IFeedRepository)
 class FeedRepository implements IFeedRepository {
   final firestore = FirebaseFirestore.instance;
   // final FirebaseStorage _storage = FirebaseStorage.instance;
@@ -73,6 +75,41 @@ class FeedRepository implements IFeedRepository {
     }
   }
 
+  Future<Post?> fetchPostById(String postId) async {
+    try {
+      final doc = await FirebaseHelper.posts.doc(postId).get();
+      if (!doc.exists) return null;
+
+      final data = doc.data() as Map<String, dynamic>;
+      final post = Post.fromJson(data);
+
+      final currentUser = await AuthRepository().getCurrentUserData();
+
+      // Get current user's reaction
+      if (currentUser != null) {
+        final reactionSnap =
+            await FirebaseHelper.posts
+                .doc(postId)
+                .collection('reactions')
+                .where('reactedBy', isEqualTo: currentUser.uuid)
+                .limit(1)
+                .get();
+
+        if (reactionSnap.docs.isNotEmpty) {
+          final reactionId = reactionSnap.docs.first.data()['react'] as String?;
+          if (reactionId != null) {
+            post.currentUserReaction = reactions.firstWhere((r) => r.id == reactionId, orElse: () => reactions[0]);
+          }
+        }
+      }
+
+      return post;
+    } catch (e) {
+      log("Error fetching post by ID: $e");
+      return null;
+    }
+  }
+
   Future<void> updatePostedByInfo({
     required String postId,
     required String newName,
@@ -98,6 +135,13 @@ class FeedRepository implements IFeedRepository {
     for (var doc in postSnapshot.docs) {
       final postData = doc.data() as Map<String, dynamic>;
       final post = Post.fromJson(postData);
+
+      if (post.bindedPostId != null && post.bindedPostId!.isNotEmpty) {
+        final bindedPostData = await fetchPostById(post.bindedPostId!);
+        if (bindedPostData != null) {
+          post.bindedPost = bindedPostData;
+        }
+      }
 
       final reactionsSnapshot =
           await FirebaseHelper.posts
@@ -127,6 +171,7 @@ class FeedRepository implements IFeedRepository {
     bool isVideo = false,
     bool isAudio = false,
     PostPrivacy privacy = PostPrivacy.GLOBAL,
+    Post? bindedPost,
   }) async {
     try {
       var postedByInfo = postedBy;
@@ -141,7 +186,7 @@ class FeedRepository implements IFeedRepository {
         refId: refId,
         isVideo: isVideo,
         isAudio: isAudio,
-        privacy: privacy,
+        privacy: bindedPost?.privacy ?? privacy,
         id: postId,
         postedBy: postedByInfo,
         postedAt: DateTime.now().toIso8601String(),
@@ -150,8 +195,9 @@ class FeedRepository implements IFeedRepository {
         reactionCount: 0,
         commentCount: 0,
         tags: tags ?? [],
+        bindedPostId: bindedPost?.id,
+        bindedPost: bindedPost,
       );
-      await FirebaseHelper.posts.doc(postId).set(post.toJson());
 
       // VIDEO
       if (attachmentUrls.isNotEmpty && isVideo) {
@@ -186,13 +232,55 @@ class FeedRepository implements IFeedRepository {
       //   await FirebaseHelper.audios.doc(refId).set(audio.toMap());
       //   log('Audio uploaded');
       // }
-      await FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id).set(post.toJson());
+
+      final mainPostRef = FirebaseHelper.posts.doc(postId);
+      final userPostRef = FirebaseHelper.currentUserDoc.collection("createdPosts").doc(post.id);
+      if (bindedPost == null) {
+        await mainPostRef.set(post.toJson());
+        await userPostRef.set(post.toJson());
+      } else {
+        if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+          await mainPostRef.set(post.toJson());
+          await userPostRef.set(post.toJson());
+        }
+        await _bindedPost(bindedPost, post);
+      }
 
       return post;
     } catch (e) {
       print('Error creating post: $e');
       return null;
     }
+  }
+
+  Future<void> _bindedPost(Post bindedPost, Post post) async {
+    final bindedPostRef = FirebaseHelper.posts.doc(bindedPost.id);
+    if (bindedPost.privacy == PostPrivacy.GLOBAL) {
+      //bind count++ for binded post
+      await bindedPostRef.update({'bindedPostCount': FieldValue.increment(1)});
+
+      //store new post on bindedPost sub-collection
+      final bindedPostSubCollectionRef = bindedPostRef.collection('bindedPost').doc(post.id);
+      await bindedPostSubCollectionRef.set(post.toJson());
+    } else {
+      //store new post on requestedBindPost sub-collection
+      final requestedBindPostSubCollectionRef = bindedPostRef.collection('requestedBindPost').doc(post.id);
+      await requestedBindPostSubCollectionRef.set(post.toJson());
+    }
+
+    //notification
+    final bool isGlobal = bindedPost.privacy == PostPrivacy.GLOBAL;
+    await NotificationServices().sendNotification(
+      receiverUid: bindedPost.postedBy.id,
+      type: isGlobal ? NotificationType.bindPost : NotificationType.bindPostRequest,
+      payload: NotificationPayload(
+        title: '${post.postedBy.name} has ${isGlobal ? 'bound your post.' : 'requested to bind your post.'}',
+        body: '${bindedPost.caption}',
+        image: post.postedBy.imageUrl,
+        postId: post.id,
+        bindedPostId: bindedPost.id,
+      ),
+    );
   }
 
   Future<List<String>> uploadPostAttachments({required List<File> attachments, required String postId}) async {
@@ -242,9 +330,12 @@ class FeedRepository implements IFeedRepository {
 
   Future<bool> addCommentToPost({
     required String postId,
-    required String commentText,
+    String? commentText,
     String? parentCommentId,
     required String notificationReceiverId,
+    required CommentType type,
+    String? mediaUrl,
+    double? aspectRatio,
   }) async {
     try {
       final commentId = const Uuid().v4();
@@ -252,7 +343,10 @@ class FeedRepository implements IFeedRepository {
       final comment = Comment(
         postId: postId,
         id: commentId,
+        type: type,
         text: commentText,
+        mediaUrl: mediaUrl,
+        aspectRatio: aspectRatio,
         userId: currentUser!.uuid,
         userName: currentUser.name,
         userProfileUrl: currentUser.imageUrl,
@@ -272,12 +366,23 @@ class FeedRepository implements IFeedRepository {
       }
 
       //Notification
+      String notificationBody;
+      if (commentText != null && commentText.isNotEmpty) {
+        notificationBody = commentText;
+      } else if (type == CommentType.gif) {
+        notificationBody = 'sent a GIF';
+      } else if (type == CommentType.sticker) {
+        notificationBody = 'sent a sticker';
+      } else {
+        notificationBody = 'commented on your post';
+      }
+
       await NotificationServices().sendNotification(
         receiverUid: notificationReceiverId,
         type: NotificationType.comment,
         payload: NotificationPayload(
-          title: '${currentUser.name} commented on your post',
-          body: commentText,
+          title: '${currentUser.name} $notificationBody',
+          body: commentText ?? '',
           image: currentUser.imageUrl,
           postId: postId,
         ),

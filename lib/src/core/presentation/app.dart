@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/injection.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/helpers/app_config.dart';
 import 'package:soulee/src/core/router/router_config.dart';
@@ -41,6 +42,10 @@ import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/auth/application/sign_up_cubit/sign_up_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
+import 'package:soulee/src/features/knot/application/knots_list_cubit/knots_list_cubit.dart';
+import 'package:soulee/src/features/knot/infrustructure/knots_list_repository.dart';
+import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
+import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fetch_memories_cubit.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
@@ -71,13 +76,15 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => SignInCubit(AuthRepository())),
         BlocProvider(create: (context) => RestPasswordCubit(AuthRepository())),
         //feed
-        BlocProvider(create: (context) => FetchPostCubit(FeedRepository())),
+        BlocProvider(create: (context) => getIt<FetchPostCubit>()),
         BlocProvider(create: (context) => FetchPostCommentsCubit()),
         BlocProvider(create: (context) => LikeCubit()),
         BlocProvider(create: (context) => LikeCommentCubit()),
         BlocProvider(create: (context) => CreatePostCubit(FeedRepository())),
         BlocProvider(create: (context) => CreateAudioCubit(AudioRepository())),
         BlocProvider(create: (context) => FetchAudiosCubit(AudioRepository())),
+        BlocProvider(create: (context) => getIt<CreateMemoriesCubit>()),
+        BlocProvider(create: (context) => getIt<FetchMemoriesCubit>()),
         //user
         BlocProvider(create: (context) => ProfileCubit(AuthRepository()), lazy: false),
         BlocProvider(create: (context) => ProfileSearchCubit(AuthRepository())),
@@ -94,6 +101,7 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LocationCubit(locationRepository)),
         BlocProvider(create: (context) => VideosBloc()),
         BlocProvider(create: (context) => KnotRequestCubit(UserRepository())),
+        BlocProvider(create: (context) => KnotsListCubit(KnotsListRepository())),
         // notification
         BlocProvider(create: (context) => NotificationCubit(NotificationRepository(), localNotificationService)),
         // Locale

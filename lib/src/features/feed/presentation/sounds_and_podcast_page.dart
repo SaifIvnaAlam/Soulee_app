@@ -177,14 +177,10 @@ class _SoundsAndPodcastPageState extends State<SoundsAndPodcastPage> {
       },
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor.withValues(alpha: 0.15) : AppColors.blue.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(width: 1, color: Colors.grey),
+          color: isSelected ? AppColors.primaryColor.withValues(alpha: 0.15) : Color(0xFFE6F4FC),
+          borderRadius: BorderRadius.circular(22.r),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: AudioPlayerWithDetails(audio: audio, isMinimal: true),
-        ),
+        child: Padding(padding: EdgeInsets.all(12.r), child: AudioPlayerWithDetails(audio: audio, isMinimal: true)),
       ),
     );
   }

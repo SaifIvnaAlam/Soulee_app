@@ -26,6 +26,7 @@ import 'package:soulee/src/features/feed/application/fetch_user_post_cubit/fetch
 import 'package:soulee/src/features/feed/presentation/components/post_actions.dart';
 import 'package:soulee/src/features/feed/presentation/components/post_card.dart';
 import 'package:soulee/src/features/knot/application/knot_cubit.dart';
+import 'package:soulee/src/features/knot/presentation/knots_list_page.dart';
 
 class IndividualProfilePage extends StatefulWidget {
   static const String route = 'individual_profile_page';
@@ -98,6 +99,13 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               child: Column(
                 spacing: 12,
                 children: [
+                  if (isCurentUser)
+                    AppButton(
+                      onTap: () {
+                        context.pushNamed(KnotsListPage.route);
+                      },
+                      label: 'Knot List',
+                    ),
                   Visibility(
                     visible: isIndividual,
                     child: _individualUserOverview(),
@@ -195,9 +203,9 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                         children: [
                           GestureDetector(
                             onTap: () {
-                              context.pushNamed(PostDetailsPage.route, extra: post);
+                              context.pushNamed(PostDetailsPage.route, pathParameters: {'id': post.id}, extra: post);
                             },
-                            child: PostCard(post: post, mediaItems: const []),
+                            child: PostCard(post: post),
                           ),
                           //TODO modify post actions
                           PostActions(postId: post.id),

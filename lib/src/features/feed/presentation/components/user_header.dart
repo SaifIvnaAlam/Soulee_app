@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/components/privacy_dropdown.dart';
@@ -8,7 +11,8 @@ import 'package:soulee/src/features/feed/presentation/components/privacy_dropdow
 class UserHeader extends StatelessWidget {
   final PostPrivacy selectedPrivacy;
   final ValueChanged<PostPrivacy?> onPrivacyChanged;
-  const UserHeader({required this.selectedPrivacy, required this.onPrivacyChanged});
+  final bool canSetPrivacy;
+  const UserHeader({required this.selectedPrivacy, required this.onPrivacyChanged, required this.canSetPrivacy});
 
   @override
   Widget build(BuildContext context) {
@@ -18,15 +22,19 @@ class UserHeader extends StatelessWidget {
           loading: (_) => SizedBox.shrink(),
           loaded:
               (value) => Row(
+                spacing: 12.w,
                 children: [
                   ProfilePicBlob(profilePicUrl: value.user.imageUrl, size: 64),
-                  const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 6.w,
                     children: [
-                      Text(value.user.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18)),
-                      const SizedBox(height: 4),
-                      PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
+                      Text(value.user.name, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18.sp)),
+                      Visibility(
+                        visible: canSetPrivacy,
+                        replacement: _bindedPrivacy(selectedPrivacy),
+                        child: PrivacyDropdown(value: selectedPrivacy, onChanged: onPrivacyChanged),
+                      ),
                     ],
                   ),
                 ],
@@ -34,6 +42,41 @@ class UserHeader extends StatelessWidget {
           error: (value) => const Row(children: [Text('Could not load user')]),
         );
       },
+    );
+  }
+
+  Row _bindedPrivacy(PostPrivacy privacy) {
+    _getPrivacyIcon(PostPrivacy privacy) {
+      switch (privacy) {
+        case PostPrivacy.GLOBAL:
+          return Assets.globeSvg;
+        case PostPrivacy.KNOTS:
+          return Assets.knotsSvg;
+        case PostPrivacy.ONLYME:
+          return Assets.onlyMeSvg;
+      }
+    }
+
+    _getPrivacyName(PostPrivacy privacy) {
+      switch (privacy) {
+        case PostPrivacy.GLOBAL:
+          return "Global";
+        case PostPrivacy.KNOTS:
+          return "Knots";
+        case PostPrivacy.ONLYME:
+          return "Only Me";
+      }
+    }
+
+    return Row(
+      spacing: 8.w,
+      children: [
+        SvgPicture.asset(_getPrivacyIcon(selectedPrivacy), height: 16.sp),
+        Text(
+          _getPrivacyName(selectedPrivacy),
+          style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w200, color: Colors.black87),
+        ),
+      ],
     );
   }
 }
