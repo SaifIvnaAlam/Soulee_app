@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
@@ -38,16 +39,21 @@ class BuildTextField extends StatelessWidget {
             hintText: hintText,
             // filled: true,
             // fillColor: AppColors.gray200,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            contentPadding: EdgeInsets.symmetric(horizontal: 18.r),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey.shade50),
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(color: AppColors.primaryColor),
             ),
           ),
+          inputFormatters: [LengthLimitingTextInputFormatter(127)],
         ),
       ],
     );

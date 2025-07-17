@@ -11,11 +11,10 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
-import 'package:soulee/src/features/Profile/infrastructure/profile_repository.dart';
-import 'package:soulee/src/features/Profile/presentation/component/build_text_field.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_insight_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
@@ -63,19 +62,9 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
   }
 
-  String? userInsight;
-  final userInsightTEC = TextEditingController();
-  updateUserInsight(String val) {
-    setState(() {
-      userInsight = val;
-    });
-  }
-
   @override
   void initState() {
     log('UserType: ${widget.user.userType}');
-    userInsightTEC.text = widget.individual?.bio ?? '';
-    userInsight = widget.individual?.bio;
     _checkCurentUser();
     super.initState();
   }
@@ -84,6 +73,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
+      backgroundColor: const Color(0xFFF8F8F8),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -99,6 +89,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               child: Column(
                 spacing: 12,
                 children: [
+                  if (isIndividual) ProfileInsightSection(isCurrentUser: isCurentUser, insight: widget.individual?.bio),
                   if (isCurentUser)
                     AppButton(
                       onTap: () {
@@ -111,7 +102,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     child: _individualUserOverview(),
                     replacement: _otherUsersOverview(isCurentUser),
                   ),
-                  if (isIndividual) _insightSection(),
                   if (!isCurentUser && isIndividual)
                     BlocProvider(
                       create: (context) => KnotCubit(),
@@ -364,129 +354,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   //   );
   // }
 
-  Widget _insightSection() {
-    final bool hasInsight = userInsight?.isNotEmpty ?? false;
-
-    if (isCurentUser) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: GestureDetector(
-          onTap: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-              builder: (context) {
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    spacing: 12,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Insight'),
-                      BuildTextField(controller: userInsightTEC, hintText: 'Update insight'),
-                      Row(
-                        spacing: 8,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AppButton(onTap: context.pop, label: 'Cancel', isOutlined: true),
-                          AppButton(
-                            onTap: () {
-                              //TODO check if works or not
-                              updateUserInsight(userInsightTEC.text);
-                              context.pop();
-                              ProfileRepository().updateInsight(userInsightTEC.text);
-                            },
-                            label: 'Update',
-                            isOutlined: false,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          },
-          child: Card(
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 14.sp)),
-                  const SizedBox(height: 8),
-                  Center(
-                    child:
-                        hasInsight
-                            ? Text(
-                              widget.individual?.bio ?? '',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 16.sp),
-                            )
-                            : InkWell(
-                              onTap: () {
-                                context.pushNamed(
-                                  ProfileUpdatePage.route,
-                                  extra: (
-                                    user: widget.user,
-                                    individual: widget.individual,
-                                    business: widget.business,
-                                    professional: widget.professinal,
-                                    contentCreator: widget.contentCreator,
-                                  ),
-                                );
-                              },
-                              borderRadius: BorderRadius.circular(10),
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  border: Border.all(width: 1, color: AppColors.primaryColor),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                                  child: Text(
-                                    'Write short bio',
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
-                                  ),
-                                ),
-                              ),
-                            ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    } else {
-      return Visibility(
-        visible: hasInsight,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-              SizedBox(height: 8),
-              Center(
-                child: Text(
-                  widget.individual?.bio ?? '',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
-                ),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        ),
-      );
-    }
-  }
-
   Row _compatibilitySection() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -526,7 +393,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     spacing: 8,
                     children: [
                       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
-                      SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
+                      SvgPicture.asset(Assets.profileEditSvg, height: 14),
                     ],
                   ),
                 ),
