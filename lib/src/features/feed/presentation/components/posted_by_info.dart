@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
@@ -23,6 +24,25 @@ class PostedByInfo extends StatefulWidget {
 class _PostedByInfoState extends State<PostedByInfo> {
   bool _isLoadingUser = false;
   _setLoadingUser(bool val) => setState(() => _isLoadingUser = val);
+  String? _profilePictureUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _getProfilePicture();
+  }
+
+  Future<void> _getProfilePicture() async {
+    final profilePicture = await ProfilePictureHelper().getProfilePictureUrl(widget.post.postedBy.id);
+
+    print("Profile Picture: $profilePicture");
+
+    if (mounted) {
+      setState(() {
+        _profilePictureUrl = profilePicture;
+      });
+    }
+  }
 
   Future<void> _onProfileTap() async {
     _setLoadingUser(true);
@@ -36,7 +56,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
         return;
       }
 
-      _updatePostedByInfo(name: profileArgs.user.name, imageUrl: profileArgs.user.imageUrl);
+      _updatePostedByInfo(name: profileArgs.user.name, imageUrl: _profilePictureUrl ?? "");
 
       // profile page route
       if (mounted) {
@@ -111,7 +131,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
       children: [
         GestureDetector(
           onTap: _isLoadingUser ? null : _onProfileTap,
-          child: ProfilePicBlob(profilePicUrl: widget.post.postedBy.imageUrl, size: 50),
+          child: ProfilePicBlob(profilePicUrl: _profilePictureUrl, size: 50),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,

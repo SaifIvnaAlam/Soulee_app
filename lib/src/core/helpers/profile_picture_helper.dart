@@ -25,14 +25,14 @@ class ProfilePictureHelper {
 
       // Check privacy
       switch (privacy) {
-        case "ProfilePicturePrivacy.public":
+        case "public":
           return otherUser.imageUrl;
 
-        case "ProfilePicturePrivacy.knots":
+        case "knots":
           final isKnotted = await _knotRepository.isAlreadyKnotted(otherUserId);
           return isKnotted ? otherUser.imageUrl : _publicAvatarHelper.getAssetPath(otherUserData?.publicAvatar);
 
-        case "ProfilePicturePrivacy.onlyMe":
+        case "onlyMe":
           return _publicAvatarHelper.getAssetPath(otherUserData?.publicAvatar);
         default:
           return otherUser.imageUrl;
