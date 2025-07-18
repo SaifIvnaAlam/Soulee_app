@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/helpers/public_avatar_helper.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
@@ -12,33 +13,51 @@ class ProfilePictureHelper {
   final _knotRepository = KnotRepository();
   final _publicAvatarHelper = PublicAvatarHelper();
 
-  Future<String?> getProfilePictureUrl(String otherUserId) async {
+  Future<String?> getProfilePictureUrl(String otherUserId, {bool fallbackToPublicAvatarIfNull = false}) async {
     try {
-      // Fetch user data
-      final Userx? otherUser = await _authRepository.getUserDataByUuid(otherUserId);
-      if (otherUser == null || otherUser.userType != UserType.individual) return null;
+      final currentUserId = await HiveHelper.getCurrentUserId();
 
-      // Fetch privacy settings and public avatar
+      final Userx? otherUser = await _authRepository.getUserDataByUuid(otherUserId);
+      if (otherUser == null) return null;
+
+      final isCurrentUser = currentUserId == otherUserId;
+
+      // Always show profile picture for current user and  business, professional, creator user types
+      if (isCurrentUser || otherUser.userType != UserType.individual) {
+        return otherUser.imageUrl;
+      }
+
       final IndividualProfileModel? otherUserData = await _authRepository.getIndividualUserData(refId: otherUser.refid);
 
       final privacy = otherUserData?.profilePicturePrivacy ?? ProfilePicturePrivacy.public;
+      String? imageUrl;
 
-      // Check privacy
       switch (privacy) {
-        case "public":
-          return otherUser.imageUrl;
+        case ProfilePicturePrivacy.public:
+          imageUrl = otherUser.imageUrl;
+          break;
 
-        case "knots":
+        case ProfilePicturePrivacy.knots:
           final isKnotted = await _knotRepository.isAlreadyKnotted(otherUserId);
-          return isKnotted ? otherUser.imageUrl : _publicAvatarHelper.getAssetPath(otherUserData?.publicAvatar);
+          imageUrl = isKnotted ? otherUser.imageUrl : null;
+          break;
 
-        case "onlyMe":
-          return _publicAvatarHelper.getAssetPath(otherUserData?.publicAvatar);
+        case ProfilePicturePrivacy.onlyMe:
+          imageUrl = null;
+          break;
+
         default:
-          return otherUser.imageUrl;
+          imageUrl = otherUser.imageUrl;
       }
+
+      // Fallback to Public Avatar
+      if ((imageUrl == null && fallbackToPublicAvatarIfNull) || imageUrl == null || imageUrl.isEmpty) {
+        return _publicAvatarHelper.getAssetPath(otherUserData?.publicAvatar);
+      }
+
+      return imageUrl;
     } catch (e) {
-      log(e.toString());
+      log('getProfilePictureUrl error: $e');
       return null;
     }
   }

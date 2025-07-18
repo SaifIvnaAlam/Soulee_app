@@ -61,10 +61,11 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     isCurentUser = widget.user.uuid == currentUserId;
     isIndividual = widget.user.userType == UserType.individual;
 
-    profileImageUrl = await ProfilePictureHelper().getProfilePictureUrl(widget.user.uuid);
-
     if (isCurentUser) {
+      profileImageUrl = widget.user.imageUrl;
       context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
+    } else {
+      profileImageUrl = await ProfilePictureHelper().getProfilePictureUrl(widget.user.uuid);
     }
 
     setState(() {
