@@ -619,18 +619,16 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(
+          spacing: 10.r,
           children: [
             IconButton(icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black), onPressed: onBack),
 
             // Profile Picture
             ProfilePicBlob(profilePicUrl: profileImageUrl, size: 50),
-
-            SizedBox(width: 12),
-
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 6,
+                spacing: 6.r,
                 children: [
                   GestureDetector(
                     onTap:
@@ -693,7 +691,6 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 12),
             _roundIcon(Icons.settings_outlined),
           ],
         ),
@@ -703,8 +700,8 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   static Widget _roundIcon(IconData icon, {String? text, IconData? secondIcon}) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      padding: const EdgeInsets.all(10),
+      margin: EdgeInsets.symmetric(horizontal: 4.r),
+      padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(color: AppColors.primaryColor, borderRadius: BorderRadius.circular(55)),
       child: Row(
         spacing: 6,
@@ -719,5 +716,5 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(116);
+  Size get preferredSize => const Size.fromHeight(126);
 }
