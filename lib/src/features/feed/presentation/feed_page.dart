@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
@@ -159,9 +160,14 @@ class _FeedPageState extends State<FeedPage> {
                                         PostActions(
                                           postId: data[index].id,
                                           onBindingTap:
+                                              //hide bind button for already binded post
                                               data[index].bindedPostId != null
                                                   ? null
                                                   : () {
+                                                    if ((int.tryParse('${data[index].bindedPostCount}') ?? 0) >= 1) {
+                                                      AppSnackbar.show(context, message: 'Maximum bind limit reached!');
+                                                      return;
+                                                    }
                                                     context.pushNamed(CreatePostPage.route, extra: data[index]);
                                                   },
                                         ),
