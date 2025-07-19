@@ -43,6 +43,8 @@ class _PostBindRequestPageState extends State<PostBindRequestPage> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isBindLimitExceed = (post?.bindedPost?.bindedPostCount ?? 0) >= postBindLimit;
+
     return Scaffold(
       appBar: AppAppBar(title: 'Bind Post Request'),
       body: SingleChildScrollView(
@@ -56,7 +58,12 @@ class _PostBindRequestPageState extends State<PostBindRequestPage> {
                   : PostCard(post: post!),
         ),
       ),
-      floatingActionButton: post == null ? null : _buildActionButtons(context),
+      floatingActionButton:
+          post == null
+              ? null
+              : isBindLimitExceed
+              ? _bindLimitExceedWarning()
+              : _buildActionButtons(context),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
@@ -110,6 +117,20 @@ class _PostBindRequestPageState extends State<PostBindRequestPage> {
       child: Padding(
         padding: EdgeInsets.all(12.0),
         child: Text(statusText, style: AppTextStyles.buttonText.copyWith(color: statusColor)),
+      ),
+    );
+  }
+
+  DecoratedBox _bindLimitExceedWarning() {
+    return DecoratedBox(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.amber.withValues(alpha: 0.12)),
+      child: Padding(
+        padding: EdgeInsets.all(12.0),
+        child: Text(
+          'Post bind limit exceed! Cannot bind anymore.',
+          maxLines: 3,
+          style: AppTextStyles.buttonText.copyWith(color: Colors.amber),
+        ),
       ),
     );
   }

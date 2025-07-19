@@ -14,6 +14,7 @@ import 'package:soulee/src/features/feed/presentation/components/post_actions.da
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
+import 'package:soulee/src/features/postBind/domain/post_bind_request_args.dart';
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -164,7 +165,8 @@ class _FeedPageState extends State<FeedPage> {
                                               data[index].bindedPostId != null
                                                   ? null
                                                   : () {
-                                                    if ((int.tryParse('${data[index].bindedPostCount}') ?? 0) >= 5) {
+                                                    if ((int.tryParse('${data[index].bindedPostCount}') ?? 0) >=
+                                                        postBindLimit) {
                                                       AppSnackbar.show(context, message: 'Maximum bind limit reached!');
                                                       return;
                                                     }

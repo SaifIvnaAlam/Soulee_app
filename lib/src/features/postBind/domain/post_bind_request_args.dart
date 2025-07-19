@@ -5,3 +5,5 @@ class PostBindRequestPageArgs {
 
   const PostBindRequestPageArgs({required this.postId, required this.bindedPostId, required this.notificationId});
 }
+
+const int postBindLimit = 5;
