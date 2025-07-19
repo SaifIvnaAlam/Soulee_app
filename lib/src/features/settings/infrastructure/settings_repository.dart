@@ -4,8 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
+import 'package:soulee/src/features/settings/domain/models/profile_picture_privacy.dart';
 import 'package:soulee/src/features/settings/domain/models/screenshot_privacy.dart';
-import 'package:soulee/src/features/settings/presentation/components/profile_picture_privacy_selector.dart';
 import 'package:soulee/src/features/settings/domain/interface/i_settings_repository.dart';
 
 class SettingsRepository implements ISettingsRepository {

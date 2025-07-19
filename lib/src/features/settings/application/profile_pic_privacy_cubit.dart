@@ -5,7 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
-import 'package:soulee/src/features/settings/presentation/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/domain/models/profile_picture_privacy.dart';
 import 'package:soulee/src/features/settings/domain/interface/i_settings_repository.dart';
 
 part 'profile_pic_privacy_state.dart';
