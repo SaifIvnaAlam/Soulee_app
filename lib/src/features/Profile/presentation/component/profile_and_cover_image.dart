@@ -4,14 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_image_cubit/profile_image_cubit.dart';
-import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/Profile/presentation/component/swipable_profile_picture.dart';
 
 class ProfileAndCoverImage extends StatefulWidget {
@@ -111,7 +110,6 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
         builder: (context, state) {
           return Column(
             children: [
-              //loading stack
               GestureDetector(
                 onTap: () {
                   _showImageBottomSheet(context, isCoverImage: true);
@@ -126,29 +124,32 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                           height: 225,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withValues(alpha: 0.33),
+                            color: AppColors.primaryColor.withOpacity(0.33),
                             border: Border.all(
                               color: isUpdatingCoverImage ? AppColors.primaryColor : Colors.transparent,
                               width: 5,
                             ),
                             image: DecorationImage(
                               image: coverImageProvider,
-                              fit: (_mediaFileCover != null || (widget.coverImage.isNotEmpty)) ? BoxFit.cover : null,
+                              fit:
+                                  (_mediaFileCover != null || widget.coverImage.trim().isNotEmpty)
+                                      ? BoxFit.cover
+                                      : BoxFit.contain,
                             ),
                           ),
                         ),
                         if (widget.isCurrentUser && !isLoading)
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.all(8),
                             child: Material(
-                              color: Colors.white.withValues(alpha: 0.33),
+                              color: Colors.white.withOpacity(0.33),
                               shape: const CircleBorder(),
                               elevation: 2,
                               child: InkWell(
                                 customBorder: const CircleBorder(),
                                 // onTap: () => _pickMedia(isCoverImage: true),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(8),
                                   child: Icon(Icons.camera_alt, color: Colors.white, size: 24),
                                 ),
                               ),
@@ -156,56 +157,33 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                           ),
                       ],
                     ),
-                    if (isLoading) CircularProgressIndicator(),
+                    if (isLoading) const CircularProgressIndicator(),
                   ],
                 ),
               ),
 
               Transform.translate(
                 offset: Offset(widget.isCenterImage ? 0 : -130, -65),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        _showImageBottomSheet(context, isCoverImage: false);
-                      },
-                      child: Stack(
-                        alignment: Alignment.bottomRight,
-                        clipBehavior: Clip.none,
-                        children: [
-                          // CircleAvatar(
-                          //   radius: 72,
-                          //   backgroundColor: isUpdatingProfileImage ? AppColors.primaryColor : Colors.transparent,
-                          //   child: CircleAvatar(radius: 65, backgroundImage: profileImageProvider),
-                          // ),
-                          ProfilePicBlob(
-                            profilePicUrl:
-                                _mediaFile?.path ??
-                                (widget.profileImage.isNotEmpty
-                                    ? widget.profileImage
-                                    : (widget.isFemale ? Assets.femalePng : Assets.malePng)),
-                            size: 120,
-                          ),
-                          if (widget.isCurrentUser && !isLoading)
-                            Material(
-                              color: Colors.white.withValues(alpha: 0.33),
-                              shape: const CircleBorder(),
-                              elevation: 2,
-                              child: InkWell(
-                                customBorder: const CircleBorder(),
-                                // onTap: () => _pickMedia(isCoverImage: false),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                                ),
-                              ),
-                            ),
-                        ],
+                child: GestureDetector(
+                  onTap: () {
+                    _showImageBottomSheet(context, isCoverImage: false);
+                  },
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SwipeableProfilePicture(
+                        profileImage: widget.profileImage,
+                        isFemale: widget.isFemale,
+                        publicAvatar: widget.publicAvatar,
+                        mediaFile: _mediaFile,
+                        isCurrentUser: widget.isCurrentUser,
+                        isLoading: isLoading,
+                        // onPickMedia: () => _pickMedia(isCoverImage: false),
+                        onPickMedia: () => () {},
                       ),
-                    ),
-                    if (isLoading) const CircularProgressIndicator(),
-                  ],
+                      if (isLoading) const CircularProgressIndicator(),
+                    ],
+                  ),
                 ),
               ),
 

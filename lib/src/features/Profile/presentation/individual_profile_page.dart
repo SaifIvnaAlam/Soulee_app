@@ -16,6 +16,7 @@ import 'package:soulee/src/features/Profile/presentation/component/info_icon_tex
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_insight_section.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profle_info_tile.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
@@ -98,11 +99,27 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               publicAvatar: widget.individual?.publicAvatar ?? "male_placeholder_1",
             ),
             Transform.translate(
-              offset: Offset(0, isIndividual ? -50 : -110),
+              offset: Offset(0, isIndividual ? -65 : -110),
               child: Column(
-                // spacing: 12,
+                spacing: 12.h,
                 children: [
+                  Text(
+                    widget.user.name,
+                    style: AppTextStyles.primaryColorTitleStyle.copyWith(color: AppColors.black800),
+                  ),
                   if (isIndividual) ProfileInsightSection(isCurrentUser: isCurentUser, insight: widget.individual?.bio),
+                  // Visibility(
+                  //   visible: isIndividual,
+                  //   child: _individualUserOverview(),
+                  //   replacement: _otherUsersOverview(isCurentUser),
+                  // ),
+                  _userProfileSection(),
+                  if (!isCurentUser && isIndividual)
+                    BlocProvider(
+                      create: (context) => KnotCubit(),
+                      child: KnotRequestSection(requestedUser: widget.user),
+                    ),
+
                   if (isCurentUser)
                     AppButton(
                       onTap: () {
@@ -110,17 +127,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                       },
                       label: 'Knot List',
                     ),
-                  Visibility(
-                    visible: isIndividual,
-                    child: _individualUserOverview(),
-                    replacement: _otherUsersOverview(isCurentUser),
-                  ),
-                  if (!isCurentUser && isIndividual)
-                    BlocProvider(
-                      create: (context) => KnotCubit(),
-                      child: KnotRequestSection(requestedUser: widget.user),
-                    ),
-                  _userProfileSection(),
                   //usertypes profile section
                   if (isIndividual) ...[
                     if (!isCurentUser) _compatibilitySection(),
@@ -379,6 +385,41 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   Padding _individualProfileSection(BuildContext context) {
+    var infoSections = [
+      ProfleInfoTile(
+        label: 'Basic Details',
+        infos: [
+          if (widget.individual?.dob.isNotEmpty ?? false)
+            InfoIconText(
+              iconPath: Assets.ageSvg,
+              label: Helpers().calculateAge(widget.individual?.dob ?? '').toString() + ' Years',
+            ),
+          if (widget.individual?.dob.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.dateOfBirthSvg, label: Helpers().formatDate(widget.individual?.dob ?? '')),
+          if (widget.individual?.gender.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
+        ],
+      ),
+      ProfleInfoTile(
+        label: 'Location',
+        infos: [
+          if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.locationSvg, label: '${widget.individual?.currentAddress ?? ''}'),
+          if (widget.individual?.hometown?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.locationHomeSvg, label: '${widget.individual?.hometown ?? ''}'),
+        ],
+      ),
+      ProfleInfoTile(
+        label: 'Studies',
+        infos: [
+          if (widget.individual?.subject?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.qualitySvg, label: '${widget.individual?.subject ?? ''}'),
+          if (widget.individual?.collegeName?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.educationSvg, label: '${widget.individual?.collegeName ?? ''}'),
+        ],
+      ),
+    ];
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -387,7 +428,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+              Text("", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               if (isCurentUser)
                 TextButton(
                   onPressed: () {
@@ -412,58 +453,15 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                 ),
             ],
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.gray),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Wrap(
-                    spacing: 50,
-                    runSpacing: 16,
-                    children: [
-                      if (widget.individual?.dob.isNotEmpty ?? false)
-                        InfoIconText(
-                          iconPath: Assets.ageSvg,
-                          label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
-                        ),
-                      // InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
-                      if (widget.individual?.dob.isNotEmpty ?? false)
-                        InfoIconText(
-                          iconPath: Assets.dateOfBirthSvg,
-                          label: Helpers().formatDate(widget.individual?.dob ?? ''),
-                        ),
-                      if (widget.individual?.gender.isNotEmpty ?? false)
-                        InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
-                    ],
-                  ),
-                ),
-                if (isCurentUser)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      tabButton(
-                        "POST",
-                        isActive: true,
-                        onTap: () {
-                          context.pushNamed(CreatePostPage.route);
-                        },
-                      ),
-                      const SizedBox(height: 6),
-                      tabButton(
-                        "Moment",
-                        isActive: false,
-                        onTap: () {
-                          AppSnackbar.show(context, message: 'Comming soon!', backgroundColor: Colors.amber);
-                        },
-                      ),
-                    ],
-                  ),
-              ],
+          SizedBox(
+            height: 150,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: infoSections.length,
+              itemBuilder: (context, i) {
+                return Align(alignment: Alignment.topCenter, child: infoSections[i]);
+              },
+              separatorBuilder: (_, _) => SizedBox(width: 10.w),
             ),
           ),
         ],

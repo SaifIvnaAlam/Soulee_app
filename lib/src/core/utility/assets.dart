@@ -15,6 +15,7 @@ class Assets {
   static const String qualitySvg = "assets/svg/quality.svg";
   static const String educationSvg = "assets/svg/education.svg";
   static const String locationSvg = "assets/svg/location.svg";
+  static const String locationHomeSvg = "assets/svg/location_home.svg";
   static const String subjectSvg = "assets/svg/subject.svg";
   static const String speedDialMicIconSvg = "assets/svg/speed_dial_mic_icon.svg";
   static const String speedDialAttachmentIconSvg = "assets/svg/speed_dial_attachment_icon.svg";
