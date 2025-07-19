@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'settings_cubit.dart';
+part of 'profile_pic_privacy_cubit.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,7 +15,7 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$SettingsState {
+mixin _$ProfilePicPrivacyState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
@@ -71,23 +71,24 @@ mixin _$SettingsState {
 }
 
 /// @nodoc
-abstract class $SettingsStateCopyWith<$Res> {
-  factory $SettingsStateCopyWith(
-          SettingsState value, $Res Function(SettingsState) then) =
-      _$SettingsStateCopyWithImpl<$Res, SettingsState>;
+abstract class $ProfilePicPrivacyStateCopyWith<$Res> {
+  factory $ProfilePicPrivacyStateCopyWith(ProfilePicPrivacyState value,
+          $Res Function(ProfilePicPrivacyState) then) =
+      _$ProfilePicPrivacyStateCopyWithImpl<$Res, ProfilePicPrivacyState>;
 }
 
 /// @nodoc
-class _$SettingsStateCopyWithImpl<$Res, $Val extends SettingsState>
-    implements $SettingsStateCopyWith<$Res> {
-  _$SettingsStateCopyWithImpl(this._value, this._then);
+class _$ProfilePicPrivacyStateCopyWithImpl<$Res,
+        $Val extends ProfilePicPrivacyState>
+    implements $ProfilePicPrivacyStateCopyWith<$Res> {
+  _$ProfilePicPrivacyStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -100,13 +101,13 @@ abstract class _$$InitialImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$InitialImplCopyWithImpl<$Res>
-    extends _$SettingsStateCopyWithImpl<$Res, _$InitialImpl>
+    extends _$ProfilePicPrivacyStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -117,7 +118,7 @@ class _$InitialImpl implements _Initial {
 
   @override
   String toString() {
-    return 'SettingsState.initial()';
+    return 'ProfilePicPrivacyState.initial()';
   }
 
   @override
@@ -206,7 +207,7 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements SettingsState {
+abstract class _Initial implements ProfilePicPrivacyState {
   const factory _Initial() = _$InitialImpl;
 }
 
@@ -219,13 +220,13 @@ abstract class _$$LoadingImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$SettingsStateCopyWithImpl<$Res, _$LoadingImpl>
+    extends _$ProfilePicPrivacyStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -236,7 +237,7 @@ class _$LoadingImpl implements _Loading {
 
   @override
   String toString() {
-    return 'SettingsState.loading()';
+    return 'ProfilePicPrivacyState.loading()';
   }
 
   @override
@@ -325,7 +326,7 @@ class _$LoadingImpl implements _Loading {
   }
 }
 
-abstract class _Loading implements SettingsState {
+abstract class _Loading implements ProfilePicPrivacyState {
   const factory _Loading() = _$LoadingImpl;
 }
 
@@ -340,26 +341,26 @@ abstract class _$$SuccessImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$SettingsStateCopyWithImpl<$Res, _$SuccessImpl>
+    extends _$ProfilePicPrivacyStateCopyWithImpl<$Res, _$SuccessImpl>
     implements _$$SuccessImplCopyWith<$Res> {
   __$$SuccessImplCopyWithImpl(
       _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? privacy = null,
-    Object? userType = freezed,
+    Object? userType = null,
   }) {
     return _then(_$SuccessImpl(
       null == privacy
           ? _value.privacy
           : privacy // ignore: cast_nullable_to_non_nullable
               as ProfilePicturePrivacy,
-      freezed == userType
+      null == userType
           ? _value.userType
           : userType // ignore: cast_nullable_to_non_nullable
               as UserType,
@@ -379,7 +380,7 @@ class _$SuccessImpl implements _Success {
 
   @override
   String toString() {
-    return 'SettingsState.success(privacy: $privacy, userType: $userType)';
+    return 'ProfilePicPrivacyState.success(privacy: $privacy, userType: $userType)';
   }
 
   @override
@@ -388,14 +389,14 @@ class _$SuccessImpl implements _Success {
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
             (identical(other.privacy, privacy) || other.privacy == privacy) &&
-            const DeepCollectionEquality().equals(other.userType, userType));
+            (identical(other.userType, userType) ||
+                other.userType == userType));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, privacy, const DeepCollectionEquality().hash(userType));
+  int get hashCode => Object.hash(runtimeType, privacy, userType);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -480,7 +481,7 @@ class _$SuccessImpl implements _Success {
   }
 }
 
-abstract class _Success implements SettingsState {
+abstract class _Success implements ProfilePicPrivacyState {
   const factory _Success(
           final ProfilePicturePrivacy privacy, final UserType userType) =
       _$SuccessImpl;
@@ -488,7 +489,7 @@ abstract class _Success implements SettingsState {
   ProfilePicturePrivacy get privacy;
   UserType get userType;
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -506,13 +507,13 @@ abstract class _$$ErrorImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$SettingsStateCopyWithImpl<$Res, _$ErrorImpl>
+    extends _$ProfilePicPrivacyStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
       _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -538,7 +539,7 @@ class _$ErrorImpl implements _Error {
 
   @override
   String toString() {
-    return 'SettingsState.error(message: $message)';
+    return 'ProfilePicPrivacyState.error(message: $message)';
   }
 
   @override
@@ -552,7 +553,7 @@ class _$ErrorImpl implements _Error {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -637,12 +638,12 @@ class _$ErrorImpl implements _Error {
   }
 }
 
-abstract class _Error implements SettingsState {
+abstract class _Error implements ProfilePicPrivacyState {
   const factory _Error(final String message) = _$ErrorImpl;
 
   String get message;
 
-  /// Create a copy of SettingsState
+  /// Create a copy of ProfilePicPrivacyState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>

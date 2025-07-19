@@ -5,7 +5,7 @@ import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/components/app_locales.dart';
 import 'package:soulee/src/features/Locale/application/locale_cubit.dart';
 import 'package:soulee/src/features/Locale/application/locale_state.dart';
-import 'package:soulee/src/features/settings/application/settings_cubit.dart';
+import 'package:soulee/src/features/settings/application/profile_pic_privacy_cubit.dart';
 import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
 import '../../auth/domain/models/user.dart';
 
@@ -27,7 +27,7 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   void initState() {
     super.initState();
-    context.read<SettingsCubit>().loadPrivacy();
+    context.read<ProfilePicPrivacyCubit>().loadPrivacy();
   }
 
   void _handlePrivacyChange(ProfilePicturePrivacy newPrivacy) {
@@ -39,7 +39,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _privacyChanged = true;
     });
 
-    context.read<SettingsCubit>().updatePrivacy(newPrivacy);
+    context.read<ProfilePicPrivacyCubit>().updatePrivacy(newPrivacy);
   }
 
   void _closeDialogIfOpen() {
@@ -73,7 +73,7 @@ class _SettingsPageState extends State<SettingsPage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            BlocConsumer<SettingsCubit, SettingsState>(
+            BlocConsumer<ProfilePicPrivacyCubit, ProfilePicPrivacyState>(
               listener: (context, state) {
                 state.whenOrNull(
                   loading: _showLoadingDialog,
