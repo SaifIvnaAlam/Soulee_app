@@ -75,8 +75,19 @@ class ProfilePicBlob extends StatelessWidget {
     return FutureBuilder<List<ui.Image>>(
       future: Future.wait([_loadProfileImage(), _loadUiImageFromAsset(Assets.ProfilePicBlobPng)]),
       builder: (context, snapshot) {
+        // Image Loading Indicator
         if (snapshot.connectionState == ConnectionState.waiting || !snapshot.hasData) {
-          return SizedBox(width: size, height: size);
+          return SizedBox(
+            width: size,
+            height: size,
+            child: Center(
+              child: SizedBox(
+                width: size * 0.4,
+                height: size * 0.4,
+                child: const CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+          );
         }
 
         if (snapshot.hasError) {
