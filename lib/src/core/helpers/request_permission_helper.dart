@@ -3,9 +3,10 @@ import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-class RequestPermissions {
+class RequestPermissionHelper {
   Future<void> requestAllPermissions() async {
-    requestNotificationPermission();
+    await requestNotificationPermission();
+    await requestMicrophonePermission();
   }
 
   Future<void> requestNotificationPermission() async {
@@ -33,6 +34,18 @@ class RequestPermissions {
 
     if (await Permission.notification.isDenied) {
       await Permission.notification.request();
+    }
+  }
+
+  Future<void> requestMicrophonePermission() async {
+    final status = await Permission.microphone.request();
+
+    if (status.isGranted) {
+      log('Microphone permission granted.');
+    } else if (status.isDenied) {
+      log('Microphone permission denied.');
+    } else if (status.isPermanentlyDenied) {
+      log('Microphone permission permanently denied. Please enable it from settings.');
     }
   }
 }
