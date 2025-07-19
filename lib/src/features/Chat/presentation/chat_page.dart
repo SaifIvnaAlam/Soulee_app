@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:no_screenshot/no_screenshot.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
@@ -39,6 +40,8 @@ class _ChatPageState extends State<ChatPage> {
   final TextEditingController _controller = TextEditingController();
   final ChatService _chatService = ChatService();
   final FeedRepository _feedRepository = FeedRepository();
+
+  final _noScreenshot = NoScreenshot.instance;
 
   late String currentUserId;
   bool _isCurrentUserInitialized = false;
@@ -256,6 +259,10 @@ class _ChatPageState extends State<ChatPage> {
   void initState() {
     _initializeCurrentUser();
     _audioRecorder = AudioRecorder();
+
+    // Prevent screenshot/screen record
+    _noScreenshot.screenshotOff();
+
     super.initState();
   }
 
@@ -263,6 +270,9 @@ class _ChatPageState extends State<ChatPage> {
   void dispose() {
     _audioRecorder.dispose();
     _controller.dispose();
+
+    // re-enable on exit
+    _noScreenshot.screenshotOn();
     super.dispose();
   }
 
