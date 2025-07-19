@@ -12,6 +12,7 @@ import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
 import 'package:soulee/src/features/Profile/application/profile_image_cubit/profile_image_cubit.dart';
 import 'package:soulee/src/features/Profile/presentation/component/swipable_profile_picture.dart';
+import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
 
 class ProfileAndCoverImage extends StatefulWidget {
   final String profileImage;
@@ -258,7 +259,12 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
             children: [
               ListTile(
                 onTap: () {
-                  //isCoverImage
+                  context.pop();
+                  context.pushNamed(
+                    CarouselMediaViewerPage.route,
+                    queryParameters: {'index': '0'},
+                    extra: isCoverImage ? [widget.coverImage] : [widget.profileImage],
+                  );
                 },
                 leading: SvgPicture.asset(Assets.userSvg),
                 title: Text('View Profile Picture'),
