@@ -171,15 +171,18 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      SwipeableProfilePicture(
-                        profileImage: widget.profileImage,
-                        isFemale: widget.isFemale,
-                        publicAvatar: widget.publicAvatar,
-                        mediaFile: _mediaFile,
-                        isCurrentUser: widget.isCurrentUser,
-                        isLoading: isLoading,
-                        // onPickMedia: () => _pickMedia(isCoverImage: false),
-                        onPickMedia: () => () {},
+                      Transform.scale(
+                        scale: 0.9,
+                        child: SwipeableProfilePicture(
+                          profileImage: widget.profileImage,
+                          isFemale: widget.isFemale,
+                          publicAvatar: widget.publicAvatar,
+                          mediaFile: _mediaFile,
+                          isCurrentUser: widget.isCurrentUser,
+                          isLoading: isLoading,
+                          // onPickMedia: () => _pickMedia(isCoverImage: false),
+                          onPickMedia: () => () {},
+                        ),
                       ),
                       if (isLoading) const CircularProgressIndicator(),
                     ],

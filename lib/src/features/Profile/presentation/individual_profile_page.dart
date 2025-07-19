@@ -16,6 +16,7 @@ import 'package:soulee/src/features/Profile/presentation/component/info_icon_tex
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_insight_section.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_privacy_switch.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profle_info_tile.dart';
 import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
@@ -98,8 +99,14 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               isFemale: widget.individual?.gender == 'Female',
               publicAvatar: widget.individual?.publicAvatar ?? "male_placeholder_1",
             ),
+            //profile privacy
+            if (isCurentUser && isIndividual)
+              Transform.translate(
+                offset: Offset(0, -175),
+                child: Align(alignment: Alignment.centerRight, child: ProfilePrivacySwitch()),
+              ),
             Transform.translate(
-              offset: Offset(0, isIndividual ? -65 : -110),
+              offset: Offset(0, -110),
               child: Column(
                 spacing: 12.h,
                 children: [
@@ -143,47 +150,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _individualUserOverview() {
-    return Column(children: [Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)]);
-  }
-
-  Widget _otherUsersOverview(bool isCurrentUser) {
-    return Padding(
-      padding: EdgeInsets.only(left: MediaQuery.sizeOf(context).width * 0.4, right: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 6,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Expanded(child: Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)),
-              if (!isCurrentUser)
-                OutlinedButton(
-                  onPressed: () {
-                    // Follow logic
-                  },
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    side: BorderSide(color: AppColors.primaryColor),
-                    backgroundColor: AppColors.primaryColor.withAlpha(50),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  ),
-                  child: Text('Follow', style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w500)),
-                ),
-            ],
-          ),
-          Text(
-            '5.9M likes • 17M followers',
-            style: TextStyle(fontSize: 14.sp, color: AppColors.black),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
       ),
     );
   }
