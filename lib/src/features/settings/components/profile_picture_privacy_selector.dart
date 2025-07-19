@@ -3,112 +3,72 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 
-/// Enum for profile picture privacy options
 enum ProfilePicturePrivacy { public, knots, onlyMe }
 
-/// A selector UI for choosing profile picture privacy
-class ProfilePicturePrivacySelector extends StatefulWidget {
+class ProfilePicturePrivacySelector extends StatelessWidget {
   final ProfilePicturePrivacy initialPrivacy;
   final ValueChanged<ProfilePicturePrivacy> onPrivacySelected;
 
   const ProfilePicturePrivacySelector({super.key, required this.initialPrivacy, required this.onPrivacySelected});
 
   @override
-  State<ProfilePicturePrivacySelector> createState() => _ProfilePicturePrivacySelectorState();
-}
-
-class _ProfilePicturePrivacySelectorState extends State<ProfilePicturePrivacySelector> {
-  late ProfilePicturePrivacy _selectedPrivacy;
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedPrivacy = widget.initialPrivacy;
-  }
-
-  void _onSelect(ProfilePicturePrivacy newValue) {
-    if (_selectedPrivacy != newValue) {
-      setState(() {
-        _selectedPrivacy = newValue;
-      });
-      widget.onPrivacySelected(newValue);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     if (localizations == null) return const SizedBox.shrink();
 
+    final Map<ProfilePicturePrivacy, (String, String)> privacyOptions = {
+      ProfilePicturePrivacy.public: (localizations.public, localizations.publicDescription),
+      ProfilePicturePrivacy.knots: (localizations.knots, localizations.knotsDescription),
+      ProfilePicturePrivacy.onlyMe: (localizations.onlyMe, localizations.onlyMeDescription),
+    };
+
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(localizations.profilePicturePrivacy, style: Theme.of(context).textTheme.headlineSmall),
-          SizedBox(height: 15.h),
-
-          ...[
-              _buildOption(
-                value: ProfilePicturePrivacy.public,
-                title: localizations.public,
-                subtitle: localizations.publicDescription,
-                icon: Icons.public,
-              ),
-              _buildOption(
-                value: ProfilePicturePrivacy.knots,
-                title: localizations.knots,
-                subtitle: localizations.knotsDescription,
-                icon: Icons.people,
-              ),
-              _buildOption(
-                value: ProfilePicturePrivacy.onlyMe,
-                title: localizations.onlyMe,
-                subtitle: localizations.onlyMeDescription,
-                icon: Icons.lock,
-              ),
-            ].expand((widget) => [widget, SizedBox(height: 10.h)]).toList()
-            ..removeLast(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOption({
-    required ProfilePicturePrivacy value,
-    required String title,
-    required String subtitle,
-    required IconData icon,
-  }) {
-    final isSelected = value == _selectedPrivacy;
-    final color = isSelected ? AppColors.primaryColor : AppColors.gray200;
-
-    return GestureDetector(
-      onTap: () => _onSelect(value),
-      child: Container(
-        padding: EdgeInsets.all(12.r),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor.withValues(alpha: 0.1) : Colors.transparent,
-          borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(color: color, width: 2.w),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: isSelected ? AppColors.primaryColor : AppColors.gray, size: 24.sp),
-            SizedBox(width: 15.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
-                  SizedBox(height: 4.h),
-                  Text(subtitle, style: TextStyle(color: AppColors.gray, fontSize: 14.sp)),
-                ],
-              ),
+          SizedBox(height: 12.h),
+          DropdownButtonFormField<ProfilePicturePrivacy>(
+            value: initialPrivacy,
+            onChanged: (value) {
+              if (value != null) onPrivacySelected(value);
+            },
+            isExpanded: true,
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
             ),
-            if (isSelected) Icon(Icons.check_circle, color: AppColors.primaryColor, size: 24.sp),
-          ],
-        ),
+            selectedItemBuilder: (context) {
+              return ProfilePicturePrivacy.values.map((privacy) {
+                final title = privacyOptions[privacy]!.$1;
+                return Align(alignment: Alignment.centerLeft, child: Text(title));
+              }).toList();
+            },
+            items:
+                ProfilePicturePrivacy.values.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final privacy = entry.value;
+                  final isLast = index == ProfilePicturePrivacy.values.length - 1;
+
+                  final title = privacyOptions[privacy]!.$1;
+                  final subtitle = privacyOptions[privacy]!.$2;
+
+                  return DropdownMenuItem(
+                    value: privacy,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
+                        SizedBox(height: 2.h),
+                        Text(subtitle, style: TextStyle(fontSize: 13.sp, color: AppColors.gray)),
+                        if (!isLast) SizedBox(height: 12.h),
+                      ],
+                    ),
+                  );
+                }).toList(),
+          ),
+        ],
       ),
     );
   }

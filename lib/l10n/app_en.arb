@@ -81,7 +81,7 @@
   "public": "Public",
   "publicDescription": "Everyone can see your profile picture.",
   "knots": "Knots",
-  "knotsDescription": "Only your knots (friends) can see your profile picture.",
+  "knotsDescription": "Only your knots can see your profile picture.",
   "onlyMe": "Only Me",
   "onlyMeDescription": "Your profile picture will be private.",
   "privacyUpdatedTo": "Privacy updated to:",
