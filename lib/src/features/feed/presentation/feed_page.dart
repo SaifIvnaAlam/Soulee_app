@@ -164,7 +164,7 @@ class _FeedPageState extends State<FeedPage> {
                                               data[index].bindedPostId != null
                                                   ? null
                                                   : () {
-                                                    if ((int.tryParse('${data[index].bindedPostCount}') ?? 0) >= 1) {
+                                                    if ((int.tryParse('${data[index].bindedPostCount}') ?? 0) >= 5) {
                                                       AppSnackbar.show(context, message: 'Maximum bind limit reached!');
                                                       return;
                                                     }
