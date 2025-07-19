@@ -1,4 +1,4 @@
-import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/presentation/components/profile_picture_privacy_selector.dart';
 
 abstract class ISettingsRepository {
   Future<ProfilePicturePrivacy> getCurrentPrivacy();
