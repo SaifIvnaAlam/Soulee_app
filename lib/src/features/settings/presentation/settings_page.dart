@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/settings/application/profile_pic_privacy_cubit.dart';
+import 'package:soulee/src/features/settings/application/screenshot_privacy_cubit.dart';
 import 'package:soulee/src/features/settings/infrastructure/settings_repository.dart';
 import 'package:soulee/src/features/settings/presentation/components/locale_selector.dart';
 import 'package:soulee/src/features/settings/presentation/components/profile_picture_privacy_selector.dart';
@@ -23,6 +24,7 @@ class _SettingsPageState extends State<SettingsPage> {
   void initState() {
     super.initState();
     context.read<ProfilePicPrivacyCubit>().loadPrivacy();
+    context.read<ScreenshotPrivacyCubit>().loadPrivacy();
   }
 
   @override

@@ -25,7 +25,7 @@ class ScreenshotPrivacySelector extends StatelessWidget {
       builder: (context, state) {
         final isLoading = state.maybeWhen(loading: () => true, orElse: () => false);
         final hasError = state.maybeWhen(error: (_) => true, orElse: () => false);
-        final selectedPrivacy = state.maybeWhen(success: (privacy) => privacy, orElse: () => ScreenshotPrivacy.allow);
+        final selectedPrivacy = state.maybeWhen(success: (privacy) => privacy, orElse: () => null);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

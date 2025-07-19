@@ -22,6 +22,7 @@ class ScreenshotPrivacyCubit extends Cubit<ScreenshotPrivacyState> {
   }
 
   Future<void> updatePrivacy(ScreenshotPrivacy newPrivacy) async {
+    emit(const ScreenshotPrivacyState.loading());
     try {
       await _settingsRepo.updateScreenshotPrivacy(newPrivacy);
       emit(ScreenshotPrivacyState.success(newPrivacy));
