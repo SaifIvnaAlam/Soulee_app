@@ -3,6 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
+import 'package:soulee/src/core/helpers/public_avatar_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
@@ -23,6 +26,36 @@ class PostedByInfo extends StatefulWidget {
 class _PostedByInfoState extends State<PostedByInfo> {
   bool _isLoadingUser = false;
   _setLoadingUser(bool val) => setState(() => _isLoadingUser = val);
+  String? _profilePictureUrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _getProfilePicture();
+  }
+
+  Future<void> _getProfilePicture() async {
+    final currentUserId = await HiveHelper.getCurrentUserId();
+    final isCurrentUser = widget.post.postedBy.id == currentUserId;
+
+    String? imageUrl;
+
+    if (isCurrentUser) {
+      // Use profile picture directly for current user
+      imageUrl = widget.post.postedBy.imageUrl;
+    } else {
+      imageUrl = await ProfilePictureHelper().getProfilePictureUrl(
+        widget.post.postedBy.id,
+        fallbackToPublicAvatarIfNull: true,
+      );
+    }
+
+    if (mounted) {
+      setState(() {
+        _profilePictureUrl = imageUrl;
+      });
+    }
+  }
 
   Future<void> _onProfileTap() async {
     _setLoadingUser(true);
@@ -36,45 +69,46 @@ class _PostedByInfoState extends State<PostedByInfo> {
         return;
       }
 
-      _updatePostedByInfo(name: profileArgs.user.name, imageUrl: profileArgs.user.imageUrl);
+      final fallbackAvatar = PublicAvatarHelper().getAssetPath(profileArgs.individualProfile?.publicAvatar);
 
-      // profile page route
-      if (mounted) {
-        switch (profileArgs.user.userType) {
-          case UserType.individual:
-            context.pushNamed(
-              IndividualProfilePage.route,
-              extra: (
-                user: profileArgs.user,
-                individual: profileArgs.individualProfile,
-                business: profileArgs.businessProfile,
-                professional: profileArgs.professionalProfile,
-                contentCreator: profileArgs.contentCreatorProfile,
-              ),
-            );
-            break;
-          case UserType.business:
-            context.pushNamed(
-              BusinessProfilePage.route,
-              extra: (user: profileArgs.user, business: profileArgs.businessProfile),
-            );
-            break;
-          case UserType.contentCreator:
-            context.pushNamed(
-              ContentCreatorProfilePage.route,
-              extra: (user: profileArgs.user, contentCreator: profileArgs.contentCreatorProfile),
-            );
-            break;
-          case UserType.professional:
-            context.pushNamed(
-              ProfessionalProfilePage.route,
-              extra: (user: profileArgs.user, professional: profileArgs.professionalProfile),
-            );
-            break;
-        }
+      _updatePostedByInfo(name: profileArgs.user.name, imageUrl: _profilePictureUrl ?? fallbackAvatar);
+
+      if (!mounted) return;
+
+      // Navigate to profile
+      switch (profileArgs.user.userType) {
+        case UserType.individual:
+          context.pushNamed(
+            IndividualProfilePage.route,
+            extra: (
+              user: profileArgs.user,
+              individual: profileArgs.individualProfile,
+              business: profileArgs.businessProfile,
+              professional: profileArgs.professionalProfile,
+              contentCreator: profileArgs.contentCreatorProfile,
+            ),
+          );
+          break;
+        case UserType.business:
+          context.pushNamed(
+            BusinessProfilePage.route,
+            extra: (user: profileArgs.user, business: profileArgs.businessProfile),
+          );
+          break;
+        case UserType.contentCreator:
+          context.pushNamed(
+            ContentCreatorProfilePage.route,
+            extra: (user: profileArgs.user, contentCreator: profileArgs.contentCreatorProfile),
+          );
+          break;
+        case UserType.professional:
+          context.pushNamed(
+            ProfessionalProfilePage.route,
+            extra: (user: profileArgs.user, professional: profileArgs.professionalProfile),
+          );
+          break;
       }
     } catch (e) {
-      _setLoadingUser(false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('An error occurred: $e')));
       }
@@ -111,7 +145,7 @@ class _PostedByInfoState extends State<PostedByInfo> {
       children: [
         GestureDetector(
           onTap: _isLoadingUser ? null : _onProfileTap,
-          child: ProfilePicBlob(profilePicUrl: widget.post.postedBy.imageUrl, size: 50),
+          child: ProfilePicBlob(profilePicUrl: _profilePictureUrl, size: 50),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +15,7 @@ import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
 import 'package:soulee/src/features/Chat/presentation/call_screen_page.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/components/app_audio_player.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
@@ -621,17 +621,12 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: Row(
           children: [
             IconButton(icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black), onPressed: onBack),
-            // CircleAvatar(radius: 24, backgroundImage: NetworkImage(profileImageUrl)),
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(width: 2, color: AppColors.primaryColor),
-                image: DecorationImage(image: CachedNetworkImageProvider(profileImageUrl), fit: BoxFit.cover),
-              ),
-            ),
+
+            // Profile Picture
+            ProfilePicBlob(profilePicUrl: profileImageUrl, size: 50),
+
             SizedBox(width: 12),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

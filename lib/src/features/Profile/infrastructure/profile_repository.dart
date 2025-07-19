@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/domain/models/profile_update_dto.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
@@ -96,12 +97,16 @@ class ProfileRepository {
       );
       await FirebaseHelper.users.doc(dto.uuid).update(user.toMap());
 
+      String _fallbackAvatar = dto.gender == 'Male' ? Assets.malePlaceholder1Png : Assets.femalePlaceholder1Png;
+
       switch (dto.userType) {
         case UserType.individual:
           final IndividualProfileModel individual = IndividualProfileModel(
             refId: dto.refid,
             dob: dto.dob ?? '',
             gender: dto.gender ?? '',
+            publicAvatar: dto.publicAvatar ?? _fallbackAvatar,
+            profilePicturePrivacy: dto.profilePicturePrivacy,
             bio: dto.bio,
             collegeName: dto.collegeName,
             subject: dto.subject,

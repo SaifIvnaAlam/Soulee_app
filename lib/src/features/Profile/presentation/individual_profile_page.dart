@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
@@ -53,13 +54,24 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   int selectedCategory = 0;
   bool isCurentUser = false;
   bool isIndividual = true;
+  String? profileImageUrl;
+  bool isLoading = true;
+
   _checkCurentUser() async {
     String? currentUserId = await HiveHelper.getCurrentUserId();
     isCurentUser = widget.user.uuid == currentUserId;
     isIndividual = widget.user.userType == UserType.individual;
-    log(currentUserId.toString());
-    setState(() {});
-    if (isCurentUser) context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
+
+    if (isCurentUser) {
+      profileImageUrl = widget.user.imageUrl;
+      context.read<FetchUserPostsCubit>().fetchPosts(widget.user.uuid);
+    } else {
+      profileImageUrl = await ProfilePictureHelper().getProfilePictureUrl(widget.user.uuid);
+    }
+
+    setState(() {
+      isLoading = false;
+    });
   }
 
   @override
@@ -78,16 +90,17 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
         child: Column(
           children: [
             ProfileAndCoverImage(
-              profileImage: widget.user.imageUrl,
+              profileImage: profileImageUrl ?? '',
               coverImage: widget.user.coverImageUrl ?? '',
               isCurrentUser: isCurentUser,
               isCenterImage: true,
               isFemale: widget.individual?.gender == 'Female',
+              publicAvatar: widget.individual?.publicAvatar ?? "male_placeholder_1",
             ),
             Transform.translate(
               offset: Offset(0, isIndividual ? -50 : -110),
               child: Column(
-                spacing: 12,
+                // spacing: 12,
                 children: [
                   if (isIndividual) ProfileInsightSection(isCurrentUser: isCurentUser, insight: widget.individual?.bio),
                   if (isCurentUser)

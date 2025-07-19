@@ -48,6 +48,8 @@ import 'package:soulee/src/features/memories/application/create_memories_cubit/c
 import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fetch_memories_cubit.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/infrastructure/notification_repository.dart';
+import 'package:soulee/src/features/settings/application/profile_pic_privacy_cubit.dart';
+import 'package:soulee/src/features/settings/infrastructure/settings_repository.dart';
 import 'package:soulee/src/features/thread_videos/applications/bloc/videos_bloc.dart';
 import 'package:upgrader/upgrader.dart';
 
@@ -108,6 +110,8 @@ class _AppState extends State<App> {
         BlocProvider(create: (context) => LocaleCubit(LocaleRepository())),
         // Obscure Password
         BlocProvider(create: (context) => ObscureTextCubit()),
+        // Settings
+        BlocProvider(create: (context) => ProfilePicPrivacyCubit(SettingsRepository(), AuthRepository())),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {

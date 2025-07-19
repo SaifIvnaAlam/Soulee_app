@@ -1,8 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/features/Chat/presentation/components/about_profile_button.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_pic_blob.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
 
 class AboutProfile extends StatelessWidget {
@@ -25,7 +25,7 @@ class AboutProfile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // Profile pic
-              Center(child: CircleAvatar(radius: 60, backgroundImage: CachedNetworkImageProvider(imageUrl))),
+              Center(child: ProfilePicBlob(profilePicUrl: imageUrl, size: 100)),
 
               const SizedBox(height: 16),
 
