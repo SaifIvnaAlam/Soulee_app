@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,18 +8,13 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 
 class ProfilePicBlob extends StatelessWidget {
-  ProfilePicBlob({super.key, required this.profilePicUrl, this.size = 60});
+  ProfilePicBlob({super.key, required this.profilePicUrl, this.profilePicFile, this.size = 60});
 
   final String? profilePicUrl;
+  final File? profilePicFile;
+
   final double size;
   static const _placeholderPath = Assets.malePng;
-
-  bool get _isValidUrl {
-    final trimmed = profilePicUrl?.trim() ?? "";
-    if (trimmed.isEmpty) return false;
-    final uri = Uri.tryParse(trimmed);
-    return uri != null && uri.hasScheme && uri.host.isNotEmpty;
-  }
 
   // Decode the images
   Future<ui.Image> _decodeImage(Uint8List bytes) async {
@@ -43,18 +39,35 @@ class ProfilePicBlob extends StatelessWidget {
 
   // Load the profile picture
   Future<ui.Image> _loadProfileImage() async {
-    if (_isValidUrl) {
+    if (profilePicFile != null) {
       try {
-        return await _loadUiImageFromNetwork(profilePicUrl!);
+        final bytes = await profilePicFile!.readAsBytes();
+        return await _decodeImage(bytes);
       } catch (e) {
-        log("Failed to load network image: $e. Falling back to placeholder.");
-        // Falling back to placeholder image, if network image failed to load
-        return await _loadUiImageFromAsset(_placeholderPath);
+        log("Failed to load local file: $e");
       }
-    } else {
-      // Falling back to placeholder image, if URL check fails
+    }
+
+    if (profilePicUrl == null || profilePicUrl!.trim().isEmpty) {
       return await _loadUiImageFromAsset(_placeholderPath);
     }
+
+    final trimmed = profilePicUrl!.trim();
+
+    if (trimmed.startsWith('assets/')) {
+      return await _loadUiImageFromAsset(trimmed);
+    }
+
+    final uri = Uri.tryParse(trimmed);
+    if (uri != null && uri.hasScheme && uri.host.isNotEmpty) {
+      try {
+        return await _loadUiImageFromNetwork(trimmed);
+      } catch (e) {
+        log("Failed to load network image: $e. Falling back to placeholder.");
+      }
+    }
+
+    return await _loadUiImageFromAsset(_placeholderPath);
   }
 
   @override
@@ -62,8 +75,19 @@ class ProfilePicBlob extends StatelessWidget {
     return FutureBuilder<List<ui.Image>>(
       future: Future.wait([_loadProfileImage(), _loadUiImageFromAsset(Assets.ProfilePicBlobPng)]),
       builder: (context, snapshot) {
+        // Image Loading Indicator
         if (snapshot.connectionState == ConnectionState.waiting || !snapshot.hasData) {
-          return SizedBox(width: size, height: size);
+          return SizedBox(
+            width: size,
+            height: size,
+            child: Center(
+              child: SizedBox(
+                width: size * 0.4,
+                height: size * 0.4,
+                child: const CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+          );
         }
 
         if (snapshot.hasError) {
@@ -109,12 +133,16 @@ class _ImageFitPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // 1. Fill the entire canvas with gray before drawing the image
+    final bgPaint = Paint()..color = AppColors.grayLight;
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
+
+    // 2. Draw the image over the gray background
     paintImage(canvas: canvas, rect: Rect.fromLTWH(0, 0, size.width, size.height), image: image, fit: fit);
   }
 
   @override
   bool shouldRepaint(covariant _ImageFitPainter oldDelegate) {
-    // The painter should repaint if the image or the fit changes.
     return oldDelegate.image != image || oldDelegate.fit != fit;
   }
 }

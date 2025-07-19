@@ -1,9 +1,13 @@
+import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+
 class IndividualProfileModel {
   final String refId;
   final String? bio;
   final String dob;
   final String gender;
   final String? nickname;
+  final String publicAvatar;
+  final String? profilePicturePrivacy;
   final String? quality;
   final String? currentAddress;
   final String? hometown;
@@ -17,6 +21,8 @@ class IndividualProfileModel {
     required this.dob,
     required this.gender,
     this.nickname,
+    required this.publicAvatar,
+    this.profilePicturePrivacy,
     this.quality,
     this.currentAddress,
     this.hometown,
@@ -32,6 +38,8 @@ class IndividualProfileModel {
       'dob': dob,
       'gender': gender,
       'nickname': nickname,
+      'publicAvatar': publicAvatar,
+      'profilePicturePrivacy': profilePicturePrivacy,
       'quality': quality,
       'currentAddress': currentAddress,
       'hometown': hometown,
@@ -48,6 +56,8 @@ class IndividualProfileModel {
       dob: map['dob'],
       gender: map['gender'],
       nickname: map['nickname'],
+      publicAvatar: map['publicAvatar'],
+      profilePicturePrivacy: map['profilePicturePrivacy'] ?? ProfilePicturePrivacy.public.toString(),
       quality: map['quality'],
       currentAddress: map['currentAddress'],
       hometown: map['hometown'],

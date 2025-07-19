@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/Chat/infrastructure/chat_service.dart';
 import 'package:soulee/src/features/Profile/application/profile_search_cubit/profile_search_cubit.dart';
@@ -33,21 +34,34 @@ class PeopleTab extends StatelessWidget {
           separatorBuilder: (_, __) => const Divider(height: 1),
           itemBuilder: (context, i) {
             final user = users[i];
-            final name = user['name'];
-            final photoUrl = user['imageUrl'] ?? '';
-            final uuid = user['uuid'];
+            final String name = user['name'] as String;
+            final String uuid = user['uuid'] as String;
+            final String userType = user['userType'] as String;
 
-            return ListTile(
-              leading: ProfilePicBlob(profilePicUrl: photoUrl, size: 40),
-              title: Text(name),
-              trailing: TextButton(
-                onPressed: () async {
-                  final roomId = await ChatService().createRoom(uuid); // returns room id
-                  context.pushNamed(ChatPage.route, extra: (name: name, id: roomId, imageUrl: photoUrl, userId: uuid));
-                },
-                child: const Text('Chat'),
+            return FutureBuilder<String?>(
+              future: ProfilePictureHelper().getProfilePictureUrl(
+                uuid,
+                fallbackToPublicAvatarIfNull: userType == 'individual',
               ),
-              onTap: () => context.read<ProfileSearchCubit>().getSearchUserInfo(uuid), // open profile
+              builder: (context, snapshot) {
+                final String? photoUrl = snapshot.data;
+
+                return ListTile(
+                  leading: ProfilePicBlob(profilePicUrl: photoUrl, size: 40),
+                  title: Text(name),
+                  trailing: TextButton(
+                    onPressed: () async {
+                      final roomId = await ChatService().createRoom(uuid); // returns room id
+                      context.pushNamed(
+                        ChatPage.route,
+                        extra: (name: name, id: roomId, imageUrl: photoUrl, userId: uuid),
+                      );
+                    },
+                    child: const Text('Chat'),
+                  ),
+                  onTap: () => context.read<ProfileSearchCubit>().getSearchUserInfo(uuid), // open profile
+                );
+              },
             );
           },
         );

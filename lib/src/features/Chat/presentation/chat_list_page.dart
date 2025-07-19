@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
+import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Chat/application/fetch_chat_rooms_cubit/fetch_chat_room_list_cubit.dart';
@@ -15,6 +16,7 @@ class ChatListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.read<FetchChatRoomListCubit>().getChatList();
+
     return Scaffold(
       appBar: AppAppBar(title: 'Message'),
       // appBar: AppBar(title: Text("Messages"), centerTitle: true),
@@ -29,94 +31,99 @@ class ChatListPage extends StatelessWidget {
               loaded: (value) {
                 return ListView.separated(
                   itemCount: value.chats.length,
-                  separatorBuilder: (_, _) => SizedBox(height: 10),
+                  separatorBuilder: (_, _) => SizedBox(height: 10.h),
                   itemBuilder: (context, index) {
                     var chat = value.chats[index];
-                    return GestureDetector(
-                      onTap: () {
-                        if (chat.userId == null) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("User doesn't exist!")));
-                          return;
-                        }
-                        context.pushNamed(
-                          ChatPage.route,
-                          extra: (
-                            name: chat.otherUserName,
-                            id: chat.id,
-                            imageUrl: chat.otherUserImage,
-                            userId: chat.userId,
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage('assets/images/chat_list_bg.jpg'),
-                            fit: BoxFit.fitWidth,
-                            opacity: 1,
-                            colorFilter: ColorFilter.mode(Colors.black38, BlendMode.colorBurn),
-                          ),
-                          border: Border.all(width: 1.5, color: AppColors.primaryColor),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: EdgeInsets.all(8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                ProfilePicBlob(profilePicUrl: value.chats[index].otherUserImage, size: 50),
+                    final otherUserId = chat.userId;
 
-                                // value.chats[index].otherUserImage != null &&
-                                //         value.chats[index].otherUserImage!.isNotEmpty
-                                //     ? CircleAvatar(
-                                //       radius: 24,
-                                //       backgroundImage: NetworkImage(value.chats[index].otherUserImage!),
-                                //     )
-                                //     : CircleAvatar(
-                                //       radius: 24,
-                                //       backgroundColor: Colors.grey.shade300,
-                                //       child: Icon(Icons.person, color: Colors.white),
-                                //     ),
-                                SizedBox(width: 20),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        chat.otherUserName ?? 'Unknown User',
-                                        style: TextStyle(
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      Row(
+                    if (otherUserId == null) {
+                      return const SizedBox.shrink();
+                    }
+                    return FutureBuilder<String?>(
+                      future: ProfilePictureHelper().getProfilePictureUrl(otherUserId),
+                      builder: (context, snapshot) {
+                        final profilePicUrl = snapshot.data;
+                        return GestureDetector(
+                          onTap: () async {
+                            if (chat.userId == null) {
+                              ScaffoldMessenger.of(
+                                context,
+                              ).showSnackBar(SnackBar(content: Text("User doesn't exist!")));
+                              return;
+                            }
+
+                            final String imageUrl =
+                                await ProfilePictureHelper().getProfilePictureUrl(chat.userId!) ?? "";
+
+                            context.pushNamed(
+                              ChatPage.route,
+                              extra: (name: chat.otherUserName, id: chat.id, imageUrl: imageUrl, userId: chat.userId),
+                            );
+                          },
+
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: AssetImage('assets/images/chat_list_bg.jpg'),
+                                fit: BoxFit.fitWidth,
+                                opacity: 1,
+                                colorFilter: ColorFilter.mode(Colors.black38, BlendMode.colorBurn),
+                              ),
+                              border: Border.all(width: 1.5, color: AppColors.primaryColor),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: EdgeInsets.all(8.r),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    ProfilePicBlob(profilePicUrl: profilePicUrl, size: 50),
+                                    SizedBox(width: 20.w),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            chat.lastMessage ?? 'No message yet!',
+                                            chat.otherUserName ?? 'Unknown User',
                                             style: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.normal,
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),
                                           ),
+                                          Row(
+                                            children: [
+                                              Text(
+                                                chat.lastMessage ?? 'No message yet!',
+                                                style: TextStyle(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.normal,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ],
                                       ),
-                                    ],
-                                  ),
-                                ),
-                                Text(
-                                  textAlign: TextAlign.right,
-                                  Helpers.getTimeAgo(value.chats[index].createdAt!.toDate().toString()),
-                                  style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w300, color: Colors.white),
+                                    ),
+                                    Text(
+                                      textAlign: TextAlign.right,
+                                      Helpers.getTimeAgo(value.chats[index].createdAt!.toDate().toString()),
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.w300,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
-                          ],
-                        ),
-                      ),
+                          ),
+                        );
+                      },
                     );
                   },
                 );

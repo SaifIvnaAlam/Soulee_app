@@ -89,9 +89,7 @@ class TopLabelTextField extends StatelessWidget {
             suffixIcon:
                 (obscureText && showSuffixIcon)
                     ? GestureDetector(
-                      onTapDown: (_) => context.read<ObscureTextCubit>().makePasswordVisible(),
-                      onTapUp: (_) => context.read<ObscureTextCubit>().makePasswordObscured(),
-                      onTapCancel: () => context.read<ObscureTextCubit>().makePasswordObscured(),
+                      onTap: () => context.read<ObscureTextCubit>().toggle(),
                       child: Icon(
                         isObscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                         color: Colors.grey,

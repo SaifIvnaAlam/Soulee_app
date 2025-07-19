@@ -11,6 +11,7 @@ class SignupDto {
   final bool isVerifed;
   final bool isProfileCompleted;
   final String? imageUrl;
+  final String? publicAvatar;
   final String? phoneNumber;
   final String dob;
   final String gender;
@@ -39,6 +40,7 @@ class SignupDto {
     required this.isVerifed,
     required this.isProfileCompleted,
     this.imageUrl,
+    this.publicAvatar,
     required this.dob,
     required this.gender,
     this.phoneNumber,
@@ -69,6 +71,7 @@ class SignupDto {
       'isVerifed': isVerifed,
       'isProfileCompleted': isProfileCompleted,
       'imageUrl': imageUrl,
+      'publicAvatar': publicAvatar,
       'dob': dob,
       'gender': gender,
       'phoneNumber': phoneNumber,
