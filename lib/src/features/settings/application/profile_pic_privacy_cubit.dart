@@ -32,7 +32,7 @@ class ProfilePicPrivacyCubit extends Cubit<ProfilePicPrivacyState> {
         return;
       }
 
-      final privacy = await _settingsRepo.getCurrentPrivacy();
+      final privacy = await _settingsRepo.getCurrentProfilePicturePrivacy();
       emit(ProfilePicPrivacyState.success(privacy, user.userType));
     } catch (e, st) {
       log('Failed to load privacy: $e', stackTrace: st);
@@ -54,7 +54,7 @@ class ProfilePicPrivacyCubit extends Cubit<ProfilePicPrivacyState> {
         return;
       }
 
-      await _settingsRepo.updateProfilePrivacy(privacy);
+      await _settingsRepo.updateProfilePicturePrivacy(privacy);
       emit(ProfilePicPrivacyState.success(privacy, user.userType));
     } catch (e, st) {
       log('Failed to update privacy: $e', stackTrace: st);

@@ -5,6 +5,7 @@ import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/features/settings/application/profile_pic_privacy_cubit.dart';
 import 'package:soulee/src/features/settings/presentation/components/locale_selector.dart';
 import 'package:soulee/src/features/settings/presentation/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/presentation/components/screenshot_privacy_selector.dart';
 import '../../auth/domain/models/user.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -124,6 +125,11 @@ class _SettingsPageState extends State<SettingsPage> {
                 );
               },
             ),
+
+            SizedBox(height: 30.h),
+
+            // Screenshot Privacy
+            ScreenshotPrivacySelector(),
           ],
         ),
       ),
