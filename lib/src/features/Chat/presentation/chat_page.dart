@@ -6,9 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:no_screenshot/no_screenshot.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
+import 'package:soulee/src/core/domain/app_notification.dart';
+import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/Chat/presentation/about_profile.dart';
@@ -20,8 +24,11 @@ import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/components/app_audio_player.dart';
 import 'package:soulee/src/features/feed/infrastructure/feed_repository.dart';
 import 'package:soulee/src/features/feed/presentation/components/app_image_viewer.dart';
+import 'package:soulee/src/features/settings/domain/models/screenshot_privacy.dart';
 
 import 'package:uuid/uuid.dart';
+
+import '../../auth/domain/models/user.dart';
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key, required this.name, required this.id, required this.imageUrl, required this.userId});
@@ -40,16 +47,25 @@ class _ChatPageState extends State<ChatPage> {
   final ChatService _chatService = ChatService();
   final FeedRepository _feedRepository = FeedRepository();
 
+  late Userx? currentUser;
+
+  ScreenshotPrivacy _screenshotPrivacy = ScreenshotPrivacy.allow;
+  final _noScreenshot = NoScreenshot.instance;
+
   late String currentUserId;
   bool _isCurrentUserInitialized = false;
 
   List<MessageModel> _pendingMessages = []; // <--- ADD THIS LINE
 
   Future<void> _initializeCurrentUser() async {
-    var currentUser = await AuthRepository().getCurrentUserData();
-    if (currentUser != null && mounted) {
+    final user = await AuthRepository().getCurrentUserData();
+
+    if (!mounted) return;
+
+    if (user != null) {
       setState(() {
-        currentUserId = currentUser.uuid;
+        currentUser = user;
+        currentUserId = user.uuid;
         _isCurrentUserInitialized = true;
       });
     }
@@ -252,17 +268,90 @@ class _ChatPageState extends State<ChatPage> {
     }
   }
 
-  @override
-  void initState() {
-    _initializeCurrentUser();
-    _audioRecorder = AudioRecorder();
-    super.initState();
+  Future<void> _loadScreenshotPrivacy() async {
+    try {
+      final user = await AuthRepository().getUserDataByUuid(widget.userId);
+      if (user == null) return;
+      if (user.userType != UserType.individual) _screenshotPrivacy = ScreenshotPrivacy.allow;
+
+      final doc =
+          await FirebaseHelper.individualProfile.doc(user.refid).collection('settings').doc('preferences').get();
+
+      final setting = doc.data()?['screenshotPrivacy'] as String?;
+
+      if (setting != null) {
+        _screenshotPrivacy = ScreenshotPrivacy.values.firstWhere(
+          (e) => e.name == setting,
+          orElse: () => ScreenshotPrivacy.allow,
+        );
+      }
+    } catch (e) {
+      log('Failed to apply screenshot privacy: $e');
+    }
+  }
+
+  void _listenForScreenshot() async {
+    await _noScreenshot.startScreenshotListening();
+
+    _noScreenshot.screenshotStream.listen((value) async {
+      if (value.wasScreenshotTaken) {
+        log("Screenshot taken");
+        await NotificationServices().sendNotification(
+          receiverUid: widget.userId,
+          type: NotificationType.chatScreenshotTaken,
+          payload: NotificationPayload(
+            title: 'Chat Screenshot Taken',
+            body: "${currentUser?.name ?? "Someone"} taken a screenshot of your chat.",
+          ),
+        );
+      }
+      ;
+    });
+  }
+
+  Future<void> _applyScreenshotPrivacy() async {
+    await _loadScreenshotPrivacy();
+
+    log("Screenshot Privacy: $_screenshotPrivacy");
+
+    switch (_screenshotPrivacy) {
+      case ScreenshotPrivacy.allow:
+        _noScreenshot.screenshotOn();
+        break;
+
+      case ScreenshotPrivacy.disallow:
+        _noScreenshot.screenshotOff();
+        break;
+
+      case ScreenshotPrivacy.notify:
+        _noScreenshot.screenshotOn();
+        _listenForScreenshot();
+        break;
+    }
   }
 
   @override
-  void dispose() {
+  void initState() {
+    super.initState();
+
+    _audioRecorder = AudioRecorder();
+
+    // Delay async logic until after the first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _initializeCurrentUser();
+      await _applyScreenshotPrivacy();
+    });
+  }
+
+  @override
+  void dispose() async {
     _audioRecorder.dispose();
     _controller.dispose();
+
+    await _noScreenshot.stopScreenshotListening();
+
+    // re-enable on exit
+    _noScreenshot.screenshotOn();
     super.dispose();
   }
 

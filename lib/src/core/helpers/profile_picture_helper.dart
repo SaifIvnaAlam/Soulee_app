@@ -6,7 +6,7 @@ import 'package:soulee/src/features/auth/domain/models/individual_profile_model.
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
 import 'package:soulee/src/features/knot/infrustructure/knot_repository.dart';
-import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/domain/models/profile_picture_privacy.dart';
 
 class ProfilePictureHelper {
   final _authRepository = AuthRepository();

@@ -1,4 +1,4 @@
-import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/domain/models/profile_picture_privacy.dart';
 
 class IndividualProfileModel {
   final String refId;

@@ -85,5 +85,12 @@
   "onlyMe": "Only Me",
   "onlyMeDescription": "Your profile picture will be private.",
   "privacyUpdatedTo": "Privacy updated to:",
-  "errorLoadingLocale": "Error loading locale:"
+  "errorLoadingLocale": "Error loading locale:",
+  "screenshotPrivacy": "Chat Screenshot Privacy",
+  "screenshotAllow": "Allow",
+  "screenshotAllowDescription": "Anyone can take screenshots of your chats.",
+  "screenshotDisallow": "Don't Allow",
+  "screenshotDisallowDescription": "Screenshots of your chats are blocked.",
+  "screenshotNotify": "Notify Me",
+  "screenshotNotifyDescription": "You’ll be notified if someone takes a screenshot."
 }

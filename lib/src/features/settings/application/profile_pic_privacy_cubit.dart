@@ -5,7 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:soulee/src/features/auth/domain/models/user.dart';
 import 'package:soulee/src/features/auth/domain/interface/i_auth_repository.dart';
-import 'package:soulee/src/features/settings/components/profile_picture_privacy_selector.dart';
+import 'package:soulee/src/features/settings/domain/models/profile_picture_privacy.dart';
 import 'package:soulee/src/features/settings/domain/interface/i_settings_repository.dart';
 
 part 'profile_pic_privacy_state.dart';
@@ -32,7 +32,7 @@ class ProfilePicPrivacyCubit extends Cubit<ProfilePicPrivacyState> {
         return;
       }
 
-      final privacy = await _settingsRepo.getCurrentPrivacy();
+      final privacy = await _settingsRepo.getCurrentProfilePicturePrivacy();
       emit(ProfilePicPrivacyState.success(privacy, user.userType));
     } catch (e, st) {
       log('Failed to load privacy: $e', stackTrace: st);
@@ -54,7 +54,7 @@ class ProfilePicPrivacyCubit extends Cubit<ProfilePicPrivacyState> {
         return;
       }
 
-      await _settingsRepo.updateProfilePrivacy(privacy);
+      await _settingsRepo.updateProfilePicturePrivacy(privacy);
       emit(ProfilePicPrivacyState.success(privacy, user.userType));
     } catch (e, st) {
       log('Failed to update privacy: $e', stackTrace: st);
