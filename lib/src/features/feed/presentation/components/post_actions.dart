@@ -42,7 +42,11 @@ class PostActions extends StatelessWidget {
         if (onBindingTap != null)
           GestureDetector(
             onTap: onBindingTap,
-            child: PostAction(svgIcon: Assets.tagIconSvg, iconColor: AppColors.black, count: '${post.bindedPostCount}'),
+            child: PostAction(
+              svgIcon: Assets.tagIconSvg,
+              iconColor: AppColors.black,
+              count: '${post.bindedPostCount ?? 0}',
+            ),
           ),
         GestureDetector(
           onTap: () {
