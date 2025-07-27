@@ -12,6 +12,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
+import 'package:soulee/src/core/helpers/helpers.dart';
 import 'package:soulee/src/core/services/notification_services.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/core/utility/app_snackbar.dart';
@@ -390,6 +391,11 @@ class _ChatPageState extends State<ChatPage> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   final fetchedMessages = snapshot.data ?? [];
+
+                  if (fetchedMessages.isNotEmpty) {
+                    _chatService.markMessagesAsSeen(widget.id, fetchedMessages);
+                  }
+
                   final List<MessageModel> allMessages = [];
                   allMessages.addAll(_pendingMessages);
                   allMessages.addAll(
@@ -409,6 +415,10 @@ class _ChatPageState extends State<ChatPage> {
                       // Check if this message is a pending one
                       final isPending = _pendingMessages.contains(message);
 
+                      // message seen checker
+                      final otherUserId = widget.userId;
+                      final bool isSeen = message.seenBy.contains(otherUserId);
+
                       return Align(
                         alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
                         child: Container(
@@ -422,7 +432,7 @@ class _ChatPageState extends State<ChatPage> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                             children: [
                               if (message.mediaUrl != null && message.type == MessageType.image)
                                 ClipRRect(
@@ -439,6 +449,26 @@ class _ChatPageState extends State<ChatPage> {
                                 Text(
                                   message.content ?? '',
                                   style: TextStyle(color: isMe ? Colors.white : Colors.black),
+                                ),
+                              //message seen ui on non-pending messages
+                              if (isMe && !isPending)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    spacing: 5.w,
+                                    children: [
+                                      Text(
+                                        Helpers.getTimeAgo(message.timestamp.toString(), isShort: true),
+                                        style: TextStyle(color: isMe ? Colors.white70 : Colors.black54, fontSize: 10),
+                                      ),
+                                      Icon(
+                                        Icons.done_all,
+                                        size: 16,
+                                        color: isSeen ? Colors.lightGreenAccent : Colors.white54,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               if (isMe && isPending)
                                 Padding(
