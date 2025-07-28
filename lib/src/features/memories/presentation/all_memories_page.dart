@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/auth/presentation/components/app_app_bar.dart';
+import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
 import 'package:soulee/src/features/memories/presentation/components/memory_tile.dart';
 
 class AllMemoriesPage extends StatelessWidget {
@@ -27,7 +28,18 @@ class AllMemoriesPage extends StatelessWidget {
           itemCount: memories.length,
           itemBuilder: (context, index) {
             final memory = memories[index];
-            return MemoryTile(memory: memory, width: double.infinity);
+            return GestureDetector(
+              onTap: () {
+                final List<String> attachments = memories.map((memory) => memory.attachment?.first ?? '').toList();
+
+                context.pushNamed(
+                  CarouselMediaViewerPage.route,
+                  queryParameters: {'index': index.toString()},
+                  extra: attachments,
+                );
+              },
+              child: MemoryTile(memory: memory, width: double.infinity),
+            );
           },
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
+import 'package:soulee/src/features/feed/presentation/components/carousel_media_viewer_page.dart';
 import 'package:soulee/src/features/memories/application/create_memories_cubit/create_memories_cubit.dart';
 import 'package:soulee/src/features/memories/application/fetch_memories_cubit/fetch_memories_cubit.dart';
 import 'package:soulee/src/features/memories/presentation/all_memories_page.dart';
@@ -102,7 +103,19 @@ class MemoriesOnFeed extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemCount: memories.length >= 4 ? 4 : memories.length,
                           itemBuilder: (context, index) {
-                            return MemoryTile(memory: memories[index]);
+                            return GestureDetector(
+                              onTap: () {
+                                final List<String> attachments =
+                                    memories.map((memory) => memory.attachment?.first ?? '').toList();
+
+                                context.pushNamed(
+                                  CarouselMediaViewerPage.route,
+                                  queryParameters: {'index': index.toString()},
+                                  extra: attachments,
+                                );
+                              },
+                              child: MemoryTile(memory: memories[index]),
+                            );
                           },
                           separatorBuilder: (_, _) => SizedBox(width: 12.w),
                         ),
