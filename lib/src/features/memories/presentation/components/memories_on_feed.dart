@@ -104,7 +104,7 @@ class MemoriesOnFeed extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return MemoryTile(memory: memories[index]);
                           },
-                          separatorBuilder: (_, _) => SizedBox(height: 10.w),
+                          separatorBuilder: (_, _) => SizedBox(width: 12.w),
                         ),
                       ),
                     ),

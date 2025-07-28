@@ -15,6 +15,7 @@ class Assets {
   static const String qualitySvg = "assets/svg/quality.svg";
   static const String educationSvg = "assets/svg/education.svg";
   static const String locationSvg = "assets/svg/location.svg";
+  static const String locationHomeSvg = "assets/svg/location_home.svg";
   static const String subjectSvg = "assets/svg/subject.svg";
   static const String speedDialMicIconSvg = "assets/svg/speed_dial_mic_icon.svg";
   static const String speedDialAttachmentIconSvg = "assets/svg/speed_dial_attachment_icon.svg";
@@ -33,6 +34,7 @@ class Assets {
   static const String copySvg = "assets/svg/copy.svg";
   static const String saveSvg = "assets/svg/save.svg";
   static const String editSvg = "assets/svg/edit.svg";
+  static const String profileEditSvg = "assets/icons/profile_edit.svg";
   static const String reportSvg = "assets/svg/report.svg";
   static const String supportSvg = "assets/svg/support.svg";
   static const String knottedSvg = "assets/svg/knotted.svg";
@@ -42,6 +44,9 @@ class Assets {
   static const String bindSvg = "assets/svg/bind.svg";
   static const String tagSvg = "assets/svg/tag.svg";
   static const String doubleTickSvg = "assets/svg/double_tick.svg";
+  static const String addSvg = "assets/svg/add.svg";
+  static const String userSvg = "assets/svg/user.svg";
+  static const String imageUploadSvg = "assets/svg/image_upload.svg";
   //PNG
   static const String coverPlaceHolder = "assets/images/cover_placeholder.png";
   static const String noReactionIconPng = "assets/svg/reaction5.png";

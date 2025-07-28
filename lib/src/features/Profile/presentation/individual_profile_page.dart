@@ -9,13 +9,15 @@ import 'package:soulee/src/core/helpers/profile_picture_helper.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_button.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
-import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/core/utility/app_text_style.dart';
 import 'package:soulee/src/core/utility/assets.dart';
 import 'package:soulee/src/features/Profile/presentation/component/info_icon_text.dart';
 import 'package:soulee/src/features/Profile/presentation/component/knot_request_section.dart';
 import 'package:soulee/src/features/Profile/presentation/component/profile_and_cover_image.dart';
-import 'package:soulee/src/features/Profile/presentation/component/tab_button.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_insight_section.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_privacy_switch.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profile_zone_section.dart';
+import 'package:soulee/src/features/Profile/presentation/component/profle_info_tile.dart';
 import 'package:soulee/src/features/auth/domain/models/business_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/content_creator_profile_model.dart';
 import 'package:soulee/src/features/auth/domain/models/individual_profile_model.dart';
@@ -49,7 +51,7 @@ class IndividualProfilePage extends StatefulWidget {
 }
 
 class _IndividualProfilePageState extends State<IndividualProfilePage> {
-  final List<String> categories = ['Memories', 'Affiliations', 'Love Languages', 'Life Mirror', 'Thoughts'];
+  final List<String> categories = ['Feed', 'Stills', 'Visual Content', 'Audio & Podcast'];
   int selectedCategory = 0;
   bool isCurentUser = false;
   bool isIndividual = true;
@@ -84,6 +86,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppAppBar(title: 'Profile'),
+      backgroundColor: const Color(0xFFF8F8F8),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -95,11 +98,35 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               isFemale: widget.individual?.gender == 'Female',
               publicAvatar: widget.individual?.publicAvatar ?? "male_placeholder_1",
             ),
+            //profile privacy
+            if (isCurentUser && isIndividual)
+              Transform.translate(
+                offset: Offset(0, -175),
+                child: Align(alignment: Alignment.centerRight, child: ProfilePrivacySwitch()),
+              ),
             Transform.translate(
-              offset: Offset(0, isIndividual ? -50 : -110),
+              offset: Offset(0, -110),
               child: Column(
-                // spacing: 12,
+                spacing: 12.h,
                 children: [
+                  Text(
+                    widget.user.name,
+                    style: AppTextStyles.primaryColorTitleStyle.copyWith(color: AppColors.black800),
+                  ),
+                  if (!isCurentUser) _compatibilitySection(),
+                  if (isIndividual) ProfileInsightSection(isCurrentUser: isCurentUser, insight: widget.individual?.bio),
+                  // Visibility(
+                  //   visible: isIndividual,
+                  //   child: _individualUserOverview(),
+                  //   replacement: _otherUsersOverview(isCurentUser),
+                  // ),
+                  _userProfileSection(),
+                  if (!isCurentUser && isIndividual)
+                    BlocProvider(
+                      create: (context) => KnotCubit(),
+                      child: KnotRequestSection(requestedUser: widget.user),
+                    ),
+
                   if (isCurentUser)
                     AppButton(
                       onTap: () {
@@ -107,29 +134,12 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                       },
                       label: 'Knot List',
                     ),
-                  Visibility(
-                    visible: isIndividual,
-                    child: _individualUserOverview(),
-                    replacement: _otherUsersOverview(isCurentUser),
-                  ),
-                  if (!isCurentUser && isIndividual)
-                    BlocProvider(
-                      create: (context) => KnotCubit(),
-                      child: KnotRequestSection(requestedUser: widget.user),
-                    ),
-                  _userProfileSection(),
                   //usertypes profile section
-                  if (isIndividual) ...[
-                    if (!isCurentUser) _compatibilitySection(),
-                    _insightSection(),
-                    SizedBox(height: 8),
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: _userExtraInfo()),
-                    SizedBox(height: 8),
-                    // _bottomTabSection(),
-                  ],
                   // LifeMirrorTab(selectedCategoryName: selectedCategoryName, images: images),
-                  SizedBox(height: 16),
-                  if (isCurentUser) _buildFeedPosts(),
+                  SizedBox(height: 12.h),
+                  if (isCurentUser) ProfileZoneSection(),
+                  if (isIndividual && isCurentUser) ...[_bottomTabSection(), _buildSelectedCategoryWidget()],
+                  // if (isCurentUser) _buildSelectedCategoryWidget(),
                 ],
               ),
             ),
@@ -139,51 +149,25 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     );
   }
 
-  Widget _individualUserOverview() {
-    return Column(children: [Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)]);
-  }
-
-  Widget _otherUsersOverview(bool isCurrentUser) {
-    return Padding(
-      padding: EdgeInsets.only(left: MediaQuery.sizeOf(context).width * 0.4, right: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 6,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Expanded(child: Text(widget.user.name, style: AppTextStyles.primaryColorTitleStyle)),
-              if (!isCurrentUser)
-                OutlinedButton(
-                  onPressed: () {
-                    // Follow logic
-                  },
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    side: BorderSide(color: AppColors.primaryColor),
-                    backgroundColor: AppColors.primaryColor.withAlpha(50),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  ),
-                  child: Text('Follow', style: TextStyle(color: AppColors.primaryColor, fontWeight: FontWeight.w500)),
-                ),
-            ],
-          ),
-          Text(
-            '5.9M likes • 17M followers',
-            style: TextStyle(fontSize: 14.sp, color: AppColors.black),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
+  Widget _buildSelectedCategoryWidget() {
+    switch (selectedCategory) {
+      case 0: // Corresponds to 'Feed'
+        return _buildFeedPosts();
+      case 1: // Corresponds to 'Stills'
+        return _buildNotAvailable(); // Placeholder for your Stills UI
+      case 2: // Corresponds to 'Visual Content'
+        return _buildNotAvailable(); // Placeholder
+      case 3: // Corresponds to 'Audio & Podcast'
+        return _buildNotAvailable(); // Placeholder
+      default: // A fallback just in case
+        return _buildFeedPosts();
+    }
   }
 
   Widget _buildFeedPosts() {
     return Column(
       children: [
-        if (isIndividual) Text('FEED', style: AppTextStyles.primaryColorTitleStyle),
+        // if (isIndividual) Text('FEED', style: AppTextStyles.primaryColorTitleStyle),
         BlocBuilder<FetchUserPostsCubit, FetchUserPostsState>(
           builder: (context, state) {
             return state.when(
@@ -223,90 +207,94 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     );
   }
 
-  bool _hasPersonalInformation() {
-    // if (isCurentUser) {
-    //   return true;
-    // }
-
-    return (widget.individual?.nickname?.isNotEmpty ?? false) ||
-        (widget.individual?.collegeName?.isNotEmpty ?? false) ||
-        (widget.individual?.currentAddress?.isNotEmpty ?? false) ||
-        (widget.individual?.subject?.isNotEmpty ?? false);
+  Widget _buildNotAvailable() {
+    return Center(child: Text('Not available'));
   }
 
-  Widget _userExtraInfo() {
-    switch (widget.user.userType) {
-      case UserType.individual:
-        return !_hasPersonalInformation()
-            ? SizedBox()
-            : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-                SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceEvenly,
-                    spacing: 45,
-                    runSpacing: 12,
-                    children: [
-                      if (widget.individual?.nickname?.isNotEmpty ?? false)
-                        _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
-                      if (widget.individual?.collegeName?.isNotEmpty ?? false)
-                        _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
-                      if (widget.individual?.currentAddress?.isNotEmpty ?? false)
-                        _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
-                      if (widget.individual?.subject?.isNotEmpty ?? false)
-                        _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
-                    ],
-                  ),
-                ),
-              ],
-            );
-      case UserType.business:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
-            _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
-            _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
-          ],
-        );
-      case UserType.professional:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
-            _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
-            _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
-            _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
-            _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
-          ],
-        );
-      case UserType.contentCreator:
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-            const SizedBox(height: 4),
-            _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
-            _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
-            _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
-            _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
-            _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
-            _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
-          ],
-        );
-    }
-  }
+  // bool _hasPersonalInformation() {
+  //   // if (isCurentUser) {
+  //   //   return true;
+  //   // }
+
+  //   return (widget.individual?.nickname?.isNotEmpty ?? false) ||
+  //       (widget.individual?.collegeName?.isNotEmpty ?? false) ||
+  //       (widget.individual?.currentAddress?.isNotEmpty ?? false) ||
+  //       (widget.individual?.subject?.isNotEmpty ?? false);
+  // }
+
+  // Widget _userExtraInfo() {
+  //   switch (widget.user.userType) {
+  //     case UserType.individual:
+  //       return !_hasPersonalInformation()
+  //           ? SizedBox()
+  //           : Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             spacing: 12,
+  //             children: [
+  //               Text("Personal Information", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+  //               SizedBox(
+  //                 width: double.infinity,
+  //                 child: Wrap(
+  //                   alignment: WrapAlignment.spaceEvenly,
+  //                   spacing: 45,
+  //                   runSpacing: 12,
+  //                   children: [
+  //                     if (widget.individual?.nickname?.isNotEmpty ?? false)
+  //                       _iconText(label: Assets.nicknameSvg, text: widget.individual?.nickname ?? 'N/A'),
+  //                     if (widget.individual?.collegeName?.isNotEmpty ?? false)
+  //                       _iconText(label: Assets.educationSvg, text: widget.individual?.collegeName ?? 'N/A'),
+  //                     if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+  //                       _iconText(label: Assets.locationSvg, text: widget.individual?.currentAddress ?? 'N/A'),
+  //                     if (widget.individual?.subject?.isNotEmpty ?? false)
+  //                       _iconText(label: Assets.subjectSvg, text: widget.individual?.subject ?? 'N/A'),
+  //                   ],
+  //                 ),
+  //               ),
+  //             ],
+  //           );
+  //     case UserType.business:
+  //       return Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         spacing: 4,
+  //         children: [
+  //           Text("Business Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+  //           const SizedBox(height: 4),
+  //           _labelText(label: 'Owner', text: widget.business?.ownerName ?? ''),
+  //           _labelText(label: 'Registratoin No', text: widget.business?.regiNumber ?? ''),
+  //           _labelText(label: 'Current Address', text: widget.business?.currentAddress ?? ''),
+  //         ],
+  //       );
+  //     case UserType.professional:
+  //       return Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         spacing: 4,
+  //         children: [
+  //           Text("Professional Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+  //           const SizedBox(height: 4),
+  //           _labelText(label: 'Company', text: widget.professinal?.company ?? ''),
+  //           _labelText(label: 'Designation', text: widget.professinal?.designation ?? ''),
+  //           _labelText(label: 'Industry', text: widget.professinal?.industry ?? ''),
+  //           _labelText(label: 'Professional', text: widget.professinal?.professional ?? ''),
+  //           _labelText(label: 'Availability', text: widget.professinal?.availability ?? ''),
+  //         ],
+  //       );
+  //     case UserType.contentCreator:
+  //       return Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         spacing: 4,
+  //         children: [
+  //           Text("Content Creator", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+  //           const SizedBox(height: 4),
+  //           _labelText(label: 'Category', text: widget.contentCreator?.category ?? ''),
+  //           _labelText(label: 'Founding Date', text: widget.contentCreator?.foundingDate ?? ''),
+  //           _labelText(label: 'Owner', text: widget.contentCreator?.ownerName ?? ''),
+  //           _labelText(label: 'Address', text: widget.contentCreator?.currentAddress ?? ''),
+  //           _labelText(label: 'Gender', text: widget.contentCreator?.gender ?? ''),
+  //           _labelText(label: 'Team Size', text: widget.contentCreator?.teamCount.toString() ?? ''),
+  //         ],
+  //       );
+  //   }
+  // }
 
   Widget _userProfileSection() {
     bool isIndividualAllFieldsNotEmpty =
@@ -333,124 +321,34 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
     return Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [SvgPicture.asset(label), Text(text)]);
   }
 
-  // Padding _bottomTabSection() {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: 16),
-  //     child: SingleChildScrollView(
-  //       scrollDirection: Axis.horizontal,
-  //       child: Row(
-  //         children: List.generate(categories.length, (index) {
-  //           final isSelected = selectedCategory == index;
-  //           return Padding(
-  //             padding: const EdgeInsets.only(right: 12),
-  //             child: GestureDetector(
-  //               onTap: () {
-  //                 setState(() {
-  //                   selectedCategory = index;
-  //                 });
-  //               },
-  //               child: Text(
-  //                 categories[index],
-  //                 style: TextStyle(
-  //                   fontSize: 16.sp,
-  //                   fontWeight: FontWeight.w600,
-  //                   color: isSelected ? Colors.red : Colors.grey,
-  //                 ),
-  //               ),
-  //             ),
-  //           );
-  //         }),
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  Widget _insightSection() {
-    final bool hasInsight = widget.individual?.bio?.isNotEmpty ?? false;
-
-    if (isCurentUser) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GestureDetector(
+  Padding _bottomTabSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: 14.r,
+          children: List.generate(categories.length, (index) {
+            final isSelected = selectedCategory == index;
+            return GestureDetector(
               onTap: () {
-                // showModalBottomSheet(
-                //   context: context,
-                //   isScrollControlled: true,
-                //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-                //   builder: (context) => UpdateInsightSheet(insight: widget.individual?.bio ?? ''),
-                // );
+                setState(() {
+                  selectedCategory = index;
+                });
               },
-              child: Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child:
-                  hasInsight
-                      ? Text(
-                        widget.individual?.bio ?? '',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
-                      )
-                      : InkWell(
-                        onTap: () {
-                          context.pushNamed(
-                            ProfileUpdatePage.route,
-                            extra: (
-                              user: widget.user,
-                              individual: widget.individual,
-                              business: widget.business,
-                              professional: widget.professinal,
-                              contentCreator: widget.contentCreator,
-                            ),
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(10),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 1, color: AppColors.primaryColor),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                            child: Text(
-                              'Write short bio',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 16.sp, color: AppColors.primaryColor),
-                            ),
-                          ),
-                        ),
-                      ),
-            ),
-            const SizedBox(height: 8),
-          ],
-        ),
-      );
-    } else {
-      return Visibility(
-        visible: hasInsight,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Insight", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
-              SizedBox(height: 8),
-              Center(
-                child: Text(
-                  widget.individual?.bio ?? '',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 26.sp, color: AppColors.primaryColor),
+              child: Text(
+                categories[index],
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: isSelected ? Colors.red : Colors.grey,
                 ),
               ),
-              const SizedBox(height: 8),
-            ],
-          ),
+            );
+          }),
         ),
-      );
-    }
+      ),
+    );
   }
 
   Row _compatibilitySection() {
@@ -465,6 +363,41 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
   }
 
   Padding _individualProfileSection(BuildContext context) {
+    var infoSections = [
+      ProfleInfoTile(
+        label: 'Basic Details',
+        infos: [
+          if (widget.individual?.dob.isNotEmpty ?? false)
+            InfoIconText(
+              iconPath: Assets.ageSvg,
+              label: Helpers().calculateAge(widget.individual?.dob ?? '').toString() + ' Years',
+            ),
+          if (widget.individual?.dob.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.dateOfBirthSvg, label: Helpers().formatDate(widget.individual?.dob ?? '')),
+          if (widget.individual?.gender.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
+        ],
+      ),
+      ProfleInfoTile(
+        label: 'Location',
+        infos: [
+          if (widget.individual?.currentAddress?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.locationSvg, label: '${widget.individual?.currentAddress ?? ''}'),
+          if (widget.individual?.hometown?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.locationHomeSvg, label: '${widget.individual?.hometown ?? ''}'),
+        ],
+      ),
+      ProfleInfoTile(
+        label: 'Studies',
+        infos: [
+          if (widget.individual?.subject?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.qualitySvg, label: '${widget.individual?.subject ?? ''}'),
+          if (widget.individual?.collegeName?.isNotEmpty ?? false)
+            InfoIconText(iconPath: Assets.educationSvg, label: '${widget.individual?.collegeName ?? ''}'),
+        ],
+      ),
+    ];
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -473,7 +406,7 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Profile", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
+              Text("", style: AppTextStyles.primaryColorTitleStyle.copyWith(fontSize: 18.sp)),
               if (isCurentUser)
                 TextButton(
                   onPressed: () {
@@ -492,64 +425,21 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
                     spacing: 8,
                     children: [
                       Text('Edit', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
-                      SvgPicture.asset('assets/icons/profile_edit.svg', height: 14),
+                      SvgPicture.asset(Assets.profileEditSvg, height: 14),
                     ],
                   ),
                 ),
             ],
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.gray),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Wrap(
-                    spacing: 50,
-                    runSpacing: 16,
-                    children: [
-                      if (widget.individual?.dob.isNotEmpty ?? false)
-                        InfoIconText(
-                          iconPath: Assets.ageSvg,
-                          label: Helpers().calculateAge(widget.individual?.dob ?? '').toString(),
-                        ),
-                      // InfoIconText(iconPath: Assets.furParentSvg, label: 'N/A'),
-                      if (widget.individual?.dob.isNotEmpty ?? false)
-                        InfoIconText(
-                          iconPath: Assets.dateOfBirthSvg,
-                          label: Helpers().formatDate(widget.individual?.dob ?? ''),
-                        ),
-                      if (widget.individual?.gender.isNotEmpty ?? false)
-                        InfoIconText(iconPath: Assets.genderSvg, label: '${widget.individual?.gender ?? ''}'),
-                    ],
-                  ),
-                ),
-                if (isCurentUser)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      tabButton(
-                        "POST",
-                        isActive: true,
-                        onTap: () {
-                          context.pushNamed(CreatePostPage.route);
-                        },
-                      ),
-                      const SizedBox(height: 6),
-                      tabButton(
-                        "Moment",
-                        isActive: false,
-                        onTap: () {
-                          AppSnackbar.show(context, message: 'Comming soon!', backgroundColor: Colors.amber);
-                        },
-                      ),
-                    ],
-                  ),
-              ],
+          SizedBox(
+            height: 150,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: infoSections.length,
+              itemBuilder: (context, i) {
+                return Align(alignment: Alignment.topCenter, child: infoSections[i]);
+              },
+              separatorBuilder: (_, _) => SizedBox(width: 10.w),
             ),
           ),
         ],
@@ -726,60 +616,6 @@ class _IndividualProfilePageState extends State<IndividualProfilePage> {
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class UpdateInsightSheet extends StatefulWidget {
-  final String insight;
-
-  const UpdateInsightSheet({super.key, required this.insight});
-
-  @override
-  State<UpdateInsightSheet> createState() => _UpdateInsightSheetState();
-}
-
-class _UpdateInsightSheetState extends State<UpdateInsightSheet> {
-  late TextEditingController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.insight);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _updateInsight() {
-    final updatedText = _controller.text.trim();
-    if (updatedText.isNotEmpty) {
-      // e.g., InsightRepository.updateInsight(widget.insight.id, updatedText);
-      Navigator.pop(context); // Close the sheet
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(left: 16, right: 16, top: 24, bottom: MediaQuery.of(context).viewInsets.bottom + 24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('Update Insight', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _controller,
-            decoration: InputDecoration(labelText: 'Your insight', border: OutlineInputBorder()),
-            maxLines: 4,
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(onPressed: _updateInsight, child: Text('Save Changes')),
         ],
       ),
     );
