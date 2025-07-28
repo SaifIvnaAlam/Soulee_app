@@ -29,10 +29,12 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
         CarouselSlider(
           options: CarouselOptions(
             height: widget.imageHeight,
-            viewportFraction: widget.items.length > 1 ? 0.8 : 1,
+            viewportFraction: widget.items.length > 1 ? 0.9 : 1,
             enableInfiniteScroll: false,
-            enlargeCenterPage: true,
-            enlargeFactor: 0.2,
+            // enlargeCenterPage: true,
+            // enlargeFactor: 0.2,
+            padEnds: false,
+            disableCenter: true,
             onPageChanged: (index, reason) {
               setState(() {
                 _current = index;
@@ -43,22 +45,25 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
               widget.items.map((url) {
                 return Builder(
                   builder: (BuildContext context) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(10.0),
-                      child: GestureDetector(
-                        onTap: () {
-                          context.pushNamed(
-                            CarouselMediaViewerPage.route,
-                            queryParameters: {'index': _current.toString()},
-                            extra: widget.items,
-                          );
-                        },
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10.0),
+                        child: GestureDetector(
+                          onTap: () {
+                            context.pushNamed(
+                              CarouselMediaViewerPage.route,
+                              queryParameters: {'index': _current.toString()},
+                              extra: widget.items,
+                            );
+                          },
 
-                        child: AppImageViewer(
-                          url,
-                          height: widget.imageHeight,
-                          width: double.infinity,
-                          fit: BoxFit.fitWidth,
+                          child: AppImageViewer(
+                            url,
+                            height: widget.imageHeight,
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
+                          ),
                         ),
                       ),
                     );

@@ -22,7 +22,6 @@ class PostCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 5, top: 26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -55,9 +54,15 @@ class PostCard extends StatelessWidget {
               // ),
             ],
           ),
-          if (post.caption!.isNotEmpty)
+          const SizedBox(height: 10),
+          if (post.caption!.isNotEmpty) ...[
             SelectableText(post.caption!, style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400)),
-          if (post.tags.isNotEmpty) Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
+            const SizedBox(height: 10),
+          ],
+          if (post.tags.isNotEmpty) ...[
+            Wrap(spacing: 8, children: [for (var tag in post.tags) _buildTag(tag)]),
+            const SizedBox(height: 10),
+          ],
           SizedBox(height: 10),
           (post.attachment != null && post.attachment!.isNotEmpty)
               ? (post.isVideo == true)
