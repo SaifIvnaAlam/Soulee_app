@@ -13,7 +13,6 @@ import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
 import 'package:flutter_callkit_incoming/entities/ios_params.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:soulee/injection.dart';
 import 'package:soulee/firebase_options.dart';
 import 'package:soulee/src/core/helpers/hive_helper.dart';
@@ -54,7 +53,6 @@ Future<void> bootStrap() async {
   //   // webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
   // );
   // await FlutterCallkitIncoming.requestFullIntentPermission();
-  await requestNotificationPermission();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   setupCallkitListeners();
@@ -174,34 +172,6 @@ Future<void> handleIncomingCallRemoteMessage(RemoteMessage message) async {
         ios: const IOSParams(iconName: 'CallKitIcon', handleType: 'generic'),
       ),
     );
-  }
-}
-
-Future<void> requestNotificationPermission() async {
-  FirebaseMessaging messaging = FirebaseMessaging.instance;
-
-  NotificationSettings settings = await messaging.requestPermission(
-    alert: true,
-    announcement: false,
-    badge: true,
-    carPlay: false,
-    criticalAlert: true,
-    provisional: false,
-    sound: true,
-  );
-
-  log('User granted permission: ${settings.authorizationStatus}');
-
-  if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-    log('Push Notification permission granted.');
-  } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
-    log('Provisional permission granted.');
-  } else {
-    log('Push Notification permission denied.');
-  }
-
-  if (await Permission.notification.isDenied) {
-    await Permission.notification.request();
   }
 }
 

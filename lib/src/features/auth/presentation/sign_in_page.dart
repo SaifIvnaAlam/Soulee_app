@@ -7,6 +7,7 @@ import 'package:soulee/l10n/app_localizations.dart';
 import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/Profile/application/profile_cubit/profile_cubit.dart';
+import 'package:soulee/src/core/helpers/permission_helper.dart';
 import 'package:soulee/src/features/auth/presentation/components/sign_in_sign_up_button.dart';
 import 'package:soulee/src/features/auth/application/sign_in_cubit/sign_in_cubit.dart';
 
@@ -151,6 +152,10 @@ class _SigninPageState extends State<SigninPage> {
                 initial: (_) {},
                 loading: (_) {},
                 success: (_) {
+                  // Request Permissions
+                  PermissionHelper().requestAllPermissions();
+
+                  // Navigate to Feed Page
                   context.goNamed(NavWrapperPage.route);
                   context.read<ProfileCubit>().getUserInfo();
                 },

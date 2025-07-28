@@ -10,6 +10,7 @@ import 'package:no_screenshot/no_screenshot.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
+import 'package:soulee/src/core/helpers/permission_helper.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
 import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/core/helpers/helpers.dart';
@@ -110,8 +111,22 @@ class _ChatPageState extends State<ChatPage> {
   Future<void> _startRecording() async {
     log('_startRecording() called');
     // mic permission
-    final status = await Permission.microphone.request();
-    if (!status.isGranted) {
+    final status = await PermissionHelper().requestMicrophonePermission();
+
+    if (status.isPermanentlyDenied) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Microphone permission is permanently denied.'),
+          action: SnackBarAction(
+            label: 'Open Settings',
+            onPressed: () {
+              openAppSettings();
+            },
+          ),
+        ),
+      );
+      return;
+    } else if (!status.isGranted) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Microphone permission is required to record audio.')));
