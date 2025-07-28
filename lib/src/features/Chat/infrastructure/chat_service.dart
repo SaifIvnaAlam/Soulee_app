@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
+import 'package:soulee/src/core/helpers/firebase_helper.dart';
 import 'package:soulee/src/features/Chat/domain/models/chat_room_model.dart';
 import 'package:soulee/src/features/Chat/domain/models/message_model.dart';
 import 'package:soulee/src/features/auth/infrastructure/auth_repository.dart';
@@ -59,12 +61,45 @@ class ChatService {
         .map((snapshot) => snapshot.docs.map((doc) => MessageModel.fromMap(doc.id, doc.data())).toList());
   }
 
-  Future<void> markMessageSeen(String chatId, String messageId, String userId) async {
-    final messageRef = _firestore.collection('chats').doc(chatId).collection('messages').doc(messageId);
+  /// Updates the 'seenBy' field for a list of messages.
+  ///
+  /// This method finds all messages in the list that were not sent by the
+  /// current user and that they have not yet seen, and updates them in a
+  /// single atomic batch operation.
+  Future<void> markMessagesAsSeen(String chatId, List<MessageModel> messages) async {
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) return;
 
-    await messageRef.update({
-      'seenBy': FieldValue.arrayUnion([userId]),
-    });
+    // Use a WriteBatch to update multiple documents at once.
+    final batch = FirebaseFirestore.instance.batch();
+    int messagesToUpdateCount = 0;
+
+    for (final message in messages) {
+      // Check if the message was sent by someone else AND I haven't seen it yet.
+      final bool wasSentByOther = message.senderId != currentUser.uid;
+      final bool haveISeenIt = message.seenBy.contains(currentUser.uid);
+
+      if (wasSentByOther && !haveISeenIt) {
+        final messageRef = FirebaseHelper.chats.doc(chatId).collection('messages').doc(message.id);
+
+        // Use FieldValue.arrayUnion to safely add the user's ID to the list.
+        // This prevents duplicates and is an atomic operation.
+        batch.update(messageRef, {
+          'seenBy': FieldValue.arrayUnion([currentUser.uid]),
+        });
+        messagesToUpdateCount++;
+      }
+    }
+
+    // Only commit the batch if there are actual updates to be made.
+    if (messagesToUpdateCount > 0) {
+      try {
+        await batch.commit();
+        log('Marked $messagesToUpdateCount messages as seen.');
+      } catch (e) {
+        log('Error marking messages as seen: $e');
+      }
+    }
   }
 
   Future<void> addReaction(String chatId, String messageId, String userId, String reaction) async {

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soulee/src/core/domain/app_notification.dart';
+import 'package:soulee/src/core/helpers/hive_helper.dart';
 import 'package:soulee/src/core/services/local_notification_service.dart';
+import 'package:soulee/src/core/utility/app_snackbar.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/domain/models/post.dart';
 import 'package:soulee/src/features/feed/presentation/create_post_page.dart';
@@ -13,6 +15,7 @@ import 'package:soulee/src/features/feed/presentation/components/post_actions.da
 import 'package:soulee/src/features/feed/application/fetch_post_cubit/fetch_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/posts_cubit.dart';
 import 'package:soulee/src/features/feed/presentation/post_details_page.dart';
+import 'package:soulee/src/features/postBind/domain/post_bind_request_args.dart';
 import '../../feed/presentation/components/post_card.dart';
 
 class FeedPage extends StatefulWidget {
@@ -46,6 +49,27 @@ class _FeedPageState extends State<FeedPage> {
   //     log("Error loading audio source: $e");
   //   }
   // }
+
+  _bindPost(Post post) async {
+    var currentUserId = await HiveHelper.getCurrentUserId();
+
+    if (post.postedBy.id == currentUserId) {
+      AppSnackbar.show(context, message: 'Cannot bind own post!');
+      return;
+    }
+
+    if ((int.tryParse('${post.bindedPostCount}') ?? 0) >= postBindLimit) {
+      AppSnackbar.show(context, message: 'Maximum bind limit reached!');
+      return;
+    }
+
+    if (post.privacy == PostPrivacy.ONLYME) {
+      AppSnackbar.show(context, message: 'Cannot bind this post!');
+      return;
+    }
+
+    context.pushNamed(CreatePostPage.route, extra: post);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -159,11 +183,8 @@ class _FeedPageState extends State<FeedPage> {
                                         PostActions(
                                           postId: data[index].id,
                                           onBindingTap:
-                                              data[index].bindedPostId != null
-                                                  ? null
-                                                  : () {
-                                                    context.pushNamed(CreatePostPage.route, extra: data[index]);
-                                                  },
+                                              //hide bind button for already binded post
+                                              data[index].bindedPostId != null ? null : () => _bindPost(data[index]),
                                         ),
                                       ],
                                     );

@@ -18,13 +18,16 @@ class AppButton extends StatelessWidget {
         backgroundColor: isOutlined ? Colors.white : AppColors.primaryColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(100),
-          side: BorderSide(color: AppColors.primaryColor, width: 2),
+          side: BorderSide(color: AppColors.primaryColor, width: 1),
         ),
       ),
       child: FittedBox(
         child: Text(
           label,
-          style: AppTextStyles.buttonText.copyWith(color: isOutlined ? AppColors.primaryColor : Colors.white),
+          style: AppTextStyles.buttonText.copyWith(
+            color: isOutlined ? AppColors.black800 : Colors.white,
+            fontWeight: isOutlined ? FontWeight.w300 : FontWeight.w500,
+          ),
         ),
       ),
     );

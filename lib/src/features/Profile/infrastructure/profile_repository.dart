@@ -70,9 +70,9 @@ class ProfileRepository {
       final data = docSnap.data() as Map<String, dynamic>;
       var user = Userx.fromMap(data);
       if (user.userType == UserType.individual) {
-        FirebaseHelper.individualProfile.doc(user.refid).update({'bio': 'This is the test bio'});
+        FirebaseHelper.individualProfile.doc(user.refid).update({'bio': insight});
       }
-      inspect(user);
+      log("Insight updated to $insight");
     } catch (e) {
       log("Error updating Insight $e");
     }
