@@ -15,20 +15,22 @@ class ProfileZoneSection extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _label(),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 14.r,
-              mainAxisSpacing: 14.r,
-              childAspectRatio: 1.65,
-            ),
-            itemCount: 4,
-            itemBuilder: (context, i) {
-              return _zoneTile(bgImage: 'assets/images/zone_bg.jpg', text: 'Mohakhakli Fun Parants zone');
-            },
-          ),
+          Text('No zones joined. Keep exploring!'),
+          SizedBox(),
+          // GridView.builder(
+          //   shrinkWrap: true,
+          //   physics: const NeverScrollableScrollPhysics(),
+          //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          //     crossAxisCount: 2,
+          //     crossAxisSpacing: 14.r,
+          //     mainAxisSpacing: 14.r,
+          //     childAspectRatio: 1.65,
+          //   ),
+          //   itemCount: 4,
+          //   itemBuilder: (context, i) {
+          //     return _zoneTile(bgImage: 'assets/images/zone_bg.jpg', text: 'Mohakhakli Fun Parants zone');
+          //   },
+          // ),
         ],
       ),
     );
@@ -39,19 +41,19 @@ class ProfileZoneSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text('Zones', style: AppTextStyles.buttonText.copyWith(color: AppColors.black800)),
-        TextButton(
-          onPressed: () {
-            //
-          },
-          child: Text(
-            'See More',
-            style: AppTextStyles.appBarTitle.copyWith(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-              color: AppColors.black800,
-            ),
-          ),
-        ),
+        // TextButton(
+        //   onPressed: () {
+        //     //
+        //   },
+        //   child: Text(
+        //     'See More',
+        //     style: AppTextStyles.appBarTitle.copyWith(
+        //       fontSize: 12.sp,
+        //       fontWeight: FontWeight.w400,
+        //       color: AppColors.black800,
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

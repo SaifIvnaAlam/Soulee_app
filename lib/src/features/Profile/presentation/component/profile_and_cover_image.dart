@@ -167,7 +167,12 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                 offset: Offset(widget.isCenterImage ? 0 : -130, -65),
                 child: GestureDetector(
                   onTap: () {
-                    _showImageBottomSheet(context, isCoverImage: false);
+                    // _showImageBottomSheet(context, isCoverImage: false);
+                    context.pushNamed(
+                      CarouselMediaViewerPage.route,
+                      queryParameters: {'index': '0'},
+                      extra: [widget.profileImage],
+                    );
                   },
                   child: Stack(
                     alignment: Alignment.center,
@@ -182,7 +187,9 @@ class _ProfileAndCoverImageState extends State<ProfileAndCoverImage> {
                           isCurrentUser: widget.isCurrentUser,
                           isLoading: isLoading,
                           // onPickMedia: () => _pickMedia(isCoverImage: false),
-                          onPickMedia: () => () {},
+                          onPickMedia: () {
+                            _showImageBottomSheet(context, isCoverImage: false);
+                          },
                         ),
                       ),
                       if (isLoading) const CircularProgressIndicator(),
