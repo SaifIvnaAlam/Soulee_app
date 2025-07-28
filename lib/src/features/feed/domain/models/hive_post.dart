@@ -40,6 +40,15 @@ class HivePost extends HiveObject {
   @HiveField(10)
   String postedByImageUrl;
 
+  @HiveField(11)
+  HivePost? bindedPost;
+
+  @HiveField(12)
+  String? bindedPostId;
+
+  @HiveField(13)
+  int? bindedPostCount;
+
   HivePost({
     required this.id,
     this.privacy,
@@ -52,6 +61,9 @@ class HivePost extends HiveObject {
     required this.postedById,
     required this.postedByName,
     required this.postedByImageUrl,
+    this.bindedPost,
+    this.bindedPostId,
+    this.bindedPostCount,
   });
 
   factory HivePost.fromPost(Post post) => HivePost(
@@ -66,6 +78,9 @@ class HivePost extends HiveObject {
     postedById: post.postedBy.id,
     postedByName: post.postedBy.name,
     postedByImageUrl: post.postedBy.imageUrl,
+    bindedPostId: post.bindedPostId,
+    bindedPostCount: post.bindedPostCount,
+    bindedPost: post.bindedPost != null ? HivePost.fromPost(post.bindedPost!) : null,
   );
 
   Post toPost() => Post(
@@ -78,5 +93,8 @@ class HivePost extends HiveObject {
     commentCount: commentCount,
     tags: tags,
     postedBy: PostedBy(id: postedById, name: postedByName, imageUrl: postedByImageUrl),
+    bindedPostId: bindedPostId,
+    bindedPostCount: bindedPostCount,
+    bindedPost: bindedPost?.toPost(),
   );
 }

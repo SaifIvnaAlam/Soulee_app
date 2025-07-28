@@ -28,13 +28,16 @@ class HivePostAdapter extends TypeAdapter<HivePost> {
       postedById: fields[8] as String,
       postedByName: fields[9] as String,
       postedByImageUrl: fields[10] as String,
+      bindedPost: fields[11] as HivePost?,
+      bindedPostId: fields[12] as String?,
+      bindedPostCount: fields[13] as int?,
     );
   }
 
   @override
   void write(BinaryWriter writer, HivePost obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(14)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -56,7 +59,13 @@ class HivePostAdapter extends TypeAdapter<HivePost> {
       ..writeByte(9)
       ..write(obj.postedByName)
       ..writeByte(10)
-      ..write(obj.postedByImageUrl);
+      ..write(obj.postedByImageUrl)
+      ..writeByte(11)
+      ..write(obj.bindedPost)
+      ..writeByte(12)
+      ..write(obj.bindedPostId)
+      ..writeByte(13)
+      ..write(obj.bindedPostCount);
   }
 
   @override
