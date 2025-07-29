@@ -24,6 +24,9 @@ import 'package:soulee/src/features/Profile/application/send_knot_request_cubit/
 import 'package:soulee/src/features/Profile/domain/interface/i_location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/location_repository.dart';
 import 'package:soulee/src/features/Profile/infrastructure/user_repository.dart';
+import 'package:soulee/src/features/TrendingPage/application/trending_movies_cubit/trending_movies_cubit.dart';
+import 'package:soulee/src/features/TrendingPage/domain/models/movie_model.dart';
+import 'package:soulee/src/features/TrendingPage/infrastructure/movie_repository.dart';
 import 'package:soulee/src/features/auth/application/auth_status_cubit/auth_status_cubit.dart';
 import 'package:soulee/src/features/auth/application/obscure_text_cubit/obscure_text_cubit.dart';
 import 'package:soulee/src/features/auth/application/rest_password_cubit/rest_password_cubit.dart';
@@ -114,6 +117,8 @@ class _AppState extends State<App> {
         // Settings
         BlocProvider(create: (context) => ProfilePicPrivacyCubit(SettingsRepository(), AuthRepository())),
         BlocProvider(create: (context) => ScreenshotPrivacyCubit(SettingsRepository())),
+        // Trending
+        BlocProvider(create: (context) => TrendingMoviesCubit(MovieRepository())),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {

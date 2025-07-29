@@ -6,7 +6,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/KnotPage/group_page.dart';
 import 'package:soulee/src/features/feed/presentation/feed_wrapper.dart';
 import 'package:soulee/src/features/Profile/menu_page.dart';
-import 'package:soulee/src/features/TrendingPage/activity_page.dart';
+import 'package:soulee/src/features/TrendingPage/presentation/activity_page.dart';
 import 'package:soulee/src/features/notification/application/cubit/notification_cubit.dart';
 import 'package:soulee/src/features/notification/presentation/notification_page.dart';
 import 'package:soulee/src/features/thread_videos/presentations/videos_page.dart';

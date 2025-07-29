@@ -1,4 +1,4 @@
-import 'package:soulee/src/features/Profile/domain/models/movie_model.dart';
+import 'package:soulee/src/features/TrendingPage/domain/models/movie_model.dart';
 
 class PopularMoviesResponse {
   final int page;
