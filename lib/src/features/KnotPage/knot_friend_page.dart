@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import 'package:soulee/src/features/TrendingPage/activity_page.dart';
+import 'package:soulee/src/features/TrendingPage/presentation/activity_page.dart';
 
 class KnotFriendPage extends StatefulWidget {
   const KnotFriendPage({super.key});
@@ -100,10 +100,7 @@ class _KnotFriendPageState extends State<KnotFriendPage> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(color: Colors.grey[100], borderRadius: BorderRadius.circular(8)),
-          child: Text(
-            value,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.sp, color: Colors.redAccent),
-          ),
+          child: Text(value, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.sp, color: Colors.redAccent)),
         ),
         SizedBox(height: 4),
         Text(label, style: TextStyle(fontSize: 12.sp, color: Colors.grey)),
