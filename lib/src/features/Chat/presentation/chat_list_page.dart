@@ -93,17 +93,14 @@ class ChatListPage extends StatelessWidget {
                                               color: Colors.white,
                                             ),
                                           ),
-                                          Row(
-                                            children: [
-                                              Text(
-                                                chat.lastMessage ?? 'No message yet!',
-                                                style: TextStyle(
-                                                  fontSize: 14.sp,
-                                                  fontWeight: FontWeight.normal,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ],
+                                          Text(
+                                            chat.lastMessage ?? 'No message yet!',
+                                            style: TextStyle(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.normal,
+                                              color: Colors.white,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
                                           ),
                                         ],
                                       ),
