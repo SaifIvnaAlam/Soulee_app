@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -9,8 +11,30 @@ import 'knot_friend_page.dart';
 class GroupPage extends StatelessWidget {
   const GroupPage({super.key});
 
+  /// Base date: 30 July 2025, 12:00 AM
+  DateTime get baseDate => DateTime(2025, 7, 30, 0, 0, 0);
+
+  /// Returns the simulated user count
+  int getUserCount() {
+    const int initialUsers = 51388;
+    final now = DateTime.now();
+    final duration = now.difference(baseDate);
+    final halfDaysElapsed = duration.inHours ~/ 12;
+
+    int additionalUsers = 0;
+    final random = Random(2025);
+
+    for (int i = 0; i < halfDaysElapsed; i++) {
+      additionalUsers += random.nextInt(21);
+    }
+
+    return initialUsers + additionalUsers;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final int userCount = getUserCount();
+
     return Scaffold(
       body: Stack(
         children: [
@@ -21,6 +45,21 @@ class GroupPage extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  // User Count
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.person, color: Colors.green.shade400, size: 32),
+                      const SizedBox(width: 8),
+                      Text(
+                        '$userCount users registered',
+                        style: TextStyle(fontSize: 22.sp, color: Colors.green.shade400, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 24),
+
                   Icon(Icons.lock_clock, size: 64, color: Colors.grey),
                   SizedBox(height: 12),
                   Text(
