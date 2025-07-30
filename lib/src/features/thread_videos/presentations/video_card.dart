@@ -53,7 +53,7 @@ class VideoCard extends StatelessWidget {
               ),
 
               // Content overlay
-              Positioned(bottom: 16, left: 16, right: 16, child: _buildOverlayContent()),
+              Positioned(bottom: 10, left: 10, right: 10, child: _buildOverlayContent()),
             ],
           ),
         ),
@@ -99,21 +99,21 @@ class VideoCard extends StatelessWidget {
         // Avatar and title
         Row(
           children: [
-            CircleAvatar(backgroundImage: CachedNetworkImageProvider(avatarUrl), radius: 20),
-            const SizedBox(width: 8),
+            CircleAvatar(backgroundImage: CachedNetworkImageProvider(avatarUrl), radius: 16),
+            SizedBox(width: 4.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp, color: Colors.white),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp, color: Colors.white),
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
                   Row(
                     children: [
-                      Icon(Icons.access_time, color: Colors.white70, size: 16),
+                      Icon(Icons.access_time, color: Colors.white70, size: 12),
                       SizedBox(width: 4),
                       Text(timeAgo, style: TextStyle(color: Colors.white70, fontSize: 12.sp)),
                     ],
@@ -123,7 +123,7 @@ class VideoCard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         if (description.isNotEmpty)
           Text(
             description,
@@ -131,12 +131,12 @@ class VideoCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(color: Colors.white, fontSize: 14.sp),
           ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Icon(Icons.remove_red_eye, color: Colors.white, size: 16),
-            SizedBox(width: 4),
+            Icon(Icons.remove_red_eye, color: Colors.white, size: 12),
+            SizedBox(width: 2),
             Text(views, style: TextStyle(color: Colors.white)),
           ],
         ),

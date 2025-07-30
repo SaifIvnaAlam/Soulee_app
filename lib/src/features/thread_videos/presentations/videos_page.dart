@@ -19,16 +19,25 @@ class VideosPage extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: BlocBuilder<VideosBloc, VideosState>(
               builder: (context, state) {
                 return state.maybeMap(
                   videosLoading: (_) => CircularProgressIndicator.adaptive(),
                   videosLoaded: (state) {
-                    return ListView.separated(
-                      padding: const EdgeInsets.all(16),
+                    return GridView.builder(
+                      // padding: const EdgeInsets.all(16),
+                      // itemCount: state.videos.length,
+                      // separatorBuilder: (_, __) => const SizedBox(height: 16),
+                      // padding: const EdgeInsets.all(16),
+                      // The total number of items in the grid.
                       itemCount: state.videos.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 16),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 12.0,
+                        mainAxisSpacing: 12.0,
+                        childAspectRatio: 0.75,
+                      ),
                       itemBuilder: (context, index) {
                         var video = state.videos[index];
                         return VideoCard(
@@ -53,7 +62,7 @@ class VideosPage extends StatelessWidget {
                           thumbnailUrl: video.thumbnailUrl,
                           avatarUrl: video.postedBy.imageUrl,
                           title: video.postedBy.name,
-                          timeAgo: Helpers.getTimeAgo("${video.uploadedAt}"),
+                          timeAgo: Helpers.getTimeAgo("${video.uploadedAt}", isShort: true),
                           description: video.description,
                           views: video.viewCount.toString(),
                         );
