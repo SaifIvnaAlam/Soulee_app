@@ -70,10 +70,11 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
     'assets/icons/menu_unselect.png',
   ];
 
-  final List<Widget> pageList = const [
+  final List<Widget> pageList = [
     FeedWrapper(),
     ActivityPage(),
-    GroupPage(),
+    // For GroupPage, we will pass `isActive` dynamically in build method
+    Container(), // Placeholder, replaced below in build()
     VideosPage(),
     NotificationPage(),
     MenuPage(),
@@ -183,7 +184,16 @@ class _NavWrapperPageState extends State<NavWrapperPage> {
               Expanded(
                 child: BlocBuilder<NavigationCubit, int>(
                   builder: (context, pageIndex) {
-                    return IndexedStack(index: pageIndex, children: pageList);
+                    final pages = <Widget>[
+                      FeedWrapper(),
+                      ActivityPage(),
+                      GroupPage(isActive: pageIndex == 2),
+                      VideosPage(),
+                      NotificationPage(),
+                      MenuPage(),
+                    ];
+
+                    return IndexedStack(index: pageIndex, children: pages);
                   },
                 ),
               ),

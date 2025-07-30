@@ -1,30 +1,71 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:soulee/src/core/router/app_router_imports.dart';
 import 'package:soulee/src/features/LogInPage/professional_service_page.dart';
 import 'age_picker_page.dart';
 import 'location_picker_page.dart';
 import 'knot_friend_page.dart';
 
-class GroupPage extends StatelessWidget {
-  const GroupPage({super.key});
+class GroupPage extends StatefulWidget {
+  GroupPage({super.key, required this.isActive});
+
+  final bool isActive;
+
+  @override
+  State<GroupPage> createState() => _GroupPageState();
+}
+
+class _GroupPageState extends State<GroupPage> {
+  bool _hasAnimated = false;
+  late final int userCount;
+
+  @override
+  void initState() {
+    super.initState();
+    userCount = getUserCount();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    // Subscribe once to NavigationCubit stream
+    final navigationCubit = context.read<NavigationCubit>();
+    navigationCubit.stream.listen((pageIndex) {
+      if (pageIndex == 2 && !_hasAnimated) {
+        setState(() {
+          _hasAnimated = true;
+        });
+      }
+    });
+
+    // Also check initial state on first build:
+    if (navigationCubit.state == 2 && !_hasAnimated) {
+      setState(() {
+        _hasAnimated = true;
+      });
+    }
+  }
 
   /// Base date: 30 July 2025, 12:00 AM
-  DateTime get baseDate => DateTime(2025, 7, 30, 0, 0, 0);
+  DateTime get baseDate => DateTime(2025, 7, 25, 0, 0, 0);
 
   /// Returns the simulated user count
   int getUserCount() {
-    const int initialUsers = 51388;
+    const int initialUsers = 50000;
     final now = DateTime.now();
     final duration = now.difference(baseDate);
-    final halfDaysElapsed = duration.inHours ~/ 12;
+    final int halfDaysElapsed = duration.inHours ~/ 12;
 
     int additionalUsers = 0;
-    final random = Random(2025);
 
     for (int i = 0; i < halfDaysElapsed; i++) {
+      final random = Random(i + 2025);
       additionalUsers += random.nextInt(21);
     }
 
@@ -33,7 +74,7 @@ class GroupPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int userCount = getUserCount();
+    final NumberFormat formatter = NumberFormat.decimalPattern();
 
     return Scaffold(
       body: Stack(
@@ -46,17 +87,28 @@ class GroupPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // User Count
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.person, color: Colors.green.shade400, size: 32),
-                      const SizedBox(width: 8),
-                      Text(
-                        '$userCount users registered',
-                        style: TextStyle(fontSize: 22.sp, color: Colors.green.shade400, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
+                  if (_hasAnimated)
+                    TweenAnimationBuilder<int>(
+                      tween: IntTween(begin: 0, end: userCount),
+                      duration: const Duration(seconds: 2),
+                      builder: (context, value, _) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.person, color: Colors.green.shade800, size: 32),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${formatter.format(value)} users registered',
+                              style: TextStyle(
+                                fontSize: 22.sp,
+                                color: Colors.green.shade800,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
 
                   const SizedBox(height: 24),
 
