@@ -8,6 +8,7 @@ import 'package:soulee/src/core/utility/app_colors.dart';
 import 'package:soulee/src/features/NavPage/nav_wrapper_page.dart';
 import 'package:soulee/src/features/feed/application/create_post_cubit/create_post_cubit.dart';
 import 'package:soulee/src/features/feed/application/profile_pic_cubit/profile_pic_cubit.dart';
+import 'package:soulee/src/features/feed/presentation/components/app_chip.dart';
 import 'package:soulee/src/features/feed/presentation/components/attachment_buttons.dart';
 import 'package:soulee/src/features/feed/presentation/components/caption_text_field.dart';
 import 'package:soulee/src/features/feed/presentation/components/create_post_app_bar.dart';
@@ -211,6 +212,59 @@ class _CreatePostPageState extends State<CreatePostPage> {
             ),
         ],
       ),
+      floatingActionButton: _buildBottomOptions(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+    );
+  }
+
+  bool isPostSelected = true;
+  toggleIsPostSelected(bool val) {
+    setState(() {
+      isPostSelected = val;
+    });
+  }
+
+  Widget _buildBottomOptions() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              Expanded(child: AppChip(text: 'Context', isSelected: true, hasBorder: true, onTap: () {})),
+              Expanded(child: AppChip(text: 'Source', isSelected: false, hasBorder: true, onTap: () {})),
+              Expanded(child: AppChip(text: 'Link', isSelected: false, hasBorder: true, onTap: () {})),
+              Expanded(child: AppChip(text: 'Dedicate', isSelected: false, hasBorder: true, onTap: () {})),
+              Expanded(child: AppChip(text: 'Add', isSelected: false, hasBorder: true, onTap: () {})),
+            ],
+          ),
+        ),
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(50),
+            border: Border.all(width: 0.7, color: Colors.black87),
+          ),
+          padding: EdgeInsets.all(4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              AppChip(text: 'POST', isSelected: isPostSelected, onTap: () => toggleIsPostSelected(true)),
+              AppChip(text: 'STORY', isSelected: !isPostSelected, onTap: () => toggleIsPostSelected(false)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
